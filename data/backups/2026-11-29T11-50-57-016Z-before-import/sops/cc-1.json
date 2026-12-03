@@ -1,0 +1,61 @@
+{
+  "id": "cc-1",
+  "version": 1,
+  "subject": "高数",
+  "category": "数列极限",
+  "subcategory": "夹逼定理",
+  "difficulty": 2,
+  "trigger": {
+    "keywords": [
+      {
+        "t": "lim",
+        "w": 2,
+        "required": true,
+        "generic": true,
+        "alt": [
+          "极限"
+        ]
+      },
+      {
+        "t": "夹逼",
+        "w": 4
+      }
+    ],
+    "pattern": "lim|极限",
+    "exclude": [],
+    "named": [
+      "夹逼"
+    ]
+  },
+  "steps": [
+    {
+      "title": "a",
+      "body": "b",
+      "why": "c"
+    }
+  ],
+  "answer": {
+    "latex": "0",
+    "text": "0"
+  },
+  "verification": {
+    "method": "numerical",
+    "body": "x"
+  },
+  "pitfalls": [
+    "p"
+  ],
+  "provenance": {
+    "source": "x",
+    "initial": "x",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "测试",
+        "dept": "数学系",
+        "date": "2026-11-29"
+      }
+    ],
+    "revisions": []
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "linalg-eigen",
+  "version": 2,
+  "subject": "线性代数",
+  "category": "特征值与特征向量",
+  "subcategory": "特征值计算",
+  "difficulty": 2,
+  "trigger": {
+    "keywords": [
+      {
+        "t": "特征值",
+        "w": 4,
+        "required": true
+      },
+      {
+        "t": "特征向量",
+        "w": 2,
+        "required": false
+      },
+      {
+        "t": "λ",
+        "w": 2,
+        "required": false
+      },
+      {
+        "t": "lambda",
+        "w": 1,
+        "required": false
+      }
+    ],
+    "pattern": "特征值|特征向量",
+    "exclude": [
+      "特征值估计",
+      "谱半径"
+    ]
+  },
+  "provenance": {
+    "source": "同济《线性代数》第六版 · 习题 5-2",
+    "initial": "研究生初稿 · 2026-10-15",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "王砚秋",
+        "dept": "数学系",
+        "date": "2026-11-16"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 1,
+        "date": "2026-10-15",
+        "author": "研究生",
+        "note": "标准特征方程流程"
+      },
+      {
+        "v": 2,
+        "date": "2026-11-16",
+        "author": "王教授",
+        "note": "强调特征向量是\"解空间\"，不是一个向量；漏写 k≠0 是常见扣分点"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "写出特征多项式",
+      "body": "$$|\\lambda E - A| = 0$$\n这是一个关于 $\\lambda$ 的 $n$ 次方程。",
+      "why": "本质是找\"存在非零向量 $x$ 使 $(\\lambda E - A)x=0$\"。方程组有非零解 $\\iff$ 系数矩阵行列式为 $0$。这个等价关系是整章的地基。"
+    },
+    {
+      "title": "解特征方程得特征值",
+      "body": "把 $|\\lambda E - A|$ 展开，解出所有根 $\\lambda_1, \\lambda_2, \\dots$。",
+      "why": "三阶以上手算展开容易错，可用\"迹 = 特征值之和\"和\"行列式 = 特征值之积\"两个恒等式快速校验。"
+    },
+    {
+      "title": "对每个 λ 求特征向量",
+      "body": "解齐次方程组 $(\\lambda_i E - A)x = 0$，求基础解系。",
+      "why": "特征向量**不是一个向量，是一个解空间**。答案必须写出通解 $k\\xi$（$k\\neq 0$），只写一个具体向量是不完整的。"
+    },
+    {
+      "title": "用定义验证",
+      "body": "把 $\\lambda$ 和求出的 $\\xi$ 代入 $A\\xi = \\lambda\\xi$，两边分别算，看是否相等。",
+      "why": "这一步只花一分钟，但能挡住绝大部分计算错误。代进去不相等，一定是前面某步算错了。"
+    }
+  ],
+  "answer": {
+    "latex": "\\lambda_i \\text{ 与对应基础解系 } \\xi_i",
+    "text": "各特征值及其特征向量空间"
+  },
+  "verification": {
+    "method": "trace-determinant",
+    "body": "校验：$\\sum \\lambda_i = \\operatorname{tr}(A)$，$\\prod \\lambda_i = \\det A$。两个恒等式都成立才说明特征值算对了。"
+  },
+  "pitfalls": [
+    "特征向量只写一个具体向量，漏了 $k\\xi$（$k\\neq 0$）的通解形式",
+    "解 $(\\lambda E - A)x=0$ 时用错矩阵 —— 写成 $(A-\\lambda E)$ 结果差一个负号",
+    "重根时忘记求所有的线性无关特征向量"
+  ],
+  "next": [
+    {
+      "sopId": "linalg-diagonal",
+      "reason": "求出特征值后，下一个问题是能不能对角化"
+    }
+  ]
+}

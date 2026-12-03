@@ -1,0 +1,29 @@
+{
+  "id": "p-seq-monotone",
+  "sopId": "calc-seq-monotone",
+  "subject": "高数",
+  "category": "数列极限",
+  "subcategory": "单调有界求递推极限",
+  "question": "x_{1}=\\sqrt{2},\\ x_{n+1}=\\sqrt{2+x_{n}}\\ (n\\ge 1)\\text{，证明}\\lim_{n\\to\\infty}x_{n}\\text{存在并求其值}",
+  "answer": "2",
+  "source": "同济《高等数学》第八版 上册 · 习题 1-6 第 5 题",
+  "mentor": {
+    "name": "王振华",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-11-28",
+  "bareGaps": [
+    "结构完整，但没有验算（没代几个 n 值确认真的收敛到 2）",
+    "没说清「为什么必须先猜极限再证」，学生容易直接解方程就算完",
+    "没有易错点（上界取错会导致单调性证不出来）"
+  ],
+  "bare": null
+}

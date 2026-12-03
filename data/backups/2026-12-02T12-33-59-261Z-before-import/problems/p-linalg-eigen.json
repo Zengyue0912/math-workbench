@@ -1,0 +1,29 @@
+{
+  "id": "p-linalg-eigen",
+  "sopId": "linalg-eigen",
+  "subject": "线性代数",
+  "category": "特征值与特征向量",
+  "subcategory": "特征值计算",
+  "question": "A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\text{，求 }A\\text{ 的全部特征值}",
+  "answer": "\\lambda_1=3,\\ \\lambda_2=1",
+  "answerSource": "derived",
+  "source": "教研自拟例题（已用迹与行列式双重验算）",
+  "mentor": {
+    "name": "王砚秋",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "林可",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-11-28",
+  "bareGaps": [
+    "没有用「λ₁+λ₂=迹、λ₁λ₂=行列式」复核 —— 这两个条件能立刻发现算错",
+    "没有易错点（特征多项式展开时符号写反是最常见的错）"
+  ],
+  "bare": null
+}

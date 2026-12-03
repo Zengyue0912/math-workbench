@@ -1,0 +1,74 @@
+{
+  "id": "test-calc-squeeze",
+  "version": 1,
+  "subject": "高数",
+  "category": "数列极限",
+  "subcategory": "夹逼定理",
+  "difficulty": 2,
+  "trigger": {
+    "keywords": [
+      {
+        "t": "lim",
+        "w": 2,
+        "required": true,
+        "generic": true,
+        "alt": [
+          "极限"
+        ]
+      },
+      {
+        "t": "夹逼",
+        "w": 4,
+        "required": false
+      }
+    ],
+    "pattern": "lim|极限",
+    "exclude": [],
+    "named": [
+      "夹逼"
+    ]
+  },
+  "steps": [
+    {
+      "title": "找上界",
+      "body": "构造 $b_n$",
+      "why": "没有上界就谈不上夹逼"
+    },
+    {
+      "title": "找下界",
+      "body": "构造 $a_n$",
+      "why": "上下都要有才算夹住"
+    }
+  ],
+  "answer": {
+    "latex": "0",
+    "text": "0"
+  },
+  "verification": {
+    "method": "numerical",
+    "body": "取 $n=1000$ 代入验证。"
+  },
+  "pitfalls": [
+    "上下界找反方向"
+  ],
+  "provenance": {
+    "source": "教研自拟",
+    "initial": "初稿",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "测试教授",
+        "dept": "数学系",
+        "date": "2026-11-29"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 1,
+        "date": "2026-11-29",
+        "author": "测试",
+        "note": "初版"
+      }
+    ]
+  }
+}

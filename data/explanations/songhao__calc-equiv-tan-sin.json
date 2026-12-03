@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-equiv-tan-sin",
+  "text": "好的各位同学大家好，我们先举个小例子啊。把 $x$ 看成 $0.01$ 这样很小的数，来观察\n\n$$\n\\frac{\\tan x-\\sin x}{\\sin^3x}.\n$$\n\n最危险的想法，就是把 $\\tan x$ 和 $\\sin x$ 都换成 $x$。这个地方稍微不留神就出错，等价无穷小不能直接放进加减结构，那样会写成 $0$。\n\n咱先把 $\\tan x$ 拆开，露出公因式 $\\sin x$：\n\n$$\n\\tan x-\\sin x\n=\\frac{\\sin x}{\\cos x}-\\sin x\n=\\sin x\\left(\\frac1{\\cos x}-1\\right)\n=\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}.\n$$\n\n对不对？这一步不是故意绕远。直接展开也行，但会多算一层。先提出 $\\sin x$，后面的 $\\sin^3x$ 才好约。宋老师当年也在这儿迷糊过，不要紧，捋一捋就顺了。\n\n接着和原分母一起约：\n\n$$\n\\frac{\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}}{\\sin^3x}\n=\\frac{1-\\cos x}{\\cos x\\cdot\\sin^2x}.\n$$\n\n对吧？这里约掉一个 $\\sin x$，剩下 $\\sin^2x$。同时别把分母里的 $\\cos x$ 忘了。\n\n当 $x\\to0$ 时，\n\n$$\n1-\\cos x\\sim\\frac{x^2}{2},\\qquad\n\\sin^2x\\sim x^2,\\qquad\n\\cos x\\to1.\n$$\n\n所以原式\n\n$$\n\\sim\\frac{\\frac{x^2}{2}}{1\\cdot x^2}\n=\\frac12.\n$$\n\n对不对？等价无穷小这里能替换，是因为它们处于乘除结构中。若分子是 $1-\\cos x+x^3$ 这种加减结构，就不能硬换。\n\n最终答案就是 $\\boxed{\\dfrac12}$。说白了，关键不是硬算，而是先整理结构。这个是考点。",
+  "generatedAt": "2026-12-01T14:40:16.590Z",
+  "generator": "llm"
+}

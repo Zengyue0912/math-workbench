@@ -1,0 +1,29 @@
+{
+  "id": "p-prob-bayes",
+  "sopId": "prob-bayes",
+  "subject": "概率论",
+  "category": "条件概率与全概率公式",
+  "subcategory": "全概率与贝叶斯",
+  "question": "\\text{某病患病率 }0.1\\%\\text{，检测真阳性率 }99\\%\\text{，假阳性率 }5\\%\\text{。}\\text{某人检出阳性，求他实际患病的概率。}",
+  "answer": "P(A|B)=\\frac{0.99\\times0.001}{0.99\\times0.001+0.05\\times0.999}\\approx1.94\\%",
+  "answerSource": "derived",
+  "source": "教研自拟例题（基础率谬误经典设定）",
+  "mentor": {
+    "name": "陈允之",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "统计系"
+  },
+  "student": {
+    "name": "苏芮",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 3,
+  "taught": "2026-11-28",
+  "bareGaps": [
+    "推导很完整，但没有易错点（把 P(D|+) 和 P(+|D) 搞反是这一章最高频的错）",
+    "没说明「为什么先验概率这么低」这类可迁移的判断依据"
+  ],
+  "bare": null
+}

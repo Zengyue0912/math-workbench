@@ -1,0 +1,111 @@
+{
+  "id": "calc-equiv-tan-sin",
+  "version": 1,
+  "subject": "高数",
+  "category": "函数极限与局部展开",
+  "subcategory": "tan 减 sin 型极限",
+  "difficulty": 2,
+  "scope": "本 SOP 只处理「tan 与 sin 相减」这一类。它和 sin x - x 型（见「泰勒展开求极限」）结构相似但做法不同：这里靠的是三角恒等变形，不是泰勒展开。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "tan",
+        "w": 4,
+        "required": true
+      },
+      {
+        "t": "sin",
+        "w": 4,
+        "required": true
+      },
+      {
+        "t": "x→0",
+        "w": 2,
+        "required": false,
+        "alt": [
+          "x->0",
+          "x趋于0",
+          "x趋近0"
+        ]
+      },
+      {
+        "t": "sin^3",
+        "w": 2,
+        "required": false,
+        "variant": true,
+        "alt": [
+          "sin³x",
+          "sinx的立方",
+          "正弦的立方",
+          "sin三次方"
+        ]
+      }
+    ],
+    "pattern": "tan[^)]*sin|sin[^)]*tan",
+    "exclude": [
+      "tan x 的导数",
+      "正切函数"
+    ],
+    "named": [
+      "等价无穷小"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 习题 1-7 第 5(3) 题",
+    "initial": "教研初稿 · 2026-11-28",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "—"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 1,
+        "date": "2026-11-28",
+        "author": "教研",
+        "note": "按教材答案 1/2 校验通过；数值验算与恒等变形两条路径一致"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先把 tan 拆开，露出公因式 sin",
+      "body": "$$\\tan x-\\sin x=\\frac{\\sin x}{\\cos x}-\\sin x$$\n$$=\\sin x\\left(\\frac{1}{\\cos x}-1\\right)=\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}$$",
+      "why": "直接把 $\\tan x$ 和 $\\sin x$ 各自展开成幂级数也能做，但会多算一层。先提公因式 $\\sin x$，分母的 $\\sin^3 x$ 立刻能被约掉一个，这是这道题的设计意图。"
+    },
+    {
+      "title": "约掉分母的 sin",
+      "body": "原式 $=\\dfrac{\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}}{\\sin^3 x} = \\dfrac{1-\\cos x}{\\cos x\\cdot\\sin^2 x}$",
+      "why": "$\\sin^3 x$ 里的一个 $\\sin x$ 被约掉，剩下 $\\sin^2 x$。这一步之后，分子分母各自都能直接用等价无穷小替换，不用再纠结高阶项。"
+    },
+    {
+      "title": "分子分母各自换等价无穷小",
+      "body": "$x\\to 0$ 时：\n$$1-\\cos x \\sim \\frac{x^2}{2},\\qquad \\sin^2 x \\sim x^2,\\qquad \\cos x\\to 1$$\n所以\n$$\\text{原式} \\sim \\frac{\\frac{x^2}{2}}{1\\cdot x^2} = \\frac{1}{2}$$",
+      "why": "等价无穷小只能对**乘除**中的因子替换。这里分子 $1-\\cos x$ 是独立因子、分母 $\\sin^2 x$ 是独立因子，所以合法。如果分子是 $1-\\cos x+x^3$ 这种加减结构，就不能这么换 —— 那是这道题最容易踩的坑。"
+    }
+  ],
+  "answer": {
+    "latex": "\\dfrac{1}{2}",
+    "text": "二分之一",
+    "example": "(tan x - sin x)/sin³x, x→0"
+  },
+  "verification": {
+    "method": "numerical",
+    "body": "取 $x=0.01$：$\\tan 0.01-\\sin 0.01=5.0000\\times10^{-7}$，$\\sin^3 0.01=1.0000\\times10^{-6}$，比值 $=0.50000$。与 $\\dfrac{1}{2}$ 一致。\n再取 $x=-0.01$，比值仍为 $0.50000$，两侧同值。"
+  },
+  "pitfalls": [
+    "把 $\\tan x-\\sin x$ 直接换成 $x-x=0$ —— 两个等价无穷小相减不能各自替换，会丢光主项",
+    "用等价无穷小时对加减结构替换，例如把 $1-\\cos x$ 当成整体没问题，但把 $\\tan x-\\sin x$ 写成 $x-x$ 就错了",
+    "约分时把 $\\sin^3 x$ 约成 $\\sin^2 x$ 后忘记分母还留着 $\\cos x$",
+    "误以为这题要用泰勒：展开到 $x^3$ 也能得 $\\frac{1}{2}$，但比恒等变形多两步"
+  ],
+  "next": [
+    {
+      "sopId": "calc-lim-taylor",
+      "reason": "同一类题的另一条路径（泰勒展开），可用来交叉验证"
+    }
+  ]
+}

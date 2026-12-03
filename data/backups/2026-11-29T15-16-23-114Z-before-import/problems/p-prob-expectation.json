@@ -1,0 +1,30 @@
+{
+  "id": "p-prob-expectation",
+  "sopId": "prob-expectation",
+  "subject": "概率论",
+  "category": "期望、方差与协方差",
+  "subcategory": "期望与方差",
+  "question": "X\\sim B\\left(3,\\tfrac{1}{2}\\right)\\text{，求 }E(X)\\text{ 与 }D(X)",
+  "answer": "E(X)=\\tfrac{3}{2},\\ D(X)=\\tfrac{3}{4}",
+  "answerSource": "derived",
+  "source": "教研自拟例题（已按定义逐项求和验算）",
+  "mentor": {
+    "name": "陈允之",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "统计系"
+  },
+  "student": {
+    "name": "苏芮",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-11-28",
+  "bareGaps": [
+    "直接套 E=np、D=np(1−p)，没说明这两个公式从哪来 —— 换个分布就不会了",
+    "没有验算（按定义逐项求和可以核对）",
+    "没有易错点（把 D(X) 写成 np 是常见错误）"
+  ],
+  "bare": null
+}

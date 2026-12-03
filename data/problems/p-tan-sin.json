@@ -1,0 +1,29 @@
+{
+  "id": "p-tan-sin",
+  "sopId": "calc-equiv-tan-sin",
+  "subject": "高数",
+  "category": "函数极限与局部展开",
+  "subcategory": "tan 减 sin 型极限",
+  "question": "\\lim_{x\\to 0}\\frac{\\tan x-\\sin x}{\\sin^{3}x}",
+  "answer": "\\dfrac{1}{2}",
+  "source": "同济《高等数学》第八版 上册 · 习题 1-7 第 5(3) 题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "陈默",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-11-28",
+  "bareGaps": [
+    "变形很巧，但没解释「为什么想到先提 sin 公因式」",
+    "没有验算",
+    "没有易错点（tan x − sin x 不能各自替换成 x − x 这一点没提）"
+  ],
+  "bare": null
+}

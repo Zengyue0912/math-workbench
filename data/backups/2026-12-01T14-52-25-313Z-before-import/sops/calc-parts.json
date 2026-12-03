@@ -1,0 +1,115 @@
+{
+  "id": "calc-parts",
+  "version": 2,
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "分部积分法",
+  "difficulty": 2,
+  "trigger": {
+    "keywords": [
+      {
+        "t": "∫",
+        "w": 2,
+        "required": true,
+        "generic": true,
+        "alt": [
+          "\\int",
+          "积分"
+        ]
+      },
+      {
+        "t": "分部",
+        "w": 4,
+        "required": false
+      },
+      {
+        "t": "ln",
+        "w": 3,
+        "required": false
+      },
+      {
+        "t": "xlnx",
+        "w": 3,
+        "required": false,
+        "alt": [
+          "x·lnx",
+          "x lnx",
+          "xln x"
+        ]
+      }
+    ],
+    "pattern": "积分|∫|\\\\int",
+    "exclude": [
+      "定积分的性质",
+      "二重积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第七版 上册 · 习题 4-3",
+    "initial": "研究生初稿 · 2026-10-25",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "张教授",
+        "dept": "数学系",
+        "date": "2026-11-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 1,
+        "date": "2026-10-25",
+        "author": "研究生",
+        "note": "直接给公式"
+      },
+      {
+        "v": 2,
+        "date": "2026-11-19",
+        "author": "张教授",
+        "note": "补上 LIATE 选 u 的顺序说明，学生最卡的是\"谁当 u\""
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "选 u 和 dv（LIATE 顺序）",
+      "body": "按优先级选 $u$：\n**L** 对数 → **I** 反三角 → **A** 代数（多项式） → **T** 三角函数 → **E** 指数\n剩下的全归 $dv$。",
+      "why": "这个顺序的原因：越靠前的函数求导后越简单（$\\ln x \\to 1/x$），越靠后的函数积分后不更复杂（$e^x \\to e^x$）。选反了会越算越乱。"
+    },
+    {
+      "title": "算 du 和 v",
+      "body": "$$u \\Rightarrow du = u'\\,dx$$\n$$dv \\Rightarrow v = \\int dv$$",
+      "why": "注意这里 $v$ 只需要一个原函数，**不要加常数 $C$**。常数留到最后统一加，中途加会导致重复。"
+    },
+    {
+      "title": "套公式",
+      "body": "$$\\int u\\,dv = uv - \\int v\\,du$$",
+      "why": "本质是乘积求导法则的逆用：$(uv)'=u'v+uv'$，两边积分移项就得到这个公式。"
+    },
+    {
+      "title": "检查新积分是否更简单",
+      "body": "如果 $\\int v\\,du$ 比原积分更复杂，说明 $u$ 选错了，**换一种选法重来**，不要硬算。",
+      "why": "这是分部积分的判断标准。算出更复杂的形式还继续往下推，是浪费时间。"
+    },
+    {
+      "title": "对结果求导验证",
+      "body": "把最终结果求导，看是否回到被积函数。",
+      "why": "不定积分的验证永远只有一条：求导回到原函数。没有例外。"
+    }
+  ],
+  "answer": {
+    "latex": "\\int u\\,dv = uv - \\int v\\,du",
+    "text": "分部积分公式"
+  },
+  "verification": {
+    "method": "differentiate",
+    "body": "对结果求导，若恒等于被积函数则正确。这是不定积分唯一的验证方式。"
+  },
+  "pitfalls": [
+    "选反了 $u$ 和 $dv$，结果积分更难",
+    "算 $v$ 时加了常数 $C$，导致结果里出现多余的项",
+    "忘记最后加上积分常数 $C$",
+    "循环积分（如 $\\int e^x\\sin x\\,dx$）时忘记移项求解"
+  ],
+  "next": []
+}

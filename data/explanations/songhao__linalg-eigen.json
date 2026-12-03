@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "linalg-eigen",
+  "text": "好的各位同学大家好。我们先举一个例子啊。取\n\n$$\nA=\\begin{pmatrix}2&0\\\\0&3\\end{pmatrix},\n\\qquad\nE=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}.\n$$\n\n这里 $E$ 是单位矩阵。先算\n\n$$\n|\\lambda E-A|\n=\\begin{vmatrix}\\lambda-2&0\\\\0&\\lambda-3\\end{vmatrix}\n=(\\lambda-2)(\\lambda-3).\n$$\n\n令它等于零，得到 $\\lambda=2,3$，对不对？\n\n当 $\\lambda=2$ 时，解 $(\\lambda E-A)x=0$，得到 $x_2=0$，所以通解为\n\n$$\nx=k\\begin{pmatrix}1\\\\0\\end{pmatrix},\n\\qquad k\\ne0.\n$$\n\n当 $\\lambda=3$ 时，通解为\n\n$$\nx=k\\begin{pmatrix}0\\\\1\\end{pmatrix},\n\\qquad k\\ne0,\n$$\n\n对吧？再代回 $A\\xi=\\lambda\\xi$，两边确实相等，对不对？\n\n现在抽象一下。面对任意矩阵 $A$，先写特征多项式 $|\\lambda E-A|=0$。因为要找非零向量 $x$，使 $(\\lambda E-A)x=0$；方程组有非零解，就等价于系数矩阵的行列式为零，对吧？然后解出全部根 $\\lambda_i$，对吧？\n\n对每个 $\\lambda_i$，都要解 $(\\lambda_iE-A)x=0$，求出基础解系 $\\xi_i$，并写成通解 $k\\xi_i$（$k\\ne0$）。这个地方稍微不留神就出错：只写一个具体向量，答案是不完整的。若出现重根，更要求出所有线性无关的方向，也就是完整基础解系。还要注意，$(\\lambda_iE-A)$ 与 $(A-\\lambda_iE)$ 整体差一个负号，别把符号弄混。\n\n最后代入验证 $A\\xi_i=\\lambda_i\\xi_i$，对不对？说白了，特征值决定伸缩倍数，特征向量必须按 $k\\xi_i$（$k\\ne0$）整体来写。最终答案就是各个 $\\lambda_i$ 与对应基础解系 $\\xi_i$。这个是考点，记住。",
+  "generatedAt": "2026-12-01T14:44:25.854Z",
+  "generator": "llm"
+}

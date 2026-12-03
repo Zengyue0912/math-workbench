@@ -1,0 +1,30 @@
+{
+  "id": "p-linalg-inverse",
+  "sopId": "linalg-inverse",
+  "subject": "线性代数",
+  "category": "矩阵求逆与秩",
+  "subcategory": "初等变换求逆",
+  "question": "A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}\\text{，求 }A^{-1}",
+  "answer": "\\begin{pmatrix}-2&1\\\\ \\tfrac{3}{2}&-\\tfrac{1}{2}\\end{pmatrix}",
+  "answerSource": "derived",
+  "source": "教研自拟例题（已用 AA⁻¹=E 验算）",
+  "mentor": {
+    "name": "王砚秋",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "林可",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-11-28",
+  "bareGaps": [
+    "用了伴随矩阵公式，没走初等变换 —— 三阶以上这个公式就不适用了",
+    "没有验算 AA⁻¹ = E（这是能立刻发现算错的唯一办法）",
+    "没提 det A = 0 时逆矩阵不存在这个前置判断"
+  ],
+  "bare": null
+}

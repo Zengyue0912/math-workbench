@@ -1,0 +1,120 @@
+{
+  "id": "prob-expectation",
+  "version": 2,
+  "subject": "概率论",
+  "category": "期望、方差与协方差",
+  "subcategory": "期望与方差",
+  "difficulty": 2,
+  "trigger": {
+    "keywords": [
+      {
+        "t": "期望",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "e(x)",
+          "ex",
+          "数学期望"
+        ]
+      },
+      {
+        "t": "方差",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "d(x)",
+          "var",
+          "离散程度"
+        ]
+      },
+      {
+        "t": "随机变量",
+        "w": 2,
+        "required": false,
+        "generic": true
+      },
+      {
+        "t": "分布律",
+        "w": 2,
+        "required": false
+      },
+      {
+        "t": "密度函数",
+        "w": 2,
+        "required": false
+      }
+    ],
+    "pattern": "期望|方差|E\\(X\\)|D\\(X\\)|EX|DX",
+    "exclude": [
+      "期望的性质证明",
+      "方差的性质"
+    ]
+  },
+  "provenance": {
+    "source": "浙大《概率论与数理统计》第四版 · 习题 4-1",
+    "initial": "研究生初稿 · 2026-10-22",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "陈允之",
+        "dept": "统计系",
+        "date": "2026-11-15"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 1,
+        "date": "2026-10-22",
+        "author": "研究生",
+        "note": "按定义逐步算"
+      },
+      {
+        "v": 2,
+        "date": "2026-11-15",
+        "author": "陈教授",
+        "note": "补上 $D(X)=E(X^2)-[E(X)]^2$ 的推导，让学生知道公式从哪来"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先分清离散还是连续",
+      "body": "离散型：求和 $\\sum x_i p_i$\n连续型：积分 $\\int x f(x)\\,dx$\n先看清楚题目给的是分布律还是密度函数。",
+      "why": "这一步决定用求和还是积分。看错了整道题方向就歪了。"
+    },
+    {
+      "title": "按定义求 E(X)",
+      "body": "$$E(X) = \\sum_i x_i p_i \\quad\\text{或}\\quad \\int_{-\\infty}^{+\\infty} x f(x)\\,dx$$（连续型需先验证 $\\int |x|f(x)dx$ 收敛，否则期望不存在）",
+      "why": "\"期望不存在\"是一个真实结论，不是罕见情况。柯西分布就是标准反例，必须检查。"
+    },
+    {
+      "title": "求 E(X²)，再由公式得 D(X)",
+      "body": "$$D(X) = E(X^2) - [E(X)]^2$$\n这个公式从 $D(X)=E[(X-EX)^2]$ 展开而来，比直接按定义算快得多。",
+      "why": "理解推导比背公式有用：展开后交叉项 $2\\cdot E(X)\\cdot E(X)$ 正好抵消掉一半，所以剩这两项。"
+    },
+    {
+      "title": "用方差非负性检查",
+      "body": "$D(X) \\geq 0$ 恒成立。如果算出负数，一定是 $E(X^2)$ 或 $E(X)$ 算错了。",
+      "why": "这是最便宜的自检。方差是\"平方的期望\"，物理上不可能为负。"
+    }
+  ],
+  "answer": {
+    "latex": "E(X),\\ D(X)=E(X^2)-[E(X)]^2",
+    "text": "期望与方差"
+  },
+  "verification": {
+    "method": "sanity",
+    "body": "① $D(X)\\geq 0$ ② $D(aX+b)=a^2D(X)$ ③ 若 $X$ 为常数 $c$，则 $D(X)=0$。三条性质代入答案检查。"
+  },
+  "pitfalls": [
+    "连续型忘验证绝对可积，直接算出一个发散积分当答案",
+    "把 $D(X)$ 和 $[D(X)]^2$ 混写",
+    "算 $E(X^2)$ 时把 $[E(X)]^2$ 当成 $E(X^2)$"
+  ],
+  "next": [
+    {
+      "sopId": "prob-clt",
+      "reason": "期望方差之后常接中心极限定理"
+    }
+  ]
+}

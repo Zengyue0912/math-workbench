@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精题研习 · 拍一道题，看完整的思维链</title>
+
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-soft: #FAFAFA;
+    --bg-tint: #F5F7FA;
+    --border: #E5E7EB;
+    --border-strong: #D1D5DB;
+    --text: #111827;
+    --text-2: #4B5563;
+    --text-3: #9CA3AF;
+    --text-4: #C4C9D1;
+    --accent: #1F2937;
+    --blue: #2563EB;
+    --blue-soft: #EFF4FF;
+    --green: #059669;
+    --green-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+    --shadow-lg: 0 2px 6px rgba(0,0,0,.05), 0 16px 48px rgba(0,0,0,.09);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* ══════════ 导航 ══════════ */
+  .nav {
+    height: 64px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(255,255,255,.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    z-index: 100;
+  }
+  .nav .wrap {
+    height: 100%; display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; font-weight: 700; color: var(--text);
+    text-decoration: none; letter-spacing: -.3px;
+    cursor: pointer; background: none; border: none; font-family: inherit;
+  }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600;
+  }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a {
+    font-size: 14px; color: var(--text-2); text-decoration: none;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--text); font-size: 14px;
+    font-family: inherit; font-weight: 500; cursor: pointer;
+    transition: all .15s;
+  }
+  .nav-cta:hover { border-color: var(--accent); }
+
+  /* ══════════ 视图切换 ══════════ */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ══════════ 上半区：拍照解题 ══════════ */
+  .hero {
+    padding: 72px 0 64px;
+    text-align: center;
+    background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(37,99,235,.055), transparent 70%);
+  }
+  .hero-title {
+    font-size: 40px; font-weight: 700; letter-spacing: -1px;
+    line-height: 1.28; margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-size: 16px; color: var(--text-2); margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .dropzone {
+    max-width: 620px; margin: 0 auto;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius); background: var(--bg-soft);
+    padding: 40px 24px; cursor: pointer; transition: all .18s;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--blue); background: rgba(37,99,235,.03);
+  }
+  .dz-icon {
+    width: 44px; height: 44px; margin: 0 auto 14px;
+    border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .dz-title { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .dz-hint { font-size: 13px; color: var(--text-3); }
+  .dz-input { display: none; }
+
+  .or-divider {
+    max-width: 620px; margin: 26px auto;
+    display: flex; align-items: center; gap: 16px;
+    font-size: 12px; color: var(--text-3);
+  }
+  .or-divider::before, .or-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .text-input-wrap { max-width: 620px; margin: 0 auto; text-align: left; }
+  .text-input-row { display: flex; gap: 10px; align-items: stretch; }
+  .text-input {
+    flex: 1; padding: 13px 16px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    font-size: 15px; font-family: inherit; color: var(--text);
+    background: var(--bg); outline: none;
+    transition: border-color .15s, box-shadow .15s; min-width: 0;
+  }
+  .text-input:focus {
+    border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+  }
+  .text-input::placeholder { color: var(--text-3); }
+  .btn-solve {
+    padding: 13px 28px; background: var(--accent); color: #fff;
+    border: none; border-radius: var(--radius);
+    font-size: 15px; font-weight: 500; font-family: inherit;
+    cursor: pointer; white-space: nowrap; transition: background .15s;
+  }
+  .btn-solve:hover { background: #000; }
+
+  .preview-strip {
+    margin-top: 12px; padding: 14px 16px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: var(--radius); display: none;
+  }
+  .preview-strip.show { display: block; }
+  .preview-label {
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    letter-spacing: .4px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .preview-render { font-size: 20px; overflow-x: auto; padding: 4px 0; }
+  .preview-note { font-size: 12px; color: var(--text-3); margin-top: 6px; }
+
+  /* 示例题目快捷入口 */
+  .samples {
+    max-width: 620px; margin: 22px auto 0; text-align: left;
+  }
+  .samples-label {
+    font-size: 12px; color: var(--text-3); margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+  }
+  /* 判定器状态徽标：让用户知道结果是"本地规则"还是"真大模型"判的 */
+  .judge-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .judge-badge::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; flex-shrink: 0;
+  }
+  .judge-badge.live { background: var(--green-soft); color: var(--green); }
+  .judge-badge.offline { background: var(--bg-soft); color: var(--text-3); }
+  .sample-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 6px 12px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--bg);
+    font-size: 12.5px; color: var(--text-2); cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .chip:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+  .chip-hit::after { content: ' ✓'; color: var(--green); font-weight: 700; }
+  .chip-miss { opacity: .55; }
+  .chip-miss::after { content: ' —'; color: var(--text-4); }
+
+  /* ══════════ 解题结果 ══════════ */
+  .result-area { padding: 0 0 72px; }
+  .result-shell {
+    max-width: 860px; margin: -34px auto 0; position: relative; z-index: 5;
+    /* sticky 导航高约 60px：任何滚动锚定都要让开它，否则标题行被压住 */
+    scroll-margin-top: 80px;
+  }
+  .result-shell > .res-card { scroll-margin-top: 80px; }
+
+  .res-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+
+  /* 头部 */
+  .res-head {
+    padding: 20px 26px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .res-head-title { font-size: 15px; font-weight: 600; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 500; white-space: nowrap;
+  }
+  .tag::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; flex-shrink: 0;
+  }
+  .tag-ok { background: var(--green-soft); color: var(--green); }
+  .tag-miss { background: var(--red-soft); color: var(--red); }
+  .tag-info { background: var(--blue-soft); color: var(--blue); }
+  .tag-ver { background: var(--bg-tint); color: var(--text-2); }
+  .tag-ver::before { display: none; }
+  .res-head-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+  /* 题目复述 */
+  .res-question {
+    padding: 18px 26px; background: var(--bg-tint);
+    border-bottom: 1px solid var(--border);
+  }
+  .res-question-label {
+    font-size: 11px; font-weight: 600; color: var(--text-3);
+    letter-spacing: .4px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .res-question-body {
+    font-size: 20px; color: var(--text); line-height: 1.7;
+    overflow-x: auto; padding: 2px 0;
+  }
+
+  /* 适用范围提示：方法型 SOP 尤其需要，否则用户会以为步骤里的例题就是自己那道题 */
+  .sop-scope {
+    padding: 14px 26px; border-bottom: 1px solid var(--border);
+    background: var(--amber-soft);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .sop-scope-label {
+    font-size: 11px; font-weight: 600; color: var(--amber);
+    letter-spacing: .4px; white-space: nowrap; padding-top: 2px;
+  }
+  .sop-scope-body { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+  /* 13.5px 下根号横线只有 ~0.5px，几乎看不见；公式单独放大一档 */
+  .sop-scope-body .katex { font-size: 1.22em; }
+
+  /* 不匹配时的提示 */
+  .no-match { padding: 36px 26px; text-align: center; }
+  .nm-icon {
+    width: 48px; height: 48px; margin: 0 auto 16px;
+    border-radius: 50%; background: var(--amber-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: var(--amber);
+  }
+  .nm-title { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .nm-desc {
+    font-size: 14px; color: var(--text-2); line-height: 1.7;
+    max-width: 460px; margin: 0 auto 20px;
+  }
+  .nm-cands {
+    text-align: left; max-width: 520px; margin: 0 auto;
+    border-top: 1px solid var(--border); padding-top: 16px;
+  }
+  .nm-cands-title {
+    font-size: 12px; color: var(--text-3); margin-bottom: 10px;
+  }
+  .nm-cand {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .nm-cand:last-child { border-bottom: none; }
+  .nm-cand-name { color: var(--text-2); }
+  .nm-cand-score {
+    font-size: 11.5px; color: var(--text-4);
+    font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .nm-cand.low .nm-cand-name { color: var(--text-3); }
+
+  /* 思维链 */
+  .chain { padding: 8px 26px 4px; }
+  .chain-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0 6px;
+  }
+  .chain-head-title {
+    font-size: 12px; font-weight: 600; color: var(--text-3);
+    letter-spacing: .4px; text-transform: uppercase;
+  }
+  .chain-count { font-size: 12px; color: var(--text-4); }
+
+  .step {
+    display: grid; grid-template-columns: 26px 1fr; gap: 14px;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--bg-tint); border: 1px solid var(--border);
+    color: var(--text-2); font-size: 11.5px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums; margin-top: 1px;
+  }
+  .step.is-verify .step-num {
+    background: var(--green-soft); border-color: #A7F3D0; color: var(--green);
+  }
+  .step-content { min-width: 0; }
+  .step-title {
+    font-size: 14.5px; font-weight: 600; color: var(--text);
+    margin-bottom: 8px; line-height: 1.5;
+  }
+  .step-body {
+    font-size: 14.5px; color: var(--text-2); line-height: 1.85;
+    overflow-x: auto;
+  }
+  .step-body .katex-display { margin: 10px 0; }
+
+  @media (max-width: 640px) {
+    /* .92em 时根号横线只有 ~0.6px，细到看不清；提到 1.02em 让根式/分式可辨 */
+    .step-body .katex-display { font-size: 1.02em; }
+  }
+
+  .step-why {
+    margin-top: 10px; padding: 10px 13px;
+    background: var(--blue-soft); border-radius: 7px;
+    font-size: 13px; color: #1E40AF; line-height: 1.7;
+    border-left: 2px solid #BFDBFE;
+  }
+  .step-why-label {
+    font-weight: 600; font-size: 11.5px; letter-spacing: .3px;
+    display: block; margin-bottom: 2px; opacity: .8;
+  }
+
+  /* 答案区 */
+  .res-answer {
+    padding: 22px 26px; background: var(--bg-tint);
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 220px; gap: 24px;
+  }
+  @media (max-width: 720px) { .res-answer { grid-template-columns: 1fr; } }
+  .ans-label {
+    font-size: 11.5px; font-weight: 600; color: var(--text-3);
+    letter-spacing: .4px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .ans-value {
+    font-size: 26px; font-weight: 600; color: var(--text);
+    line-height: 1.4; overflow-x: auto;
+  }
+  .ans-verify {
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 13px; color: var(--text-2); line-height: 1.75;
+  }
+  .ans-verify-method {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 1px 7px; border-radius: 4px;
+    background: var(--green-soft); color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .ans-meta { font-size: 12.5px; }
+  .ans-meta-row {
+    display: flex; gap: 10px; padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .ans-meta-row:last-child { border-bottom: none; }
+  .ans-meta-k { color: var(--text-3); flex-shrink: 0; width: 62px; }
+  .ans-meta-v { color: var(--text-2); flex: 1; }
+
+  /* 修订记录 */
+  .rev-box {
+    margin-top: 14px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--bg); overflow: hidden;
+  }
+  .rev-toggle {
+    width: 100%; padding: 9px 12px; background: none; border: none;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; color: var(--text-2); font-family: inherit; cursor: pointer;
+  }
+  .rev-toggle:hover { background: var(--bg-soft); }
+  .rev-caret { font-size: 9px; color: var(--text-4); transition: transform .2s; }
+  .rev-box.open .rev-caret { transform: rotate(180deg); }
+  .rev-body { display: none; padding: 0 12px 10px; border-top: 1px dashed var(--border); }
+  .rev-box.open .rev-body { display: block; }
+  .rev-row {
+    display: flex; gap: 9px; padding: 7px 0;
+    border-bottom: 1px dashed var(--border); font-size: 12px; line-height: 1.65;
+  }
+  .rev-row:last-child { border-bottom: none; }
+  .rev-v {
+    flex-shrink: 0; font-weight: 600; color: var(--blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .rev-note { color: var(--text-3); }
+  .rev-note b { color: var(--text-2); font-weight: 500; }
+
+  /* 底部操作 */
+  .res-actions {
+    padding: 16px 26px; border-top: 1px solid var(--border);
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  }
+
+  /* 档位说明：AI 介入时告诉用户"为什么是它" */
+  .tier-note {
+    padding: 12px 26px; font-size: 13px; line-height: 1.7;
+    border-bottom: 1px solid var(--border);
+  }
+  .tier-note-ai { background: var(--blue-soft); color: var(--text-2); }
+  .tier-note b { color: var(--blue); font-weight: 600; }
+
+  /* 判定依据链：可折叠，默认收起，不干扰阅读 */
+  .trace { border-top: 1px solid var(--border); }
+  .trace-summary {
+    padding: 13px 26px; cursor: pointer; font-size: 12px; color: var(--text-3);
+    font-weight: 500; letter-spacing: .3px; list-style: none; user-select: none;
+  }
+  .trace-summary::-webkit-details-marker { display: none; }
+  .trace-summary::before {
+    content: '▸'; display: inline-block; margin-right: 7px;
+    transition: transform .15s; color: var(--text-3);
+  }
+  .trace[open] .trace-summary::before { transform: rotate(90deg); }
+  .trace-summary:hover { color: var(--text-2); }
+  .trace-body { padding: 0 26px 16px; }
+  .trace-row {
+    display: flex; gap: 10px; padding: 6px 0;
+    font-size: 12.5px; line-height: 1.6; border-top: 1px dashed var(--border);
+  }
+  .trace-stage {
+    flex-shrink: 0; width: 72px; color: var(--text-3); font-weight: 500;
+  }
+  .trace-detail { color: var(--text-2); }
+
+  /* 方法型 SOP：答案属于哪道例题的提醒 */
+  .ans-example {
+    margin-top: 10px; padding: 9px 12px; font-size: 12.5px; line-height: 1.6;
+    background: var(--amber-soft); color: #7C4A03; border-radius: 7px;
+  }
+
+  /* ══════════ AI 教师 ══════════ */
+  .teacher-sec { margin-top: 26px; }
+  .teacher-sec-head {
+    display: flex; align-items: baseline; gap: 10px;
+    margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .teacher-sec-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .teacher-sec-sub { font-size: 12.5px; color: var(--text-3); }
+
+  .teacher-row {
+    display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 10px;
+    scrollbar-width: thin;
+  }
+  .teacher-card {
+    flex: 1 1 240px; min-width: 240px; max-width: 320px;
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; background: var(--bg);
+    cursor: pointer; transition: all .18s; position: relative;
+    text-align: left; font-family: inherit;
+  }
+  .teacher-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .teacher-card.on {
+    border-color: var(--tc-accent, var(--blue));
+    background: var(--tc-soft, var(--blue-soft));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc-accent, var(--blue)) 12%, transparent);
+  }
+  .teacher-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .teacher-avatar {
+    width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 600; color: #fff;
+    background: var(--tc-accent, var(--blue));
+  }
+  .teacher-name { font-size: 14.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .teacher-school { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .teacher-tagline {
+    font-size: 12.5px; line-height: 1.6; color: var(--text-2);
+    margin-bottom: 9px; min-height: 40px;
+  }
+  .teacher-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .teacher-tag {
+    font-size: 11px; padding: 2px 7px; border-radius: 5px;
+    background: var(--bg-soft); color: var(--text-3); border: 1px solid var(--border);
+  }
+  .teacher-card.on .teacher-tag {
+    background: rgba(255,255,255,.7); border-color: transparent;
+    color: var(--tc-accent, var(--blue));
+  }
+  .teacher-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 20px;
+    background: var(--tc-accent, var(--blue)); color: #fff;
+  }
+  .teacher-sig {
+    margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+    font-size: 11.5px; color: var(--text-3); line-height: 1.6;
+  }
+  .teacher-sig b { color: var(--tc-accent, var(--blue)); font-weight: 500; }
+
+  /* 解题区的教师指示 */
+  .solver-teacher {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 14px; padding: 10px 14px;
+    background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px;
+    font-size: 12.5px; color: var(--text-2);
+  }
+  .solver-teacher .st-avatar {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: #fff;
+    background: var(--tc-accent, var(--blue));
+  }
+  .solver-teacher .st-pick {
+    margin-left: auto; background: none; border: 1px solid var(--border-strong);
+    padding: 4px 10px; border-radius: 7px; font-size: 12px;
+    color: var(--text-2); cursor: pointer; font-family: inherit;
+  }
+  .solver-teacher .st-pick:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* 结果页的教师讲解 */
+  .teacher-explain {
+    margin: 0 0 0; padding: 0 0 26px; background: var(--bg-soft);
+  }
+  .teacher-explain .wrap { max-width: 860px; }
+
+  /* ── 解题结果页：题目 + 元信息（不再是"识别结果"系统卡片） ── */
+  .solution-head {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow-lg); overflow: hidden;
+    padding: 20px 26px 16px;
+  }
+  .solution-head .res-question-label { margin-bottom: 8px; }
+  .solution-head .res-question-body { font-size: 20px; }
+  .solution-meta {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin-top: 14px; font-size: 11.5px; color: var(--text-3);
+  }
+  .solution-meta .sm-dot { color: var(--text-4); }
+  .solution-head .tier-note { margin-top: 12px; }
+
+  #solutionBody { margin-top: 14px; }
+  .te-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; margin-top: 18px;
+  }
+  .te-head {
+    display: flex; align-items: center; gap: 11px;
+    padding: 15px 18px; border-bottom: 1px solid var(--border);
+    background: var(--tc-soft, var(--blue-soft));
+  }
+  .te-avatar {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: #fff; background: var(--tc-accent, var(--blue));
+  }
+  .te-name { font-size: 14px; font-weight: 600; }
+  .te-meta { font-size: 11.5px; color: var(--text-3); margin-top: 1px; }
+  .te-switch {
+    margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .te-switch button {
+    background: rgba(255,255,255,.8); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 7px; font-size: 11.5px;
+    color: var(--text-2); cursor: pointer; font-family: inherit;
+  }
+  .te-switch button.on { border-color: var(--tc-accent); color: var(--tc-accent); font-weight: 600; }
+  .te-body { padding: 18px 20px; font-size: 14.5px; line-height: 1.95; color: var(--text-2); }
+  .te-body .katex-display { overflow-x: auto; overflow-y: hidden; }
+  .te-body.te-streaming { white-space: pre-wrap; word-break: break-word; }
+  .te-loading {
+    display: flex; align-items: center; gap: 9px;
+    padding: 22px 20px; font-size: 13px; color: var(--text-3);
+  }
+  .te-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--tc-accent, var(--blue));
+    animation: te-blink 1.2s infinite;
+  }
+  .te-dot:nth-child(2) { animation-delay: .2s; }
+  .te-dot:nth-child(3) { animation-delay: .4s; }
+  @keyframes te-blink { 0%,80%,100% { opacity: .25 } 40% { opacity: 1 } }
+  .te-err { padding: 16px 20px; font-size: 13px; color: var(--red); background: var(--red-soft); }
+  .te-err-block {
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: 13.5px; line-height: 1.85; color: var(--text-2);
+    background: var(--amber-soft);
+  }
+  .te-err-block b { font-size: 14px; color: var(--amber); }
+  .te-err-block code {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 5px; font-size: 12px;
+  }
+  .te-note {
+    padding: 11px 18px; font-size: 11.5px; color: var(--text-3);
+    border-top: 1px solid var(--border); background: var(--bg-soft); line-height: 1.65;
+  }
+
+  /* 未选老师时的挑选区 */
+  .te-empty { padding: 26px 22px 28px; }
+  .te-empty-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .te-empty p { font-size: 13px; color: var(--text-3); margin-bottom: 16px; }
+  .te-pick-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .te-pick-card {
+    flex: 1 1 240px; text-align: left; cursor: pointer; font-family: inherit;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 15px; display: grid;
+    grid-template-columns: 32px 1fr; gap: 4px 10px; align-items: center;
+    transition: all .15s;
+  }
+  .te-pick-card:hover { border-color: var(--tc-accent); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .te-pick-avatar {
+    width: 32px; height: 32px; border-radius: 9px; grid-row: span 2;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: #fff; background: var(--tc-accent);
+  }
+  .te-pick-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .te-pick-desc { font-size: 11.5px; color: var(--text-3); line-height: 1.5; }
+
+  /* SOP 核验信息（折叠） */
+  .te-src { border-top: 1px solid var(--border); background: var(--bg-soft); }
+  .te-src summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    padding: 11px 18px; font-size: 11.5px; color: var(--text-3);
+  }
+  .te-src summary::-webkit-details-marker { display: none; }
+  .te-src-title { color: var(--text-2); font-weight: 500; }
+  .te-src-hint { color: var(--text-3); }
+  .te-src-caret { margin-left: auto; font-size: 9px; transition: transform .15s; }
+  .te-src details[open] .te-src-caret { transform: rotate(180deg); }
+  .te-src-body { padding: 2px 18px 16px; }
+  .te-src-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .te-src-steps { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .te-src-step { display: flex; gap: 9px; align-items: baseline; font-size: 12.5px; color: var(--text-2); }
+  .te-src-num {
+    width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text-3); transform: translateY(2px);
+  }
+  .te-src-pit {
+    font-size: 12.5px; color: var(--text-2); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 9px; padding: 11px 14px;
+    line-height: 1.8; margin-bottom: 10px;
+  }
+  .te-src-pit b { color: var(--amber); font-size: 11.5px; }
+  .te-src-pit ul { margin: 5px 0 0; padding-left: 17px; }
+  .te-src-foot { font-size: 11px; color: var(--text-4); line-height: 1.7; }
+
+  /* ══════════ 导入包（模态） ══════════ */
+  .nav-import {
+    background: none; border: 1px solid var(--border-strong); color: var(--text-2);
+    padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .nav-import:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+
+  .modal-mask {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(20, 20, 18, .45);
+    display: none; align-items: center; justify-content: center;
+    padding: 24px; overflow-y: auto;
+  }
+  .modal-mask.open { display: flex; }
+
+  .modal {
+    background: var(--bg); border-radius: 16px; width: 100%; max-width: 560px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.22); overflow: hidden;
+    display: flex; flex-direction: column; max-height: calc(100vh - 48px);
+  }
+  .modal-head {
+    padding: 16px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-title { font-size: 15px; font-weight: 600; }
+  .modal-x {
+    background: none; border: none; font-size: 22px; line-height: 1;
+    color: var(--text-3); cursor: pointer; padding: 0 4px;
+  }
+  .modal-x:hover { color: var(--text); }
+
+  .modal-body { padding: 18px 20px; overflow-y: auto; }
+
+  .imp-hint { font-size: 12.5px; line-height: 1.7; color: var(--text-2); margin-bottom: 12px; }
+  .imp-hint code { background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .imp-tree {
+    font-size: 11.5px; line-height: 1.7; color: var(--text-3);
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 8px; padding: 11px 13px; margin: 0 0 16px;
+    overflow-x: auto; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .imp-drop {
+    display: block; border: 1.5px dashed var(--border-strong); border-radius: 12px;
+    padding: 24px 16px; text-align: center; cursor: pointer;
+    background: var(--bg-soft); transition: all .15s; margin-bottom: 16px;
+  }
+  .imp-drop:hover, .imp-drop.has { border-color: var(--blue); background: rgba(37,99,235,.03); }
+  .imp-drop input { display: none; }
+  .imp-drop-icon {
+    width: 34px; height: 34px; margin: 0 auto 9px; border-radius: 9px;
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text-3);
+  }
+  .imp-drop-title { font-size: 13.5px; font-weight: 500; margin-bottom: 3px; }
+  .imp-drop-hint { font-size: 11.5px; color: var(--text-3); }
+
+  .imp-conflict {
+    font-size: 12.5px; color: var(--text-2); line-height: 2;
+    padding: 12px 14px; background: var(--bg-soft); border-radius: 10px;
+  }
+  .imp-conflict-label {
+    font-weight: 600; color: var(--text); margin-bottom: 4px;
+    font-size: 12.5px;
+  }
+  .imp-conflict label { display: block; cursor: pointer; }
+  .imp-conflict input { margin-right: 6px; }
+
+  .imp-result {
+    margin-top: 16px; padding: 13px 15px; border-radius: 10px;
+    font-size: 12.5px; line-height: 1.75;
+  }
+  .imp-result.ok { background: var(--green-soft); color: #0F6E56; }
+  .imp-result.bad { background: #FDECEA; color: #A32D2D; }
+  .imp-result ul { margin: 8px 0 0; padding-left: 18px; }
+  .imp-result li { margin-bottom: 4px; }
+  .imp-result code {
+    background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px;
+    font-size: 11.5px; word-break: break-all;
+  }
+
+  .modal-foot {
+    padding: 14px 20px; border-top: 1px solid var(--border);
+    display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;
+  }
+  .btn-solid {
+    background: var(--accent); color: #fff; border: none;
+    padding: 9px 18px; border-radius: 8px; font-size: 13px;
+    cursor: pointer; font-family: inherit; transition: opacity .15s;
+  }
+  .btn-solid:hover:not(:disabled) { opacity: .86; }
+  .btn-solid:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ══════════ 经典题对照页 ══════════ */
+  .cmp-head { background: var(--bg); border-bottom: 1px solid var(--border); padding: 26px 0 22px; }
+  .cmp-body { padding: 26px 0 80px; background: var(--bg-soft); }
+  .cmp-body .wrap { max-width: 1240px; }
+
+  .cmp-crumb {
+    font-size: 12.5px; color: var(--text-3); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .cmp-crumb b { color: var(--text-2); font-weight: 500; }
+  /* 之前漏写这条，面包屑用的是浏览器默认按钮（灰底+边框）。
+     桌面下 padding 小不明显，手机端加了触摸区域后灰底就露出来了。 */
+  .cmp-crumb button {
+    background: none; border: none; padding: 0; font-family: inherit;
+    font-size: 12.5px; color: var(--text-3); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .cmp-crumb button:hover { color: var(--text-2); }
+  .cmp-q {
+    font-size: 22px; line-height: 1.8; color: var(--text);
+    overflow-x: auto; padding: 4px 0; margin-bottom: 16px;
+  }
+  .cmp-meta {
+    display: flex; gap: 26px; flex-wrap: wrap;
+    padding-top: 14px; border-top: 1px dashed var(--border);
+  }
+  .cmp-meta-item { font-size: 12.5px; color: var(--text-3); }
+  .cmp-meta-item b {
+    display: block; color: var(--text); font-size: 14px;
+    font-weight: 500; margin-bottom: 3px;
+  }
+
+  /* 两栏对照：右栏公式多，给它多一点宽度 */
+  .cmp-grid {
+    display: grid; grid-template-columns: 1fr 1.12fr; gap: 20px; align-items: start;
+  }
+  .cmp-col {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,.04));
+  }
+  .cmp-col-head {
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  }
+  .cmp-col-title { font-size: 14px; font-weight: 600; }
+  .cmp-col-sub { font-size: 11.5px; color: var(--text-3); margin-left: auto; }
+
+  /* 左栏：裸 AI，故意用灰调 —— 未加工、无校验 */
+  .cmp-col.bare { border-color: #D8D6CE; }
+  .cmp-col.bare .cmp-col-head { background: #F7F6F2; }
+  .cmp-col.bare .cmp-col-title { color: #5F5E5A; }
+
+  /* 右栏：SOP，蓝调 —— 已审校 */
+  .cmp-col.sop { border-color: #B5D4F4; }
+  .cmp-col.sop .cmp-col-head { background: #EDF5FD; }
+  .cmp-col.sop .cmp-col-title { color: #0C447C; }
+
+  .bare-body {
+    padding: 18px 20px; font-size: 13.5px; line-height: 1.85; color: var(--text-2);
+  }
+  .bare-body .katex-display { margin: 12px 0; font-size: 1.05em; overflow-x: auto; overflow-y: hidden; }
+
+  .bare-gaps { padding: 14px 20px 18px; border-top: 1px dashed var(--border); background: #FBFAF7; }
+  .bare-gaps-title {
+    font-size: 11px; font-weight: 600; color: #A32D2D; letter-spacing: .4px;
+    margin-bottom: 9px; text-transform: uppercase;
+  }
+  .bare-gaps ul { list-style: none; margin: 0; padding: 0; }
+  .bare-gaps li {
+    font-size: 12.5px; line-height: 1.7; color: var(--text-2);
+    padding-left: 16px; position: relative; margin-bottom: 5px;
+  }
+  .bare-gaps li::before {
+    content: '✕'; position: absolute; left: 0; top: 0;
+    color: #C0504D; font-size: 10px;
+  }
+
+  /* SOP 栏内嵌 renderSopDetail，需要收一下内边距 */
+  .cmp-col.sop .res-question,
+  .cmp-col.sop .sop-scope { padding-left: 20px; padding-right: 20px; }
+  .cmp-col.sop .chain-head,
+  .cmp-col.sop .step,
+  .cmp-col.sop .res-answer,
+  .cmp-col.sop .pitfalls,
+  .cmp-col.sop .res-actions { padding-left: 20px; padding-right: 20px; }
+  .cmp-col.sop .step { grid-template-columns: 22px 1fr; gap: 11px; }
+  /* 对照页右栏只有 ~600px 宽，长公式必须能横向滚动，否则被裁掉 */
+  .cmp-col.sop .step-body { font-size: 13.5px; overflow-x: auto; }
+  .cmp-col.sop .step-body .katex-display { overflow-x: auto; overflow-y: hidden; }
+  .cmp-col.sop .chain-count { font-size: 11px; }
+
+  /* 差异摘要 */
+  .cmp-summary {
+    margin-top: 20px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px 24px;
+  }
+  .cmp-summary-title { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .cmp-stat {
+    display: grid; grid-template-columns: 130px 1fr 1fr; gap: 12px;
+    padding: 9px 0; border-top: 1px solid var(--border); font-size: 13px;
+    align-items: center;
+  }
+  .cmp-stat:first-of-type { border-top: none; }
+  .cmp-stat-k { color: var(--text-3); font-size: 12.5px; }
+  .cmp-stat-bad { color: #A32D2D; }
+  .cmp-stat-good { color: #0F6E56; }
+
+  @media (max-width: 900px) {
+    .cmp-grid { grid-template-columns: 1fr; }
+    .cmp-q { font-size: 18px; }
+    .cmp-stat { grid-template-columns: 1fr; gap: 3px; padding: 11px 0; }
+    .cmp-stat-k { font-weight: 500; color: var(--text-2); }
+  }
+  .btn-ghost {
+    padding: 8px 16px; border: 1px solid var(--border-strong);
+    background: var(--bg); border-radius: 8px; font-size: 13px;
+    color: var(--text-2); font-family: inherit; cursor: pointer;
+    transition: all .15s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+  .btn-text {
+    padding: 8px 4px; border: none; background: none;
+    font-size: 13px; color: var(--text-3); font-family: inherit;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .btn-text:hover { color: var(--text-2); }
+
+  /* 易错点 */
+  .pitfalls { padding: 0 26px 22px; }
+  .pitfall-title {
+    font-size: 12px; font-weight: 600; color: var(--text-3);
+    letter-spacing: .4px; text-transform: uppercase;
+    padding: 18px 0 10px; border-top: 1px solid var(--border);
+  }
+  .pitfall-list { list-style: none; }
+  .pitfall-list li {
+    display: flex; gap: 10px; padding: 7px 0;
+    font-size: 13.5px; color: var(--text-2); line-height: 1.7;
+  }
+  .pitfall-list li::before {
+    content: '×'; flex-shrink: 0; color: var(--red);
+    font-weight: 700; font-size: 14px; line-height: 1.6;
+  }
+
+  /* ══════════ 分割：两群人的分界 ══════════ */
+  .split { border-top: 1px solid var(--border); background: var(--bg-soft); }
+  .split-label {
+    padding-top: 44px; text-align: center;
+    font-size: 13px; color: var(--text-3);
+  }
+  .split-label b { color: var(--text-2); font-weight: 600; }
+
+  /* ══════════ 下半区：学科地图 ══════════ */
+  .subjects { padding: 34px 0 88px; }
+  .map-head { text-align: center; margin-bottom: 44px; }
+  .map-title {
+    font-size: 32px; font-weight: 700; letter-spacing: -.8px;
+    line-height: 1.3; margin-bottom: 10px;
+  }
+  .map-sub { font-size: 15px; color: var(--text-2); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: box-shadow .22s, border-color .22s, transform .22s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow); border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+
+  .card-cover {
+    height: 132px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  /* 基准字号：fitCover() 会把实际字号写到 .katex 的内联样式上 */
+  .card-cover .katex { font-size: 42px; }
+  .card-cover .katex-display { margin: 0; }
+  /* 兜底：无论字体何时就绪，都不允许溢出 */
+  .card-cover .katex-display > .katex { max-width: 100%; }
+  .card-cover .katex-html { white-space: nowrap; }
+  .cover-calc { background: linear-gradient(160deg, #F3F7FF 0%, #E4EDFF 100%); }
+  .cover-calc .katex { color: #2563EB; }
+  .cover-linalg { background: linear-gradient(160deg, #F4FBF6 0%, #E1F4E8 100%); }
+  .cover-linalg .katex { color: #059669; }
+  .cover-prob { background: linear-gradient(160deg, #FFF9F2 0%, #FFEEDD 100%); }
+  .cover-prob .katex { color: #D97706; }
+
+  .card-body { padding: 22px 24px 20px; flex: 1; display: flex; flex-direction: column; }
+  .card-name { font-size: 19px; font-weight: 700; margin-bottom: 6px; letter-spacing: -.3px; }
+  .card-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; margin-bottom: 18px; }
+
+  .card-stats {
+    display: flex; margin-top: auto;
+    border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 16px;
+  }
+  .stat { flex: 1; }
+  .stat + .stat { border-left: 1px solid var(--border); padding-left: 14px; }
+  .stat-num {
+    display: block; font-size: 22px; font-weight: 700;
+    line-height: 1.2; letter-spacing: -.6px;
+  }
+  .stat-label { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .stat-sub { color: var(--text-4); }
+
+  .btn-learn {
+    display: block; width: 100%; padding: 12px;
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 9px; font-size: 14px; font-weight: 500;
+    font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  .btn-learn:hover { background: #000; }
+
+  /* ══════════ 学科详情页 ══════════ */
+  .subj-head {
+    padding: 44px 0 28px; border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse 60% 100% at 30% 0%, rgba(37,99,235,.05), transparent 70%);
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; padding: 0; margin-bottom: 18px;
+    font-size: 13px; color: var(--text-3); font-family: inherit; cursor: pointer;
+  }
+  .back-link:hover { color: var(--text); }
+  .subj-title { font-size: 32px; font-weight: 700; letter-spacing: -.8px; margin-bottom: 8px; }
+  .subj-desc { font-size: 15px; color: var(--text-2); max-width: 640px; line-height: 1.7; }
+  .subj-meta {
+    display: flex; gap: 26px; margin-top: 20px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-3);
+  }
+  .subj-meta b { color: var(--text-2); font-weight: 600; }
+
+  .subj-body { padding: 32px 0 80px; }
+  .legend {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    font-size: 12px; color: var(--text-3); margin-bottom: 24px;
+    align-items: center;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dot-on { background: var(--green); }
+  .dot-off { background: var(--text-4); }
+
+  .cat-group { border-bottom: 1px solid var(--border); }
+  .cat-group:last-child { border-bottom: none; }
+  .cat-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 4px; cursor: pointer; transition: background .15s;
+    border-radius: 6px;
+  }
+  .cat-row:hover { background: var(--bg-soft); }
+  .cat-idx {
+    font-size: 12px; font-weight: 600; color: var(--text-4);
+    font-variant-numeric: tabular-nums; width: 20px; flex-shrink: 0;
+  }
+  .cat-name { font-size: 16px; font-weight: 600; flex: 1; }
+  .cat-progress {
+    font-size: 12px; color: var(--text-3);
+    font-variant-numeric: tabular-nums; flex-shrink: 0;
+  }
+  .cat-caret { font-size: 10px; color: var(--text-4); transition: transform .2s; flex-shrink: 0; }
+  .cat-group.open .cat-caret { transform: rotate(90deg); }
+
+  .sub-list { display: none; padding: 0 0 12px 34px; }
+  .cat-group.open .sub-list { display: block; }
+
+  .sub-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: 7px;
+    cursor: pointer; transition: all .15s;
+  }
+  .sub-row:hover { background: var(--blue-soft); }
+  .sub-row-name { font-size: 14px; color: var(--text-2); flex: 1; }
+  .sub-row:hover .sub-row-name { color: var(--blue); }
+  .sub-status {
+    font-size: 11px; padding: 1px 8px; border-radius: 4px;
+    flex-shrink: 0; font-weight: 500; white-space: nowrap;
+  }
+  .st-on { background: var(--green-soft); color: var(--green); }
+  .st-off { background: var(--bg-tint); color: var(--text-3); }
+  .sub-row-arrow { font-size: 11px; color: var(--text-4); opacity: 0; transition: opacity .15s; }
+  .sub-row:hover .sub-row-arrow { opacity: 1; }
+  .sub-row.off { cursor: default; }
+  .sub-row.off:hover { background: transparent; }
+  .sub-row.off:hover .sub-row-name { color: var(--text-3); }
+
+  /* ══════════ SOP 详情页 ══════════ */
+  .sop-head { padding: 40px 0 24px; border-bottom: 1px solid var(--border); }
+  .sop-crumb {
+    font-size: 12.5px; color: var(--text-3); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .sop-crumb button {
+    background: none; border: none; padding: 0; font-family: inherit;
+    font-size: 12.5px; color: var(--text-3); cursor: pointer; text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .sop-crumb button:hover { color: var(--text); }
+  .sop-title { font-size: 28px; font-weight: 700; letter-spacing: -.6px; margin-bottom: 10px; }
+  .sop-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .sop-source {
+    font-size: 13px; color: var(--text-2); padding: 10px 14px;
+    background: var(--bg-tint); border-radius: 8px; line-height: 1.7;
+  }
+  .sop-source b { color: var(--text); font-weight: 600; }
+  .sop-body {
+    padding: 28px 0 80px;
+    /* 正文外层不设宽度上限：内层 .wrap 负责居中与留白，与头部共用同一栅格 */
+  }
+  /* 详情页的头部与正文统一收敛到阅读宽度，避免左右错位 */
+  .sop-head .wrap, .sop-body .wrap { max-width: 880px; }
+
+  /* ══════════ 页脚 ══════════ */
+  .footer { border-top: 1px solid var(--border); padding: 28px 0; background: var(--bg-soft); }
+  .footer .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-3);
+  }
+  .footer a { color: var(--text-3); text-decoration: none; }
+  .footer a:hover { color: var(--text-2); }
+  .footer-right { display: flex; gap: 22px; }
+
+  /* ══════════ 响应式 ══════════ */
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 48px 0 44px; }
+    .hero-title { font-size: 27px; letter-spacing: -.5px; }
+    .hero-sub { font-size: 14.5px; margin-bottom: 28px; }
+    .cards { grid-template-columns: 1fr; gap: 16px; }
+    .map-title { font-size: 24px; }
+    .map-sub { font-size: 14px; }
+    /* 只隐藏「解题」（点 logo 就能回首页），保留「学科地图」——
+       否则手机上唯一的分类入口就没了，用户只能靠盲滚 */
+    .nav-links a:first-child { display: none; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 13px; }
+    .text-input-row { flex-direction: column; }
+    .btn-solve { padding: 12px; }
+    .dropzone { padding: 30px 18px; }
+    .subjects { padding: 26px 0 60px; }
+    .split-label { padding-top: 34px; }
+    .card-cover .katex { font-size: 30px; }
+    .preview-render { font-size: 17px; }
+
+    .result-shell { margin-top: -24px; }
+    .res-head, .res-question, .chain, .res-answer, .res-actions, .pitfalls, .sop-scope {
+      padding-left: 18px; padding-right: 18px;
+    }
+    .sop-scope { flex-direction: column; gap: 6px; }
+    .sop-scope-label { padding-top: 0; }
+    .sop-scope-body { font-size: 13px; }
+    .res-question-body { font-size: 17px; }
+    .ans-value { font-size: 22px; }
+    .step { grid-template-columns: 22px 1fr; gap: 11px; }
+    .step-body { font-size: 14px; }
+    .subj-title { font-size: 25px; }
+    .sop-title { font-size: 22px; }
+    .sub-list { padding-left: 14px; }
+    .cat-name { font-size: 15px; }
+
+    /* ── 手机端专项 ── */
+
+    /* iOS Safari 的规矩：input 的 font-size < 16px 时，聚焦会自动放大整个页面，
+       而且放大后缩不回去。15px 就会触发，必须给到 16px。 */
+    .text-input { font-size: 16px; }
+
+    /* 触摸目标：原来约 30px 高，低于舒适线；但给到 40px 会让一行只放得下一道题，
+       取 36px 折中 —— 既能点准，又不至于把列表拉太长 */
+    .chip { padding: 9px 13px; font-size: 12.5px; }
+
+    /* 学科页统计：flex-wrap 后 4 项连成一整句，看不出是 4 个独立数字 */
+    .subj-meta {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px 16px; margin-top: 16px;
+    }
+
+    /* 结果页头部：右侧 tag 换行后 margin-left:auto 会把它推成孤零零一行靠右 */
+    .res-head-right { margin-left: 0; width: 100%; justify-content: flex-start; }
+
+    /* 对照页：两栏变上下后，用户滚到第二栏时已经忘了上面是什么。
+       在两个卡片之间加一条明确的转场提示。 */
+    .cmp-col.sop::before {
+      content: '↓ 同一道题，换成调教后的讲法';
+      display: block; padding: 11px 18px;
+      background: #EDF5FD; color: #0C447C;
+      font-size: 12px; font-weight: 500; text-align: center;
+      border-bottom: 1px solid #D6E7F8;
+    }
+
+    /* 对照页 meta：4 项（教授/研究生/轮次/答案）在窄屏挤成一行会折得很难看 */
+    .cmp-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+
+    .cmp-q { font-size: 17px; }
+    .cmp-head { padding: 20px 0 18px; }
+
+    /* 教师卡片：手机上给 78vw，第二张露出一截，暗示可以横向滑 */
+    .teacher-card { min-width: 78vw; max-width: 78vw; flex: 0 0 78vw; }
+    .teacher-tagline { min-height: auto; }
+    .teacher-sec { margin-top: 20px; }
+
+    /* 390px 宽下长公式一行放不下，字号收一档减少横向滚动 */
+    .bare-body { font-size: 13px; padding: 16px 16px; }
+    .bare-body .katex-display { font-size: .95em; }
+    .cmp-col.sop .step-body { font-size: 13px; }
+
+    /* ── 触摸目标 ──
+       实测：文字型按钮在手机上只有 16~28px 高（导航 21px、面包屑 16px），
+       手指点不准。iOS 规范 44px、Material 48px，这里统一抬到 40px ——
+       既不占太多版面，又明显好点。 */
+    .logo { min-height: 40px; }
+    .nav-links a { padding: 11px 0; }
+    .back-link { display: inline-block; padding: 10px 0; }
+    .sop-crumb button, .cmp-crumb button { padding: 10px 2px; margin: -6px 0; }
+    .rev-toggle { min-height: 40px; }
+    .btn-ghost, .btn-text { min-height: 40px; }
+    .footer a { display: inline-block; padding: 8px 0; }
+    .chip { min-height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <button class="logo" onclick="go('home')">
+      <span class="logo-mark">精</span>
+      精题研习
+    </button>
+    <div class="nav-links">
+      <a href="#" onclick="go('home');return false;">解题</a>
+      <a href="#" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'});},80);return false;">学科地图</a>
+      <button class="nav-import" id="navImport" style="display:none" onclick="openImport()">导入包</button>
+      <button class="nav-cta">登录</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     视图一：首页
+     ══════════════════════════════════════════════════════════ -->
+<div class="view active" id="view-home">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="hero-title">拍一道题，看完整的思维链</h1>
+      <p class="hero-sub">不在结果上糊弄你——每一步怎么来的，都能点开看</p>
+
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="dz-icon">📷</div>
+        <div class="dz-title">点击上传题目照片</div>
+        <div class="dz-hint">支持 JPG / PNG，也可以把图片拖到这里</div>
+        <input type="file" class="dz-input" id="fileInput" accept="image/*" onchange="onFileChosen(this)">
+      </div>
+
+      <div class="or-divider">或</div>
+
+      <div class="text-input-wrap">
+        <div class="text-input-row">
+          <input type="text" class="text-input" id="problemInput"
+                 placeholder="输入题目，支持 LaTeX"
+                 oninput="renderPreview(this.value)"
+                 onkeydown="if(event.key==='Enter')solve()">
+          <button class="btn-solve" onclick="solve()">求解</button>
+        </div>
+
+        <div class="solver-teacher" id="solverTeacher"></div>
+
+        <div class="preview-strip" id="previewStrip">
+          <div class="preview-label">公式预览</div>
+          <div class="preview-render" id="previewRender"></div>
+          <div class="preview-note">用 $...$ 或 $$...$$ 包裹的片段会自动渲染成数学符号</div>
+        </div>
+
+        <div class="samples">
+          <div class="samples-label">
+            <span>试试这些题目（✓ 已收录 · — 未收录，会明确告诉你）</span>
+            <span class="judge-badge" id="judgeBadge"></span>
+          </div>
+          <div class="sample-chips" id="sampleChips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解题结果区 -->
+  <div class="result-area">
+    <div class="wrap">
+      <div class="result-shell" id="resultShell" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 学科地图 -->
+  <div class="split" id="subjectMap">
+    <div class="split-label">或按学科 <b>直接找题</b></div>
+
+    <section class="subjects">
+      <div class="wrap">
+        <div class="map-head">
+          <h2 class="map-title">从基础到精通</h2>
+          <p class="map-sub">每一小类的题都是必做经典</p>
+        </div>
+        <div class="cards" id="subjectCards"></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     视图二：学科详情
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-subject">
+  <div class="subj-head">
+    <div class="wrap" id="subjHeadInner"></div>
+  </div>
+  <div class="subj-body">
+    <div class="wrap">
+      <div class="legend">
+        <span class="legend-item"><span class="dot dot-on"></span>已有 SOP，可直接调用</span>
+        <span class="legend-item"><span class="dot dot-off"></span>待收录</span>
+      </div>
+      <div id="catList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     视图三：SOP 详情
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-sop">
+  <div class="sop-head">
+    <div class="wrap" id="sopHeadInner"></div>
+  </div>
+  <div class="sop-body">
+    <div class="wrap" id="sopBodyInner"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     视图四：经典题对照（裸 AI vs 调教后的 SOP）
+     这是整个产品的核心页面 —— 点进任何一道经典题，都能看到两组回答。
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-compare">
+  <div class="cmp-head">
+    <div class="wrap" id="cmpHeadInner"></div>
+  </div>
+  <div class="cmp-body">
+    <div class="wrap" id="cmpBodyInner"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     导入 SOP 包（模态）
+     只在后端可用时通过导航按钮打开。file:// 打开时按钮不显示。
+     ══════════════════════════════════════════════════════════ -->
+<div class="modal-mask" id="importMask" onclick="if(event.target===this)closeImport()">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">导入 SOP 包</span>
+      <button class="modal-x" onclick="closeImport()" aria-label="关闭">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="imp-hint">
+        支持 <code>.zip</code> 包，结构如下。整个包会先做完整校验，<b>任何一条不过就整包拒绝，现有数据不动</b>。
+      </div>
+      <pre class="imp-tree">sop-pack.zip
+├── manifest.json        （可选）
+├── sops/
+│   ├── calc-xxx.json
+│   └── ...
+└── problems/            （可选）
+    └── p-xxx.json</pre>
+
+      <label class="imp-drop" id="impDrop">
+        <input type="file" accept=".zip,application/zip" id="impFile" onchange="onImportFile(this)">
+        <div class="imp-drop-inner" id="impDropInner">
+          <div class="imp-drop-icon">↑</div>
+          <div class="imp-drop-title">选择一个 .zip 包</div>
+          <div class="imp-drop-hint">最大 5MB</div>
+        </div>
+      </label>
+
+      <div class="imp-conflict">
+        <div class="imp-conflict-label">遇到已存在的 id</div>
+        <label><input type="radio" name="conflict" value="error" checked> 报错并拒绝整包（最安全）</label>
+        <label><input type="radio" name="conflict" value="skip"> 跳过，保留现有</label>
+        <label><input type="radio" name="conflict" value="overwrite"> 覆盖现有</label>
+      </div>
+
+      <div class="imp-result" id="impResult" style="display:none"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="doExport()">导出当前库</button>
+      <button class="btn-solid" id="impSubmit" onclick="doImport()" disabled>开始导入</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>精题研习 · 让每一道经典题都讲得明白</span>
+    <div class="footer-right">
+      <a href="#">教授名录</a>
+      <a href="#">修订记录</a>
+      <a href="#">收录原则</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/sop-engine.js"></script>
+<script src="js/subjects.js"></script>
+<script src="js/api.js"></script>
+<script src="js/teachers.js"></script>
+<script src="js/teacher-ui.js"></script>
+<script src="js/sop-library.js"></script>
+<script src="data/classic-problems.js"></script>
+<script src="data/bare-answers.js"></script>
+<script src="js/sop-semantic.js"></script>
+<!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
+<script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
+<script>
+/* ══════════════════════════════════════════════════════════
+   学科结构（真实数据 + 当前已收录的 SOP 映射）
+   ══════════════════════════════════════════════════════════ */
+
+/* 学科结构已抽到 js/subjects.js —— 数据不埋在视图里，测试才能校验它与 SOP 的对应关系 */
+
+/* 测试用的示例题（真真假假混着，用来验证"未收录"路径） */
+/* 首页示例。
+   前 11 条都能命中（绿勾），后 2 条故意留未收录（灰），让用户一眼看到
+   "这个系统会说不会" —— 这是产品可信度的来源，不是缺陷。 */
+const SAMPLE_QUESTIONS = [
+  'lim(x→0)(sin x - x)/x³',            // 泰勒展开
+  'lim(x→0) (tan x - sin x)/sin³x',    // 等价无穷小（教材 1-7）
+  'lim(x→0) (1+2x)^(1/x)',             // 1 的无穷次方（教材 1-6）
+  '递推数列 x1=√2, x(n+1)=√(2+xn)',    // 单调有界（教材 1-6）
+  'lim(x→1) lnx/(x-1)',                 // 洛必达
+  'x²+y²=1，求 dy/dx',                  // 隐函数
+  '求矩阵的逆矩阵 A^-1',                 // 初等变换求逆
+  '求 A 的特征值和特征向量',             // 特征值
+  '已知检出阳性，求实际患病的概率',       // 贝叶斯
+  '求 ∫x·lnx dx（分部积分）',            // 分部积分
+  '求 E(X) 和 D(X)',                    // 期望与方差
+  // ── 以下未收录，用于对照 ──
+  'lim(x→0) tan3x/(2x)',                // 只有 tan，不是 tan-sin 型
+  'lnx除以x求导',                        // 导数题，库里暂时没有
+];
+
+/* ══════════════════════════════════════════════════════════
+   工具函数
+   ══════════════════════════════════════════════════════════ */
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* 把文本里的 $...$ / $$...$$ 和裸 LaTeX 都渲染出来 */
+function md(text) {
+  if (typeof katex === 'undefined') return escapeHtml(text);
+
+  let html = '', cursor = 0, m;
+  // 四种写法都要认，否则会原样显示成 \[ \frac{...} \] 这种东西：
+  //   $$...$$ 和 \[...\]  → 行间公式（displayMode）
+  //   $...$   和 \(...\)  → 行内公式
+  // 大模型的输出习惯用 \[ \] 和 \( \)，和我们自己数据里的 $ 不一样。
+  const reMath = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
+
+  while ((m = reMath.exec(text)) !== null) {
+    html += renderPlainTex(text.slice(cursor, m.index));
+    const tex = m[1] || m[2] || m[3] || m[4];
+    const isDisplay = !!(m[1] || m[2]);
+    try {
+      html += katex.renderToString(tex, { throwOnError: false, displayMode: isDisplay });
+    } catch (e) { html += escapeHtml(m[0]); }
+    cursor = m.index + m[0].length;
+  }
+  html += renderPlainTex(text.slice(cursor));
+
+  // 大模型输出习惯用 **粗体**，我们只渲染 LaTeX 不认 markdown。
+  // 放最后做，此时数学部分早已变成 KaTeX 的 HTML（不含 **），不会误伤。
+  // 限制成对且内容不含尖括号，避免吃掉标签。
+  return html.replace(/\n/g, '<br>').replace(/\*\*([^*<>\n]{1,80})\*\*/g, '<strong>$1</strong>');
+}
+
+function renderPlainTex(text) {
+  if (!text) return '';
+  // 裸 LaTeX：\命令{参数} 或 带上下标的标识符
+  const re = /\\[a-zA-Z]+(?:\{[^{}]*\})*(?:_\{[^{}]*\}|\^\{[^{}]*\}|_[A-Za-z0-9]|\^[A-Za-z0-9])*|[A-Za-z0-9)\]]+[_^](?:\{[^{}]*\}|[A-Za-z0-9])/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    out += escapeHtml(text.slice(last, m.index));
+    try { out += katex.renderToString(m[0], { throwOnError: false, displayMode: false }); }
+    catch (e) { out += escapeHtml(m[0]); }
+    last = m.index + m[0].length;
+  }
+  out += escapeHtml(text.slice(last));
+  return out.replace(/\n/g, '<br>');
+}
+
+/* 找出某个小类对应的全部 SOP */
+function sopsOfSub(subName) {
+  return SOP_LIBRARY.filter(s =>
+    s.subcategory.replace(/】$/, '') === subName.replace(/】$/, '')
+  );
+}
+
+function sopsOfSubject(subjectName) {
+  return SOP_LIBRARY.filter(s => s.subject === subjectName);
+}
+
+/* ══════════════════════════════════════════════════════════
+   渲染：学科卡片
+   ══════════════════════════════════════════════════════════ */
+
+function renderSubjectCards() {
+  const box = document.getElementById('subjectCards');
+  box.innerHTML = SUBJECTS.map(s => {
+    const subCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
+    const probCount = countProblemsOfSubject(s.name);
+    return `
+      <article class="card">
+        <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}"></div>
+        <div class="card-body">
+          <h3 class="card-name">${s.name}</h3>
+          <p class="card-desc">${s.desc}</p>
+          <div class="card-stats">
+            <div class="stat">
+              <span class="stat-num">${s.categories.length}</span>
+              <span class="stat-label">大类</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">${subCount}</span>
+              <span class="stat-label">小类</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">${probCount}</span>
+              <span class="stat-label">经典题</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">${s.professors}</span>
+              <span class="stat-label">教授审校</span>
+            </div>
+          </div>
+          <button class="btn-learn" onclick="openSubject('${s.key}')">开始学习</button>
+        </div>
+      </article>`;
+  }).join('');
+
+  // 渲染封面公式
+  box.querySelectorAll('.card-cover[data-tex]').forEach(el => {
+    const tex = el.getAttribute('data-tex');
+    if (typeof katex === 'undefined') { el.textContent = tex; return; }
+    try {
+      katex.render(tex, el, { throwOnError: false, displayMode: true });
+    } catch (e) { el.textContent = tex; }
+  });
+
+  // KaTeX 字体加载完成后再量宽度，否则量到的是 fallback 字体的宽度
+  const relayout = () => box.querySelectorAll('.card-cover[data-tex]').forEach(el => {
+    const k = el.querySelector('.katex');
+    if (!k) return;
+    k.style.fontSize = '';
+    fitCover(el);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(relayout);
+  }
+  setTimeout(relayout, 300);
+  setTimeout(relayout, 1200);
+}
+
+function fitCover(el) {
+  const disp = el.querySelector('.katex-display');
+  const katexEl = el.querySelector('.katex');
+  if (!katexEl) return;
+
+  // 注意：量宽度必须用 .katex-html（内容贴合），
+  // .katex-display / .katex 在 display 模式下是 block，宽度恒等于容器。
+  const meas = katexEl.querySelector('.katex-html') || katexEl;
+
+  const cs = getComputedStyle(el);
+  const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+  if (!(avail > 0)) return;
+
+  // 字号必须写在 .katex 上：CSS 里有 `.card-cover .katex { font-size: 42px }`，
+  // 写在 .katex-display 上会被这条规则覆盖，缩放等于没生效。
+  // 基准值先清掉内联样式，读 CSS 给的值（移动端是 30px，桌面是 42px）。
+  katexEl.style.fontSize = '';
+  const BASE = parseFloat(getComputedStyle(katexEl).fontSize) || 42;
+
+  for (let i = 0; i < 8; i++) {
+    const w = meas.getBoundingClientRect().width;
+    if (!w) break;
+    const cur = parseFloat(getComputedStyle(katexEl).fontSize) || BASE;
+    if (w <= avail) break;
+    const next = Math.max(12, Math.floor(cur * (avail - 1) / w));
+    katexEl.style.fontSize = next + 'px';
+    if (next <= 12) break;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   渲染：示例题目 chips
+   ══════════════════════════════════════════════════════════ */
+
+function renderSampleChips() {
+  const box = document.getElementById('sampleChips');
+  box.innerHTML = SAMPLE_QUESTIONS.map(q => {
+    const r = matchSop(q, SOP_LIBRARY);
+    const cls = r.matched ? 'chip chip-hit' : 'chip chip-miss';
+    const title = r.matched ? '已收录：' + r.matched.subcategory
+                            : '未收录（最高匹配度 ' + Math.round(r.best.score * 100) + '%）';
+    return `<button class="${cls}" title="${escapeHtml(title)}" onclick="useSample(${JSON.stringify(q).replace(/"/g, '&quot;')})">${escapeHtml(q)}</button>`;
+  }).join('');
+}
+
+function useSample(q) {
+  const input = document.getElementById('problemInput');
+  input.value = q;
+  renderPreview(q);
+  solve();
+}
+
+/* ══════════════════════════════════════════════════════════
+   视图路由
+   ══════════════════════════════════════════════════════════ */
+
+function go(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  history.replaceState(null, '', view === 'home' ? '#' : '#' + view);
+}
+
+/* ══════════════════════════════════════════════════════════
+   学科详情页
+   ══════════════════════════════════════════════════════════ */
+
+let currentSubjectKey = null;
+
+function openSubject(key) {
+  const s = SUBJECTS.find(x => x.key === key);
+  if (!s) return;
+  currentSubjectKey = key;
+
+  const subTotal = s.categories.reduce((n, c) => n + c.subs.length, 0);
+  const sopCount = countProblemsOfSubject(s.name);
+
+  document.getElementById('subjHeadInner').innerHTML = `
+    <button class="back-link" onclick="go('home')">← 返回首页</button>
+    <h1 class="subj-title">${s.name}</h1>
+    <p class="subj-desc">${s.desc}</p>
+    <div class="subj-meta">
+      <span><b>${s.categories.length}</b> 个大类</span>
+      <span><b>${subTotal}</b> 个小类</span>
+      <span><b>${sopCount}</b> 道经典题</span>
+      <span><b>${s.professors}</b> 位教授审校</span>
+    </div>
+
+    <div class="teacher-sec">
+      <div class="teacher-sec-head">
+        <span class="teacher-sec-title">选一位讲解老师</span>
+        <span class="teacher-sec-sub">勾选后订阅，解题时由 TA 负责讲给你听</span>
+      </div>
+      <div class="teacher-row" id="teacherRow"></div>
+    </div>`;
+
+  renderTeacherRow('teacherRow', s.name);
+
+  document.getElementById('catList').innerHTML = s.categories.map((c, i) => {
+    const rows = c.subs.map(sub => {
+      // 小类行：有经典题 → 对照页；只有 SOP 没有题 → SOP 详情页。
+      // 后者必须支持，否则导入一个只有 SOP 的包之后，学科页会显示"待收录"，
+      // 用户会以为导入没生效。
+      const probs = problemsOfSub(sub);
+      const sops = sopsOfSub(sub);
+      const has = probs.length > 0 || sops.length > 0;
+      const status = probs.length
+        ? `<span class="sub-status st-on">${probs.length} 道经典题</span>`
+        : (sops.length
+            ? `<span class="sub-status st-on">${sops.length} 条 SOP</span>`
+            : `<span class="sub-status st-off">待收录</span>`);
+      const click = probs.length
+        ? `onclick="openProblem('${probs[0].id}')"`
+        : (sops.length ? `onclick="openSop('${sops[0].id}')"` : '');
+      const arrow = has ? `<span class="sub-row-arrow">→</span>` : '';
+      return `<div class="sub-row ${has ? '' : 'off'}" ${click}>
+                <span class="sub-row-name">${escapeHtml(sub)}</span>
+                ${status}${arrow}
+              </div>`;
+    }).join('');
+
+    const hitCount = c.subs.filter(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0).length;
+
+    return `
+      <div class="cat-group ${hitCount > 0 ? 'open' : ''}">
+        <div class="cat-row" onclick="toggleCat(this)">
+          <span class="cat-idx">${String(i + 1).padStart(2, '0')}</span>
+          <span class="cat-name">${escapeHtml(c.name)}</span>
+          <span class="cat-progress">${hitCount}/${c.subs.length} 已收录</span>
+          <span class="cat-caret">▶</span>
+        </div>
+        <div class="sub-list">${rows}</div>
+      </div>`;
+  }).join('');
+
+  go('subject');
+}
+
+function toggleCat(row) {
+  const g = row.parentElement;
+  const wasOpen = g.classList.contains('open');
+  g.parentElement.querySelectorAll('.cat-group').forEach(x => x.classList.remove('open'));
+  if (!wasOpen) g.classList.add('open');
+}
+
+/* ══════════════════════════════════════════════════════════
+   SOP 详情页
+   ══════════════════════════════════════════════════════════ */
+
+function openSop(id) {
+  const s = SOP_LIBRARY.find(x => x.id === id);
+  if (!s) return;
+
+  document.getElementById('sopHeadInner').innerHTML = `
+    <div class="sop-crumb">
+      <button onclick="go('home')">首页</button>
+      <span>›</span>
+      <button onclick="openSubject('${SUBJECTS.find(x => x.name === s.subject).key}')">${s.subject}</button>
+      <span>›</span>
+      <span>${escapeHtml(s.category)}</span>
+      <span>›</span>
+      <span>${escapeHtml(s.subcategory)}</span>
+    </div>
+    <h1 class="sop-title">${escapeHtml(s.subcategory)}</h1>
+    <div class="sop-tags">
+      <span class="tag tag-ok">v${s.version} 已审校</span>
+      <span class="tag tag-ver">${s.steps.length} 步</span>
+      <span class="tag tag-ver">难度 ${'●'.repeat(s.difficulty)}${'○'.repeat(3 - s.difficulty)}</span>
+    </div>
+    <div class="sop-source">
+      命题出处：<b>${escapeHtml(s.provenance.source)}</b><br>
+      ${s.provenance.reviewers.map(r => `${r.role}：<b>${r.name}</b>（${r.dept}）· ${r.date}`).join('　')}
+    </div>`;
+
+  document.getElementById('sopBodyInner').innerHTML = renderSopDetail(s);
+  go('sop');
+  fitFormulasSoon(document.getElementById('sopBodyInner'));
+}
+
+/* ══════════════════════════════════════════════════════════
+   公式自适应宽度
+   ══════════════════════════════════════════════════════════ */
+
+/**
+ * 把超出容器的行间公式缩到刚好放下。
+ *
+ * 手机上这是刚需：`lim = lim = lim = lim` 这种多段等式在 390px 里必然溢出。
+ * 加横向滚动条也能看，但学生要用手划，体验差得多。
+ *
+ * 两个坑（和封面 fitCover 一模一样，别再踩）：
+ *   ① 量宽度必须用 .katex-html —— .katex-display 是块级，宽度恒等容器，测不出溢出
+ *   ② 字号必须写在 .katex 上 —— 写在 .katex-display 会被 CSS 覆盖
+ */
+function fitFormulas(root) {
+  (root || document).querySelectorAll('.katex-display').forEach(disp => {
+    const katexEl = disp.querySelector('.katex');
+    if (!katexEl) return;
+
+    const meas = katexEl.querySelector('.katex-html') || katexEl;
+    katexEl.style.fontSize = '';                 // 先复位，否则重复调用会越缩越小
+
+    const box = disp.parentElement;
+    if (!box) return;
+    const avail = box.clientWidth;
+    if (!avail) return;
+
+    const w = meas.getBoundingClientRect().width;
+    if (w > avail + 1) {
+      const cur = parseFloat(getComputedStyle(katexEl).fontSize) || 16;
+      const next = Math.max(10, (cur * avail / w) * 0.98);
+      katexEl.style.fontSize = next.toFixed(1) + 'px';
+    }
+  });
+}
+
+/** 渲染后跑一次；字体是异步加载的，加载完宽度会变，得再跑一次 */
+function fitFormulasSoon(root) {
+  requestAnimationFrame(() => fitFormulas(root));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => fitFormulas(root));
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   经典题对照：裸 AI vs 调教后的 SOP
+   ══════════════════════════════════════════════════════════ */
+
+function openProblem(problemId) {
+  const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
+  if (!p) return;
+
+  const sop = SOP_LIBRARY.find(x => x.id === p.sopId);
+  const bare = (window.BARE_ANSWERS || {})[p.id] || null;
+  const subjKey = (SUBJECTS.find(x => x.name === p.subject) || {}).key || 'calculus';
+
+  const siblings = problemsOfSub(p.subcategory);
+  const sibHtml = siblings.length > 1 ? `
+    <div class="sop-actions" style="margin-top:16px">
+      ${siblings.map(s => `
+        <button class="${s.id === p.id ? 'btn-solid' : 'btn-ghost'}"
+                onclick="openProblem('${s.id}')">${s.id === p.id ? '当前：' : ''}第 ${siblings.indexOf(s) + 1} 题</button>`).join('')}
+    </div>` : '';
+
+  document.getElementById('cmpHeadInner').innerHTML = `
+    <div class="cmp-crumb">
+      <button onclick="go('home')">首页</button>
+      <span>›</span>
+      <button onclick="openSubject('${subjKey}')">${escapeHtml(p.subject)}</button>
+      <span>›</span>
+      <b>${escapeHtml(p.category)}</b>
+      <span>›</span>
+      <b>${escapeHtml(p.subcategory)}</b>
+    </div>
+    <div class="cmp-q">${md('$' + p.question + '$')}</div>
+    <div class="cmp-meta">
+      <div class="cmp-meta-item"><b>${escapeHtml(p.mentor.name)} · ${escapeHtml(p.mentor.title)}</b>${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.dept)}</div>
+      <div class="cmp-meta-item"><b>${escapeHtml(p.student.name)} · ${escapeHtml(p.student.role)}</b>${escapeHtml(p.student.school)}</div>
+      <div class="cmp-meta-item"><b>调教 ${p.rounds} 轮</b>定稿 ${escapeHtml(p.taught)}</div>
+      <div class="cmp-meta-item"><b>${p.answerSource === 'derived' ? '参考答案' : '教材答案'} ${md('$' + p.answer + '$')}</b>${escapeHtml(p.source)}</div>
+    </div>
+    ${sibHtml}`;
+
+  /* ── 左栏：裸 AI ── */
+  const bareBlock = bare && bare.content ? `
+    <div class="cmp-col bare">
+      <div class="cmp-col-head">
+        <span class="cmp-col-title">没有 SOP 的 AI</span>
+        <span class="cmp-col-sub">${escapeHtml(bare.model)} · ${escapeHtml(bare.at)} · 直接问答</span>
+      </div>
+      <div class="bare-body">${md(bare.content)}</div>
+      ${p.bareGaps && p.bareGaps.length ? `
+      <div class="bare-gaps">
+        <div class="bare-gaps-title">对照这道题，它没做到的事</div>
+        <ul>${p.bareGaps.map(g => `<li>${escapeHtml(g)}</li>`).join('')}</ul>
+      </div>` : ''}
+    </div>` : `
+    <div class="cmp-col bare">
+      <div class="cmp-col-head"><span class="cmp-col-title">没有 SOP 的 AI</span></div>
+      <div class="bare-body" style="color:var(--text-3)">这道题的对照回答尚未生成。运行 <code>node tools/gen-bare.js</code> 可实时生成。</div>
+    </div>`;
+
+  /* ── 右栏：SOP ── */
+  const sopBlock = sop ? `
+    <div class="cmp-col sop">
+      <div class="cmp-col-head">
+        <span class="cmp-col-title">调教后的 SOP</span>
+        <span class="cmp-col-sub">v${sop.version} · ${sop.steps.length} 步 · 已审校</span>
+      </div>
+      ${renderSopDetail(sop)}
+    </div>` : `
+    <div class="cmp-col sop">
+      <div class="cmp-col-head"><span class="cmp-col-title">调教后的 SOP</span></div>
+      <div class="bare-body" style="color:var(--text-3)">这条小类的 SOP 尚未编写。</div>
+    </div>`;
+
+  /* ── 差异摘要：全部由数据算出，不写死 ── */
+  const bareLen = bare && bare.content ? bare.content.length : 0;
+  const whyCount = sop ? sop.steps.filter(s => s.why).length : 0;
+  const pitCount = sop ? (sop.pitfalls || []).length : 0;
+  const hasVerify = !!(sop && sop.verification && sop.verification.body);
+  const reviewers = sop ? (sop.provenance.reviewers || []) : [];
+
+  const statRow = (k, bad, good) =>
+    `<div class="cmp-stat"><span class="cmp-stat-k">${k}</span><span class="cmp-stat-bad">${bad}</span><span class="cmp-stat-good">${good}</span></div>`;
+
+  document.getElementById('cmpBodyInner').innerHTML = `
+    <div class="cmp-grid">
+      ${bareBlock}
+      ${sopBlock}
+    </div>
+
+    <div class="cmp-summary">
+      <div class="cmp-summary-title">这道题，两组回答的差别</div>
+      ${statRow('讲解方式', `自由发挥，${bareLen} 字`, sop ? `固定 ${sop.steps.length} 步，其中 ${whyCount} 步带「为什么」` : '—')}
+      ${statRow('易错点', '0 条', `${pitCount} 条`)}
+      ${statRow('验算', '不保证做', hasVerify ? `必做（${escapeHtml(sop.verification.method)}）` : '—')}
+      ${statRow('可追溯', '无出处、无人核对', reviewers.length ? `${escapeHtml(sop.provenance.source)}<br>${reviewers.map(r => escapeHtml(r.name + ' ' + r.role)).join('、')} 审校` : '—')}
+      ${statRow('下次问到', '长度和路径都可能不同', '同一份，逐字一致')}
+    </div>`;
+
+  go('compare');
+  fitFormulasSoon(document.getElementById('cmpBodyInner'));
+}
+
+/* 渲染完整 SOP 详情（学科页和首页结果共用） */
+function renderSopDetail(s, opts) {
+  opts = opts || {};
+  const showQuestion = opts.question;
+
+  const stepsHtml = s.steps.map((st, i) => `
+    <div class="step ${i === s.steps.length - 1 ? 'is-verify' : ''}">
+      <div class="step-num">${i + 1}</div>
+      <div class="step-content">
+        <div class="step-title">${escapeHtml(st.title)}</div>
+        <div class="step-body">${md(st.body)}</div>
+        ${st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${md(st.why)}</div>` : ''}
+      </div>
+    </div>`).join('');
+
+  const pitfallsHtml = s.pitfalls && s.pitfalls.length ? `
+    <div class="pitfalls">
+      <div class="pitfall-title">易错点</div>
+      <ul class="pitfall-list">
+        ${s.pitfalls.map(p => `<li>${md(p)}</li>`).join('')}
+      </ul>
+    </div>` : '';
+
+  const nextHtml = s.next && s.next.length ? s.next.map(n => {
+    const t = SOP_LIBRARY.find(x => x.id === n.sopId);
+    if (!t) return '';
+    return `<button class="btn-ghost" onclick="openSop('${t.id}')">下一步：${escapeHtml(t.subcategory)} →</button>`;
+  }).join('') : '';
+
+  return `
+    ${showQuestion ? `
+    <div class="res-question">
+      <div class="res-question-label">你的题目</div>
+      <div class="res-question-body">${md(showQuestion)}</div>
+    </div>` : ''}
+
+    ${s.scope ? `
+    <div class="sop-scope">
+      <span class="sop-scope-label">适用范围</span>
+      <span class="sop-scope-body">${md(s.scope)}</span>
+    </div>` : ''}
+
+    <div class="chain">
+      <div class="chain-head">
+        <span class="chain-head-title">思维链</span>
+        <span class="chain-count">共 ${s.steps.length} 步 · 每步可查</span>
+      </div>
+      ${stepsHtml}
+    </div>
+
+    <div class="res-answer">
+      <div>
+        <div class="ans-label">答案</div>
+        <div class="ans-value">${md('$' + s.answer.latex + '$')}</div>
+        ${s.answer.example ? `<div class="ans-example">这条 SOP 讲的是方法，上面这个数值对应例题 <b>${escapeHtml(s.answer.example)}</b>。你的题若不同，步骤照套，数值要自己代入。</div>` : ''}
+        <div class="ans-verify">
+          <span class="ans-verify-method">${escapeHtml(s.verification.method)}</span><br>
+          ${md(s.verification.body)}
+        </div>
+      </div>
+      <div class="ans-meta">
+        <div class="ans-meta-row"><span class="ans-meta-k">出处</span><span class="ans-meta-v">${escapeHtml(s.provenance.source)}</span></div>
+        ${s.provenance.reviewers.map(r => `<div class="ans-meta-row"><span class="ans-meta-k">${r.role}</span><span class="ans-meta-v">${r.name} · ${r.dept}</span></div>`).join('')}
+        <div class="rev-box" id="revBox">
+          <button class="rev-toggle" onclick="document.getElementById('revBox').classList.toggle('open')">
+            <span>修订记录（${s.provenance.revisions.length} 版）</span>
+            <span class="rev-caret">▼</span>
+          </button>
+          <div class="rev-body">
+            ${s.provenance.revisions.map(r => `
+              <div class="rev-row">
+                <span class="rev-v">v${r.v}</span>
+                <span class="rev-note"><b>${r.author}</b>：${escapeHtml(r.note)}</span>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${pitfallsHtml}
+
+    <div class="res-actions">
+      ${nextHtml}
+      <button class="btn-text" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'});},80)">在学科地图中查看同类</button>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   解题：核心流程
+   ══════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════
+   双重机制：规则引擎 + AI 语义识别
+   ══════════════════════════════════════════════════════════ */
+
+/* AI 判定器只初始化一次。
+   有 config/llm.config.js 且填了 apiKey → 走真 LLM（OpenAI 兼容接口）。
+   否则 → 本地判定器（同义词表 + LaTeX 归一化 + 二元组重叠），无网络也能跑。
+
+   两者接口完全一致，上层 resolve() 一行都不用改 —— 这是把 judge 做成可替换接口的意义。
+   实测：真 LLM 在口语题上明显更强（本地救不回的 3 道它全对），
+   但单次调用约 3 秒，所以"规则高置信不调 AI"这一档尤其重要。 */
+const LLM_CONF = (typeof window !== 'undefined' && window.LLM_CONFIG) || null;
+const AI_ONLINE = !!(LLM_CONF && LLM_CONF.apiKey && LLM_CONF.endpoint);
+
+const AI_JUDGE = AI_ONLINE
+  ? SOPResolve.createRemoteJudge(LLM_CONF)
+  : SOPResolve.createLocalJudge();
+
+/* 给用户看当前用的是什么判定器 —— 不藏着，这是他判断结果可信度的前提 */
+function judgeBadge() {
+  return AI_ONLINE
+    ? { text: 'LLM · ' + (LLM_CONF.model || '未指定'), cls: 'live' }
+    : { text: '本地判定（未配置大模型）', cls: 'offline' };
+}
+
+const TIER_UI = {
+  'rule-strong': { label: '规则判定', cls: 'tag-ok', note: '符号特征完整，规则直接定案' },
+  'ai-confirmed': { label: 'AI 语义确认', cls: 'tag-info', note: '规则判不准，由语义识别补上' },
+  'ai-rejected': { label: 'AI 判定不匹配', cls: 'tag-miss', note: '规则给了候选，但语义判定否掉' },
+  'none': { label: '未收录', cls: 'tag-miss', note: '库中没有对应小类' },
+};
+
+function renderTrace(trace) {
+  if (!trace || !trace.length) return '';
+  return `
+    <details class="trace">
+      <summary class="trace-summary">判定依据 · ${trace.length} 步</summary>
+      <div class="trace-body">
+        ${trace.map(t => `
+          <div class="trace-row">
+            <span class="trace-stage">${escapeHtml(t.stage)}</span>
+            <span class="trace-detail">${escapeHtml(t.detail)}</span>
+          </div>`).join('')}
+      </div>
+    </details>`;
+}
+
+async function solve() {
+  const input = document.getElementById('problemInput');
+  const raw = input.value.trim();
+  const shell = document.getElementById('resultShell');
+
+  if (!raw) { input.focus(); return; }
+
+  const btn = document.querySelector('.btn-solve');
+  const btnText = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '判定中…'; }
+
+  let res;
+  try {
+    res = await SOPResolve.resolve(raw, SOP_LIBRARY, { judge: AI_JUDGE });
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = btnText; }
+    shell.style.display = 'block';
+    shell.innerHTML = `<div class="res-card"><div class="res-head"><span class="res-head-title">判定失败</span><span class="tag tag-miss">错误</span></div>
+      <div class="no-match"><div class="nm-title">${escapeHtml(e.message)}</div></div></div>`;
+    return;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = btnText || '求解'; }
+  }
+
+  shell.style.display = 'block';
+  const ui = TIER_UI[res.tier] || TIER_UI.none;
+
+  if (res.sop) {
+    const s = res.sop;
+
+    /* 结果页 = 老师讲题。
+       头部不放"识别结果"这种系统话术，只留一行能对账的元信息；
+       正文由选中的老师从头讲到尾，SOP 退到卡片底部折叠区。 */
+    shell.innerHTML = `
+      <div class="solution-head">
+        <div class="res-question-label">你的题目</div>
+        <div class="res-question-body">${md(raw)}</div>
+        <div class="solution-meta">
+          <span class="tag ${ui.cls}">${ui.label}</span>
+          <span>${escapeHtml(s.subcategory)}</span>
+          <span class="sm-dot">·</span>
+          <span>v${s.version}</span>
+          <span class="sm-dot">·</span>
+          <span>规则分 ${Math.round((res.score || 0) * 100)}%</span>
+        </div>
+        ${res.tier === 'ai-confirmed' ? `
+        <div class="tier-note tier-note-ai">
+          <b>${ui.label}</b>：规则引擎只给到 ${Math.round((res.score || 0) * 100)}%，
+          是语义识别把这道题认了出来 —— 但仍受候选集约束，不会凭空造出库里没有的 SOP。
+        </div>` : ''}
+      </div>
+      <div id="solutionBody"></div>`;
+
+    // 记下这次的结果，教师讲解区和"换老师"都靠它
+    window.__lastSolved = { sop: s, question: raw, res, mountId: 'solutionBody' };
+    renderTeacherExplain(window.__lastSolved, 'solutionBody');
+  } else {
+    // 未命中：不能讲，讲就是编。清掉上一次的教师讲解。
+    window.__lastSolved = null;
+    // 未命中 —— 产品铁律，必须明说
+    const ranked = (res.candidates || []).filter(c => c.score > 0).slice(0, 6);
+
+    const candsHtml = ranked.length
+      ? ranked.map(c => {
+          const pct = Math.round(c.score * 100);
+          return `<div class="nm-cand ${pct < 30 ? 'low' : ''}">
+                    <span class="nm-cand-name">${escapeHtml(c.sop.subcategory)}</span>
+                    <span class="nm-cand-score">${pct}%</span>
+                  </div>`;
+        }).join('')
+      : `<div class="nm-cand low"><span class="nm-cand-name">与已收录的小类都没有关联，建议换个说法再试</span></div>`;
+
+    shell.innerHTML = `
+      <div class="res-card">
+        <div class="res-head">
+          <span class="res-head-title">识别结果</span>
+          <span class="tag ${ui.cls}">${ui.label}</span>
+          <div class="res-head-right">
+            <span class="tag tag-ver">最高规则分 ${Math.round((res.score || 0) * 100)}%</span>
+          </div>
+        </div>
+        <div class="no-match">
+          <div class="nm-icon">!</div>
+          <div class="nm-title">这一类题暂时没有收录</div>
+          <p class="nm-desc">
+            这个系统只讲<b>经过教授审校的经典题</b>。没收录的题，我不会硬编一个看起来对的过程给你——
+            那样你反而不知道自己错在哪。
+          </p>
+          <div class="nm-cands">
+            <div class="nm-cands-title">${ranked.length ? '以下小类已有可用的 SOP，也许你要找的是其中一类：' : '你输入的题目和已收录的小类都没有关联'}</div>
+            ${candsHtml}
+          </div>
+        </div>
+        ${renderTrace(res.trace)}
+        <div class="res-actions">
+          <button class="btn-ghost" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'});},80)">去看看已收录的学科 →</button>
+        </div>
+      </div>`;
+  }
+
+  fitFormulasSoon(shell);
+  setTimeout(() => shell.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+
+/* ══════════════════════════════════════════════════════════
+   文本输入：实时 LaTeX 预览
+   ══════════════════════════════════════════════════════════ */
+
+function renderPreview(raw) {
+  const strip = document.getElementById('previewStrip');
+  const box = document.getElementById('previewRender');
+
+  if (!raw || !raw.trim()) {
+    strip.classList.remove('show');
+    box.innerHTML = '';
+    return;
+  }
+  strip.classList.add('show');
+  box.innerHTML = md(raw);
+}
+
+/* ══════════════════════════════════════════════════════════
+   上传
+   ══════════════════════════════════════════════════════════ */
+
+function onFileChosen(input) {
+  if (!input.files || !input.files.length) return;
+  const f = input.files[0];
+  const dz = document.getElementById('dropzone');
+  dz.querySelector('.dz-icon').textContent = '✓';
+  dz.querySelector('.dz-title').textContent = '已选择：' + f.name;
+  dz.querySelector('.dz-hint').textContent = '演示版暂不做图片识别，请改用下方文字输入';
+  dz.style.borderStyle = 'solid';
+  dz.style.borderColor = '#2563EB';
+  dz.style.background = 'rgba(37,99,235,.03)';
+}
+
+const dz = document.getElementById('dropzone');
+['dragenter', 'dragover'].forEach(ev =>
+  dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+['dragleave', 'drop'].forEach(ev =>
+  dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+dz.addEventListener('drop', e => {
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) onFileChosen({ files: [f] });
+});
+
+/* ══════════════════════════════════════════════════════════
+   导入 SOP 包
+   ══════════════════════════════════════════════════════════ */
+
+let impFilePromise = null;
+
+function openImport() {
+  document.getElementById('importMask').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImport() {
+  document.getElementById('importMask').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function showImpResult(kind, html) {
+  const box = document.getElementById('impResult');
+  box.className = 'imp-result ' + kind;
+  box.innerHTML = html;
+  box.style.display = 'block';
+  // 结果可能出现在折叠区下方，滚过去 —— 否则"刷新页面"按钮会被 modal 裁掉
+  requestAnimationFrame(() => box.scrollIntoView({ block: 'nearest' }));
+}
+
+function onImportFile(input) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+
+  if (f.size > 5 * 1024 * 1024) {
+    showImpResult('bad', '文件过大：' + (f.size / 1024 / 1024).toFixed(1) + 'MB，上限 5MB');
+    return;
+  }
+  if (!/\.zip$/i.test(f.name)) {
+    showImpResult('bad', '只接受 .zip 包');
+    return;
+  }
+
+  impFilePromise = f.arrayBuffer();
+  document.getElementById('impDrop').classList.add('has');
+  document.getElementById('impDropInner').innerHTML = `
+    <div class="imp-drop-icon">✓</div>
+    <div class="imp-drop-title">${escapeHtml(f.name)}</div>
+    <div class="imp-drop-hint">${(f.size / 1024).toFixed(1)} KB · 点此重新选择</div>`;
+  document.getElementById('impSubmit').disabled = false;
+  document.getElementById('impResult').style.display = 'none';
+}
+
+async function doImport() {
+  if (!impFilePromise) return;
+
+  const btn = document.getElementById('impSubmit');
+  btn.disabled = true;
+  btn.textContent = '导入中…';
+  showImpResult('ok', '正在上传并校验…');
+
+  const policy = (document.querySelector('input[name=conflict]:checked') || {}).value || 'error';
+
+  try {
+    const buf = await impFilePromise;
+    const res = await apiFetch('api/import?onConflict=' + policy, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/zip' },
+      body: buf,
+    });
+    const j = await res.json();
+
+    if (j.ok) {
+      const n = j.imported || {};
+      showImpResult('ok', `
+        <b>导入成功</b>：SOP ${n.sops || 0} 条，经典题 ${n.problems || 0} 道。
+        ${j.skipped && j.skipped.length ? `<br>跳过 ${j.skipped.length} 条（已存在）。` : ''}
+        ${j.backup ? `<br>已备份到 <code>${escapeHtml(j.backup)}</code>` : ''}
+        <br><br>数据文件已重建，刷新页面即可看到。
+        <button class="btn-solid" style="margin-top:8px" onclick="location.reload()">刷新页面</button>`);
+    } else {
+      const items = (j.errors || []).map(e =>
+        `<li>${e.file ? `<code>${escapeHtml(e.file)}</code> ` : ''}${escapeHtml(e.message)}</li>`
+      ).join('');
+      showImpResult('bad', `
+        <b>导入失败</b>${j.stage ? `（${escapeHtml(j.stage)}）` : ''}：${escapeHtml(j.error || '未知错误')}
+        ${items ? `<ul>${items}</ul>` : ''}
+        ${(j.totalErrors && j.totalErrors > (j.errors || []).length)
+          ? `<div style="margin-top:6px">仅显示前 ${(j.errors || []).length} 条，共 ${j.totalErrors} 条。</div>` : ''}`);
+    }
+  } catch (e) {
+    const w = e.kind ? whyNoApi() : null;
+    showImpResult('bad', w
+      ? `<b>${escapeHtml(w.title)}</b><br>${w.body}`
+      : '请求失败：' + escapeHtml(e.message) + '<br>请确认服务在运行（node server.js）');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '开始导入';
+  }
+}
+
+function doExport() {
+  const u = apiUrl('api/export');
+  if (!u) {
+    const w = whyNoApi();
+    showImpResult('bad', `<b>${escapeHtml(w.title)}</b><br>${w.body}`);
+    return;
+  }
+  window.location.href = u;
+}
+
+/* 拖拽上传 */
+(function initImportDnD() {
+  const drop = document.getElementById('impDrop');
+  if (!drop) return;
+  ['dragenter', 'dragover'].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('has'); }));
+  ['dragleave', 'drop'].forEach(ev =>
+    drop.addEventListener(ev, e => { e.preventDefault(); if (ev === 'dragleave' && drop.contains(e.relatedTarget)) return; }));
+  drop.addEventListener('drop', e => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    const input = document.getElementById('impFile');
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    input.files = dt.files;
+    onImportFile(input);
+  });
+})();
+
+/* 探测后端：能连上才显示「导入包」入口。
+   file:// 打开时 fetch 会失败，按钮就不出现 —— 不打扰只想看题的人。 */
+apiFetch('api/status')
+  .then(r => (r.ok ? r.json() : null))
+  .then(j => {
+    if (j && j.ok) {
+      const btn = document.getElementById('navImport');
+      if (btn) btn.style.display = '';
+    }
+  })
+  .catch(() => { /* 没有后端，正常 */ });
+
+/* ══════════════════════════════════════════════════════════
+   初始化
+   ══════════════════════════════════════════════════════════ */
+
+window.addEventListener('load', function () {
+  renderSubjectCards();
+  renderSampleChips();
+
+  const badge = document.getElementById('judgeBadge');
+  if (badge) {
+    const b = judgeBadge();
+    badge.textContent = b.text;
+    badge.className = 'judge-badge ' + b.cls;
+  }
+
+  let t;
+  /* AI 教师：初始化解题区的"当前由谁讲"指示条 */
+  renderSolverTeacher();
+
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      document.querySelectorAll('.card-cover[data-tex]').forEach(el => {
+        const k = el.querySelector('.katex');
+        if (!k) return;
+        k.style.fontSize = '';
+        fitCover(el);
+      });
+      // 横竖屏切换时公式可用宽度完全变了，必须重算
+      fitFormulas();
+    }, 150);
+  });
+});
+</script>
+
+</body>
+</html>

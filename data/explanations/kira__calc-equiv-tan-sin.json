@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-equiv-tan-sin",
+  "text": "好，这道题是 $\\tan$ 减 $\\sin$ 型极限。看到它，你第一反应应该是：先提公因式 $\\sin$，再用等价无穷小。\n\n原式是\n\n$$\n\\lim_{x\\to0}\\frac{\\tan x-\\sin x}{\\sin^3x}.\n$$\n\n先把 $\\tan x$ 拆开：\n\n$$\n\\tan x-\\sin x\n=\\frac{\\sin x}{\\cos x}-\\sin x\n=\\sin x\\left(\\frac1{\\cos x}-1\\right)\n=\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}.\n$$\n\n为什么要这么变？因为直接展开 $\\tan x$ 和 $\\sin x$ 也能做，但会多算一层。提完 $\\sin x$，分母里的 $\\sin^3x$ 就能约掉一个。\n\n代回原式：\n\n$$\n\\frac{\\sin x\\cdot\\frac{1-\\cos x}{\\cos x}}{\\sin^3x}\n=\\frac{1-\\cos x}{\\cos x\\cdot\\sin^2x}.\n$$\n\n讲到这儿你肯定会卡在：能不能把 $\\tan x$、$\\sin x$ 都换成 $x$？不能！这是加减结构，两个等价无穷小不能各自替换。否则就会变成 $x-x=0$，把真正的主项丢了。\n\n现在分子、分母都是独立因子，可以分别替换：\n\n$$\n1-\\cos x\\sim\\frac{x^2}{2},\\qquad\n\\sin^2x\\sim x^2,\\qquad\n\\cos x\\to1.\n$$\n\n所以\n\n$$\n\\frac{1-\\cos x}{\\cos x\\cdot\\sin^2x}\n\\sim\\frac{\\frac{x^2}{2}}{1\\cdot x^2}\n=\\frac12.\n$$\n\n这块你不用纠结，也不用上泰勒。另一个易错点是：约掉一个 $\\sin x$ 后，分母里的 $\\cos x$ 仍然要保留。\n\n说白了就一句话：$\\tan$ 减 $\\sin$ 型极限，先提 $\\sin$、约掉 $\\sin^3$，再用等价无穷小。",
+  "generatedAt": "2026-12-01T14:40:33.659Z",
+  "generator": "llm"
+}

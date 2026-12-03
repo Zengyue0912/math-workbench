@@ -1,0 +1,30 @@
+{
+  "id": "p-taylor-sinx",
+  "sopId": "calc-lim-taylor",
+  "subject": "高数",
+  "category": "函数极限与局部展开",
+  "subcategory": "泰勒展开求极限",
+  "question": "\\lim_{x\\to 0}\\frac{\\sin x-x}{x^{3}}",
+  "answer": "-\\dfrac{1}{6}",
+  "source": "同济《高等数学》第八版 上册 · 习题 1-7",
+  "mentor": {
+    "name": "张启明",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "陈默",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 3,
+  "taught": "2026-11-12",
+  "bareGaps": [
+    "直接套泰勒公式，没说为什么不用等价无穷小或洛必达",
+    "没判断展开的前提（sin x 在 x=0 邻域内是否可展）",
+    "没说为什么展开到 3 阶 —— 换个分母就无从下手",
+    "没有验算，答案对不对仅凭它自己说"
+  ],
+  "bare": null
+}

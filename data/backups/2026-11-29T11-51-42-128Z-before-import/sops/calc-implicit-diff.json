@@ -1,0 +1,127 @@
+{
+  "id": "calc-implicit-diff",
+  "version": 2,
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "隐函数求导",
+  "difficulty": 2,
+  "trigger": {
+    "keywords": [
+      {
+        "t": "dy/dx",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "dy比dx",
+          "d y/d x",
+          "\\\\frac{dy}{dx}"
+        ]
+      },
+      {
+        "t": "隐函数",
+        "w": 4,
+        "required": false
+      },
+      {
+        "t": "求导",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "求导数",
+          "的导数"
+        ]
+      },
+      {
+        "t": "y^2",
+        "w": 2,
+        "required": false,
+        "alt": [
+          "y²",
+          "y 的平方"
+        ]
+      },
+      {
+        "t": "x^2",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "x²"
+        ]
+      }
+    ],
+    "pattern": "dy/dx|dy比dx|\\\\frac\\{d[xy]\\}",
+    "exclude": [
+      "参数方程",
+      "反函数",
+      "二阶导"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第七版 上册 · 习题 2-4",
+    "initial": "研究生初稿 · 2026-10-08",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李教授",
+        "dept": "数学系",
+        "date": "2026-11-08"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 1,
+        "date": "2026-10-08",
+        "author": "研究生",
+        "note": "直接对两边求导"
+      },
+      {
+        "v": 2,
+        "date": "2026-11-08",
+        "author": "李教授",
+        "note": "强调 y 是 x 的函数，每一步都要落到对 x 求导上，否则链式求导会漏"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "确认 y 是 x 的函数",
+      "body": "方程 $x^2+y^2=1$ 确定 $y$ 是 $x$ 的隐函数。关键认知：$y=y(x)$，所以对 $y$ 的项求导时要用**链式法则**。",
+      "why": "这是隐函数求导唯一真正的难点。心里不默念\"$y$ 是 $x$ 的函数\"，就会把 $\\frac{d}{dx}(y^2)$ 写成 $2y$ 而不是 $2y\\frac{dy}{dx}$。"
+    },
+    {
+      "title": "两边同时对 x 求导",
+      "body": "$$\\frac{d}{dx}(x^2) + \\frac{d}{dx}(y^2) = \\frac{d}{dx}(1)$$\n$$2x + 2y\\frac{dy}{dx} = 0$$",
+      "why": "右端常数 $1$ 求导是 $0$。这一步看起来简单，但漏写右端是常见错误。"
+    },
+    {
+      "title": "解出 dy/dx",
+      "body": "$$2y\\frac{dy}{dx} = -2x$$\n$$\\frac{dy}{dx} = -\\frac{x}{y}$$",
+      "why": "结果里同时有 $x$ 和 $y$ 是正常的。隐函数求导的导数本来就用两个变量表示，不需要化成只剩 $x$。"
+    },
+    {
+      "title": "用圆的几何关系验证",
+      "body": "在圆 $x^2+y^2=1$ 上，切线斜率应为 $-\\dfrac{x}{y}$ —— 与半径方向 $(x,y)$ 垂直。\n半径斜率 $\\dfrac{y}{x}$，切线与它垂直时斜率 $= -\\dfrac{x}{y}$，吻合。",
+      "why": "几何验证是隐函数求导最有力的检验方式，比代数代入更直观。"
+    }
+  ],
+  "answer": {
+    "latex": "\\dfrac{dy}{dx} = -\\dfrac{x}{y}",
+    "text": "负 y 分之 x"
+  },
+  "verification": {
+    "method": "geometric",
+    "body": "导数 $-x/y$ 与圆的半径方向 $(x,y)$ 垂直，符合圆的几何性质。另可令 $y=\\sqrt{1-x^2}$ 显式求导，结果一致。"
+  },
+  "pitfalls": [
+    "把 $\\frac{d}{dx}(y^2)$ 写成 $2y$ —— 漏了 $\\frac{dy}{dx}$",
+    "试图把答案化成只含 $x$ 的形式，结果做了一堆多余的代换",
+    "在圆上点 $(0,\\pm 1)$ 处讨论斜率 —— 那里 $y=0$，导数为无穷，要单独说明"
+  ],
+  "next": [
+    {
+      "sopId": "calc-high-deriv",
+      "reason": "隐函数的高阶导数，需要对这个结果再求一次导"
+    }
+  ]
+}
