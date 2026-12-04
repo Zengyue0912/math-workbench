@@ -28,7 +28,7 @@ const TEACHERS = [
     ],
     particles: ['∫', 'π', '✓', '✦'],
     chimeNotes: [392.0, 493.88, 587.33], // 温暖 G4 大三和弦
-    greetingAudio: null, // 等 Muse 按新名字「AI Milo」重录 MP3 后填入 assets/audio/milo-greet.mp3
+    greetingAudio: 'assets/audio/milo-greet.mp3',
     voice: { gender: 'male', prefer: ['Yunxi', 'Yunyang', 'Yunjian', 'Kangkang'], rate: 0.96, pitch: 0.94 },
     school: '脉络精讲 · 循序渐进派',
     tagline: '先举例子，一步一步确认',
@@ -80,7 +80,7 @@ const TEACHERS = [
     ],
     particles: ['λ', '∑', '★', '✦'],
     chimeNotes: [587.33, 739.99, 880.0], // 清脆高能 D5→F#5→A5
-    greetingAudio: null, // 等 Muse 按新名字「AI Clara」重录 MP3 后填入 assets/audio/clara-greet.mp3
+    greetingAudio: 'assets/audio/clara-greet.mp3',
     voice: { gender: 'female', prefer: ['Xiaoyi', 'Xiaoxiao', 'Xiaohan', 'Huihui'], rate: 1.12, pitch: 1.16 },
     school: '题型归约 · 清晰速通派',
     tagline: '先认题型，再拆到最简',
