@@ -361,13 +361,6 @@
     border-top: 1px solid var(--border);
     display: grid; grid-template-columns: 1fr 220px; gap: 24px;
   }
-  /* ── SOP 完整档案页（#view-sop）Apple 极简对齐 + 彻底消灭公式竖向小滚动箭头 ── */
-  .step-body, .ans-value, .res-question-body, .sub-prob-q, .te-src-step-formula {
-    overflow-x: auto;
-    overflow-y: hidden !important;
-    padding-top: 4px;
-    padding-bottom: 4px;
-  }
   #view-sop {
     background: #F5F5F7;
     min-height: calc(100vh - 54px);
@@ -2934,11 +2927,283 @@
   .te-src-open-btn:hover { text-decoration: underline; }
 
   /* ── SOP 完整档案页（#view-sop）Apple 极简对齐 + 彻底消灭公式竖向小滚动箭头 ── */
-  .step-body, .ans-value, .res-question-body, .sub-prob-q, .te-src-step-formula {
+  .step-body, .ans-value, .res-question-body, .sub-prob-q, .te-src-step-formula, .cmp-q, .bare-body .katex-display, .cmp-meta-item b {
     overflow-x: auto;
     overflow-y: hidden !important;
     padding-top: 4px;
     padding-bottom: 4px;
+  }
+
+  /* ── 学科页经典题卡片（#view-subject）Apple 极简无边框行 ── */
+  #view-subject .sub-prob-list {
+    padding: 4px 20px 18px 20px;
+    gap: 10px;
+  }
+  #view-subject .sub-prob-card {
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #F5F5F7;
+    border: none;
+    box-shadow: none;
+    gap: 10px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  #view-subject .sub-prob-card:hover {
+    background: #EBEBF0;
+    border: none;
+    box-shadow: none;
+    transform: translateY(-1px);
+  }
+  #view-subject .sub-prob-q {
+    font-size: 16.5px;
+    color: #1D1D1F;
+  }
+  #view-subject .sub-prob-cta {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #0071E3;
+    transition: transform .18s ease;
+  }
+  #view-subject .sub-prob-card:hover .sub-prob-cta {
+    transform: translateX(2px);
+  }
+  #view-subject .sub-prob-credits {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 6px 10px; font-size: 13px; line-height: 1.5;
+    color: #6E6E73;
+  }
+  .sub-credit-grad {
+    color: #0071E3; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .sub-credit-grad::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: #0071E3; flex-shrink: 0;
+  }
+  .sub-credit-mentor { color: #1D1D1F; font-weight: 500; }
+  .sub-credit-src { color: #6E6E73; }
+  .sub-credit-dot { color: #C7C7CC; user-select: none; }
+
+  /* ── 经典题精调对照页（#view-compare）Apple 极简纯黑顶栏 + 高反差双栏 ── */
+  #view-compare {
+    background: #F5F5F7;
+    min-height: calc(100vh - 54px);
+  }
+  #view-compare .cmp-head {
+    background: #000000;
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 36px 0 40px;
+  }
+  #view-compare .cmp-head .wrap,
+  #view-compare .cmp-body .wrap {
+    max-width: 1180px;
+  }
+  .cmp-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .cmp-topbar-left {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .cmp-back-btn {
+    background: none; border: none; padding: 0;
+    font-size: 14px; font-weight: 500; color: #2997FF;
+    font-family: inherit; cursor: pointer;
+  }
+  .cmp-back-btn:hover { text-decoration: underline; }
+  #view-compare .cmp-crumb {
+    margin-bottom: 0; font-size: 13px; color: #86868B;
+  }
+  #view-compare .cmp-crumb b { color: #D1D1D6; font-weight: 500; }
+  #view-compare .cmp-crumb button {
+    color: #A1A1A6; text-decoration: none;
+  }
+  #view-compare .cmp-crumb button:hover { color: #FFFFFF; text-decoration: underline; }
+  .cmp-solve-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 18px; border-radius: 999px; border: none;
+    background: #0071E3; color: #FFFFFF;
+    font-size: 14px; font-weight: 500; font-family: inherit;
+    cursor: pointer; transition: background .18s ease, transform .18s ease;
+    white-space: nowrap;
+  }
+  .cmp-solve-cta:hover { background: #0077ED; transform: translateY(-1px); }
+  .cmp-kicker {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #86868B; text-transform: uppercase; margin-bottom: 10px;
+  }
+  #view-compare .cmp-q {
+    font-size: clamp(22px, 2.8vw, 30px);
+    line-height: 1.6;
+    color: #FFFFFF;
+    padding: 8px 0;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    overflow-y: hidden !important;
+  }
+  #view-compare .cmp-q .katex { color: #FFFFFF; }
+  #view-compare .cmp-meta {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    background: #1C1C1E;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 22px;
+  }
+  #view-compare .cmp-meta-item {
+    font-size: 13px; color: #A1A1A6; line-height: 1.5;
+  }
+  #view-compare .cmp-meta-item b {
+    display: block; color: #FFFFFF; font-size: 15px;
+    font-weight: 600; margin-bottom: 4px;
+  }
+  #view-compare .cmp-meta-item b .katex { color: #FFFFFF; font-size: 0.95em; }
+  .cmp-sibs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px;
+  }
+  .cmp-sib-btn {
+    padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+    background: transparent; color: #D1D1D6;
+    font-size: 13px; font-weight: 500; font-family: inherit; cursor: pointer;
+    transition: all .15s;
+  }
+  .cmp-sib-btn:hover { border-color: rgba(255,255,255,.45); color: #FFFFFF; }
+  .cmp-sib-btn.active {
+    background: #FFFFFF; color: #1D1D1F; border-color: #FFFFFF;
+  }
+
+  #view-compare .cmp-body {
+    padding: 36px 0 88px;
+    background: #F5F5F7;
+  }
+  #view-compare .cmp-grid {
+    display: grid; grid-template-columns: 0.94fr 1.16fr;
+    gap: 24px; align-items: start;
+  }
+  #view-compare .cmp-col {
+    border: none;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  #view-compare .cmp-col-head {
+    padding: 20px 26px 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background: transparent;
+  }
+  #view-compare .cmp-col-title {
+    font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  #view-compare .cmp-col-sub {
+    font-size: 12.5px; color: #86868B; margin-left: auto;
+  }
+
+  /* 左栏：没有 SOP 的 AI —— 低饱和浅灰，自然退居配角 */
+  #view-compare .cmp-col.bare {
+    background: #EAEAEF;
+    box-shadow: none;
+  }
+  #view-compare .cmp-col.bare .cmp-col-head {
+    background: transparent;
+    border-bottom-color: rgba(0, 0, 0, 0.07);
+  }
+  #view-compare .cmp-col.bare .cmp-col-title { color: #515154; }
+  #view-compare .bare-body {
+    padding: 22px 26px;
+    font-size: 15px; line-height: 1.85; color: #3A3A3C;
+  }
+  #view-compare .bare-gaps {
+    margin: 0 20px 22px;
+    padding: 16px 20px;
+    border-top: none;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.72);
+  }
+  #view-compare .bare-gaps-title {
+    font-size: 12.5px; font-weight: 600; color: #B91C1C;
+    letter-spacing: 0; text-transform: none; margin-bottom: 10px;
+  }
+  #view-compare .bare-gaps li {
+    font-size: 14px; line-height: 1.7; color: #3A3A3C;
+    padding-left: 18px; margin-bottom: 6px;
+  }
+
+  /* 右栏：名校教研精调 SOP —— 纯白浮起，视觉主角 */
+  #view-compare .cmp-col.sop {
+    background: #FFFFFF;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+  #view-compare .cmp-col.sop .cmp-col-head {
+    background: transparent;
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+  }
+  #view-compare .cmp-col.sop .cmp-col-title { color: #1D1D1F; }
+  .cmp-sop-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #0071E3; flex-shrink: 0;
+  }
+  #view-compare .cmp-col.sop .chain-head,
+  #view-compare .cmp-col.sop .step,
+  #view-compare .cmp-col.sop .res-answer,
+  #view-compare .cmp-col.sop .pitfalls,
+  #view-compare .cmp-col.sop .res-actions {
+    padding-left: 26px; padding-right: 26px;
+  }
+  #view-compare .cmp-col.sop .step-title {
+    font-size: 16.5px; font-weight: 600; color: #1D1D1F;
+  }
+  #view-compare .cmp-col.sop .step-body {
+    font-size: 15.5px; line-height: 1.8; color: #1D1D1F;
+  }
+  #view-compare .cmp-col.sop .step-why {
+    background: rgba(0, 113, 227, 0.06);
+    border: none; border-radius: 14px;
+    padding: 13px 16px; font-size: 14.5px; line-height: 1.7; color: #1D1D1F;
+  }
+  #view-compare .cmp-col.sop .step-why-label {
+    color: #0071E3; font-weight: 600; font-size: 12.5px;
+  }
+  #view-compare .cmp-col.sop .ans-value {
+    font-size: 20px; color: #1D1D1F;
+  }
+  #view-compare .cmp-col.sop .pitfall-list li {
+    font-size: 14.5px; color: #3A3A3C;
+  }
+
+  /* 差异对比摘要卡 */
+  #view-compare .cmp-summary {
+    margin-top: 28px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 24px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  #view-compare .cmp-summary-title {
+    font-size: 18px; font-weight: 600; color: #1D1D1F;
+    letter-spacing: -0.015em; margin-bottom: 18px;
+  }
+  .cmp-stat-head {
+    display: grid; grid-template-columns: 140px 1fr 1fr; gap: 16px;
+    padding-bottom: 10px; font-size: 12.5px; font-weight: 600;
+    color: #86868B; border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  #view-compare .cmp-stat {
+    display: grid; grid-template-columns: 140px 1fr 1fr; gap: 16px;
+    padding: 14px 0; border-top: 1px solid rgba(0, 0, 0, 0.06);
+    font-size: 14.5px; line-height: 1.65; align-items: start;
+  }
+  #view-compare .cmp-stat:first-of-type { border-top: none; }
+  #view-compare .cmp-stat-k { color: #6E6E73; font-size: 14px; font-weight: 500; }
+  #view-compare .cmp-stat-bad { color: #6E6E73; }
+  #view-compare .cmp-stat-good { color: #1D1D1F; font-weight: 500; }
+
+  @media (max-width: 900px) {
+    #view-compare .cmp-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #view-compare .cmp-grid { grid-template-columns: 1fr; }
+    .cmp-stat-head { display: none; }
+    #view-compare .cmp-stat { grid-template-columns: 1fr; gap: 4px; }
   }
   #view-sop {
     background: #F5F5F7;
@@ -3680,9 +3945,11 @@ function openSubject(key) {
                 <span class="sub-prob-cta">查看精调对照 →</span>
               </div>
               <div class="sub-prob-credits">
-                ${p.student ? `<span class="credit-pill grad">🎓 由 ${escapeHtml(p.student.school)} · ${escapeHtml(p.student.name)}（${escapeHtml(p.student.role)}）精调${p.rounds ? ' · ' + p.rounds + ' 轮' : ''}</span>` : ''}
-                ${p.mentor ? `<span class="credit-pill mentor">✓ ${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.name)}${escapeHtml(p.mentor.title)}审校</span>` : ''}
-                ${p.source ? `<span class="credit-pill src">${escapeHtml(p.source)}</span>` : ''}
+                ${p.student ? `<span class="sub-credit-grad">由 ${escapeHtml(p.student.school)} · ${escapeHtml(p.student.name)}（${escapeHtml(p.student.role)}）精调${p.rounds ? ' · ' + p.rounds + ' 轮' : ''}</span>` : ''}
+                ${p.student && p.mentor ? `<span class="sub-credit-dot">·</span>` : ''}
+                ${p.mentor ? `<span class="sub-credit-mentor">✓ ${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.name)}${escapeHtml(p.mentor.title)}审校</span>` : ''}
+                ${(p.student || p.mentor) && p.source ? `<span class="sub-credit-dot">·</span>` : ''}
+                ${p.source ? `<span class="sub-credit-src">${escapeHtml(p.source)}</span>` : ''}
               </div>
             </div>`).join('')}
         </div>` : '';
@@ -3810,6 +4077,19 @@ function fitFormulasSoon(root) {
    经典题对照：裸 AI vs 调教后的 SOP
    ══════════════════════════════════════════════════════════ */
 
+function solveFromProblem(problemId) {
+  const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
+  if (!p) return;
+  const sop = SOP_LIBRARY.find(x => x.id === p.sopId);
+  const queryText = (sop && sop.examples && sop.examples[0])
+    || (sop && sop.sample)
+    || p.question;
+  const input = document.getElementById('problemInput');
+  if (input) input.value = queryText;
+  go('solver');
+  setTimeout(() => { solve(); }, 60);
+}
+
 function openProblem(problemId) {
   const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
   if (!p) return;
@@ -3820,27 +4100,34 @@ function openProblem(problemId) {
 
   const siblings = problemsOfSub(p.subcategory);
   const sibHtml = siblings.length > 1 ? `
-    <div class="sop-actions" style="margin-top:16px">
+    <div class="cmp-sibs">
       ${siblings.map(s => `
-        <button class="${s.id === p.id ? 'btn-solid' : 'btn-ghost'}"
+        <button class="cmp-sib-btn ${s.id === p.id ? 'active' : ''}"
                 onclick="openProblem('${s.id}')">${s.id === p.id ? '当前：' : ''}第 ${siblings.indexOf(s) + 1} 题</button>`).join('')}
     </div>` : '';
 
   document.getElementById('cmpHeadInner').innerHTML = `
-    <div class="cmp-crumb">
-      <button onclick="go('home')">首页</button>
-      <span>›</span>
-      <button onclick="openSubject('${subjKey}')">${escapeHtml(p.subject)}</button>
-      <span>›</span>
-      <b>${escapeHtml(p.category)}</b>
-      <span>›</span>
-      <b>${escapeHtml(p.subcategory)}</b>
+    <div class="cmp-topbar">
+      <div class="cmp-topbar-left">
+        <button class="cmp-back-btn" onclick="openSubject('${subjKey}')">← 返回${escapeHtml(p.subject)}</button>
+        <div class="cmp-crumb">
+          <button onclick="go('home')">首页</button>
+          <span>›</span>
+          <button onclick="openSubject('${subjKey}')">${escapeHtml(p.subject)}</button>
+          <span>›</span>
+          <b>${escapeHtml(p.category)}</b>
+          <span>›</span>
+          <b>${escapeHtml(p.subcategory)}</b>
+        </div>
+      </div>
+      <button class="cmp-solve-cta" onclick="solveFromProblem('${p.id}')">听 AI 老师讲这题 →</button>
     </div>
+    <div class="cmp-kicker">经典题精调对照 · 裸 AI vs 名校教研 SOP</div>
     <div class="cmp-q">${md('$' + p.question + '$')}</div>
     <div class="cmp-meta">
       <div class="cmp-meta-item"><b>${escapeHtml(p.mentor.name)} · ${escapeHtml(p.mentor.title)}</b>${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.dept)}</div>
       <div class="cmp-meta-item"><b>${escapeHtml(p.student.name)} · ${escapeHtml(p.student.role)}</b>${escapeHtml(p.student.school)}</div>
-      <div class="cmp-meta-item"><b>调教 ${p.rounds} 轮</b>定稿 ${escapeHtml(p.taught)}</div>
+      <div class="cmp-meta-item"><b>精调 ${p.rounds} 轮</b>定稿 ${escapeHtml(p.taught)}</div>
       <div class="cmp-meta-item"><b>${p.answerSource === 'derived' ? '参考答案' : '教材答案'} ${md('$' + p.answer + '$')}</b>${escapeHtml(p.source)}</div>
     </div>
     ${sibHtml}`;
@@ -3861,21 +4148,21 @@ function openProblem(problemId) {
     </div>` : `
     <div class="cmp-col bare">
       <div class="cmp-col-head"><span class="cmp-col-title">没有 SOP 的 AI</span></div>
-      <div class="bare-body" style="color:var(--text-3)">这道题的对照回答尚未生成。运行 <code>node tools/gen-bare.js</code> 可实时生成。</div>
+      <div class="bare-body" style="color:#86868B">这道题的对照回答尚未生成。运行 <code>node tools/gen-bare.js</code> 可实时生成。</div>
     </div>`;
 
   /* ── 右栏：SOP ── */
   const sopBlock = sop ? `
     <div class="cmp-col sop">
       <div class="cmp-col-head">
-        <span class="cmp-col-title">调教后的 SOP</span>
+        <span class="cmp-col-title"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span>
         <span class="cmp-col-sub">v${sop.version} · ${sop.steps.length} 步 · 已审校</span>
       </div>
       ${renderSopDetail(sop)}
     </div>` : `
     <div class="cmp-col sop">
-      <div class="cmp-col-head"><span class="cmp-col-title">调教后的 SOP</span></div>
-      <div class="bare-body" style="color:var(--text-3)">这条小类的 SOP 尚未编写。</div>
+      <div class="cmp-col-head"><span class="cmp-col-title"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span></div>
+      <div class="bare-body" style="color:#86868B">这条小类的 SOP 尚未编写。</div>
     </div>`;
 
   /* ── 差异摘要：全部由数据算出，不写死 ── */
@@ -3896,8 +4183,13 @@ function openProblem(problemId) {
 
     <div class="cmp-summary">
       <div class="cmp-summary-title">这道题，两组回答的差别</div>
+      <div class="cmp-stat-head">
+        <span>对比维度</span>
+        <span>没有 SOP 的 AI</span>
+        <span>名校教研精调 SOP</span>
+      </div>
       ${statRow('讲解方式', `自由发挥，${bareLen} 字`, sop ? `固定 ${sop.steps.length} 步，其中 ${whyCount} 步带「为什么」` : '—')}
-      ${statRow('易错点', '0 条', `${pitCount} 条`)}
+      ${statRow('易错点', '0 条', `${pitCount} 条明确标注`)}
       ${statRow('验算', '不保证做', hasVerify ? `必做（${escapeHtml(sop.verification.method)}）` : '—')}
       ${statRow('可追溯', '无出处、无人核对', reviewers.length ? `${escapeHtml(sop.provenance.source)}<br>${reviewers.map(r => escapeHtml(r.name + ' ' + r.role)).join('、')} 审校` : '—')}
       ${statRow('下次问到', '长度和路径都可能不同', '同一份，逐字一致')}
