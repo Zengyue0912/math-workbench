@@ -2761,6 +2761,67 @@
   #view-solver .nm-title { font-size: 22px; font-weight: 600; color: #1D1D1F; }
   #view-solver .nm-desc { font-size: 16px; color: #6E6E73; line-height: 1.65; }
 
+  /* ── Apple 风格语音讲解播放条 ── */
+  .te-voice-bar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 32px;
+    background: #FBFBFD;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .dual-col-card .te-voice-bar { padding: 10px 24px; }
+  .te-voice-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 16px; border-radius: 999px;
+    background: rgba(0, 113, 227, 0.10); color: #0071E3;
+    border: none; font-size: 14px; font-weight: 500;
+    font-family: inherit; cursor: pointer;
+    transition: background .2s var(--apple-ease), color .2s var(--apple-ease);
+  }
+  .te-voice-btn:hover:not(:disabled) { background: #0071E3; color: #FFFFFF; }
+  .te-voice-btn:disabled { opacity: 0.45; cursor: default; }
+  .te-voice-bar.is-playing .te-voice-btn { background: #1D1D1F; color: #FFFFFF; }
+  .te-voice-ico { font-size: 11px; line-height: 1; }
+  .te-voice-wave {
+    display: inline-flex; align-items: flex-end; gap: 2.5px; height: 13px;
+    opacity: 0; transition: opacity .2s;
+  }
+  .te-voice-bar.is-playing .te-voice-wave { opacity: 1; }
+  .te-voice-wave i {
+    display: block; width: 3px; height: 4px; border-radius: 2px;
+    background: #0071E3;
+  }
+  .te-voice-bar.is-playing .te-voice-wave i { animation: greetWave .72s ease-in-out infinite; }
+  .te-voice-bar.is-playing .te-voice-wave i:nth-child(2) { animation-delay: .15s; }
+  .te-voice-bar.is-playing .te-voice-wave i:nth-child(3) { animation-delay: .3s; }
+  .te-voice-status { font-size: 13.5px; color: #6E6E73; }
+
+  /* ── SOP 核验区 Apple 极简精修（去彩色胶囊、去外框、提深出处对比度） ── */
+  .te-src { border-top: 1px solid rgba(0, 0, 0, 0.06); background: #FFFFFF; }
+  .te-src summary { padding: 18px 32px; font-size: 15px; }
+  .te-src-title { font-size: 15px; font-weight: 600; color: #1D1D1F; }
+  .te-src-hint { font-size: 14px; color: #6E6E73; }
+  .te-src-body { padding: 4px 32px 26px; }
+  .te-src-steps { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 20px; }
+  .te-src-step { display: flex; align-items: center; gap: 12px; }
+  .te-src-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #F5F5F7; color: #1D1D1F; border: none;
+    font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .te-src-step-title { font-size: 15px; color: #1D1D1F; font-weight: 500; }
+  .te-src-pit {
+    padding: 18px 22px; border-radius: 16px;
+    background: #F5F5F7; border: none; margin-bottom: 18px;
+  }
+  .te-src-pit b {
+    display: block; font-size: 14px; font-weight: 600;
+    color: #1D1D1F; margin-bottom: 10px;
+  }
+  .te-src-pit ul { margin: 0; padding-left: 18px; }
+  .te-src-pit li { font-size: 15px; color: #3A3A3C; line-height: 1.75; margin-bottom: 4px; }
+  .te-src-foot { font-size: 14px; color: #6E6E73; line-height: 1.6; }
+
   @media (max-width: 720px) {
     .solver-tutor-grid { grid-template-columns: 1fr; }
     .te-body { padding: 20px; font-size: 16px; }
@@ -3356,6 +3417,7 @@ function useSample(q) {
    ══════════════════════════════════════════════════════════ */
 
 function go(view) {
+  if (typeof stopExplainSpeech === 'function') stopExplainSpeech();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + view);
   if (target) target.classList.add('active');

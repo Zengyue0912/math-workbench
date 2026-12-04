@@ -20,6 +20,171 @@
   let explanation = null;
   let dualControllers = [];
   let dualCompareMode = false;
+  let explainSpeechSession = 0;
+  let explainSpeechBarId = null;
+  let explainAudioEl = null;
+  const explainTextCache = {};
+
+  /* ── LaTeX 公式 → 自然中文口语转译（绝不念出反斜杠和花括号） ── */
+  function mathTextToSpeech(raw) {
+    if (!raw) return '';
+    let s = String(raw)
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\$\$([\s\S]*?)\$\$/g, ' $1 ')
+      .replace(/\\\[([\s\S]*?)\\\]/g, ' $1 ')
+      .replace(/\\\(([\s\S]*?)\\\)/g, ' $1 ')
+      .replace(/\$([^$\n]+)\$/g, ' $1 ')
+      // 极限
+      .replace(/\\lim_\{([^{}]+)\\to\s*([^{}]+)\}/g, '当 $1 趋近于 $2 时的极限')
+      .replace(/\\lim\b/g, '极限')
+      // 分式（最多处理两层）
+      .replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, '$2 分之 $1')
+      .replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, '$2 分之 $1')
+      // 高阶无穷小
+      .replace(/\bo\(\s*x\^\{?(\d+)\}?\s*\)/g, 'x 的 $1 次方的高阶无穷小')
+      // 常见数学函数与符号
+      .replace(/\\sqrt\{([^{}]+)\}/g, '根号下 $1')
+      .replace(/\\int_\{?([^{}\s]+)\}?\^\{?([^{}\s]+)\}?/g, '从 $1 到 $2 的定积分')
+      .replace(/\\int\b/g, '积分')
+      .replace(/\\sum\b/g, '求和')
+      .replace(/\\sin\b/g, '正弦')
+      .replace(/\\cos\b/g, '余弦')
+      .replace(/\\tan\b/g, '正切')
+      .replace(/\\ln\b/g, '自然对数')
+      .replace(/\\log\b/g, '对数')
+      .replace(/\\det\b/g, '行列式')
+      .replace(/\\to\b|→/g, '趋近于')
+      .replace(/\\infty\b|∞/g, '无穷大')
+      .replace(/\\pi\b|π/g, '派')
+      .replace(/\\lambda\b|λ/g, '拉姆达')
+      .replace(/\\cdot\b|·/g, '乘以')
+      .replace(/\\times\b|×/g, '乘以')
+      .replace(/\\neq\b|≠/g, '不等于')
+      .replace(/\\leq\b|≤/g, '小于等于')
+      .replace(/\\geq\b|≥/g, '大于等于')
+      .replace(/\\approx\b|≈/g, '约等于')
+      .replace(/\^\{\-1\}|\^-1/g, '的逆')
+      .replace(/\^2|²/g, '的平方')
+      .replace(/\^3|³/g, '的三次方')
+      .replace(/\^\{?(\d+)\}?/g, '的 $1 次方')
+      .replace(/(\d+)!/g, '$1 的阶乘')
+      .replace(/\\text\{([^{}]*)\}/g, '$1')
+      .replace(/\\[a-zA-Z]+/g, ' ')
+      .replace(/[{}]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return s;
+  }
+
+  function updateVoiceBarUI(barId, playing, statusText) {
+    const bar = document.getElementById(barId);
+    if (!bar) return;
+    bar.classList.toggle('is-playing', !!playing);
+    const btn = bar.querySelector('.te-voice-btn');
+    const st = bar.querySelector('.te-voice-status');
+    const name = bar.dataset.teacherName || 'AI 老师';
+    if (btn) {
+      btn.innerHTML = playing
+        ? '<span class="te-voice-ico">■</span><span>停止语音讲解</span>'
+        : `<span class="te-voice-ico">▶</span><span>听 ${escapeHtml(name)} 语音讲这题</span>`;
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    if (st && statusText !== undefined) st.textContent = statusText;
+  }
+
+  function stopExplainSpeech() {
+    explainSpeechSession++;
+    if (explainAudioEl) {
+      try { explainAudioEl.pause(); explainAudioEl.currentTime = 0; } catch (_) {}
+      explainAudioEl = null;
+    }
+    try { window.speechSynthesis?.cancel(); } catch (_) {}
+    if (explainSpeechBarId) {
+      updateVoiceBarUI(explainSpeechBarId, false, '数学公式已自动转译为中文口语');
+      explainSpeechBarId = null;
+    }
+  }
+
+  function toggleExplainSpeech(barId, teacherId) {
+    if (explainSpeechBarId === barId) {
+      stopExplainSpeech();
+      return;
+    }
+    const rawText = explainTextCache[barId];
+    const t = getTeacher(teacherId);
+    if (!rawText || !t) return;
+
+    stopTeacherGreeting();
+    stopExplainSpeech();
+
+    const mySession = ++explainSpeechSession;
+    explainSpeechBarId = barId;
+
+    // 预留真声 MP3 映射通道（若配置了 window.EXPLAIN_AUDIO_MAP["id__sopId"] 则优先播真声）
+    const sopId = window.__lastSolved?.sop?.id || '';
+    const audioUrl = window.EXPLAIN_AUDIO_MAP && window.EXPLAIN_AUDIO_MAP[`${teacherId}__${sopId}`];
+    if (audioUrl && typeof Audio !== 'undefined') {
+      updateVoiceBarUI(barId, true, '正在播放老师真声精讲…');
+      const a = new Audio(audioUrl);
+      explainAudioEl = a;
+      a.onended = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
+      a.onerror = () => { if (mySession === explainSpeechSession) speakExplainText(barId, t, rawText, mySession); };
+      a.play().catch(() => { if (mySession === explainSpeechSession) speakExplainText(barId, t, rawText, mySession); });
+      return;
+    }
+
+    speakExplainText(barId, t, rawText, mySession);
+  }
+
+  function speakExplainText(barId, t, rawText, mySession) {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      updateVoiceBarUI(barId, false, '当前浏览器不支持语音朗读');
+      explainSpeechBarId = null;
+      return;
+    }
+    const spoken = mathTextToSpeech(rawText);
+    const segments = spoken.split(/(?<=[。！？；\n])/u).map(x => x.trim()).filter(Boolean);
+    if (!segments.length) { stopExplainSpeech(); return; }
+
+    const chosenVoice = pickNaturalVoice(t);
+    const baseRate = (t.voice && t.voice.rate) || 1.0;
+    const basePitch = (t.voice && t.voice.pitch) || 1.0;
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+
+    let idx = 0;
+    function nextSeg() {
+      if (mySession !== explainSpeechSession) return;
+      if (idx >= segments.length) {
+        stopExplainSpeech();
+        return;
+      }
+      const seg = segments[idx++];
+      updateVoiceBarUI(barId, true, `正在语音讲解 · 第 ${idx} / ${segments.length} 句`);
+      const u = new SpeechSynthesisUtterance(seg);
+      u.lang = 'zh-CN';
+      if (chosenVoice) u.voice = chosenVoice;
+      const isQ = /[？?]$/.test(seg);
+      u.rate = Math.min(1.35, Math.max(0.8, baseRate));
+      u.pitch = Math.min(1.4, Math.max(0.75, basePitch + (isQ ? 0.06 : 0)));
+      u.onend = () => { if (mySession === explainSpeechSession) setTimeout(nextSeg, 110); };
+      u.onerror = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
+      try { window.speechSynthesis.speak(u); } catch (_) { stopExplainSpeech(); }
+    }
+    nextSeg();
+  }
+
+  function renderVoiceBar(barId, t) {
+    if (!t) return '';
+    return `
+      <div class="te-voice-bar is-disabled" id="${barId}" data-teacher-name="${escapeHtml(t.name)}">
+        <button type="button" class="te-voice-btn" disabled aria-pressed="false"
+                onclick="toggleExplainSpeech('${barId}', '${t.id}')">
+          <span class="te-voice-ico">▶</span><span>听 ${escapeHtml(t.name)} 语音讲这题</span>
+        </button>
+        <span class="te-voice-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="te-voice-status">讲解生成中…</span>
+      </div>`;
+  }
 
   /* ── 订阅状态 ── */
 
@@ -588,6 +753,7 @@
    * mountId：要把卡片塞进哪个容器（缺省 resultShell）。
    */
   function abortDualExplain() {
+    stopExplainSpeech();
     dualControllers.forEach(c => { try { c.abort(); } catch (_) {} });
     dualControllers = [];
   }
@@ -624,6 +790,7 @@
                   <div class="te-meta">${escapeHtml(t.tagline)}</div>
                 </div>
               </div>
+              ${renderVoiceBar('dualVoice-' + t.id, t)}
               <div class="te-body" id="dualBody-${t.id}">
                 <div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(t.name)} 正在备课…</div>
               </div>
@@ -639,7 +806,7 @@
       if (!body) return;
       const controller = new AbortController();
       dualControllers.push(controller);
-      requestExplain(t, ctx, body, controller.signal);
+      requestExplain(t, ctx, body, controller.signal, 'dualVoice-' + t.id);
     });
   }
 
@@ -681,6 +848,7 @@
     host.innerHTML = `
       <div class="te-card">
         ${renderTeHead(cur)}
+        ${renderVoiceBar('singleVoiceBar', cur)}
         <div class="te-body" id="teBody">
           ${cur
             ? `<div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(cur.name)} 正在备课…</div>`
@@ -695,7 +863,7 @@
     const body = host.querySelector('.te-body');
     const controller = new AbortController();
     explanation = { ctx, mountId, body, teacherId: cur?.id ?? null, controller };
-    if (cur) requestExplain(cur, ctx, body, controller.signal);
+    if (cur) requestExplain(cur, ctx, body, controller.signal, 'singleVoiceBar');
     else if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
   }
 
@@ -707,9 +875,10 @@
    */
   function renderSopMeta(ctx) {
     const s = ctx.sop;
-    const res = ctx.res || {};
-    const tier = (typeof TIER_UI !== 'undefined' && TIER_UI[res.tier]) || null;
-    const pct = Math.round((res.score || 0) * 100);
+    const reviewersText = (s.provenance.reviewers || []).map(r => {
+      const role = String(r.role || '').trim();
+      return escapeHtml(role && !role.includes('审校') ? `${r.name} ${role}审校` : `${r.name} ${role || '审校'}`);
+    }).join('、');
 
     return `
       <div class="te-src">
@@ -720,12 +889,6 @@
             <span class="te-src-caret">▼</span>
           </summary>
           <div class="te-src-body">
-            <div class="te-src-tags">
-              ${tier ? `<span class="tag ${tier.cls}">${tier.label}</span>` : ''}
-              <span class="tag tag-info">${escapeHtml(s.subcategory)}</span>
-              <span class="tag tag-ver">v${s.version}</span>
-              ${pct ? `<span class="tag tag-ver">规则分 ${pct}%</span>` : ''}
-            </div>
             <div class="te-src-steps">
               ${s.steps.map((st, i) => `
                 <div class="te-src-step">
@@ -739,8 +902,7 @@
                 <ul>${s.pitfalls.map(p => `<li>${md(p)}</li>`).join('')}</ul>
               </div>` : ''}
             <div class="te-src-foot">
-              出处：${escapeHtml(s.provenance.source)} ·
-              ${s.provenance.reviewers.map(r => escapeHtml(r.name + ' ' + r.role)).join('、')} 审校
+              出处：${escapeHtml(s.provenance.source)} · ${reviewersText}
             </div>
           </div>
         </details>
@@ -794,7 +956,7 @@
    *   每来一块就重新解析一遍，KaTeX 会被反复重建，卡且闪。
    *   这期间用纯文本（保留换行），结束后再一次性渲染。
    */
-  async function requestExplain(t, ctx, body, signal) {
+  async function requestExplain(t, ctx, body, signal, voiceBarId) {
     let acc = '';
     const stillMine = () => !signal.aborted && body.isConnected;
 
@@ -905,14 +1067,27 @@
       return;
     }
 
-    // 收尾：一次性渲染成完整的 markdown + 公式
+    // 收尾：一次性渲染成完整的 markdown + 公式，并激活语音讲解播放条
     body.innerHTML = md(acc);
+    if (voiceBarId) {
+      explainTextCache[voiceBarId] = acc;
+      const bar = document.getElementById(voiceBarId);
+      if (bar) {
+        bar.classList.remove('is-disabled');
+        const btn = bar.querySelector('.te-voice-btn');
+        if (btn) btn.disabled = false;
+        const st = bar.querySelector('.te-voice-status');
+        if (st) st.textContent = '数学公式已自动转译为中文口语';
+      }
+    }
     if (typeof renderMathIn === 'function') renderMathIn(body);
     else if (window.renderMathInElement) renderMathInElement(body);
     if (typeof fitFormulas === 'function') requestAnimationFrame(() => fitFormulas(body));
   }
 
   /* ── 暴露 ── */
+  window.toggleExplainSpeech = toggleExplainSpeech;
+  window.stopExplainSpeech = stopExplainSpeech;
   window.toggleDualExplain = toggleDualExplain;
   window.pokeTeacherMascot = pokeTeacherMascot;
   window.renderMascotSvg = renderMascotSvg;
