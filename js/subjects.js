@@ -71,11 +71,11 @@ const SUBJECTS = [
 
 const COMING_SOON_SUBJECTS = [
   {
-    key: 'gaokao-math',
-    name: '高考数学',
-    desc: '梳理函数、数列与几何的核心题型，练习从条件中找到解题切入点。',
-    coverClass: 'cover-gaokao',
-    coverTex: "f'(x) = \\lim_{\\Delta x\\to 0}\\frac{f(x+\\Delta x)-f(x)}{\\Delta x}",
+    key: 'chemistry',
+    name: '化学',
+    desc: '从反应机理到化学平衡，理清物质转化路径与定量计算逻辑。',
+    coverClass: 'cover-chemistry',
+    coverTex: '\\Delta G = \\Delta H - T\\Delta S',
     comingSoon: true,
   },
   {
