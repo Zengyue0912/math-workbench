@@ -305,7 +305,7 @@
         <div class="greet-text">“${escapeHtml(line)}”</div>
       </div>
       <div class="greet-actions">
-        <button type="button" class="greet-btn" title="再听一遍" onclick="playTeacherGreeting('${t.id}', ${JSON.stringify(line).replace(/"/g, '&quot;')})">↻</button>
+        <button type="button" class="greet-btn" title="再听一遍" onclick="playTeacherGreeting('${t.id}'${customText && customText !== t.greeting ? ', ' + JSON.stringify(customText).replace(/"/g, '&quot;') : ''})">↻</button>
         <button type="button" class="greet-btn" title="关闭" onclick="dismissTeacherGreeting()">×</button>
       </div>`;
     requestAnimationFrame(() => el.classList.add('show'));
@@ -387,7 +387,8 @@
     playTeacherChime(t);
     showGreetingToast(t, true, customText);
 
-    if (!customText && t.greetingAudio && typeof Audio !== 'undefined') {
+    const useAudioFile = (!customText || customText === t.greeting) && t.greetingAudio && typeof Audio !== 'undefined';
+    if (useAudioFile) {
       try {
         const audio = new Audio(t.greetingAudio);
         greetAudio = audio;
