@@ -2934,6 +2934,46 @@
     padding-bottom: 4px;
   }
 
+  /* ── 学科页顶部 KPI 与 AI 老师卡片对齐（#view-subject） ── */
+  #view-subject .subj-kpi-num {
+    font-size: clamp(20px, 1.9vw, 25px);
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+  #view-subject .teacher-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+    padding: 4px 0 6px;
+  }
+  #view-subject .teacher-card {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  }
+  #view-subject .teacher-card.on {
+    background: #FFFFFF;
+    border-color: var(--tc-accent, #0071E3);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--tc-accent, #0071E3) 14%, transparent);
+  }
+  #view-subject .teacher-row-actions {
+    margin-top: 14px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  }
+  @media (max-width: 720px) {
+    #view-subject .teacher-row { grid-template-columns: 1fr; }
+  }
+
   /* ── 学科页经典题卡片（#view-subject）Apple 极简无边框行 ── */
   #view-subject .sub-prob-list {
     padding: 4px 20px 18px 20px;
@@ -3177,27 +3217,46 @@
     background: #FFFFFF;
     border: none;
     border-radius: 24px;
-    padding: 28px 32px;
+    padding: 30px 32px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
   }
   #view-compare .cmp-summary-title {
-    font-size: 18px; font-weight: 600; color: #1D1D1F;
-    letter-spacing: -0.015em; margin-bottom: 18px;
+    font-size: 19px; font-weight: 600; color: #1D1D1F;
+    letter-spacing: -0.015em; margin-bottom: 20px;
   }
   .cmp-stat-head {
-    display: grid; grid-template-columns: 140px 1fr 1fr; gap: 16px;
-    padding-bottom: 10px; font-size: 12.5px; font-weight: 600;
+    display: grid; grid-template-columns: 136px 1fr 1.15fr; gap: 16px;
+    padding: 0 14px 12px; font-size: 13px; font-weight: 600;
     color: #86868B; border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    align-items: center;
+  }
+  .cmp-stat-head-good {
+    color: #0071E3;
+    display: inline-flex; align-items: center; gap: 7px;
   }
   #view-compare .cmp-stat {
-    display: grid; grid-template-columns: 140px 1fr 1fr; gap: 16px;
-    padding: 14px 0; border-top: 1px solid rgba(0, 0, 0, 0.06);
+    display: grid; grid-template-columns: 136px 1fr 1.15fr; gap: 16px;
+    padding: 15px 14px; border-top: 1px solid rgba(0, 0, 0, 0.05);
     font-size: 14.5px; line-height: 1.65; align-items: start;
   }
   #view-compare .cmp-stat:first-of-type { border-top: none; }
-  #view-compare .cmp-stat-k { color: #6E6E73; font-size: 14px; font-weight: 500; }
-  #view-compare .cmp-stat-bad { color: #6E6E73; }
-  #view-compare .cmp-stat-good { color: #1D1D1F; font-weight: 500; }
+  #view-compare .cmp-stat-k { color: #1D1D1F; font-size: 14px; font-weight: 600; }
+  #view-compare .cmp-stat-bad {
+    color: #86868B;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  #view-compare .cmp-stat-bad::before {
+    content: '—'; color: #C7C7CC; font-weight: 600; flex-shrink: 0;
+  }
+  #view-compare .cmp-stat-good {
+    color: #1D1D1F; font-weight: 500;
+    display: flex; align-items: baseline; gap: 8px;
+    background: rgba(0, 113, 227, 0.045);
+    padding: 8px 14px; border-radius: 12px; margin: -8px 0;
+  }
+  #view-compare .cmp-stat-good::before {
+    content: '✓'; color: #0071E3; font-weight: 700; flex-shrink: 0;
+  }
 
   @media (max-width: 900px) {
     #view-compare .cmp-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -4172,8 +4231,22 @@ function openProblem(problemId) {
   const hasVerify = !!(sop && sop.verification && sop.verification.body);
   const reviewers = sop ? (sop.provenance.reviewers || []) : [];
 
+  const VERIFY_METHOD_ZH = {
+    'numerical': '数值代入验算',
+    'geometric': '几何意义验证',
+    'cross-check': '多法交叉验算',
+    'differentiate': '求导回代验算',
+    'trace-determinant': '迹与行列式验算',
+    'matrix-multiplication': '矩阵相乘验算',
+    'extreme-case': '极端情形验算',
+    'sanity': '合理性边界验算'
+  };
+  const verifyMethodLabel = hasVerify
+    ? (VERIFY_METHOD_ZH[sop.verification.method] || sop.verification.method)
+    : '';
+
   const statRow = (k, bad, good) =>
-    `<div class="cmp-stat"><span class="cmp-stat-k">${k}</span><span class="cmp-stat-bad">${bad}</span><span class="cmp-stat-good">${good}</span></div>`;
+    `<div class="cmp-stat"><span class="cmp-stat-k">${k}</span><span class="cmp-stat-bad"><span>${bad}</span></span><span class="cmp-stat-good"><span>${good}</span></span></div>`;
 
   document.getElementById('cmpBodyInner').innerHTML = `
     <div class="cmp-grid">
@@ -4186,11 +4259,11 @@ function openProblem(problemId) {
       <div class="cmp-stat-head">
         <span>对比维度</span>
         <span>没有 SOP 的 AI</span>
-        <span>名校教研精调 SOP</span>
+        <span class="cmp-stat-head-good"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span>
       </div>
       ${statRow('讲解方式', `自由发挥，${bareLen} 字`, sop ? `固定 ${sop.steps.length} 步，其中 ${whyCount} 步带「为什么」` : '—')}
       ${statRow('易错点', '0 条', `${pitCount} 条明确标注`)}
-      ${statRow('验算', '不保证做', hasVerify ? `必做（${escapeHtml(sop.verification.method)}）` : '—')}
+      ${statRow('验算', '不保证做', hasVerify ? `必做（${escapeHtml(verifyMethodLabel)}）` : '—')}
       ${statRow('可追溯', '无出处、无人核对', reviewers.length ? `${escapeHtml(sop.provenance.source)}<br>${reviewers.map(r => escapeHtml(r.name + (r.role && r.role !== '审校' ? ' ' + r.role : ''))).join('、')} 审校` : '—')}
       ${statRow('下次问到', '长度和路径都可能不同', '同一份，逐字一致')}
     </div>`;
