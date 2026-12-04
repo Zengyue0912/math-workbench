@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="AI宋浩卡通头像">
+  <defs>
+    <linearGradient id="bg-sh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5E6"/>
+      <stop offset="55%" stop-color="#FDE3BF"/>
+      <stop offset="100%" stop-color="#F8CFA0"/>
+    </linearGradient>
+    <radialGradient id="glow-sh" cx="30%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE4CC"/>
+      <stop offset="100%" stop-color="#F7C7A3"/>
+    </linearGradient>
+    <linearGradient id="sweater-sh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <linearGradient id="hair-sh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A3528"/>
+      <stop offset="100%" stop-color="#2D1F17"/>
+    </linearGradient>
+    <clipPath id="clip-sh">
+      <circle cx="80" cy="80" r="76"/>
+    </clipPath>
+  </defs>
+
+  <!-- 柔和磨砂圆底 -->
+  <circle cx="80" cy="80" r="76" fill="url(#bg-sh)"/>
+  <circle cx="80" cy="80" r="76" fill="url(#glow-sh)"/>
+
+  <g clip-path="url(#clip-sh)">
+    <!-- 装饰柔光圆点 -->
+    <circle cx="28" cy="36" r="14" fill="#FFFFFF" opacity="0.28"/>
+    <circle cx="134" cy="48" r="9" fill="#F59E0B" opacity="0.18"/>
+
+    <!-- 身体：温暖开衫 + 衬衫领 -->
+    <path d="M26 164 C30 124, 52 114, 80 114 C108 114, 130 124, 134 164 Z" fill="url(#sweater-sh)"/>
+    <path d="M62 115 L80 144 L98 115 Z" fill="#FFFDF9"/>
+    <path d="M62 115 L74 134 L67 139 L56 121 Z" fill="#F3E8D8"/>
+    <path d="M98 115 L86 134 L93 139 L104 121 Z" fill="#F3E8D8"/>
+    <!-- 开衫小纽扣 -->
+    <circle cx="80" cy="148" r="2.6" fill="#FDE68A" opacity="0.9"/>
+
+    <!-- 脖子 -->
+    <rect x="69" y="99" width="22" height="22" rx="10" fill="#ECC09C"/>
+
+    <!-- 耳朵 -->
+    <circle cx="43" cy="76" r="9" fill="#F6C6A1"/>
+    <circle cx="117" cy="76" r="9" fill="#F6C6A1"/>
+
+    <!-- 脸部：圆润亲切 -->
+    <rect x="46" y="38" width="68" height="72" rx="33" fill="url(#skin-sh)"/>
+
+    <!-- 腮红 -->
+    <ellipse cx="57" cy="84" rx="7.5" ry="4.5" fill="#F97316" opacity="0.2"/>
+    <ellipse cx="103" cy="84" rx="7.5" ry="4.5" fill="#F97316" opacity="0.2"/>
+
+    <!-- 头发：亲切大叔微偏分 -->
+    <path d="M44 69 C42 44, 58 29, 82 29 C105 29, 118 43, 116 69 C112 56, 104 49, 92 48 C80 47, 67 52, 57 50 C50 53, 47 60, 44 69 Z" fill="url(#hair-sh)"/>
+    <path d="M66 31 C76 26, 94 27, 102 35 C92 34, 78 34, 66 31 Z" fill="#634838" opacity="0.45"/>
+
+    <!-- 眉毛 -->
+    <path d="M56 64 Q64 60 72 63" fill="none" stroke="#3F2D22" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M88 63 Q96 60 104 64" fill="none" stroke="#3F2D22" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- 笑眼 -->
+    <path d="M59 75 Q65 70 71 75" fill="none" stroke="#2D1F17" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M89 75 Q95 70 101 75" fill="none" stroke="#2D1F17" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- 圆框细眼镜 -->
+    <circle cx="65" cy="75" r="11.5" fill="#FFFFFF" fill-opacity="0.28" stroke="#5C4033" stroke-width="2.2"/>
+    <circle cx="95" cy="75" r="11.5" fill="#FFFFFF" fill-opacity="0.28" stroke="#5C4033" stroke-width="2.2"/>
+    <path d="M76.5 75 Q80 73 83.5 75" fill="none" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="47" y1="73" x2="53.5" y2="74" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+    <line x1="106.5" y1="74" x2="113" y2="73" stroke="#5C4033" stroke-width="2" stroke-linecap="round"/>
+    <!-- 镜片高光 -->
+    <path d="M58 69 L63 67" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <path d="M88 69 L93 67" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- 鼻子与温暖微笑 -->
+    <path d="M80 79 Q82 83 79 85" fill="none" stroke="#D99B72" stroke-width="2" stroke-linecap="round"/>
+    <path d="M69 91 Q80 101 91 91" fill="none" stroke="#7C2D12" stroke-width="2.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- 玻璃外框高光 -->
+  <circle cx="80" cy="80" r="75" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
+</svg>

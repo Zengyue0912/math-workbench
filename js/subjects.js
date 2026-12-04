@@ -68,5 +68,42 @@ const SUBJECTS = [
     ],
   },
 ];
+
+const COMING_SOON_SUBJECTS = [
+  {
+    key: 'gaokao-math',
+    name: '高考数学',
+    desc: '梳理函数、数列与几何的核心题型，练习从条件中找到解题切入点。',
+    coverClass: 'cover-gaokao',
+    coverTex: "f'(x) = \\lim_{\\Delta x\\to 0}\\frac{f(x+\\Delta x)-f(x)}{\\Delta x}",
+    comingSoon: true,
+  },
+  {
+    key: 'physics',
+    name: '物理',
+    desc: '从受力和运动入手，练习把实际情境转化成可求解的物理模型。',
+    coverClass: 'cover-physics',
+    coverTex: 'F = m\\frac{dv}{dt}',
+    comingSoon: true,
+  },
+  {
+    key: 'chinese',
+    name: '语文',
+    desc: '从古诗文到现代文，练习梳理文意、提炼观点和组织表达。',
+    coverClass: 'cover-chinese',
+    coverText: '古今文脉',
+    comingSoon: true,
+  },
+  {
+    key: 'english',
+    name: '英语',
+    desc: '练习从上下文理解词句，追踪文章线索并判断段落之间的关系。',
+    coverClass: 'cover-english',
+    coverText: 'Reading & Logic',
+    comingSoon: true,
+  },
+];
+
 /* 顶层 const 不会自动挂到 window */
 window.SUBJECTS = SUBJECTS;
+window.COMING_SOON_SUBJECTS = COMING_SOON_SUBJECTS;

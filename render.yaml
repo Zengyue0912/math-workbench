@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: math-workbench-demo
+    runtime: node
+    plan: free
+    buildCommand: "npm test"
+    startCommand: "node server.js"
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLE_ADMIN
+        value: "0"
+      # 可选：若需要线上实时调用大模型讲解（不只用预生成的离线讲解），在 Render 后台填入 MM_KEY
+      - key: MM_KEY
+        sync: false

@@ -90,6 +90,10 @@ const MIME = {
   '.woff': 'font/woff',
   '.ico': 'image/x-icon',
   '.md': 'text/markdown; charset=utf-8',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.webp': 'image/webp',
 };
 
 /* ══════════════════════════════════════════
@@ -596,6 +600,12 @@ function stripThinking(raw) {
  * 缓存 key = 教师 id + SOP id，一位老师一份，互不覆盖。
  */
 const EXPLAIN_DIR = path.join(ROOT, 'data/explanations');
+const EXPLAIN_SSE_HEADERS = {
+  'Content-Type': 'text/event-stream; charset=utf-8',
+  'Cache-Control': 'no-cache, no-transform',
+  'Connection': 'keep-alive',
+  'X-Accel-Buffering': 'no',
+};
 
 function cachePath(teacherId, sopId) {
   const safe = s => String(s).replace(/[^a-z0-9-]/gi, '');
@@ -609,6 +619,37 @@ function readExplainCache(teacherId, sopId) {
     const j = JSON.parse(fs.readFileSync(p, 'utf8'));
     return (j && typeof j.text === 'string' && j.text.trim()) ? j : null;
   } catch (_) { return null; }
+}
+
+function explainEvent(data) {
+  return `data: ${JSON.stringify(data)}\n\n`;
+}
+
+function streamCachedExplanation(res, teacher, text) {
+  // 按 Unicode 字符切分，保留公式和段落原文。
+  const chars = Array.from(text);
+  let offset = 0;
+  let timer;
+
+  res.writeHead(200, EXPLAIN_SSE_HEADERS);
+  res.once('close', () => clearTimeout(timer));
+
+  function sendChunk() {
+    if (res.destroyed) return;
+    const end = offset + 32;
+    res.write(explainEvent({ d: chars.slice(offset, end).join('') }));
+    offset = end;
+    if (offset < chars.length) {
+      timer = setTimeout(sendChunk, 24);
+    } else {
+      res.end(explainEvent({
+        done: true, cached: true,
+        teacher: { id: teacher.id, name: teacher.name, avatar: teacher.avatar },
+      }));
+    }
+  }
+
+  sendChunk();
 }
 
 function writeExplainCache(teacherId, sopId, text) {
@@ -652,32 +693,15 @@ async function handleExplainStream(req, res) {
   try { sop = JSON.parse(fs.readFileSync(sopPath, 'utf8')); }
   catch (_) { return json(res, 500, { ok: false, error: 'SOP 文件损坏' }); }
 
+  // 预生成讲解也走流式协议，离线展台无需配置模型。
+  const cached = readExplainCache(teacher.id, sop.id);
+  if (cached) return streamCachedExplanation(res, teacher, cached.text);
+
   const cfg = loadLLMConfig();
   if (!cfg || !cfg.apiKey) return json(res, 503, { ok: false, error: '未配置大模型' });
 
-  const sseHeaders = {
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    'Cache-Control': 'no-cache, no-transform',
-    'Connection': 'keep-alive',
-    'X-Accel-Buffering': 'no',
-  };
-
-  // 命中缓存：直接一次性吐完（学生点开就有）
-  const cached = readExplainCache(teacher.id, sop.id);
-  if (cached) {
-    res.writeHead(200, sseHeaders);
-    res.write('data: ' + JSON.stringify({ d: cached.text }) + '\n\n');
-    res.write('data: ' + JSON.stringify({ done: true, cached: true, teacher: { id: teacher.id, name: teacher.name, avatar: teacher.avatar } }) + '\n\n');
-    return res.end();
-  }
-
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream; charset=utf-8',
-    'Cache-Control': 'no-cache, no-transform',
-    'Connection': 'keep-alive',
-    'X-Accel-Buffering': 'no',
-  });
-  const send = o => { try { res.write('data: ' + JSON.stringify(o) + '\n\n'); } catch (_) {} };
+  res.writeHead(200, EXPLAIN_SSE_HEADERS);
+  const send = o => { try { res.write(explainEvent(o)); } catch (_) {} };
 
   const { sys, user } = buildExplainPrompt(teacher, sop, question);
 
@@ -989,15 +1013,15 @@ const STATIC_ALLOW = [
   /^js\/[A-Za-z0-9_.-]+\.js$/,
   /^data\/(classic-problems|bare-answers)\.js$/,
   /^vendor\//,
+  /^assets\/(avatars|audio)\/[A-Za-z0-9_.-]+\.(svg|png|jpg|webp|mp3|wav|ogg)$/,
   // 页面需要它来初始化 LLM 判定器。它含 API key，只因为服务仅监听 127.0.0.1 才安全。
   // 若要对外开放，必须改成服务端代理（key 不出服务端），见 README 末尾。
   /^config\/llm\.config(\.example)?\.js$/,
   // 刻意不包含 .shots/ —— 那是本地截图和测试夹具，线上不该能访问到
 ];
 
-function serveStatic(req, res, urlPath) {
-  let rel = decodeURIComponent(urlPath.split('?')[0]);
-  if (rel === '/') rel = '/index.html';
+function serveStatic(res, urlPath) {
+  const rel = urlPath === '/' ? '/index.html' : urlPath;
 
   // 目录穿越防护：解析后必须仍在 ROOT 内
   const full = path.resolve(ROOT, '.' + rel);
@@ -1029,6 +1053,19 @@ function serveStatic(req, res, urlPath) {
    ══════════════════════════════════════════ */
 
 const server = http.createServer((req, res) => {
+  let staticPath;
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    try {
+      staticPath = decodeURIComponent(req.url.split('?')[0]);
+    } catch (_) {
+      res.writeHead(400); return res.end('Bad Request');
+    }
+    // 先检查原始路径，避免 URL 规范化提前消掉点段。
+    if (!staticPath.startsWith('/') || /[\\\0]/.test(staticPath)
+      || staticPath.split('/').some(part => part === '..' || part === '.')) {
+      res.writeHead(403); return res.end('Forbidden');
+    }
+  }
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
   // 管理接口（导入/导出）默认关闭，只有 ENABLE_ADMIN=1 才开。
@@ -1052,14 +1089,14 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && url.pathname === '/api/status') {
     return handleStatus(req, res);
   }
-  if (req.method === 'GET' || req.method === 'HEAD') {
-    return serveStatic(req, res, url.pathname);
+  if (staticPath !== undefined) {
+    return serveStatic(res, staticPath);
   }
 
   json(res, 405, { ok: false, error: 'Method Not Allowed' });
 });
 
-server.listen(PORT, HOST, () => {
+if (require.main === module) server.listen(PORT, HOST, () => {
   console.log('');
   console.log('  SOP 包导入服务已启动');
   console.log(`  → http://${HOST}:${PORT}`);
@@ -1071,6 +1108,8 @@ server.listen(PORT, HOST, () => {
   console.log('  如要部署公网，请先加：鉴权 + HTTPS + 独立的导入队列（见 README）。');
   console.log('');
 });
+
+module.exports = server;
 
 /* ══════════════════════════════════════════
    部署到公网前必须补的东西（现在故意没做）

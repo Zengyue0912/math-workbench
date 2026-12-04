@@ -24,6 +24,12 @@
         || /^192\.168\./.test(h) || /^10\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h);
   }
 
+  /* 只有 WorkBuddy 分享网关才强制要求 sharecode；
+     部署到 Render / Railway / 自有公网 HTTPS 域名时直接直连同源接口 */
+  function requiresSharecodeGateway() {
+    return /\.workbuddy\.host$/i.test(location.hostname);
+  }
+
   function currentSharecode() {
     let fromUrl = '';
     try {
@@ -44,12 +50,18 @@
   }
 
   /**
-   * @returns {string|null} 拼好的地址；拿不到 sharecode 时返回 null
+   * @returns {string|null} 拼好的地址；在需要 sharecode 的网关拿不到时返回 null
    */
   function apiUrl(path) {
+    if (location.protocol === 'file:') return null;
     const sc = currentSharecode();
-    if (!sc) return null;
-    return path + (path.includes('?') ? '&' : '?') + 'sharecode=' + encodeURIComponent(sc);
+    if (sc) {
+      return path + (path.includes('?') ? '&' : '?') + 'sharecode=' + encodeURIComponent(sc);
+    }
+    if (!requiresSharecodeGateway()) {
+      return path;
+    }
+    return null;
   }
 
   /* 失败原因要分场景说 —— 三种情况用户该做的事完全不同，不能一句话糊过去：

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="AI Kira卡通头像">
+  <defs>
+    <linearGradient id="bg-kr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="55%" stop-color="#E4DBFF"/>
+      <stop offset="100%" stop-color="#C9BEFF"/>
+    </linearGradient>
+    <radialGradient id="glow-kr" cx="28%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin-kr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0E5"/>
+      <stop offset="100%" stop-color="#FCD5BE"/>
+    </linearGradient>
+    <linearGradient id="hair-kr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B2A5A"/>
+      <stop offset="100%" stop-color="#1F1636"/>
+    </linearGradient>
+    <linearGradient id="top-kr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <clipPath id="clip-kr">
+      <circle cx="80" cy="80" r="76"/>
+    </clipPath>
+  </defs>
+
+  <!-- 柔和磨砂圆底 -->
+  <circle cx="80" cy="80" r="76" fill="url(#bg-kr)"/>
+  <circle cx="80" cy="80" r="76" fill="url(#glow-kr)"/>
+
+  <g clip-path="url(#clip-kr)">
+    <!-- 装饰星光 -->
+    <circle cx="132" cy="38" r="12" fill="#FFFFFF" opacity="0.32"/>
+    <path d="M30 42 L32 36 L34 42 L40 44 L34 46 L32 52 L30 46 L24 44 Z" fill="#7C3AED" opacity="0.32"/>
+
+    <!-- 后发波波头 -->
+    <path d="M36 72 C34 40, 54 24, 80 24 C106 24, 126 40, 124 72 C125 95, 120 112, 112 118 L48 118 C40 112, 35 95, 36 72 Z" fill="url(#hair-kr)"/>
+
+    <!-- 身体：淡紫毛衣 + 白领 -->
+    <path d="M28 164 C32 126, 53 116, 80 116 C107 116, 128 126, 132 164 Z" fill="url(#top-kr)"/>
+    <!-- 白色圆领 -->
+    <path d="M62 116 Q70 132 80 124 Q90 132 98 116 Q88 122 80 121 Q72 122 62 116 Z" fill="#FFFFFF"/>
+
+    <!-- 脖子 -->
+    <rect x="70" y="99" width="20" height="22" rx="10" fill="#F7C7AB"/>
+
+    <!-- 脸部 -->
+    <rect x="48" y="42" width="64" height="67" rx="31" fill="url(#skin-kr)"/>
+
+    <!-- 腮红 -->
+    <ellipse cx="58" cy="83" rx="7" ry="4" fill="#F472B6" opacity="0.28"/>
+    <ellipse cx="102" cy="83" rx="7" ry="4" fill="#F472B6" opacity="0.28"/>
+
+    <!-- 明亮大眼 -->
+    <circle cx="66" cy="74" r="5.2" fill="#1F1636"/>
+    <circle cx="94" cy="74" r="5.2" fill="#1F1636"/>
+    <!-- 眼眸高光 -->
+    <circle cx="64.3" cy="72.2" r="2" fill="#FFFFFF"/>
+    <circle cx="92.3" cy="72.2" r="2" fill="#FFFFFF"/>
+    <circle cx="67.8" cy="75.8" r="1" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="95.8" cy="75.8" r="1" fill="#FFFFFF" opacity="0.8"/>
+
+    <!-- 灵动眉毛 -->
+    <path d="M58 63 Q66 59 73 62" fill="none" stroke="#3B2A5A" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M87 62 Q94 59 102 63" fill="none" stroke="#3B2A5A" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 活力自信微笑 -->
+    <path d="M71 89 Q80 97 89 89" fill="none" stroke="#9D174D" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- 空气感侧分刘海 -->
+    <path d="M44 65 C46 42, 62 30, 82 30 C102 30, 114 43, 116 65 C109 53, 98 48, 86 52 C81 47, 74 47, 68 53 C58 51, 50 56, 44 65 Z" fill="url(#hair-kr)"/>
+    <!-- 发丝高光弧 -->
+    <path d="M62 38 Q78 32 94 38" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+    <!-- 俏皮小发夹 -->
+    <rect x="98" y="49" width="12" height="4" rx="2" transform="rotate(18 104 51)" fill="#FDE047"/>
+  </g>
+
+  <!-- 玻璃外框高光 -->
+  <circle cx="80" cy="80" r="75" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
+</svg>

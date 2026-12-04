@@ -11,23 +11,466 @@
  */
 
 (function () {
-  const KEY = 'sop_subscribed_teacher';
+  const SUBSCRIBED_KEY = 'sop_subscribed_teachers';
+  const ACTIVE_KEY = 'sop_active_teacher';
+  const LEGACY_KEY = 'sop_subscribed_teacher';
+  let activeTeacherId = null;
+  let storageUnavailable = false;
+  let teacherRow = null;
+  let explanation = null;
 
   /* ── 订阅状态 ── */
 
-  function currentTeacher() {
+  function readTeacherId() {
+    if (storageUnavailable) return activeTeacherId;
     try {
-      return getTeacher(localStorage.getItem(KEY) || '');
-    } catch (e) {
-      return null;
+      const stored = localStorage.getItem(SUBSCRIBED_KEY);
+      if (stored === null) {
+        const legacyId = localStorage.getItem(LEGACY_KEY);
+        activeTeacherId = getTeacher(legacyId)?.id ?? null;
+        if (legacyId !== null) saveTeacherId(activeTeacherId);
+        return activeTeacherId;
+      }
+
+      let parsed;
+      try { parsed = JSON.parse(stored); } catch (_) { parsed = []; }
+      const ids = Array.isArray(parsed) ? parsed : [];
+      const storedActive = localStorage.getItem(ACTIVE_KEY);
+      // 旧版的多选名单优先保留当时负责讲解的老师。
+      activeTeacherId = ids.includes(storedActive) && getTeacher(storedActive)
+        ? storedActive : (ids.find(id => getTeacher(id)) ?? null);
+      if (ids.length !== (activeTeacherId ? 1 : 0) || storedActive !== activeTeacherId) {
+        saveTeacherId(activeTeacherId);
+      }
+    } catch (_) {
+      storageUnavailable = true;
+    }
+    return activeTeacherId;
+  }
+
+  function saveTeacherId(id) {
+    activeTeacherId = id;
+    if (storageUnavailable) return;
+    try {
+      localStorage.setItem(SUBSCRIBED_KEY, JSON.stringify(id ? [id] : []));
+      if (id) localStorage.setItem(ACTIVE_KEY, id);
+      else localStorage.removeItem(ACTIVE_KEY);
+      localStorage.removeItem(LEGACY_KEY);
+    } catch (_) {
+      storageUnavailable = true;
     }
   }
 
-  function setTeacher(id) {
+  // 查询返回教师对象；切换接口接收教师 id。
+  function getSubscribedTeachers() {
+    const teacher = getActiveTeacher();
+    return teacher ? [teacher] : [];
+  }
+
+  function getActiveTeacher() {
+    return getTeacher(readTeacherId());
+  }
+
+  /* ── Muse / Dot 风格动态卡通人物头像（常态呼吸、眨眼，点击 Q 弹 + 粒子 + 语气台词） ── */
+
+  function renderMascotSvg(t) {
+    if (!t) return '?';
+    if (t.avatarImg) {
+      const happySrc = t.avatarHappyImg || t.avatarImg;
+      return `
+        <span class="mascot-photo-stage">
+          <img class="teacher-avatar-img mascot-img-normal" src="${escapeHtml(t.avatarImg)}" alt="${escapeHtml(t.name)}">
+          <img class="teacher-avatar-img mascot-img-happy" src="${escapeHtml(happySrc)}" alt="" aria-hidden="true">
+        </span>`;
+    }
+    if (t.id === 'songhao') {
+      return `
+      <svg class="mascot-svg mascot-sh" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="mbg-sh" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF7EB"/>
+            <stop offset="55%" stop-color="#FDE3BE"/>
+            <stop offset="100%" stop-color="#F7C992"/>
+          </linearGradient>
+          <linearGradient id="mskin-sh" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE6D0"/>
+            <stop offset="100%" stop-color="#F7C7A3"/>
+          </linearGradient>
+          <linearGradient id="msw-sh" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D97706"/>
+            <stop offset="100%" stop-color="#9A3412"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="80" r="76" fill="url(#mbg-sh)"/>
+        <circle cx="34" cy="36" r="14" fill="#FFFFFF" opacity="0.38"/>
+        <g class="mascot-body">
+          <path d="M26 164 C30 124, 52 114, 80 114 C108 114, 130 124, 134 164 Z" fill="url(#msw-sh)"/>
+          <path d="M62 115 L80 144 L98 115 Z" fill="#FFFDF9"/>
+          <circle cx="80" cy="148" r="2.8" fill="#FDE68A"/>
+          <rect x="69" y="99" width="22" height="22" rx="10" fill="#ECC09C"/>
+        </g>
+        <g class="mascot-head">
+          <circle cx="43" cy="76" r="9" fill="#F6C6A1"/>
+          <circle cx="117" cy="76" r="9" fill="#F6C6A1"/>
+          <rect x="46" y="38" width="68" height="72" rx="33" fill="url(#mskin-sh)"/>
+          <ellipse cx="57" cy="84" rx="7.5" ry="4.5" fill="#F97316" opacity="0.22"/>
+          <ellipse cx="103" cy="84" rx="7.5" ry="4.5" fill="#F97316" opacity="0.22"/>
+          <path d="M44 69 C42 44, 58 29, 82 29 C105 29, 118 43, 116 69 C112 56, 104 49, 92 48 C80 47, 67 52, 57 50 C50 53, 47 60, 44 69 Z" fill="#3B281E"/>
+          <path d="M56 64 Q64 60 72 63" fill="none" stroke="#3F2D22" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M88 63 Q96 60 104 64" fill="none" stroke="#3F2D22" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- 常态眼睛（带眨眼动画） -->
+          <g class="mascot-eyes">
+            <circle cx="65" cy="75" r="4.2" fill="#2D1F17"/>
+            <circle cx="95" cy="75" r="4.2" fill="#2D1F17"/>
+            <circle cx="63.6" cy="73.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="93.6" cy="73.5" r="1.5" fill="#FFFFFF"/>
+          </g>
+          <!-- 开心点击弯眼 -->
+          <g class="mascot-eyes-happy">
+            <path d="M59 76 Q65 69 71 76" fill="none" stroke="#2D1F17" stroke-width="3" stroke-linecap="round"/>
+            <path d="M89 76 Q95 69 101 76" fill="none" stroke="#2D1F17" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- 圆框眼镜 -->
+          <circle cx="65" cy="75" r="11.5" fill="#FFFFFF" fill-opacity="0.24" stroke="#5C4033" stroke-width="2.2"/>
+          <circle cx="95" cy="75" r="11.5" fill="#FFFFFF" fill-opacity="0.24" stroke="#5C4033" stroke-width="2.2"/>
+          <path d="M76.5 75 Q80 73 83.5 75" fill="none" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="mascot-glint" d="M58 69 L63 67 M88 69 L93 67" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path class="mascot-mouth" d="M69 91 Q80 101 91 91" fill="none" stroke="#7C2D12" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+        <circle cx="80" cy="80" r="75" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="2"/>
+      </svg>`;
+    }
+    if (t.id === 'kira') {
+      return `
+      <svg class="mascot-svg mascot-kr" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="mbg-kr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F6F3FF"/>
+            <stop offset="55%" stop-color="#E4DBFF"/>
+            <stop offset="100%" stop-color="#C8BCFF"/>
+          </linearGradient>
+          <linearGradient id="mskin-kr" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF0E5"/>
+            <stop offset="100%" stop-color="#FCD5BE"/>
+          </linearGradient>
+          <linearGradient id="mtop-kr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8B5CF6"/>
+            <stop offset="100%" stop-color="#5B21B6"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="80" r="76" fill="url(#mbg-kr)"/>
+        <path class="mascot-glint" d="M30 42 L32 36 L34 42 L40 44 L34 46 L32 52 L30 46 L24 44 Z" fill="#7C3AED" opacity="0.45"/>
+        <g class="mascot-body">
+          <path d="M28 164 C32 126, 53 116, 80 116 C107 116, 128 126, 132 164 Z" fill="url(#mtop-kr)"/>
+          <path d="M62 116 Q70 132 80 124 Q90 132 98 116 Q88 122 80 121 Q72 122 62 116 Z" fill="#FFFFFF"/>
+          <rect x="70" y="99" width="20" height="22" rx="10" fill="#F7C7AB"/>
+        </g>
+        <g class="mascot-head">
+          <path d="M36 72 C34 40, 54 24, 80 24 C106 24, 126 40, 124 72 C125 95, 120 112, 112 118 L48 118 C40 112, 35 95, 36 72 Z" fill="#2A1E47"/>
+          <rect x="48" y="42" width="64" height="67" rx="31" fill="url(#mskin-kr)"/>
+          <ellipse cx="58" cy="83" rx="7" ry="4" fill="#F472B6" opacity="0.28"/>
+          <ellipse cx="102" cy="83" rx="7" ry="4" fill="#F472B6" opacity="0.28"/>
+          <path d="M58 63 Q66 59 73 62" fill="none" stroke="#3B2A5A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M87 62 Q94 59 102 63" fill="none" stroke="#3B2A5A" stroke-width="2.2" stroke-linecap="round"/>
+          <g class="mascot-eyes">
+            <circle cx="66" cy="74" r="5.2" fill="#1F1636"/>
+            <circle cx="94" cy="74" r="5.2" fill="#1F1636"/>
+            <circle cx="64.3" cy="72.2" r="2" fill="#FFFFFF"/>
+            <circle cx="92.3" cy="72.2" r="2" fill="#FFFFFF"/>
+          </g>
+          <g class="mascot-eyes-happy">
+            <path d="M60 75 Q66 68 72 75" fill="none" stroke="#1F1636" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 75 Q94 68 100 75" fill="none" stroke="#1F1636" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path class="mascot-mouth" d="M71 89 Q80 97 89 89" fill="none" stroke="#9D174D" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M44 65 C46 42, 62 30, 82 30 C102 30, 114 43, 116 65 C109 53, 98 48, 86 52 C81 47, 74 47, 68 53 C58 51, 50 56, 44 65 Z" fill="#2A1E47"/>
+          <rect x="98" y="49" width="12" height="4" rx="2" transform="rotate(18 104 51)" fill="#FDE047"/>
+        </g>
+        <circle cx="80" cy="80" r="75" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="2"/>
+      </svg>`;
+    }
+    if (t.avatarImg) {
+      return `<img class="teacher-avatar-img" src="${escapeHtml(t.avatarImg)}" alt="${escapeHtml(t.name)}">`;
+    }
+    return escapeHtml(t.avatar);
+  }
+
+  function renderAvatarContent(t, interactive) {
+    if (!t) return '?';
+    const svg = renderMascotSvg(t);
+    if (!interactive) return svg;
+    return `<span class="mascot-wrap" data-mascot-id="${t.id}" title="点我和 ${escapeHtml(t.name)} 互动" onclick="pokeTeacherMascot(event, '${t.id}', this)">${svg}</span>`;
+  }
+
+  /* ── Web Audio 卡通角色清脆提示音（Muse / Dot 风格马林巴和弦） ── */
+  let audioCtx = null;
+  function playTeacherChime(t) {
     try {
-      if (id) localStorage.setItem(KEY, id);
-      else localStorage.removeItem(KEY);
-    } catch (e) { /* 隐私模式下 localStorage 可能不可用 */ }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const notes = (t && t.chimeNotes) || [523.25, 659.25, 783.99];
+      const now = audioCtx.currentTime;
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = t && t.id === 'songhao' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.065 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.065 + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.065);
+        osc.stop(now + idx * 0.065 + 0.3);
+      });
+    } catch (_) {}
+  }
+
+  /* ── 点击动态头像的 Q 弹粒子反馈 + 随机语气台词 ── */
+  const tapCursor = {};
+
+  function triggerMascotPop(el, t) {
+    if (!el) return;
+    el.classList.remove('is-popping');
+    void el.offsetWidth;
+    el.classList.add('is-popping');
+    setTimeout(() => el.classList.remove('is-popping'), 2200);
+
+    const symbols = (t && t.particles) || ['✦', '★', 'π'];
+    symbols.forEach((sym, i) => {
+      const p = document.createElement('span');
+      p.className = 'mascot-particle';
+      p.textContent = sym;
+      p.style.setProperty('--dx', ((i - 1.5) * 18 + (Math.random() * 10 - 5)).toFixed(1) + 'px');
+      p.style.setProperty('--dy', (-32 - Math.random() * 20).toFixed(1) + 'px');
+      p.style.setProperty('--tc-accent', (t && t.accent) || '#2563EB');
+      el.appendChild(p);
+      setTimeout(() => p.remove(), 820);
+    });
+  }
+
+  function pokeTeacherMascot(ev, id, el) {
+    if (ev) ev.stopPropagation();
+    const t = getTeacher(id);
+    if (!t) return;
+    triggerMascotPop(el, t);
+    // 有真实配音 MP3 时直接播放真声并展示对应台词；无 MP3 时轮播口头禅
+    if (t.greetingAudio) {
+      playTeacherGreeting(t);
+    } else {
+      const lines = (t.tapLines && t.tapLines.length) ? t.tapLines : [t.greeting];
+      const idx = tapCursor[id] || 0;
+      tapCursor[id] = (idx + 1) % lines.length;
+      playTeacherGreeting(t, lines[idx]);
+    }
+  }
+
+  /* ── 拟人化语气语音问候（MP3 优先 → 神经男/女声分句自然停顿） ── */
+  let greetAudio = null;
+  let greetTimer = null;
+  let speechSession = 0;
+
+  function stopTeacherGreeting() {
+    speechSession++;
+    if (greetAudio) {
+      try { greetAudio.pause(); greetAudio.currentTime = 0; } catch (_) {}
+      greetAudio = null;
+    }
+    try { window.speechSynthesis?.cancel(); } catch (_) {}
+    if (greetTimer) { clearTimeout(greetTimer); greetTimer = null; }
+  }
+
+  function showGreetingToast(t, speaking, customText) {
+    const line = customText || t.greeting || ('你好~ 我是你的' + t.name + '~');
+    let el = document.getElementById('teacherGreetToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'teacherGreetToast';
+      el.className = 'greet-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.style.setProperty('--tc-accent', t.accent);
+    el.style.setProperty('--tc-soft', t.accentSoft);
+    el.innerHTML = `
+      <div class="greet-avatar">${renderAvatarContent(t, true)}</div>
+      <div class="greet-main">
+        <div class="greet-top">
+          <span class="greet-name">${escapeHtml(t.name)}</span>
+          <span class="greet-wave ${speaking ? 'on' : ''}" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="greet-text">“${escapeHtml(line)}”</div>
+      </div>
+      <div class="greet-actions">
+        <button type="button" class="greet-btn" title="再听一遍" onclick="playTeacherGreeting('${t.id}', ${JSON.stringify(line).replace(/"/g, '&quot;')})">↻</button>
+        <button type="button" class="greet-btn" title="关闭" onclick="dismissTeacherGreeting()">×</button>
+      </div>`;
+    requestAnimationFrame(() => el.classList.add('show'));
+    if (greetTimer) clearTimeout(greetTimer);
+    greetTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 6800);
+  }
+
+  function dismissTeacherGreeting() {
+    stopTeacherGreeting();
+    document.getElementById('teacherGreetToast')?.classList.remove('show');
+  }
+
+  function pickNaturalVoice(t) {
+    const voices = window.speechSynthesis?.getVoices ? window.speechSynthesis.getVoices() : [];
+    const zhVoices = voices.filter(v => /zh|cmn|chinese/i.test(v.lang || '') || /Chinese|中文/i.test(v.name || ''));
+    if (!zhVoices.length) return null;
+    const prefs = (t.voice && t.voice.prefer) || [];
+    // 优先选 Natural / Online 神经音色且匹配老师性别
+    for (const kw of prefs) {
+      const nat = zhVoices.find(v => v.name.includes(kw) && /Natural|Online/i.test(v.name));
+      if (nat) return nat;
+      const hit = zhVoices.find(v => v.name.includes(kw));
+      if (hit) return hit;
+    }
+    const anyNat = zhVoices.find(v => /Natural|Online/i.test(v.name));
+    return anyNat || zhVoices[0];
+  }
+
+  function speakFallback(t, customText) {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      return;
+    }
+    const mySession = ++speechSession;
+    const raw = customText || t.greeting || ('你好，我是你的' + t.name);
+    // 按口语自然节奏分句，每句轻微变化语调与停顿，摆脱机械念经感
+    const chunks = raw.split(/(?<=[，。！？~])/u).map(s => s.trim()).filter(Boolean);
+    const chosenVoice = pickNaturalVoice(t);
+    const baseRate = (t.voice && t.voice.rate) || 1.0;
+    const basePitch = (t.voice && t.voice.pitch) || 1.0;
+
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+
+    let idx = 0;
+    function nextChunk() {
+      if (mySession !== speechSession) return;
+      if (idx >= chunks.length) {
+        document.querySelector('#teacherGreetToast .greet-wave')?.classList.remove('on');
+        return;
+      }
+      const seg = chunks[idx++];
+      const u = new SpeechSynthesisUtterance(seg.replace(/~/g, ''));
+      u.lang = 'zh-CN';
+      if (chosenVoice) u.voice = chosenVoice;
+      const isQuestion = /[？?]$/.test(seg);
+      const isExclaim = /[！!~]$/.test(seg);
+      u.rate = Math.min(1.4, Math.max(0.75, baseRate + (isExclaim ? 0.04 : 0)));
+      u.pitch = Math.min(1.5, Math.max(0.7, basePitch + (isQuestion ? 0.08 : isExclaim ? 0.05 : 0)));
+      u.onend = () => {
+        if (mySession !== speechSession) return;
+        setTimeout(nextChunk, 95);
+      };
+      u.onerror = () => {
+        if (mySession !== speechSession) return;
+        document.querySelector('#teacherGreetToast .greet-wave')?.classList.remove('on');
+      };
+      try { window.speechSynthesis.speak(u); } catch (_) {}
+    }
+
+    // 略微错开 140ms，让清脆卡通提示音先响起，再开口说话
+    setTimeout(nextChunk, 140);
+  }
+
+  function playTeacherGreeting(teacherOrId, customText) {
+    const t = typeof teacherOrId === 'string' ? getTeacher(teacherOrId) : teacherOrId;
+    if (!t) return;
+    stopTeacherGreeting();
+    playTeacherChime(t);
+    showGreetingToast(t, true, customText);
+
+    if (!customText && t.greetingAudio && typeof Audio !== 'undefined') {
+      try {
+        const audio = new Audio(t.greetingAudio);
+        greetAudio = audio;
+        audio.onended = () => {
+          document.querySelector('#teacherGreetToast .greet-wave')?.classList.remove('on');
+        };
+        audio.onerror = () => {
+          if (greetAudio === audio) {
+            greetAudio = null;
+            speakFallback(t, customText);
+          }
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (greetAudio === audio) {
+              greetAudio = null;
+              speakFallback(t, customText);
+            }
+          });
+        }
+        return;
+      } catch (_) {}
+    }
+    speakFallback(t, customText);
+  }
+
+  function toggleSubscribeTeacher(id) {
+    const t = getTeacher(id);
+    if (!t) return getSubscribedTeachers();
+
+    if (readTeacherId() === id) {
+      updateTeacherState(null);
+      return [];
+    }
+
+    setActiveTeacher(id);
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`.teacher-card[data-teacher-id="${id}"] .mascot-wrap`);
+      if (el) triggerMascotPop(el, t);
+    });
+    return [t];
+  }
+
+  function setActiveTeacher(id) {
+    const teacher = getTeacher(id);
+    if (!teacher) return getActiveTeacher();
+
+    if (updateTeacherState(id)) playTeacherGreeting(teacher);
+    return teacher;
+  }
+
+  function subscribeTeacher(id) {
+    if (id == null || id === '') updateTeacherState(null);
+    else setActiveTeacher(id);
+  }
+
+  function updateTeacherState(id) {
+    if (readTeacherId() === id) return false;
+
+    saveTeacherId(id);
+    if (teacherRow) renderTeacherRow(teacherRow.hostId, teacherRow.subjectName);
+    renderSolverTeacher();
+    if (typeof window.renderNavTeacherPill === 'function') window.renderNavTeacherPill();
+
+    if (explanation) {
+      if (!explanation.body.isConnected) {
+        explanation.controller.abort();
+        explanation = null;
+      } else if (explanation.teacherId !== id) {
+        renderTeacherExplain(explanation.ctx, explanation.mountId);
+      }
+    }
+    return true;
+  }
+
+  function focusedTeacherId(host) {
+    const active = document.activeElement;
+    return host.contains(active) ? active.dataset.teacherId : null;
+  }
+
+  function restoreTeacherFocus(host, id) {
+    if (id) host.querySelector(`[data-teacher-id="${id}"]`)?.focus({ preventScroll: true });
   }
 
   /* ── ① 学科页：教师卡片 ── */
@@ -36,19 +479,21 @@
     const host = document.getElementById(hostId);
     if (!host) return;
 
+    teacherRow = { hostId, subjectName };
     const list = teachersOfSubject(subjectName);
-    const cur = currentTeacher();
+    const current = getActiveTeacher();
+    const focusedId = focusedTeacherId(host);
 
     host.innerHTML = list.map(t => {
-      const on = cur && cur.id === t.id;
+      const on = t.id === current?.id;
       return `
-      <button class="teacher-card ${on ? 'on' : ''}"
+      <button type="button" class="teacher-card ${on ? 'on' : ''}"
               style="--tc-accent:${t.accent};--tc-soft:${t.accentSoft}"
-              onclick="toggleTeacher('${t.id}')"
-              aria-pressed="${on ? 'true' : 'false'}">
-        ${on ? '<span class="teacher-badge">已订阅</span>' : ''}
+              data-teacher-id="${t.id}" onclick="toggleSubscribeTeacher('${t.id}')"
+              role="checkbox" aria-checked="${on}">
+        <span class="teacher-badge"><span aria-hidden="true">${on ? '☑' : '☐'}</span> ${on ? '已订阅 ✓' : '点击订阅'}</span>
         <div class="teacher-card-top">
-          <div class="teacher-avatar">${escapeHtml(t.avatar)}</div>
+          <div class="teacher-avatar">${renderAvatarContent(t, true)}</div>
           <div>
             <div class="teacher-name">${escapeHtml(t.name)}</div>
             <div class="teacher-school">${escapeHtml(t.school)}</div>
@@ -63,21 +508,35 @@
         </div>
       </button>`;
     }).join('');
+    restoreTeacherFocus(host, focusedId);
+
+    let actions = host.nextElementSibling;
+    if (!actions?.classList.contains('teacher-row-actions')) {
+      actions = document.createElement('div');
+      actions.className = 'teacher-row-actions';
+      actions.innerHTML = `
+        <span role="status"></span>
+        <button type="button" class="btn-solid teacher-go-solver" onclick="openTeacherSolver()">去解题 →</button>`;
+      host.after(actions);
+    }
+    actions.querySelector('[role="status"]').textContent = `当前已订阅：${current?.name ?? '未订阅'}`;
   }
 
-  function toggleTeacher(id) {
-    const cur = currentTeacher();
-    // 单选语义：点已选中的那位 = 取消订阅
-    setTeacher(cur && cur.id === id ? null : id);
+  function openTeacherSolver() {
+    if (document.getElementById('view-solver')) {
+      go('solver');
+    } else {
+      go('home');
+      document.getElementById('problemInput')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
 
-    const s = (typeof SUBJECTS !== 'undefined' && typeof currentSubjectKey !== 'undefined')
-      ? SUBJECTS.find(x => x.key === currentSubjectKey) : null;
-    renderTeacherRow('teacherRow', s ? s.name : null);
-    renderSolverTeacher();
-
-    // 结果页正开着，同步刷新那里的讲解区
-    if (typeof window.__lastSolved === 'object' && window.__lastSolved) {
-      renderTeacherExplain(window.__lastSolved, window.__lastSolved.mountId);
+  function manageTeacherSubscriptions() {
+    if (typeof currentSubjectKey !== 'undefined' && currentSubjectKey && typeof openSubject === 'function') {
+      openSubject(currentSubjectKey);
+    } else {
+      go('home');
+      document.getElementById('subjectMap')?.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
@@ -87,32 +546,20 @@
     const host = document.getElementById('solverTeacher');
     if (!host) return;
 
-    const t = currentTeacher();
-    if (!t) {
-      host.innerHTML = `
-        <span>还没有选择讲解老师</span>
-        <button class="st-pick" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})},80)">
-          去选一位
-        </button>`;
-      host.style.removeProperty('--tc-accent');
-      return;
-    }
-
-    host.style.setProperty('--tc-accent', t.accent);
+    const activeId = readTeacherId();
+    const focusedId = focusedTeacherId(host);
     host.innerHTML = `
-      <span class="st-avatar">${escapeHtml(t.avatar)}</span>
-      <span>由 <b>${escapeHtml(t.name)}</b> 负责讲解 · ${escapeHtml(t.tagline)}</span>
-      <button class="st-pick" onclick="clearTeacher()">换一位</button>`;
+      <span>${activeId ? '讲解老师' : '选择一位讲解老师'}</span>
+      <div class="te-switch st-switch" role="group" aria-label="切换讲解老师">
+        ${renderTeacherSwitch(activeId, 'setActiveTeacher')}
+      </div>
+      <button type="button" class="st-pick" onclick="manageTeacherSubscriptions()">管理订阅</button>`;
+    restoreTeacherFocus(host, focusedId);
   }
 
   function clearTeacher() {
-    setTeacher(null);
-    renderSolverTeacher();
-    go('home');
-    setTimeout(() => {
-      const el = document.getElementById('subjectMap');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 80);
+    subscribeTeacher(null);
+    manageTeacherSubscriptions();
   }
 
   /* ── ③ 结果页：教师讲解 ── */
@@ -132,38 +579,34 @@
       ? document.getElementById(mountId)
       : (document.getElementById('teacherExplainHost') || document.getElementById('resultShell'));
     if (!host) return;
+    if (explanation) explanation.controller.abort();
+    explanation = null;
     if (!ctx || !ctx.sop) { host.innerHTML = ''; return; }
 
-    const cur = currentTeacher();
-    if (cur) setTeacher(cur.id);
+    const cur = getActiveTeacher();
+    const focusedId = focusedTeacherId(host);
 
     host.style.setProperty('--tc-accent', cur ? cur.accent : '#2563EB');
     host.style.setProperty('--tc-soft', cur ? cur.accentSoft : '#EFF4FF');
 
     host.innerHTML = `
       <div class="te-card">
-        ${renderTeHead(cur, null)}
+        ${renderTeHead(cur)}
         <div class="te-body" id="teBody">
           ${cur
             ? `<div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(cur.name)} 正在备课…</div>`
             : `<div class="te-empty">
-                 <div class="te-empty-title">先选一位老师</div>
-                 <p>同一道题，两位老师的讲法不一样。选一位，让他从头讲到尾。</p>
-                 <div class="te-pick-row">
-                   ${(typeof TEACHERS !== 'undefined' ? TEACHERS : []).map(t => `
-                     <button class="te-pick-card" style="--tc-accent:${t.accent};--tc-soft:${t.accentSoft}"
-                             onclick="switchExplainTeacher('${t.id}')">
-                       <span class="te-pick-avatar">${escapeHtml(t.avatar)}</span>
-                       <span class="te-pick-name">${escapeHtml(t.name)}</span>
-                       <span class="te-pick-desc">${escapeHtml(t.desc)}</span>
-                     </button>`).join('')}
-                 </div>
+                 <div class="te-empty-title">选择一位老师开始讲解</div>
                </div>`}
         </div>
         ${renderSopMeta(ctx)}
       </div>`;
 
-    if (cur) requestExplain(cur, ctx);
+    restoreTeacherFocus(host, focusedId);
+    const body = host.querySelector('.te-body');
+    const controller = new AbortController();
+    explanation = { ctx, mountId, body, teacherId: cur?.id ?? null, controller };
+    if (cur) requestExplain(cur, ctx, body, controller.signal);
     else if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
   }
 
@@ -215,32 +658,39 @@
       </div>`;
   }
 
-  function renderTeHead(t, loadingId) {
-    const list = (typeof TEACHERS !== 'undefined') ? TEACHERS : [];
+  function renderTeacherSwitch(activeId, onClick) {
+    return TEACHERS.map(t => {
+      const on = t.id === activeId;
+      return `
+        <button type="button" class="${on ? 'on' : ''}" aria-pressed="${on}"
+                style="--tc-accent:${t.accent}" data-teacher-id="${t.id}" onclick="${onClick}('${t.id}')">
+          <span class="te-sw-ava" aria-hidden="true">${renderAvatarContent(t)}</span>
+          ${on ? '<span aria-hidden="true">✓</span> ' : ''}${escapeHtml(t.name)}
+        </button>`;
+    }).join('');
+  }
+
+  function renderTeHead(t) {
     return `
       <div class="te-head">
-        <div class="te-avatar">${t ? escapeHtml(t.avatar) : '?'}</div>
+        <div class="te-avatar">${renderAvatarContent(t, true)}</div>
         <div>
-          <div class="te-name">${t ? escapeHtml(t.name) : '未选择老师'}</div>
-          <div class="te-meta">${t ? escapeHtml(t.tagline) : '选择一位老师开始'}</div>
+          <div class="te-name">${t ? escapeHtml(t.name) : '未订阅老师'}</div>
+          <div class="te-meta">${t ? escapeHtml(t.tagline) : '选择后自动订阅'}</div>
         </div>
-        <div class="te-switch">
-          ${list.map(x => `
-            <button class="${t && t.id === x.id ? 'on' : ''}"
-                    style="--tc-accent:${x.accent}"
-                    onclick="switchExplainTeacher('${x.id}')">${escapeHtml(x.name)}</button>
-          `).join('')}
+        <div class="te-switch" role="group" aria-label="切换讲解老师">
+          ${renderTeacherSwitch(t?.id, 'switchExplainTeacher')}
         </div>
       </div>`;
   }
 
   function switchExplainTeacher(id) {
-    setTeacher(id);
-    renderSolverTeacher();
-    const ctx = window.__lastSolved;
-    if (ctx && ctx.sop) {
-      renderTeacherExplain(ctx, ctx.mountId);
-      if (typeof fitFormulasSoon === 'function') fitFormulasSoon(document.getElementById(ctx.mountId || 'resultShell'));
+    if (!getTeacher(id)) return;
+    if (getActiveTeacher()?.id === id && explanation?.body.isConnected) {
+      // 点击当前老师可重试本次讲解。
+      renderTeacherExplain(explanation.ctx, explanation.mountId);
+    } else {
+      setActiveTeacher(id);
     }
   }
 
@@ -254,29 +704,16 @@
    *   每来一块就重新解析一遍，KaTeX 会被反复重建，卡且闪。
    *   这期间用纯文本（保留换行），结束后再一次性渲染。
    */
-  async function requestExplain(t, ctx) {
-    const body = document.getElementById('teBody');
-    if (!body) return;
-
-    body.innerHTML = `
-      <div class="te-loading">
-        <span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span>
-        ${escapeHtml(t.name)} 正在备课…
-      </div>`;
-
+  async function requestExplain(t, ctx, body, signal) {
     let acc = '';
-    let stopped = false;
-
-    const stillMine = () => {
-      const cur = currentTeacher();
-      return cur && cur.id === t.id;
-    };
+    const stillMine = () => !signal.aborted && body.isConnected;
 
     let res;
     try {
       res = await apiFetch('api/explain/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal,
         body: JSON.stringify({
           teacherId: t.id,
           sopId: ctx.sop.id,
@@ -284,6 +721,7 @@
         }),
       });
     } catch (e) {
+      if (!stillMine()) return;
       // 拿不到接口地址 ≠ 请求失败。前者是"你还没起服务/链接不完整"，要说清怎么补救
       if (e.kind) {
         body.innerHTML = `
@@ -301,6 +739,11 @@
       return;
     }
 
+    if (!stillMine()) {
+      if (res.body && !signal.aborted) await res.body.cancel().catch(() => {});
+      return;
+    }
+
     if (!res.ok || !res.body) {
       let msg = `HTTP ${res.status}`;
       // 403 基本都是分享链接参数缺失/失效，不是"服务器坏了"，要说人话
@@ -311,7 +754,7 @@
       } else {
         try { const j = await res.json(); if (j.error) msg = j.error; } catch (_) {}
       }
-      body.innerHTML = `<div class="te-err">${escapeHtml(msg)}</div>`;
+      if (stillMine()) body.innerHTML = `<div class="te-err">${escapeHtml(msg)}</div>`;
       return;
     }
 
@@ -325,7 +768,10 @@
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        if (!stillMine()) { stopped = true; try { reader.cancel(); } catch (_) {} break; }
+        if (!stillMine()) {
+          await reader.cancel().catch(() => {});
+          return;
+        }
 
         buf += dec.decode(value, { stream: true });
         let idx;
@@ -352,7 +798,7 @@
       error = error || ('读取中断：' + e.message);
     }
 
-    if (stopped) return;
+    if (!stillMine()) return;
 
     body.classList.remove('te-streaming');
 
@@ -377,10 +823,20 @@
   }
 
   /* ── 暴露 ── */
-  window.getSubscribedTeacher = currentTeacher;
-  window.subscribeTeacher = setTeacher;
+  window.pokeTeacherMascot = pokeTeacherMascot;
+  window.renderMascotSvg = renderMascotSvg;
+  window.playTeacherGreeting = playTeacherGreeting;
+  window.dismissTeacherGreeting = dismissTeacherGreeting;
+  window.getSubscribedTeachers = getSubscribedTeachers;
+  window.getActiveTeacher = getActiveTeacher;
+  window.toggleSubscribeTeacher = toggleSubscribeTeacher;
+  window.setActiveTeacher = setActiveTeacher;
+  window.getSubscribedTeacher = getActiveTeacher;
+  window.subscribeTeacher = subscribeTeacher;
   window.renderTeacherRow = renderTeacherRow;
-  window.toggleTeacher = toggleTeacher;
+  window.toggleTeacher = toggleSubscribeTeacher;
+  window.openTeacherSolver = openTeacherSolver;
+  window.manageTeacherSubscriptions = manageTeacherSubscriptions;
   window.renderSolverTeacher = renderSolverTeacher;
   window.clearTeacher = clearTeacher;
   window.renderTeacherExplain = renderTeacherExplain;

@@ -1178,9 +1178,683 @@
     .footer a { display: inline-block; padding: 8px 0; }
     .chip { min-height: 36px; }
   }
+
+  /* ══════════════════════════════════════════════════════════
+     浅色清透磨砂玻璃拟态主题（Glassmorphism）& 新界面组件
+     ══════════════════════════════════════════════════════════ */
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.66);
+    --glass-bg-strong: rgba(255, 255, 255, 0.88);
+    --glass-bg-hover: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.82);
+    --glass-border-subtle: rgba(148, 163, 184, 0.22);
+    --glass-shadow: 0 8px 32px rgba(31, 41, 55, 0.06), 0 1px 2px rgba(31, 41, 55, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --glass-shadow-hover: 0 16px 44px rgba(37, 99, 235, 0.10), 0 2px 6px rgba(31, 41, 55, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --blur: blur(18px) saturate(165%);
+  }
+
+  body {
+    background: #ECF4FC;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ── 四层展台级背景：弥散光柱 + 动态变换数学公式 + 长虹玻璃竖纹 + 微颗粒 ── */
+  body::before { display: none; }
+  .bg-stage {
+    position: fixed; inset: 0; z-index: -1;
+    pointer-events: none; overflow: hidden;
+    background: linear-gradient(155deg, #E8F3FC 0%, #EFF5FF 42%, #F3F0FF 76%, #EAF8F4 100%);
+  }
+  .bg-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(85px); opacity: 0.62;
+    animation: orbDrift 18s ease-in-out infinite alternate;
+  }
+  .bg-orb-1 {
+    width: 44vw; height: 44vw; left: -10vw; top: -8vh;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(59, 130, 246, 0.14) 70%, transparent);
+  }
+  .bg-orb-2 {
+    width: 34vw; height: 86vh; left: 34vw; top: 4vh; border-radius: 46%;
+    background: linear-gradient(180deg, rgba(251, 146, 60, 0.28), rgba(217, 70, 239, 0.24) 48%, rgba(99, 102, 241, 0.28) 85%, transparent);
+    animation-duration: 24s;
+  }
+  .bg-orb-3 {
+    width: 42vw; height: 42vw; right: -8vw; top: 8vh;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.42), rgba(196, 181, 253, 0.12) 70%, transparent);
+    animation-delay: -6s;
+  }
+  .bg-orb-4 {
+    width: 38vw; height: 38vw; right: 6vw; bottom: -12vh;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.32), rgba(167, 243, 208, 0.1) 70%, transparent);
+    animation-delay: -11s;
+  }
+  @keyframes orbDrift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(2.5vw, -2vh, 0) scale(1.06); }
+  }
+
+  /* 动态变化的数学公式漂浮层 */
+  .bg-formulas {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .bg-formula-item {
+    position: absolute;
+    color: rgba(15, 42, 86, 0.22);
+    font-size: 24px;
+    white-space: nowrap;
+    user-select: none;
+    transition: opacity 1.1s ease, transform 1.1s ease;
+    animation: formulaFloat var(--dur, 16s) ease-in-out infinite alternate;
+  }
+  .bg-formula-item.is-swapping {
+    opacity: 0 !important;
+    transform: translateY(-10px) scale(0.95);
+  }
+  @keyframes formulaFloat {
+    0% { transform: translate3d(0, 0, 0) rotate(var(--rot, -2deg)); }
+    100% { transform: translate3d(var(--fx, 14px), var(--fy, -18px), 0) rotate(calc(var(--rot, -2deg) + 3deg)); }
+  }
+
+  /* 长虹玻璃竖线条纹（参考 homework.craigchu.cc 的 14px 折射竖棱） */
+  .bg-fluted {
+    position: absolute; inset: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.34) 0px,
+      rgba(255, 255, 255, 0.04) 5px,
+      rgba(15, 45, 92, 0.055) 11px,
+      rgba(255, 255, 255, 0.42) 14px
+    );
+  }
+
+  /* 极细腻胶片颗粒质感 */
+  .bg-grain {
+    position: absolute; inset: 0;
+    opacity: 0.22; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  /* ── Muse / Dot 风格动态卡通人物动画与点击粒子 ── */
+  .mascot-wrap {
+    position: relative; display: block; width: 100%; height: 100%;
+    cursor: pointer; border-radius: 50%;
+    transition: transform .22s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .mascot-wrap:hover { transform: scale(1.08) rotate(-3deg); }
+  .mascot-photo-stage {
+    position: relative; display: block; width: 100%; height: 100%;
+    border-radius: 50%; overflow: hidden;
+    animation: mascotBreathe 3.8s ease-in-out infinite;
+  }
+  .mascot-img-normal, .mascot-img-happy {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 50%;
+    transition: opacity .18s ease, transform .24s ease;
+  }
+  .mascot-img-happy { opacity: 0; }
+  .mascot-wrap:hover .mascot-img-happy,
+  .mascot-wrap.is-popping .mascot-img-happy { opacity: 1; transform: scale(1.04); }
+  .mascot-wrap:hover .mascot-img-normal,
+  .mascot-wrap.is-popping .mascot-img-normal { opacity: 0; }
+  .mascot-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .mascot-head {
+    transform-origin: 80px 92px;
+    animation: mascotBreathe 3.8s ease-in-out infinite;
+  }
+  .mascot-kr .mascot-head { animation-duration: 3.1s; }
+  .mascot-eyes {
+    transform-origin: 80px 75px;
+    animation: mascotBlink 4.6s ease-in-out infinite;
+  }
+  .mascot-kr .mascot-eyes { animation-duration: 3.9s; }
+  .mascot-eyes-happy { opacity: 0; transition: opacity .15s; }
+  .mascot-glint { animation: mascotGlint 3.2s ease-in-out infinite; }
+
+  .mascot-wrap.is-popping {
+    animation: mascotPop .65s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .mascot-wrap.is-popping .mascot-eyes { opacity: 0; animation: none; }
+  .mascot-wrap.is-popping .mascot-eyes-happy { opacity: 1; }
+
+  @keyframes mascotBreathe {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2.4px) rotate(1.2deg); }
+  }
+  @keyframes mascotBlink {
+    0%, 44%, 48%, 100% { transform: scaleY(1); }
+    46% { transform: scaleY(0.08); }
+  }
+  @keyframes mascotGlint {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.95; }
+  }
+  @keyframes mascotPop {
+    0% { transform: scale(1) translateY(0); }
+    28% { transform: scale(1.16, 0.88) translateY(2px); }
+    58% { transform: scale(0.94, 1.12) translateY(-7px); }
+    80% { transform: scale(1.04, 0.98) translateY(0); }
+    100% { transform: scale(1) translateY(0); }
+  }
+
+  .mascot-particle {
+    position: absolute; left: 50%; top: 18%;
+    font-size: 13px; font-weight: 800;
+    color: var(--tc-accent, #2563EB);
+    pointer-events: none; z-index: 20;
+    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95);
+    animation: particleBurst .78s cubic-bezier(.16, 1, .3, 1) forwards;
+  }
+  @keyframes particleBurst {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.5); }
+    65% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1.25); }
+  }
+
+  /* 首页 Hero 双 AI 老师互动展示条 */
+  .plaza-mascots {
+    display: inline-flex; align-items: center; gap: 14px;
+    margin: 22px auto 0; padding: 10px 18px 10px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 32px rgba(15, 23, 42, 0.07);
+  }
+  .plaza-mascot-btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 4px 12px 4px 4px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.75);
+    cursor: pointer; font-family: inherit; transition: all .2s;
+  }
+  .plaza-mascot-btn:hover {
+    background: #fff; transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+  }
+  .plaza-mascot-ava {
+    width: 40px; height: 40px; border-radius: 50%; overflow: visible; flex-shrink: 0;
+  }
+  .plaza-mascot-info { text-align: left; }
+  .plaza-mascot-name { display: block; font-size: 13px; font-weight: 700; color: #0F172A; line-height: 1.2; }
+  .plaza-mascot-tip { display: block; font-size: 11px; color: var(--text-2); margin-top: 2px; }
+  .plaza-mascot-divider { font-size: 12px; color: var(--text-3); padding: 0 2px; }
+
+  /* 磨砂玻璃导航栏 */
+  .nav {
+    background: rgba(255, 255, 255, 0.64);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  }
+  .nav-links { gap: 10px; }
+  .nav-tab {
+    padding: 7px 14px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; color: var(--text-2);
+    text-decoration: none; border: 1px solid transparent;
+    transition: all .18s ease;
+  }
+  .nav-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.65); }
+  .nav-tab.active {
+    color: var(--blue); font-weight: 600;
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(37, 99, 235, 0.18);
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+  }
+  .nav-teacher-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 12px 5px 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    font-size: 12.5px; font-weight: 500; color: var(--text);
+    cursor: pointer; font-family: inherit; transition: all .18s;
+  }
+  .nav-teacher-pill:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(37, 99, 235, 0.28);
+    transform: translateY(-1px);
+  }
+  .nav-pill-avatars { display: inline-flex; align-items: center; }
+  .nav-pill-ava {
+    width: 22px; height: 22px; border-radius: 50%; overflow: hidden;
+    border: 1.5px solid #fff; background: var(--blue-soft);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .nav-pill-ava + .nav-pill-ava { margin-left: -7px; }
+  .nav-pill-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nav-cta {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(148, 163, 184, 0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  /* ── 首页：学科广场首屏 ── */
+  .plaza-hero {
+    padding: 56px 0 36px;
+    text-align: center;
+  }
+  .plaza-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.07);
+    font-size: 12.5px; font-weight: 600; color: var(--blue);
+  }
+  .plaza-badge::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: linear-gradient(135deg, #2563EB, #7C3AED);
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.55);
+  }
+  .plaza-title {
+    font-size: 40px; font-weight: 800; letter-spacing: -1.1px;
+    line-height: 1.24; margin-bottom: 14px; color: #0F172A;
+  }
+  .plaza-sub {
+    max-width: 660px; margin: 0 auto 26px;
+    font-size: 15.5px; color: var(--text-2); line-height: 1.75;
+  }
+  .plaza-cta-row {
+    display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-glass-primary {
+    padding: 11px 22px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    color: #fff; font-size: 14px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all .2s;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+  }
+  .btn-glass-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22); }
+  .btn-glass-secondary {
+    padding: 11px 20px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    color: var(--text); font-size: 14px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all .2s;
+    box-shadow: var(--glass-shadow);
+  }
+  .btn-glass-secondary:hover { background: rgba(255, 255, 255, 0.92); transform: translateY(-1px); }
+
+  /* 学科分区标题 */
+  .plaza-section { padding: 14px 0 42px; }
+  .plaza-sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .plaza-sec-title { font-size: 20px; font-weight: 700; letter-spacing: -.3px; color: #0F172A; }
+  .plaza-sec-hint { font-size: 13px; color: var(--text-2); }
+
+  /* 磨砂玻璃学科卡片 */
+  .card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--glass-shadow);
+  }
+  .card:hover {
+    background: var(--glass-bg-hover);
+    border-color: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--glass-shadow-hover);
+    transform: translateY(-4px);
+  }
+  .card-cover {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  }
+  .cover-calc { background: linear-gradient(150deg, rgba(219,234,254,.72) 0%, rgba(239,246,255,.55) 100%); }
+  .cover-linalg { background: linear-gradient(150deg, rgba(209,250,229,.72) 0%, rgba(236,253,245,.55) 100%); }
+  .cover-prob { background: linear-gradient(150deg, rgba(254,243,199,.75) 0%, rgba(255,251,235,.55) 100%); }
+  .cover-gaokao { background: linear-gradient(150deg, rgba(224,231,255,.72) 0%, rgba(238,242,255,.5) 100%); }
+  .cover-gaokao .katex { color: #4F46E5; }
+  .cover-physics { background: linear-gradient(150deg, rgba(207,250,254,.72) 0%, rgba(236,254,255,.5) 100%); }
+  .cover-physics .katex { color: #0891B2; }
+  .cover-chinese { background: linear-gradient(150deg, rgba(254,226,226,.62) 0%, rgba(255,241,242,.48) 100%); }
+  .cover-english { background: linear-gradient(150deg, rgba(243,232,255,.68) 0%, rgba(250,245,255,.48) 100%); }
+  .cover-text-art {
+    font-size: 24px; font-weight: 800; letter-spacing: 1px;
+    color: #334155; opacity: .82;
+  }
+  .cover-chinese .cover-text-art { color: #B91C1C; font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 26px; }
+  .cover-english .cover-text-art { color: #6D28D9; font-size: 21px; letter-spacing: -.2px; }
+
+  .card-live-tag, .card-soon-tag {
+    position: absolute; top: 12px; right: 12px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .card-live-tag {
+    background: rgba(236, 253, 245, 0.85); color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .card-soon-tag {
+    background: rgba(255, 255, 255, 0.78); color: #64748B;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .card-teachers-mini {
+    display: flex; align-items: center; gap: 6px;
+    margin-bottom: 14px; font-size: 12px; color: var(--text-2);
+  }
+  .card-teachers-mini .mini-ava {
+    width: 24px; height: 24px; border-radius: 50%; overflow: hidden;
+    border: 1.5px solid #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+  .card-teachers-mini .mini-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-stats { border-top-color: rgba(148, 163, 184, 0.22); }
+  .stat + .stat { border-left-color: rgba(148, 163, 184, 0.22); }
+  .btn-learn {
+    border-radius: 11px;
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  }
+  .btn-learn:hover { background: #000; transform: translateY(-1px); }
+
+  /* 即将上线 4 列网格 */
+  .cards-soon {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .card.is-soon { opacity: 0.88; }
+  .card.is-soon .card-cover { height: 104px; }
+  .card.is-soon .card-cover .katex { font-size: 26px; }
+  .card.is-soon .card-body { padding: 16px 18px 18px; }
+  .card.is-soon .card-name { font-size: 16.5px; }
+  .card.is-soon .card-desc { font-size: 12.5px; margin-bottom: 14px; }
+  .btn-soon {
+    display: block; width: 100%; padding: 9px 12px;
+    border-radius: 10px; border: 1px dashed rgba(148, 163, 184, 0.48);
+    background: rgba(255, 255, 255, 0.52); color: #64748B;
+    font-size: 12.5px; font-weight: 500; font-family: inherit;
+    cursor: pointer; transition: all .18s;
+  }
+  .btn-soon:hover { background: rgba(255, 255, 255, 0.82); color: #334155; }
+
+  /* ── 独立解题工作台（磨砂玻璃容器） ── */
+  .hero {
+    background: transparent;
+    padding: 46px 0 48px;
+  }
+  .solver-glass-panel {
+    max-width: 760px; margin: 0 auto;
+    padding: 34px 32px 30px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    box-shadow: var(--glass-shadow);
+  }
+  .dropzone {
+    background: rgba(255, 255, 255, 0.62);
+    border-color: rgba(148, 163, 184, 0.42);
+    border-radius: 14px;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    background: rgba(239, 246, 255, 0.78);
+    border-color: var(--blue);
+  }
+  .text-input {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(148, 163, 184, 0.35);
+    border-radius: 12px;
+  }
+  .btn-solve { border-radius: 12px; }
+  .preview-strip {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(148, 163, 184, 0.24);
+  }
+  .chip {
+    background: rgba(255, 255, 255, 0.76);
+    border-color: rgba(148, 163, 184, 0.28);
+  }
+  .chip:hover { background: rgba(239, 246, 255, 0.95); }
+
+  /* 强阅读区：高不透明度微磨砂白，确保 KaTeX 公式清晰锐利 */
+  .res-card, .te-card, .cmp-col, .cmp-summary, .cat-group, .modal {
+    background: var(--glass-bg-strong);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* ── AI 老师卡通头像卡片 + 单选订阅 ── */
+  .teacher-card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--glass-shadow);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .teacher-card:hover {
+    background: rgba(255, 255, 255, 0.88);
+    transform: translateY(-3px);
+    box-shadow: var(--glass-shadow-hover);
+  }
+  .teacher-card.on {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--tc-accent, #2563EB);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--tc-accent, #2563EB) 18%, transparent), inset 0 1px 0 #fff;
+  }
+  .teacher-avatar {
+    width: 58px; height: 58px; border-radius: 50%; overflow: visible;
+    padding: 0; border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .teacher-card.on .teacher-avatar {
+    box-shadow: 0 0 0 3px var(--tc-soft, #EFF4FF), 0 0 0 5px color-mix(in srgb, var(--tc-accent, #2563EB) 35%, transparent);
+    transform: scale(1.04);
+  }
+  .teacher-avatar-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .te-avatar, .te-pick-avatar {
+    overflow: hidden; padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+  .te-sw-ava {
+    width: 18px; height: 18px; border-radius: 50%; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center;
+    vertical-align: -3px; margin-right: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+  .te-sw-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .te-switch button { display: inline-flex; align-items: center; gap: 3px; }
+  .teacher-row-actions {
+    margin-top: 14px; padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13.5px; color: var(--text-2);
+  }
+  .teacher-go-solver {
+    padding: 8px 18px; border-radius: 10px;
+  }
+
+  /* ── 学科体系展示页（精细可信感升级） ── */
+  .subj-head {
+    background: transparent;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 36px 0 32px;
+  }
+  .subj-kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    margin: 22px 0 26px;
+  }
+  .subj-kpi {
+    padding: 16px 18px; border-radius: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .subj-kpi-num {
+    font-size: 26px; font-weight: 800; letter-spacing: -.6px;
+    color: #0F172A; line-height: 1.2;
+  }
+  .subj-kpi-label {
+    font-size: 12.5px; color: var(--text-2); margin-top: 4px;
+  }
+  .subj-kpi-sub {
+    font-size: 11.5px; color: var(--blue); margin-top: 4px; font-weight: 500;
+  }
+
+  /* 小类下直接展开的经典习题精调卡片 */
+  .sub-item {
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .sub-item:first-child { border-top: none; }
+  .sub-prob-list {
+    padding: 4px 20px 16px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sub-prob-card {
+    padding: 14px 16px; border-radius: 13px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    cursor: pointer; transition: all .18s ease;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .sub-prob-card:hover {
+    background: #FFFFFF;
+    border-color: rgba(37, 99, 235, 0.38);
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.08);
+    transform: translateY(-1px);
+  }
+  .sub-prob-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .sub-prob-q {
+    font-size: 15.5px; color: #0F172A; overflow-x: auto; padding: 2px 0;
+  }
+  .sub-prob-cta {
+    flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--blue);
+    white-space: nowrap;
+  }
+  .sub-prob-credits {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 12px;
+  }
+  .credit-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 10px; border-radius: 999px; font-weight: 500;
+  }
+  .credit-pill.grad {
+    background: rgba(239, 246, 255, 0.92); color: #1D4ED8;
+    border: 1px solid rgba(59, 130, 246, 0.22);
+  }
+  .credit-pill.mentor {
+    background: rgba(236, 253, 245, 0.92); color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.22);
+  }
+  .credit-pill.src {
+    background: rgba(248, 250, 252, 0.9); color: #64748B;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  /* ── 订阅语音问候浮动磨砂气泡（Muse / Dot 风格） ── */
+  .greet-toast {
+    position: fixed; right: 24px; bottom: 24px; z-index: 300;
+    max-width: 380px; width: calc(100vw - 32px);
+    padding: 14px 16px; border-radius: 20px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1.5px solid color-mix(in srgb, var(--tc-accent, #2563EB) 32%, #ffffff);
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0; transform: translateY(18px) scale(0.96); pointer-events: none;
+    transition: opacity .28s ease, transform .32s cubic-bezier(.22, 1, .36, 1);
+  }
+  .greet-toast.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .greet-avatar {
+    width: 50px; height: 50px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 3px var(--tc-soft, #EFF4FF);
+  }
+  .greet-main { flex: 1; min-width: 0; }
+  .greet-top { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .greet-name { font-size: 13.5px; font-weight: 700; color: #0F172A; }
+  .greet-text { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+  .greet-wave { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 12px; }
+  .greet-wave i {
+    display: block; width: 3px; height: 4px; border-radius: 2px;
+    background: var(--tc-accent, #2563EB); opacity: .5;
+  }
+  .greet-wave.on i { animation: greetWave .75s ease-in-out infinite; opacity: 1; }
+  .greet-wave.on i:nth-child(2) { animation-delay: .15s; }
+  .greet-wave.on i:nth-child(3) { animation-delay: .3s; }
+  @keyframes greetWave {
+    0%, 100% { height: 4px; }
+    50% { height: 12px; }
+  }
+  .greet-actions { display: flex; flex-direction: column; gap: 4px; }
+  .greet-btn {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.78); color: var(--text-2);
+    font-size: 13px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .greet-btn:hover { background: #fff; color: var(--text); }
+
+  /* 轻量全局提示 Toast */
+  .app-toast {
+    position: fixed; left: 50%; bottom: 28px; z-index: 290;
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    padding: 10px 18px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.84); color: #fff;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    font-size: 13px; font-weight: 500;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .app-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .footer {
+    background: rgba(255, 255, 255, 0.48);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.72);
+  }
+
+  @media (max-width: 960px) {
+    .cards-soon { grid-template-columns: repeat(2, 1fr); }
+    .subj-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .plaza-title { font-size: 28px; }
+    .cards-soon { grid-template-columns: 1fr; }
+    .solver-glass-panel { padding: 22px 16px; border-radius: 16px; }
+    .nav-teacher-pill span.nav-pill-txt { display: none; }
+    .greet-toast { right: 16px; bottom: 16px; }
+  }
 </style>
 </head>
 <body>
+
+<!-- 四层高定背景舞台：光晕 + 动态变化数学公式 + 长虹玻璃竖纹 + 微颗粒 -->
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-orb bg-orb-4"></div>
+  <div class="bg-formulas" id="bgFormulas"></div>
+  <div class="bg-fluted"></div>
+  <div class="bg-grain"></div>
+</div>
 
 <nav class="nav">
   <div class="wrap">
@@ -1189,8 +1863,9 @@
       精题研习
     </button>
     <div class="nav-links">
-      <a href="#" onclick="go('home');return false;">解题</a>
-      <a href="#" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'});},80);return false;">学科地图</a>
+      <a href="#" id="nav-home" class="nav-tab active" onclick="go('home');return false;">学科广场</a>
+      <a href="#" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
+      <button class="nav-teacher-pill" id="navTeacherPill" onclick="go('solver')" title="查看已订阅老师并去解题"></button>
       <button class="nav-import" id="navImport" style="display:none" onclick="openImport()">导入包</button>
       <button class="nav-cta">登录</button>
     </div>
@@ -1198,47 +1873,89 @@
 </nav>
 
 <!-- ══════════════════════════════════════════════════════════
-     视图一：首页
+     视图一：首页（学科广场首屏）
      ══════════════════════════════════════════════════════════ -->
 <div class="view active" id="view-home">
 
+  <section class="plaza-hero">
+    <div class="wrap">
+      <div class="plaza-badge">高校教研精调 · 双师二选一订阅制工作台</div>
+      <h1 class="plaza-title">一道题，两种讲法 —— 总有一位老师，讲到你懂为止</h1>
+      <p class="plaza-sub">Milo 慢慢捋 · Clara 三步透 ｜ 进入学科选一位 AI 老师订阅，TA 全程为你讲题、陪练、复盘</p>
+      <div class="plaza-cta-row">
+        <button class="btn-glass-primary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">浏览学科广场 ↓</button>
+        <button class="btn-glass-secondary" onclick="go('solver')">直接去拍照 / 输题解题 →</button>
+      </div>
+      <div id="plazaMascotsHost"></div>
+    </div>
+  </section>
+
+  <section class="plaza-section" id="subjectMap">
+    <div class="wrap">
+      <div class="plaza-sec-head">
+        <h2 class="plaza-sec-title">已上线学科</h2>
+        <span class="plaza-sec-hint">点进学科可勾选订阅多位 AI 老师，并查看完整大类 / 小类与精调经典题</span>
+      </div>
+      <div class="cards" id="subjectCards"></div>
+    </div>
+  </section>
+
+  <section class="plaza-section" style="padding-bottom: 84px;">
+    <div class="wrap">
+      <div class="plaza-sec-head">
+        <h2 class="plaza-sec-title">更多学科 · 即将上线</h2>
+        <span class="plaza-sec-hint">高中与通识学科正在由教研团队陆续精调 SOP 体系中</span>
+      </div>
+      <div class="cards-soon" id="comingSoonCards"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     视图二：拍照 / 输入解题工作台
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-solver">
+
   <section class="hero">
     <div class="wrap">
-      <h1 class="hero-title">拍一道题，看完整的思维链</h1>
-      <p class="hero-sub">不在结果上糊弄你——每一步怎么来的，都能点开看</p>
+      <div class="solver-glass-panel">
+        <h1 class="hero-title" style="font-size:32px;margin-bottom:10px;">拍一道题，让已订阅的 AI 老师为你讲透</h1>
+        <p class="hero-sub" style="margin-bottom:26px;">每一步怎么来的，都能点开看。下方可随时切换讲解老师并更新订阅。</p>
 
-      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
-        <div class="dz-icon">📷</div>
-        <div class="dz-title">点击上传题目照片</div>
-        <div class="dz-hint">支持 JPG / PNG，也可以把图片拖到这里</div>
-        <input type="file" class="dz-input" id="fileInput" accept="image/*" onchange="onFileChosen(this)">
-      </div>
-
-      <div class="or-divider">或</div>
-
-      <div class="text-input-wrap">
-        <div class="text-input-row">
-          <input type="text" class="text-input" id="problemInput"
-                 placeholder="输入题目，支持 LaTeX"
-                 oninput="renderPreview(this.value)"
-                 onkeydown="if(event.key==='Enter')solve()">
-          <button class="btn-solve" onclick="solve()">求解</button>
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <div class="dz-icon">📷</div>
+          <div class="dz-title">点击上传题目照片</div>
+          <div class="dz-hint">支持 JPG / PNG，也可以把图片拖到这里</div>
+          <input type="file" class="dz-input" id="fileInput" accept="image/*" onchange="onFileChosen(this)">
         </div>
 
-        <div class="solver-teacher" id="solverTeacher"></div>
+        <div class="or-divider">或</div>
 
-        <div class="preview-strip" id="previewStrip">
-          <div class="preview-label">公式预览</div>
-          <div class="preview-render" id="previewRender"></div>
-          <div class="preview-note">用 $...$ 或 $$...$$ 包裹的片段会自动渲染成数学符号</div>
-        </div>
-
-        <div class="samples">
-          <div class="samples-label">
-            <span>试试这些题目（✓ 已收录 · — 未收录，会明确告诉你）</span>
-            <span class="judge-badge" id="judgeBadge"></span>
+        <div class="text-input-wrap">
+          <div class="text-input-row">
+            <input type="text" class="text-input" id="problemInput"
+                   placeholder="输入题目，支持 LaTeX"
+                   oninput="renderPreview(this.value)"
+                   onkeydown="if(event.key==='Enter')solve()">
+            <button class="btn-solve" onclick="solve()">求解</button>
           </div>
-          <div class="sample-chips" id="sampleChips"></div>
+
+          <div class="solver-teacher" id="solverTeacher"></div>
+
+          <div class="preview-strip" id="previewStrip">
+            <div class="preview-label">公式预览</div>
+            <div class="preview-render" id="previewRender"></div>
+            <div class="preview-note">用 $...$ 或 $$...$$ 包裹的片段会自动渲染成数学符号</div>
+          </div>
+
+          <div class="samples">
+            <div class="samples-label">
+              <span>试试这些题目（✓ 已收录 · — 未收录，会明确告诉你）</span>
+              <span class="judge-badge" id="judgeBadge"></span>
+            </div>
+            <div class="sample-chips" id="sampleChips"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1247,23 +1964,8 @@
   <!-- 解题结果区 -->
   <div class="result-area">
     <div class="wrap">
-      <div class="result-shell" id="resultShell" style="display:none;"></div>
+      <div class="result-shell" id="resultShell" style="display:none;margin-top:0;"></div>
     </div>
-  </div>
-
-  <!-- 学科地图 -->
-  <div class="split" id="subjectMap">
-    <div class="split-label">或按学科 <b>直接找题</b></div>
-
-    <section class="subjects">
-      <div class="wrap">
-        <div class="map-head">
-          <h2 class="map-title">从基础到精通</h2>
-          <p class="map-sub">每一小类的题都是必做经典</p>
-        </div>
-        <div class="cards" id="subjectCards"></div>
-      </div>
-    </section>
   </div>
 
 </div>
@@ -1441,9 +2143,9 @@ function md(text) {
   html += renderPlainTex(text.slice(cursor));
 
   // 大模型输出习惯用 **粗体**，我们只渲染 LaTeX 不认 markdown。
-  // 放最后做，此时数学部分早已变成 KaTeX 的 HTML（不含 **），不会误伤。
-  // 限制成对且内容不含尖括号，避免吃掉标签。
-  return html.replace(/\n/g, '<br>').replace(/\*\*([^*<>\n]{1,80})\*\*/g, '<strong>$1</strong>');
+  // 注意：不要把 KaTeX SVG 标签属性内部的换行替换成 <br>，否则会破坏 <path d="...">。
+  return html.replace(/(<[^>]+>)|\n/g, (m, tag) => tag ? tag : '<br>')
+    .replace(/\*\*([^*<>\n]{1,80})\*\*/g, '<strong>$1</strong>');
 }
 
 function renderPlainTex(text) {
@@ -1476,17 +2178,68 @@ function sopsOfSubject(subjectName) {
    渲染：学科卡片
    ══════════════════════════════════════════════════════════ */
 
+let appToastTimer = null;
+function showAppToast(msg) {
+  let el = document.getElementById('appToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'appToast';
+    el.className = 'app-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  requestAnimationFrame(() => el.classList.add('show'));
+  if (appToastTimer) clearTimeout(appToastTimer);
+  appToastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function renderNavTeacherPill() {
+  const pill = document.getElementById('navTeacherPill');
+  if (!pill) return;
+  const teacher = typeof getActiveTeacher === 'function' ? getActiveTeacher() : null;
+  if (!teacher) {
+    pill.title = '未订阅老师 · 去选';
+    pill.setAttribute('aria-label', pill.title);
+    pill.innerHTML = `<span class="nav-pill-ava" aria-hidden="true">?</span><span class="nav-pill-txt">未订阅老师 · 去选</span>`;
+    pill.onclick = () => {
+      go('home');
+      document.getElementById('subjectMap')?.scrollIntoView({ behavior: 'smooth' });
+    };
+    return;
+  }
+  pill.title = `当前已订阅：${teacher.name} · 去解题`;
+  pill.setAttribute('aria-label', pill.title);
+  pill.innerHTML = `
+    <span class="nav-pill-avatars" aria-hidden="true">
+      <span class="nav-pill-ava">
+        ${teacher.avatarImg ? `<img src="${escapeHtml(teacher.avatarImg)}" alt="">` : escapeHtml(teacher.avatar)}
+      </span>
+    </span>
+    <span class="nav-pill-txt">${escapeHtml(teacher.name)} · 去解题</span>`;
+  pill.onclick = () => go('solver');
+}
+window.renderNavTeacherPill = renderNavTeacherPill;
+
 function renderSubjectCards() {
   const box = document.getElementById('subjectCards');
   box.innerHTML = SUBJECTS.map(s => {
     const subCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
     const probCount = countProblemsOfSubject(s.name);
+    const teachers = typeof teachersOfSubject === 'function' ? teachersOfSubject(s.name) : [];
+    const teacherMini = teachers.length ? `
+      <div class="card-teachers-mini">
+        ${teachers.map(t => `<span class="mini-ava" title="${escapeHtml(t.name)}">${t.avatarImg ? `<img src="${escapeHtml(t.avatarImg)}" alt="${escapeHtml(t.name)}">` : escapeHtml(t.avatar)}</span>`).join('')}
+        <span>已入驻 ${teachers.map(t => escapeHtml(t.name)).join(' · ')}</span>
+      </div>` : '';
     return `
       <article class="card">
-        <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}"></div>
+        <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}">
+          <span class="card-live-tag">已上线</span>
+        </div>
         <div class="card-body">
           <h3 class="card-name">${s.name}</h3>
           <p class="card-desc">${s.desc}</p>
+          ${teacherMini}
           <div class="card-stats">
             <div class="stat">
               <span class="stat-num">${s.categories.length}</span>
@@ -1505,22 +2258,50 @@ function renderSubjectCards() {
               <span class="stat-label">教授审校</span>
             </div>
           </div>
-          <button class="btn-learn" onclick="openSubject('${s.key}')">开始学习</button>
+          <button class="btn-learn" onclick="openSubject('${s.key}')">进入学科 · 选老师 →</button>
         </div>
       </article>`;
   }).join('');
 
-  // 渲染封面公式
-  box.querySelectorAll('.card-cover[data-tex]').forEach(el => {
+  const soonBox = document.getElementById('comingSoonCards');
+  if (soonBox && Array.isArray(window.COMING_SOON_SUBJECTS)) {
+    soonBox.innerHTML = window.COMING_SOON_SUBJECTS.map(s => {
+      const coverAttr = s.coverTex ? `data-tex="${escapeHtml(s.coverTex)}"` : '';
+      const coverInner = s.coverText ? `<span class="cover-text-art">${escapeHtml(s.coverText)}</span>` : '';
+      return `
+        <article class="card is-soon">
+          <div class="card-cover ${s.coverClass}" ${coverAttr}>
+            ${coverInner}
+            <span class="card-soon-tag">即将上线</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-name">${escapeHtml(s.name)}</h3>
+            <p class="card-desc">${escapeHtml(s.desc)}</p>
+            <button type="button" class="btn-soon" onclick="showAppToast('「${escapeHtml(s.name)}」正在由教研团队精调 SOP 体系，敬请期待')">敬请期待</button>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  // 渲染封面公式（含已上线与即将上线）
+  const renderCoverTex = el => {
     const tex = el.getAttribute('data-tex');
-    if (typeof katex === 'undefined') { el.textContent = tex; return; }
-    try {
-      katex.render(tex, el, { throwOnError: false, displayMode: true });
-    } catch (e) { el.textContent = tex; }
-  });
+    if (!tex) return;
+    const tag = el.querySelector('.card-live-tag, .card-soon-tag');
+    const holder = document.createElement('span');
+    if (typeof katex === 'undefined') { holder.textContent = tex; }
+    else {
+      try { katex.render(tex, holder, { throwOnError: false, displayMode: true }); }
+      catch (e) { holder.textContent = tex; }
+    }
+    el.innerHTML = '';
+    el.appendChild(holder);
+    if (tag) el.appendChild(tag);
+  };
+  document.querySelectorAll('#subjectCards .card-cover[data-tex], #comingSoonCards .card-cover[data-tex]').forEach(renderCoverTex);
 
   // KaTeX 字体加载完成后再量宽度，否则量到的是 fallback 字体的宽度
-  const relayout = () => box.querySelectorAll('.card-cover[data-tex]').forEach(el => {
+  const relayout = () => document.querySelectorAll('#subjectCards .card-cover[data-tex], #comingSoonCards .card-cover[data-tex]').forEach(el => {
     const k = el.querySelector('.katex');
     if (!k) return;
     k.style.fontSize = '';
@@ -1591,13 +2372,18 @@ function useSample(q) {
 
 function go(view) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + view).classList.add('active');
+  const target = document.getElementById('view-' + view);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + (view === 'solver' ? 'solver' : 'home'));
+  if (navEl) navEl.classList.add('active');
+  if (view === 'solver' && typeof renderSolverTeacher === 'function') renderSolverTeacher();
   window.scrollTo({ top: 0, behavior: 'instant' });
   history.replaceState(null, '', view === 'home' ? '#' : '#' + view);
 }
 
 /* ══════════════════════════════════════════════════════════
-   学科详情页
+   学科详情页（AI 老师订阅 + 学科精调体系展示页）
    ══════════════════════════════════════════════════════════ */
 
 let currentSubjectKey = null;
@@ -1608,23 +2394,43 @@ function openSubject(key) {
   currentSubjectKey = key;
 
   const subTotal = s.categories.reduce((n, c) => n + c.subs.length, 0);
-  const sopCount = countProblemsOfSubject(s.name);
+  const subjProbs = (typeof CLASSIC_PROBLEMS !== 'undefined' ? CLASSIC_PROBLEMS : []).filter(p => p.subject === s.name);
+  const sopCount = subjProbs.length;
+  const studentSet = new Set(subjProbs.map(p => p.student && (p.student.school + '·' + p.student.name)).filter(Boolean));
+  const schoolSet = new Set(subjProbs.map(p => (p.student && p.student.school) || (p.mentor && p.mentor.school)).filter(Boolean));
+  const schoolText = schoolSet.size ? [...schoolSet].join('、') : '高校数学系';
 
   document.getElementById('subjHeadInner').innerHTML = `
-    <button class="back-link" onclick="go('home')">← 返回首页</button>
-    <h1 class="subj-title">${s.name}</h1>
+    <button class="back-link" onclick="go('home')">← 返回学科广场</button>
+    <h1 class="subj-title">${s.name} · 学科体系与 AI 老师</h1>
     <p class="subj-desc">${s.desc}</p>
-    <div class="subj-meta">
-      <span><b>${s.categories.length}</b> 个大类</span>
-      <span><b>${subTotal}</b> 个小类</span>
-      <span><b>${sopCount}</b> 道经典题</span>
-      <span><b>${s.professors}</b> 位教授审校</span>
+    <div class="subj-kpi-grid">
+      <div class="subj-kpi">
+        <div class="subj-kpi-num">${s.categories.length}</div>
+        <div class="subj-kpi-label">知识大类</div>
+        <div class="subj-kpi-sub">覆盖核心考点脉络</div>
+      </div>
+      <div class="subj-kpi">
+        <div class="subj-kpi-num">${subTotal}</div>
+        <div class="subj-kpi-label">细分题型小类</div>
+        <div class="subj-kpi-sub">按解题策略结构化拆分</div>
+      </div>
+      <div class="subj-kpi">
+        <div class="subj-kpi-num">${sopCount}</div>
+        <div class="subj-kpi-label">精调经典习题</div>
+        <div class="subj-kpi-sub">每题带思维链与易错点</div>
+      </div>
+      <div class="subj-kpi">
+        <div class="subj-kpi-num">${s.professors} 位教授 + ${Math.max(studentSet.size, 1)} 位研究生</div>
+        <div class="subj-kpi-label">高校教研团队精调审校</div>
+        <div class="subj-kpi-sub">${escapeHtml(schoolText)}</div>
+      </div>
     </div>
 
     <div class="teacher-sec">
       <div class="teacher-sec-head">
-        <span class="teacher-sec-title">选一位讲解老师</span>
-        <span class="teacher-sec-sub">勾选后订阅，解题时由 TA 负责讲给你听</span>
+        <span class="teacher-sec-title">订阅一位本学科 AI 老师</span>
+        <span class="teacher-sec-sub">点另一位即可切换订阅，再点当前老师可取消订阅。</span>
       </div>
       <div class="teacher-row" id="teacherRow"></div>
     </div>`;
@@ -1633,14 +2439,11 @@ function openSubject(key) {
 
   document.getElementById('catList').innerHTML = s.categories.map((c, i) => {
     const rows = c.subs.map(sub => {
-      // 小类行：有经典题 → 对照页；只有 SOP 没有题 → SOP 详情页。
-      // 后者必须支持，否则导入一个只有 SOP 的包之后，学科页会显示"待收录"，
-      // 用户会以为导入没生效。
       const probs = problemsOfSub(sub);
       const sops = sopsOfSub(sub);
       const has = probs.length > 0 || sops.length > 0;
       const status = probs.length
-        ? `<span class="sub-status st-on">${probs.length} 道经典题</span>`
+        ? `<span class="sub-status st-on">${probs.length} 道精调经典题</span>`
         : (sops.length
             ? `<span class="sub-status st-on">${sops.length} 条 SOP</span>`
             : `<span class="sub-status st-off">待收录</span>`);
@@ -1648,9 +2451,29 @@ function openSubject(key) {
         ? `onclick="openProblem('${probs[0].id}')"`
         : (sops.length ? `onclick="openSop('${sops[0].id}')"` : '');
       const arrow = has ? `<span class="sub-row-arrow">→</span>` : '';
-      return `<div class="sub-row ${has ? '' : 'off'}" ${click}>
-                <span class="sub-row-name">${escapeHtml(sub)}</span>
-                ${status}${arrow}
+
+      const probCards = probs.length ? `
+        <div class="sub-prob-list">
+          ${probs.map(p => `
+            <div class="sub-prob-card" onclick="openProblem('${p.id}')">
+              <div class="sub-prob-top">
+                <div class="sub-prob-q">${md('$' + p.question + '$')}</div>
+                <span class="sub-prob-cta">查看精调对照 →</span>
+              </div>
+              <div class="sub-prob-credits">
+                ${p.student ? `<span class="credit-pill grad">🎓 由 ${escapeHtml(p.student.school)} · ${escapeHtml(p.student.name)}（${escapeHtml(p.student.role)}）精调${p.rounds ? ' · ' + p.rounds + ' 轮' : ''}</span>` : ''}
+                ${p.mentor ? `<span class="credit-pill mentor">✓ ${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.name)}${escapeHtml(p.mentor.title)}审校</span>` : ''}
+                ${p.source ? `<span class="credit-pill src">${escapeHtml(p.source)}</span>` : ''}
+              </div>
+            </div>`).join('')}
+        </div>` : '';
+
+      return `<div class="sub-item">
+                <div class="sub-row ${has ? '' : 'off'}" ${click}>
+                  <span class="sub-row-name">${escapeHtml(sub)}</span>
+                  ${status}${arrow}
+                </div>
+                ${probCards}
               </div>`;
     }).join('');
 
@@ -1661,7 +2484,7 @@ function openSubject(key) {
         <div class="cat-row" onclick="toggleCat(this)">
           <span class="cat-idx">${String(i + 1).padStart(2, '0')}</span>
           <span class="cat-name">${escapeHtml(c.name)}</span>
-          <span class="cat-progress">${hitCount}/${c.subs.length} 已收录</span>
+          <span class="cat-progress">${hitCount}/${c.subs.length} 小类已精调</span>
           <span class="cat-caret">▶</span>
         </div>
         <div class="sub-list">${rows}</div>
@@ -1669,6 +2492,7 @@ function openSubject(key) {
   }).join('');
 
   go('subject');
+  fitFormulasSoon(document.getElementById('catList'));
 }
 
 function toggleCat(row) {
@@ -2283,7 +3107,98 @@ apiFetch('api/status')
    初始化
    ══════════════════════════════════════════════════════════ */
 
+/* ── 动态变化的数学公式背景 + 首页双 AI 老师互动展示条 ── */
+function initDynamicMathBg() {
+  const host = document.getElementById('bgFormulas');
+  if (!host) return;
+  const POOL = [
+    '\\int_a^b f(x)\\,dx = F(b) - F(a)',
+    '\\lim_{x\\to 0}\\frac{\\sin x - x}{x^3} = -\\frac{1}{6}',
+    'e^{i\\pi} + 1 = 0',
+    '\\det(A - \\lambda I) = 0',
+    'P(A\\mid B) = \\frac{P(AB)}{P(B)}',
+    '\\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}',
+    '\\lim_{x\\to 0}(1+x)^{\\frac{1}{x}} = e',
+    '\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)',
+    'f(x) = \\sum_{n=0}^{\\infty}\\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n',
+    '\\iint_D f(x,y)\\,dx\\,dy',
+    'D(X) = E(X^2) - [E(X)]^2',
+    '\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}',
+    'A = P\\Lambda P^{-1}',
+    '\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n = e',
+  ];
+  const SLOTS = [
+    { left: '4%',  top: '12%', size: 22, rot: -4, dur: 17, fx: 16, fy: -18, op: 0.30 },
+    { left: '72%', top: '10%', size: 24, rot: 3,  dur: 20, fx: -18, fy: 16, op: 0.28 },
+    { left: '12%', top: '38%', size: 20, rot: 2,  dur: 22, fx: 14, fy: 20, op: 0.24 },
+    { left: '78%', top: '34%', size: 21, rot: -3, dur: 19, fx: -15, fy: -16, op: 0.26 },
+    { left: '6%',  top: '68%', size: 25, rot: -2, dur: 21, fx: 20, fy: -14, op: 0.28 },
+    { left: '68%', top: '66%', size: 22, rot: 4,  dur: 18, fx: -16, fy: -20, op: 0.26 },
+    { left: '36%', top: '82%', size: 20, rot: -1, dur: 23, fx: 12, fy: -16, op: 0.22 },
+    { left: '42%', top: '18%', size: 19, rot: 2,  dur: 25, fx: -12, fy: 14, op: 0.20 },
+  ];
+
+  const renderSlot = (el, tex) => {
+    if (typeof katex !== 'undefined') {
+      try { el.innerHTML = katex.renderToString(tex, { throwOnError: false, displayMode: false }); return; }
+      catch (_) {}
+    }
+    el.textContent = tex;
+  };
+
+  let cursor = SLOTS.length;
+  const nodes = SLOTS.map((s, idx) => {
+    const el = document.createElement('div');
+    el.className = 'bg-formula-item';
+    el.style.left = s.left;
+    el.style.top = s.top;
+    el.style.fontSize = s.size + 'px';
+    el.style.opacity = s.op;
+    el.style.setProperty('--rot', s.rot + 'deg');
+    el.style.setProperty('--dur', s.dur + 's');
+    el.style.setProperty('--fx', s.fx + 'px');
+    el.style.setProperty('--fy', s.fy + 'px');
+    renderSlot(el, POOL[idx % POOL.length]);
+    host.appendChild(el);
+    return el;
+  });
+
+  // 每 3.2 秒随机挑选一个公式平滑淡出 → 换新公式 → 淡入，营造“活的数学黑板”质感
+  let turn = 0;
+  setInterval(() => {
+    const el = nodes[turn % nodes.length];
+    turn++;
+    const nextTex = POOL[cursor % POOL.length];
+    cursor++;
+    el.classList.add('is-swapping');
+    setTimeout(() => {
+      renderSlot(el, nextTex);
+      el.classList.remove('is-swapping');
+    }, 950);
+  }, 3200);
+}
+
+function renderPlazaMascots() {
+  const host = document.getElementById('plazaMascotsHost');
+  if (!host || typeof TEACHERS === 'undefined' || typeof renderMascotSvg !== 'function') return;
+  host.innerHTML = `
+    <div class="plaza-mascots">
+      ${TEACHERS.map(t => `
+        <button type="button" class="plaza-mascot-btn" onclick="pokeTeacherMascot(event, '${t.id}', this.querySelector('.mascot-wrap'))">
+          <span class="plaza-mascot-ava">
+            <span class="mascot-wrap" data-mascot-id="${t.id}">${renderMascotSvg(t)}</span>
+          </span>
+          <span class="plaza-mascot-info">
+            <span class="plaza-mascot-name">${escapeHtml(t.name)}</span>
+            <span class="plaza-mascot-tip">点我打招呼 ♪</span>
+          </span>
+        </button>`).join('<span class="plaza-mascot-divider">·</span>')}
+    </div>`;
+}
+
 window.addEventListener('load', function () {
+  initDynamicMathBg();
+  renderPlazaMascots();
   renderSubjectCards();
   renderSampleChips();
 
@@ -2295,8 +3210,9 @@ window.addEventListener('load', function () {
   }
 
   let t;
-  /* AI 教师：初始化解题区的"当前由谁讲"指示条 */
+  /* AI 教师：初始化解题区与顶部导航的订阅指示条 */
   renderSolverTeacher();
+  renderNavTeacherPill();
 
   window.addEventListener('resize', function () {
     clearTimeout(t);
