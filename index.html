@@ -1254,44 +1254,61 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
   }
 
-  /* 清晰可见的「动态数学思维链推演」层（贴近最外侧留白，绝不与正文文字打架） */
+  /* ── 立体空间景深「半透明演草纸 / 磨砂玻璃」动态公式卡 ── */
   .bg-formulas {
     position: absolute; inset: 0; overflow: hidden;
-    transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  }
+  .bg-formula-layer {
+    position: absolute; inset: 0;
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1);
   }
   .bg-formula-item {
     position: absolute;
-    display: flex; flex-direction: column; gap: 3px;
-    padding: 6px 10px;
-    border-left: 1.5px solid rgba(22, 50, 92, 0.13);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
-    border-radius: 0 6px 6px 0;
-    color: rgba(22, 50, 92, 0.36);
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 11px 15px;
+    border-radius: 14px;
+    /* 数学演草纸点阵微纹理 + 半透明磨砂玻璃 */
+    background-color: rgba(255, 255, 255, 0.72);
+    background-image: radial-gradient(rgba(22, 50, 92, 0.14) 1px, transparent 1px);
+    background-size: 12px 12px;
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 14px 32px -12px rgba(22, 50, 92, 0.14),
+      0 2px 6px rgba(22, 50, 92, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    color: rgba(22, 50, 92, 0.72);
     white-space: nowrap;
     user-select: none;
+    transform: rotate(var(--rot, 0deg)) scale(var(--sc, 1));
     transition: opacity .75s ease, transform .75s cubic-bezier(.22, 1, .36, 1);
+  }
+  /* 远景景深公式卡：缩小、轻微模糊、低透明度 */
+  .bg-formula-item.is-far {
+    filter: blur(1.4px);
+    box-shadow: 0 8px 20px -10px rgba(22, 50, 92, 0.10);
   }
   .bg-formula-meta {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
-    color: rgba(37, 99, 235, 0.44);
+    color: rgba(0, 113, 227, 0.72);
     text-transform: uppercase;
   }
   .bg-formula-tex {
-    font-size: 15px;
-    color: rgba(15, 38, 74, 0.42);
-    line-height: 1.35;
+    font-size: 15.5px;
+    color: rgba(22, 50, 92, 0.78);
+    line-height: 1.38;
   }
   .bg-formula-item.is-swapping {
     opacity: 0 !important;
-    transform: translateY(-7px);
+    transform: rotate(var(--rot, 0deg)) scale(calc(var(--sc, 1) * 0.96)) translateY(-8px);
   }
-  /* 窄于 1520px 时主容器 1120px 两侧空间有限，仅保留顶部留白处的公式，彻底杜绝与正文重叠 */
-  @media (max-width: 1520px) {
-    .bg-formula-item[data-slot-side="mid"],
-    .bg-formula-item[data-slot-side="bottom"] { display: none; }
+  /* 中等屏幕自动隐藏中下层远景卡，避免与正文区重叠 */
+  @media (max-width: 1480px) {
+    .bg-formula-item[data-slot-side="mid"] { display: none; }
   }
-  @media (max-width: 1080px) {
+  @media (max-width: 1120px) {
     .bg-formula-item { display: none; }
   }
 
@@ -3455,10 +3472,10 @@ function initDynamicMathBg() {
   const host = document.getElementById('bgFormulas');
   if (!host) return;
 
-  // 6 组真实数学思维链推演，贴近最外侧留白定位，确保绝不与中间正文文字重叠
+  // 前后景深分层：2 张清晰近景演草纸卡（左右微倾 -3deg / +2.5deg）+ 3 张远景微模糊景深卡（scale 0.85, blur 1.4px, opacity 0.36）
   const CHAINS = [
     {
-      left: '1.6%', top: '11%', side: 'top', op: 0.78,
+      left: '2.0%', top: '12%', side: 'top', depth: 'near', op: 0.86, rot: -3, sc: 1,
       steps: [
         { meta: 'CALC · 01  泰勒展开', tex: '\\sin x = x - \\frac{x^3}{6} + o(x^3)' },
         { meta: 'CALC · 02  代入化简', tex: '\\lim_{x\\to 0}\\frac{\\sin x - x}{x^3} = \\lim_{x\\to 0}\\frac{-x^3/6}{x^3}' },
@@ -3466,7 +3483,7 @@ function initDynamicMathBg() {
       ],
     },
     {
-      right: '1.6%', top: '12%', side: 'top', op: 0.78,
+      right: '2.0%', top: '13%', side: 'top', depth: 'near', op: 0.86, rot: 2.5, sc: 1,
       steps: [
         { meta: 'LINALG · 01  特征方程', tex: '\\det(A - \\lambda I) = 0' },
         { meta: 'LINALG · 02  求解特征值', tex: '(\\lambda - 3)(\\lambda - 1) = 0' },
@@ -3474,38 +3491,37 @@ function initDynamicMathBg() {
       ],
     },
     {
-      left: '1.2%', top: '48%', side: 'mid', op: 0.72,
+      left: '1.2%', top: '52%', side: 'mid', depth: 'far', op: 0.36, rot: 3.6, sc: 0.85,
       steps: [
-        { meta: 'INTEGRAL · 01  微积分基本定理', tex: '\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)' },
-        { meta: 'INTEGRAL · 02  牛顿-莱布尼茨', tex: '\\int_a^b f(x)\\,dx = F(b) - F(a)' },
-        { meta: 'INTEGRAL · 03  分部积分', tex: '\\int u\\,dv = uv - \\int v\\,du' },
+        { meta: 'INTEGRAL · 积分中值定理', tex: '\\int_a^b f(x)\\,dx = f(\\xi)(b - a)' },
+        { meta: 'INTEGRAL · 牛顿-莱布尼茨', tex: '\\int_a^b f(x)\\,dx = F(b) - F(a)' },
+        { meta: 'INTEGRAL · 分部积分', tex: '\\int u\\,dv = uv - \\int v\\,du' },
       ],
     },
     {
-      right: '1.2%', top: '50%', side: 'mid', op: 0.72,
+      right: '1.2%', top: '54%', side: 'mid', depth: 'far', op: 0.36, rot: -3.2, sc: 0.85,
       steps: [
-        { meta: 'PROB · 01  条件概率', tex: 'P(A\\mid B) = \\frac{P(AB)}{P(B)}' },
-        { meta: 'PROB · 02  全概率展开', tex: 'P(B) = \\sum_i P(A_i)P(B\\mid A_i)' },
-        { meta: 'PROB · 03  方差分解', tex: 'D(X) = E(X^2) - [E(X)]^2' },
+        { meta: 'PROB · 贝叶斯公式', tex: 'P(A\\mid B) = \\frac{P(A)P(B\\mid A)}{P(B)}' },
+        { meta: 'PROB · 全概率展开', tex: 'P(B) = \\sum_i P(A_i)P(B\\mid A_i)' },
+        { meta: 'PROB · 方差分解', tex: 'D(X) = E(X^2) - [E(X)]^2' },
       ],
     },
     {
-      left: '1.6%', top: '82%', side: 'bottom', op: 0.70,
+      left: '3.2%', top: '81%', side: 'bottom', depth: 'far', op: 0.34, rot: -2.2, sc: 0.84,
       steps: [
-        { meta: 'LIMIT · 01  重要极限', tex: '\\lim_{x\\to 0}(1 + x)^{\\frac{1}{x}} = e' },
-        { meta: 'LIMIT · 02  指数换元', tex: '\\lim_{x\\to 0}(1 + 2x)^{\\frac{1}{x}} = e^2' },
-        { meta: 'SERIES · 03  巴塞尔问题', tex: '\\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}' },
-      ],
-    },
-    {
-      right: '1.6%', top: '83%', side: 'bottom', op: 0.70,
-      steps: [
-        { meta: 'EULER · 01  欧拉公式', tex: 'e^{i\\theta} = \\cos\\theta + i\\sin\\theta' },
-        { meta: 'EULER · 02  欧拉恒等式', tex: 'e^{i\\pi} + 1 = 0' },
-        { meta: 'MEAN · 03  拉格朗日中值', tex: 'f(b) - f(a) = f\'(\\xi)(b - a)' },
+        { meta: 'EULER · 欧拉恒等式', tex: 'e^{i\\pi} + 1 = 0' },
+        { meta: 'LIMIT · 重要极限', tex: '\\lim_{x\\to 0}(1 + x)^{\\frac{1}{x}} = e' },
+        { meta: 'MEAN · 拉格朗日中值', tex: 'f(b) - f(a) = f\'(\\xi)(b - a)' },
       ],
     },
   ];
+
+  const farLayer = document.createElement('div');
+  farLayer.className = 'bg-formula-layer bg-layer-far';
+  const nearLayer = document.createElement('div');
+  nearLayer.className = 'bg-formula-layer bg-layer-near';
+  host.appendChild(farLayer);
+  host.appendChild(nearLayer);
 
   const renderStep = (el, step) => {
     const metaEl = el.querySelector('.bg-formula-meta');
@@ -3520,19 +3536,21 @@ function initDynamicMathBg() {
 
   const slots = CHAINS.map(c => {
     const el = document.createElement('div');
-    el.className = 'bg-formula-item';
+    el.className = 'bg-formula-item' + (c.depth === 'far' ? ' is-far' : '');
     el.dataset.slotSide = c.side;
     if (c.left) el.style.left = c.left;
     if (c.right) el.style.right = c.right;
     el.style.top = c.top;
     el.style.opacity = c.op;
+    el.style.setProperty('--rot', (c.rot || 0) + 'deg');
+    el.style.setProperty('--sc', String(c.sc || 1));
     el.innerHTML = '<span class="bg-formula-meta"></span><span class="bg-formula-tex"></span>';
     renderStep(el, c.steps[0]);
-    host.appendChild(el);
+    (c.depth === 'far' ? farLayer : nearLayer).appendChild(el);
     return { el, steps: c.steps, idx: 0 };
   });
 
-  // 每 2.4 秒依次推进一个槽位的数学推演步骤，肉眼清晰可见公式在一步步演化
+  // 每 2.6 秒依次推进一个槽位的数学推演步骤
   let turn = 0;
   setInterval(() => {
     const slot = slots[turn % slots.length];
@@ -3543,18 +3561,19 @@ function initDynamicMathBg() {
       renderStep(slot.el, slot.steps[slot.idx]);
       slot.el.classList.remove('is-swapping');
     }, 650);
-  }, 2400);
+  }, 2600);
 
-  // 极克制的鼠标景深微视差（±8px），增强手工精雕质感
+  // 双层景深视差：近景位移略大、远景位移极轻，营造真实立体空间感
   if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let raf = 0;
     window.addEventListener('mousemove', e => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const dx = ((e.clientX / window.innerWidth) - 0.5) * -14;
-        const dy = ((e.clientY / window.innerHeight) - 0.5) * -10;
-        host.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        const nx = (e.clientX / window.innerWidth) - 0.5;
+        const ny = (e.clientY / window.innerHeight) - 0.5;
+        nearLayer.style.transform = `translate3d(${(nx * -16).toFixed(1)}px, ${(ny * -11).toFixed(1)}px, 0)`;
+        farLayer.style.transform = `translate3d(${(nx * -6).toFixed(1)}px, ${(ny * -4).toFixed(1)}px, 0)`;
       });
     }, { passive: true });
   }
