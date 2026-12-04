@@ -367,38 +367,64 @@
     padding-bottom: 84px;
   }
   #view-sop .sop-head {
-    background: #FFFFFF;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    padding: 40px 0 34px;
+    background: #000000;
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 36px 0 40px;
   }
   #view-sop .sop-head .wrap,
   #view-sop .sop-body .wrap {
-    max-width: 924px;
+    max-width: 960px;
   }
   .sop-topbar {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .sop-topbar-left {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   }
   .sop-back-btn {
     background: none; border: none; padding: 0;
-    font-size: 14px; font-weight: 500; color: #0071E3;
+    font-size: 14px; font-weight: 500; color: #2997FF;
     font-family: inherit; cursor: pointer;
   }
   .sop-back-btn:hover { text-decoration: underline; }
-  #view-sop .sop-crumb { margin-bottom: 0; font-size: 13.5px; color: #6E6E73; }
+  #view-sop .sop-crumb {
+    margin-bottom: 0; font-size: 13px; color: #86868B;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  #view-sop .sop-crumb button {
+    background: none; border: none; padding: 0; font-family: inherit;
+    font-size: 13px; color: #A1A1A6; cursor: pointer;
+  }
+  #view-sop .sop-crumb button:hover { color: #FFFFFF; text-decoration: underline; }
+  .sop-kicker {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #86868B; text-transform: uppercase; margin-bottom: 10px;
+  }
   #view-sop .sop-title {
     font-size: clamp(28px, 3.6vw, 40px); font-weight: 600;
-    letter-spacing: -0.025em; color: #1D1D1F; margin-bottom: 10px;
+    letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 22px;
   }
-  .sop-meta-line {
-    font-size: 14.5px; color: #6E6E73; margin-bottom: 18px;
+  .sop-meta-grid {
+    display: grid; grid-template-columns: 0.85fr 1.25fr 1.1fr;
+    gap: 18px; width: 100%;
+    background: #1C1C1E;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 22px;
   }
-  .sop-meta-line b { color: #1D1D1F; font-weight: 600; }
-  #view-sop .sop-source {
-    background: #F5F5F7; border: none; border-radius: 16px;
-    padding: 14px 18px; font-size: 14px; color: #3A3A3C; line-height: 1.7;
+  .sop-meta-cell {
+    font-size: 13px; color: #A1A1A6; line-height: 1.55;
   }
-  #view-sop .sop-body { padding: 32px 0 0; }
+  .sop-meta-cell b {
+    display: block; color: #FFFFFF; font-size: 15px;
+    font-weight: 600; margin-bottom: 4px;
+  }
+  @media (max-width: 720px) {
+    .sop-meta-grid { grid-template-columns: 1fr; gap: 14px; }
+  }
+  #view-sop .sop-body { padding: 34px 0 0; }
   #sopBodyInner {
     background: #FFFFFF;
     border-radius: 24px;
@@ -3270,38 +3296,64 @@
     padding-bottom: 84px;
   }
   #view-sop .sop-head {
-    background: #FFFFFF;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    padding: 40px 0 34px;
+    background: #000000;
+    color: #FFFFFF;
+    border-bottom: none;
+    padding: 36px 0 40px;
   }
   #view-sop .sop-head .wrap,
   #view-sop .sop-body .wrap {
-    max-width: 924px;
+    max-width: 960px;
   }
   .sop-topbar {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .sop-topbar-left {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   }
   .sop-back-btn {
     background: none; border: none; padding: 0;
-    font-size: 14px; font-weight: 500; color: #0071E3;
+    font-size: 14px; font-weight: 500; color: #2997FF;
     font-family: inherit; cursor: pointer;
   }
   .sop-back-btn:hover { text-decoration: underline; }
-  #view-sop .sop-crumb { margin-bottom: 0; font-size: 13.5px; color: #6E6E73; }
+  #view-sop .sop-crumb {
+    margin-bottom: 0; font-size: 13px; color: #86868B;
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  #view-sop .sop-crumb button {
+    background: none; border: none; padding: 0; font-family: inherit;
+    font-size: 13px; color: #A1A1A6; cursor: pointer;
+  }
+  #view-sop .sop-crumb button:hover { color: #FFFFFF; text-decoration: underline; }
+  .sop-kicker {
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    color: #86868B; text-transform: uppercase; margin-bottom: 10px;
+  }
   #view-sop .sop-title {
     font-size: clamp(28px, 3.6vw, 40px); font-weight: 600;
-    letter-spacing: -0.025em; color: #1D1D1F; margin-bottom: 10px;
+    letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 22px;
   }
-  .sop-meta-line {
-    font-size: 14.5px; color: #6E6E73; margin-bottom: 18px;
+  .sop-meta-grid {
+    display: grid; grid-template-columns: 0.85fr 1.25fr 1.1fr;
+    gap: 18px; width: 100%;
+    background: #1C1C1E;
+    border: none;
+    border-radius: 18px;
+    padding: 18px 22px;
   }
-  .sop-meta-line b { color: #1D1D1F; font-weight: 600; }
-  #view-sop .sop-source {
-    background: #F5F5F7; border: none; border-radius: 16px;
-    padding: 14px 18px; font-size: 14px; color: #3A3A3C; line-height: 1.7;
+  .sop-meta-cell {
+    font-size: 13px; color: #A1A1A6; line-height: 1.55;
   }
-  #view-sop .sop-body { padding: 32px 0 0; }
+  .sop-meta-cell b {
+    display: block; color: #FFFFFF; font-size: 15px;
+    font-weight: 600; margin-bottom: 4px;
+  }
+  @media (max-width: 720px) {
+    .sop-meta-grid { grid-template-columns: 1fr; gap: 14px; }
+  }
+  #view-sop .sop-body { padding: 34px 0 0; }
   #sopBodyInner {
     background: #FFFFFF;
     border-radius: 24px;
@@ -4051,6 +4103,20 @@ function toggleCat(row) {
    SOP 详情页
    ══════════════════════════════════════════════════════════ */
 
+function solveFromSop(sopId) {
+  const s = SOP_LIBRARY.find(x => x.id === sopId);
+  if (!s) return;
+  const prob = (window.CLASSIC_PROBLEMS || []).find(p => p.sopId === sopId);
+  const queryText = (s.examples && s.examples[0])
+    || s.sample
+    || (prob && prob.question)
+    || s.subcategory;
+  const input = document.getElementById('problemInput');
+  if (input) input.value = queryText;
+  go('solver');
+  setTimeout(() => { solve(); }, 60);
+}
+
 function openSop(id) {
   const s = SOP_LIBRARY.find(x => x.id === id);
   if (!s) return;
@@ -4063,24 +4129,37 @@ function openSop(id) {
     : (subjObj ? `openSubject('${subjObj.key}')` : `go('home')`);
   const backLabel = fromSolver ? '← 返回解题' : `← 返回${s.subject}`;
 
+  const reviewer = (s.provenance && s.provenance.reviewers && s.provenance.reviewers[0]) || null;
+
   document.getElementById('sopHeadInner').innerHTML = `
     <div class="sop-topbar">
-      <button type="button" class="sop-back-btn" onclick="${backAction}">${backLabel}</button>
-      <div class="sop-crumb">
-        <button onclick="go('home')">首页</button>
-        <span>›</span>
-        <button onclick="openSubject('${subjObj ? subjObj.key : 'calculus'}')">${s.subject}</button>
-        <span>›</span>
-        <span>${escapeHtml(s.category)}</span>
+      <div class="sop-topbar-left">
+        <button type="button" class="sop-back-btn" onclick="${backAction}">${backLabel}</button>
+        <div class="sop-crumb">
+          <button onclick="go('home')">首页</button>
+          <span>›</span>
+          <button onclick="openSubject('${subjObj ? subjObj.key : 'calculus'}')">${escapeHtml(s.subject)}</button>
+          <span>›</span>
+          <span>${escapeHtml(s.category)}</span>
+        </div>
       </div>
+      <button type="button" class="cmp-solve-cta" onclick="solveFromSop('${s.id}')">听 AI 老师讲这题 →</button>
     </div>
+    <div class="sop-kicker">名校教研 SOP 完整档案 · v${s.version} 已审校</div>
     <h1 class="sop-title">${escapeHtml(s.subcategory)}</h1>
-    <div class="sop-meta-line">
-      <b>v${s.version} 已审校</b> · 共 ${s.steps.length} 步 · 难度 ${'●'.repeat(s.difficulty)}${'○'.repeat(3 - s.difficulty)}
-    </div>
-    <div class="sop-source">
-      命题出处：<b>${escapeHtml(s.provenance.source)}</b><br>
-      ${s.provenance.reviewers.map(r => `${escapeHtml(r.role)}：<b>${escapeHtml(r.name)}</b>（${escapeHtml(r.dept)}）· ${escapeHtml(r.date)}`).join('　')}
+    <div class="sop-meta-grid">
+      <div class="sop-meta-cell">
+        <b>共 ${s.steps.length} 步思维链</b>
+        难度 ${'●'.repeat(s.difficulty)}${'○'.repeat(3 - s.difficulty)} · v${s.version} 已审校
+      </div>
+      <div class="sop-meta-cell">
+        <b>${escapeHtml(s.provenance.source)}</b>
+        教材命题出处
+      </div>
+      <div class="sop-meta-cell">
+        <b>${reviewer ? escapeHtml(reviewer.name) + (reviewer.role && reviewer.role !== '审校' ? ' · ' + escapeHtml(reviewer.role) : ' · 审校') : '教研团队审校'}</b>
+        ${reviewer ? `${escapeHtml(reviewer.dept)} · ${escapeHtml(reviewer.date)}` : ''}
+      </div>
     </div>`;
 
   document.getElementById('sopBodyInner').innerHTML = renderSopDetail(s);
