@@ -2393,7 +2393,7 @@ function renderSubjectCards() {
   const renderCoverTex = el => {
     const tex = el.getAttribute('data-tex');
     if (!tex) return;
-    const tag = el.querySelector('.card-live-tag, .card-soon-tag');
+    const tags = [...el.querySelectorAll('.card-live-tag, .card-soon-tag, .card-flagship-tag')];
     const holder = document.createElement('span');
     if (typeof katex === 'undefined') { holder.textContent = tex; }
     else {
@@ -2402,7 +2402,7 @@ function renderSubjectCards() {
     }
     el.innerHTML = '';
     el.appendChild(holder);
-    if (tag) el.appendChild(tag);
+    tags.forEach(t => el.appendChild(t));
   };
   document.querySelectorAll('#subjectCards .card-cover[data-tex], #comingSoonCards .card-cover[data-tex]').forEach(renderCoverTex);
 
