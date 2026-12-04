@@ -1215,7 +1215,7 @@
   .bg-stage {
     position: fixed; inset: 0; z-index: -1;
     pointer-events: none; overflow: hidden;
-    background: linear-gradient(180deg, #E6ECF4 0%, #EDF2F8 52%, #E8EEF5 100%);
+    background: linear-gradient(180deg, #D9E3F0 0%, #E3EBF5 48%, #DCE5F1 100%);
   }
   /* 单一主色：克制的建筑光学普鲁士蓝光束（彻底告别五彩大光球） */
   .bg-beam {
@@ -1223,28 +1223,28 @@
     pointer-events: none;
   }
   .bg-beam-1 {
-    left: 18%; top: -12vh; width: 42vw; height: 78vh;
-    background: radial-gradient(ellipse at 50% 35%, rgba(28, 100, 178, 0.14), rgba(37, 99, 235, 0.05) 55%, transparent 76%);
+    left: 14%; top: -10vh; width: 46vw; height: 76vh;
+    background: radial-gradient(ellipse at 50% 35%, rgba(0, 113, 227, 0.16), rgba(22, 50, 92, 0.05) 55%, transparent 76%);
     filter: blur(56px);
   }
   .bg-beam-2 {
-    right: 6%; top: 14vh; width: 34vw; height: 72vh;
-    background: radial-gradient(ellipse at 50% 45%, rgba(14, 116, 174, 0.11), rgba(22, 50, 92, 0.03) 58%, transparent 78%);
+    right: 4%; top: 18vh; width: 38vw; height: 70vh;
+    background: radial-gradient(ellipse at 50% 45%, rgba(14, 116, 174, 0.14), rgba(22, 50, 92, 0.04) 58%, transparent 78%);
     filter: blur(64px);
   }
 
-  /* 28px 舒展长虹玻璃竖线条纹（避免细密 14px 产生摩尔纹，文字与卡片更通透） */
+  /* 28px 舒展长虹玻璃竖线条纹（不再漂白底色，用柔和蓝灰折射棱线刻画立体感） */
   .bg-fluted {
     position: absolute; inset: 0;
     background-image: repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.42) 0px,
-      rgba(255, 255, 255, 0.02) 10px,
-      rgba(22, 50, 92, 0.022) 22px,
-      rgba(255, 255, 255, 0.48) 28px
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.01) 10px,
+      rgba(15, 38, 74, 0.045) 22px,
+      rgba(255, 255, 255, 0.22) 28px
     );
-    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.35) 100%);
-    mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.35) 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.45) 100%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.45) 100%);
   }
 
   /* 去掉浅色噪点蒙层，保持玻璃般清澈锐利 */
@@ -1303,11 +1303,11 @@
     opacity: 0 !important;
     transform: rotate(var(--rot, 0deg)) scale(calc(var(--sc, 1) * 0.96)) translateY(-8px);
   }
-  /* 中等屏幕自动隐藏中下层远景卡，避免与正文区重叠 */
-  @media (max-width: 1480px) {
-    .bg-formula-item[data-slot-side="mid"] { display: none; }
+  /* 放宽断点：主流 1280px–1440px 笔记本也能完整看到近景 + 远景立体演草纸卡 */
+  @media (max-width: 1180px) {
+    .bg-formula-item[data-slot-side="mid"] { opacity: 0.42 !important; transform: rotate(var(--rot, 0deg)) scale(0.76); }
   }
-  @media (max-width: 1120px) {
+  @media (max-width: 960px) {
     .bg-formula-item { display: none; }
   }
 
