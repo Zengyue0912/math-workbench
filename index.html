@@ -2185,19 +2185,34 @@
   }
   .bg-beam, .bg-fluted, .bg-grain, .bg-formulas { display: none; }
 
+  :root {
+    --yuan-orange: #FF6B00;
+    --yuan-orange-hover: #E85E00;
+    --yuan-orange-soft: rgba(255, 107, 0, 0.10);
+    --yuan-navy: #0F1E3D;
+    --yuan-navy-2: #162B54;
+  }
+
   .band-hero {
     position: relative;
-    background: #FFFFFF;
-    padding: 112px 0 104px;
-    text-align: center;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F2F7FF 100%);
+    padding: 58px 0 68px;
+    text-align: left;
     overflow: hidden;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(15, 30, 61, 0.06);
+  }
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 44px;
+    align-items: center;
   }
   .band-hero .plaza-badge {
-    background: transparent; border: none; box-shadow: none;
-    padding: 0; margin-bottom: 18px;
-    font-size: 14px; font-weight: 600; color: var(--apple-blue);
-    letter-spacing: 0.02em;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--yuan-orange-soft); border: none; box-shadow: none;
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    font-size: 13px; font-weight: 600; color: var(--yuan-orange);
+    letter-spacing: 0.01em;
   }
   .band-hero .plaza-badge::before { display: none; }
   .band-hero .plaza-title,
@@ -2207,176 +2222,338 @@
     word-break: keep-all;
   }
   .band-hero .plaza-title {
-    max-width: 920px;
-    font-size: clamp(42px, 5.4vw, 72px);
-    font-weight: 600;
-    line-height: 1.10;
+    max-width: 620px;
+    font-size: clamp(34px, 4.1vw, 52px);
+    font-weight: 700;
+    line-height: 1.16;
     letter-spacing: -0.025em;
     color: var(--apple-ink);
-    margin: 0 auto 22px;
+    margin: 0 0 18px;
   }
   .band-hero .plaza-title-accent {
     background: none; -webkit-background-clip: initial; background-clip: initial;
-    color: var(--apple-blue);
+    color: var(--yuan-orange);
   }
   .band-hero .plaza-sub {
-    max-width: 36em;
-    font-size: 20px;
-    line-height: 1.5;
-    color: #6E6E73;
+    max-width: 34em;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #515154;
     text-wrap: balance;
-    margin: 0 auto 38px;
+    margin: 0 0 22px;
+  }
+  .hero-metrics {
+    display: flex; flex-wrap: wrap; gap: 10px 18px;
+    margin-bottom: 28px; font-size: 13.5px; font-weight: 500; color: #1D1D1F;
+  }
+  .hero-metric-item {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 10px;
+    background: #FFFFFF; box-shadow: 0 2px 10px rgba(15, 30, 61, 0.05);
+  }
+  .hero-metric-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #0071E3; flex-shrink: 0;
+  }
+  .hero-metric-dot.orange { background: var(--yuan-orange); }
+  .hero-metric-dot.green { background: #10B981; }
+  .band-hero .plaza-cta-row {
+    justify-content: flex-start; gap: 12px;
+  }
+  .btn-yuan-primary {
+    padding: 13px 26px; border-radius: 999px; border: none;
+    background: linear-gradient(135deg, #FF7A18 0%, #FF5500 100%);
+    color: #FFFFFF; font-size: 15.5px; font-weight: 600; font-family: inherit;
+    cursor: pointer; box-shadow: 0 10px 24px rgba(255, 107, 0, 0.28);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-yuan-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(255, 107, 0, 0.36);
+  }
+  .btn-yuan-secondary {
+    padding: 13px 24px; border-radius: 999px;
+    border: 1.5px solid rgba(0, 113, 227, 0.25);
+    background: #FFFFFF; color: #0071E3;
+    font-size: 15.5px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all .18s ease;
+  }
+  .btn-yuan-secondary:hover {
+    border-color: #0071E3; background: rgba(0, 113, 227, 0.04);
   }
   .band-hero .plaza-cta-hint {
-    margin-top: 18px; font-size: 14px; color: #6E6E73;
+    margin-top: 14px; font-size: 13px; color: #6E6E73;
   }
 
-  /* ── 段 2：Apple Pro 纯黑展区（无霓虹光晕 · 去盒子化 · 一屏一主角） ── */
+  /* ── 首屏右侧：猿辅导式「高频真题 · 即时试听体验卡」 ── */
+  .hero-try-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 24px 26px;
+    box-shadow: 0 18px 48px rgba(15, 30, 61, 0.09);
+    border: 1px solid rgba(15, 30, 61, 0.06);
+  }
+  .hero-try-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .hero-try-title {
+    font-size: 15px; font-weight: 700; color: #1D1D1F;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .hero-try-live {
+    font-size: 12px; font-weight: 600; color: #059669;
+    background: rgba(16, 185, 129, 0.12); padding: 3px 10px; border-radius: 999px;
+  }
+  .hero-try-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .hero-try-tab {
+    padding: 6px 12px; border-radius: 999px; border: none;
+    background: #F5F5F7; color: #515154;
+    font-size: 12.5px; font-weight: 500; font-family: inherit;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .hero-try-tab:hover { background: #EBEBF0; color: #1D1D1F; }
+  .hero-try-tab.active {
+    background: var(--yuan-navy); color: #FFFFFF; font-weight: 600;
+  }
+  .hero-try-formula {
+    background: #F7F9FC; border-radius: 16px; padding: 18px 16px;
+    min-height: 74px; display: flex; align-items: center; justify-content: center;
+    overflow-x: auto; overflow-y: hidden !important; margin-bottom: 14px;
+    color: #1D1D1F;
+  }
+  .hero-try-formula .katex { font-size: 1.25em; }
+  .hero-try-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: #6E6E73;
+    margin-bottom: 16px;
+  }
+  .hero-try-tutors {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-bottom: 16px;
+  }
+  .hero-try-tutor {
+    padding: 10px 12px; border-radius: 12px; background: #F5F5F7;
+    font-size: 12.5px; line-height: 1.45; color: #3A3A3C;
+  }
+  .hero-try-tutor b { display: block; color: #1D1D1F; font-size: 13px; margin-bottom: 2px; }
+  .hero-try-actions {
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 10px;
+  }
+  .hero-try-go {
+    padding: 11px 14px; border-radius: 12px; border: none;
+    background: #0071E3; color: #FFFFFF; font-size: 13.5px; font-weight: 600;
+    font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  .hero-try-go:hover { background: #0077ED; }
+  .hero-try-cmp {
+    padding: 11px 12px; border-radius: 12px; border: none;
+    background: #F5F5F7; color: #1D1D1F; font-size: 13px; font-weight: 500;
+    font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  .hero-try-cmp:hover { background: #E8E8ED; }
+
+  @media (max-width: 960px) {
+    .hero-split { grid-template-columns: 1fr; gap: 28px; }
+    .band-hero { text-align: center; padding: 48px 0 54px; }
+    .band-hero .plaza-title, .band-hero .plaza-sub { margin-left: auto; margin-right: auto; }
+    .hero-metrics, .band-hero .plaza-cta-row { justify-content: center; }
+    .hero-try-card { text-align: left; }
+  }
+
+  /* ── 段 2：深海智学蓝黑板 + 明亮网校名师课堂区 ── */
   .band-dark {
     position: relative;
-    background: #000000;
+    background: linear-gradient(180deg, #0F1E3D 0%, #15284E 55%, #F5F7FB 55%, #F5F7FB 100%);
     color: #F5F5F7;
-    padding: 124px 0 128px;
+    padding: 72px 0 68px;
     overflow: hidden;
   }
   .dark-title {
     text-align: center;
-    font-size: clamp(32px, 4vw, 52px); font-weight: 600;
-    letter-spacing: -0.025em; line-height: 1.12; color: #FFFFFF;
-    margin: 0 auto 16px; max-width: 780px;
+    font-size: clamp(28px, 3.6vw, 44px); font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.18; color: #FFFFFF;
+    margin: 0 auto 14px; max-width: 780px;
   }
   .dark-sub {
-    text-align: center; max-width: 36em; margin: 0 auto 64px;
-    font-size: 18px; color: #A1A1A6; line-height: 1.55;
+    text-align: center; max-width: 38em; margin: 0 auto 40px;
+    font-size: 16.5px; color: #CBD5E1; line-height: 1.6;
     text-wrap: balance;
   }
 
-  /* 无边框全宽居中：经典泰勒展开公式成为该段唯一主角 */
   .taylor-board {
-    max-width: 1020px; margin: 0 auto 72px;
-    padding: 20px 0 28px;
-    border-radius: 0;
-    background: transparent;
-    border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: none;
+    max-width: 1060px; margin: 0 auto 44px;
+    padding: 24px 28px 26px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
   }
   .taylor-top {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 14px; flex-wrap: wrap; margin-bottom: 28px;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 20px;
   }
   .taylor-label {
     font-family: inherit;
     font-size: 14px; font-weight: 600; letter-spacing: 0;
-    color: #A1A1A6; text-transform: none;
+    color: #CBD5E1; text-transform: none;
   }
   .taylor-label::before { display: none; }
   .taylor-tabs { display: inline-flex; gap: 8px; flex-wrap: wrap; }
   .taylor-tab {
     padding: 7px 14px; border-radius: 999px;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #A1A1A6;
-    font-size: 14px; font-weight: 500; font-family: inherit;
+    color: #E2E8F0;
+    font-size: 13.5px; font-weight: 500; font-family: inherit;
     cursor: pointer; transition: all .2s var(--apple-ease);
   }
-  .taylor-tab:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
+  .taylor-tab:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
   .taylor-tab.active {
-    background: #0071E3; border-color: #0071E3; color: #FFFFFF;
-    box-shadow: none;
+    background: var(--yuan-orange); border-color: var(--yuan-orange); color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
   }
   .taylor-stage {
-    min-height: 112px;
+    min-height: 102px;
     display: flex; align-items: center; justify-content: center;
-    padding: 24px 8px; overflow-x: auto; overflow-y: visible;
+    padding: 18px 8px; overflow-x: auto; overflow-y: hidden !important;
     color: #FFFFFF;
     transition: opacity .35s ease, transform .35s var(--apple-ease);
   }
   .taylor-stage.is-fading { opacity: 0; transform: translateY(6px); }
-  .taylor-stage .katex { font-size: 1.72em; color: #FFFFFF; }
+  .taylor-stage .katex { font-size: 1.65em; color: #FFFFFF; }
   .taylor-note {
-    text-align: center; margin-top: 14px;
-    font-size: 15px; color: #A1A1A6;
+    text-align: center; margin-top: 10px;
+    font-size: 14.5px; color: #CBD5E1;
   }
 
-  /* 深色区 4 项壁垒：彻底去盒子化，4 列纯文字靠留白分组 */
+  /* 4 大教研壁垒：白底浮起清晰小卡 */
   .dark-pillars {
-    max-width: 1020px; margin: 0 auto 76px;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;
+    max-width: 1060px; margin: 0 auto 56px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
   }
   .dark-pillar {
-    padding: 0; border-radius: 0;
-    background: transparent; border: none;
+    padding: 22px 20px; border-radius: 20px;
+    background: #FFFFFF; border: 1px solid rgba(15, 30, 61, 0.06);
+    box-shadow: 0 10px 28px rgba(15, 30, 61, 0.06);
   }
-  .dark-pillar:hover { transform: none; background: transparent; border-color: transparent; }
+  .dark-pillar:hover { transform: translateY(-2px); transition: transform .2s ease; }
   .dark-pillar-num {
-    font-family: inherit;
-    font-size: 12px; font-weight: 600; color: #86868B;
-    margin-bottom: 10px; display: block; letter-spacing: 0.04em;
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    background: var(--yuan-orange-soft); color: var(--yuan-orange);
+    font-size: 12px; font-weight: 700; margin-bottom: 10px;
   }
   .dark-pillar-title {
-    font-size: 17px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px;
+    font-size: 16.5px; font-weight: 700; color: #1D1D1F; margin-bottom: 6px;
   }
   .dark-pillar-desc {
-    font-size: 14px; color: #A1A1A6; line-height: 1.65;
+    font-size: 13.5px; color: #515154; line-height: 1.6;
   }
 
-  /* 深色区双师声场：#1C1C1E 纯色无描边大卡 + 纯文字风格说明（去彩色胶囊） */
+  /* 双师名师课堂卡：猿辅导式亮白名师卡 + 试听 + 立即跟学 */
   .dark-tutors-head {
-    max-width: 1020px; margin: 0 auto 24px;
+    max-width: 1060px; margin: 0 auto 22px;
     display: flex; align-items: baseline; justify-content: space-between;
     gap: 12px; flex-wrap: wrap;
   }
-  .dark-tutors-title { font-size: 24px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; }
-  .dark-tutors-sub { font-size: 14px; color: #A1A1A6; }
+  .dark-tutors-title { font-size: 26px; font-weight: 700; color: #1D1D1F; letter-spacing: -0.02em; }
+  .dark-tutors-sub { font-size: 14.5px; color: #6E6E73; }
   .dark-tutors {
-    max-width: 1020px; margin: 0 auto;
+    max-width: 1060px; margin: 0 auto;
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
   }
   .dark-tutor-card {
     position: relative; text-align: left;
-    padding: 28px 30px; border-radius: 24px;
-    background: #1C1C1E;
-    border: none;
-    cursor: pointer; font-family: inherit; color: #FFFFFF;
-    display: flex; align-items: center; gap: 20px;
-    transition: transform .3s var(--apple-ease), background .25s;
+    padding: 26px 28px; border-radius: 24px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(15, 30, 61, 0.07);
+    box-shadow: 0 12px 32px rgba(15, 30, 61, 0.06);
+    font-family: inherit; color: #1D1D1F;
+    display: flex; flex-direction: column; gap: 16px;
+    transition: transform .25s var(--apple-ease), box-shadow .25s;
   }
   .dark-tutor-card:hover {
     transform: translateY(-3px);
-    background: #242426;
-    box-shadow: none;
+    box-shadow: 0 18px 40px rgba(15, 30, 61, 0.10);
+  }
+  .dark-tutor-row {
+    display: flex; align-items: center; gap: 18px;
   }
   .dark-tutor-ava {
-    width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
-    position: relative; box-shadow: none;
+    width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+    position: relative;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tc-accent, #0071E3) 14%, transparent);
   }
   .dark-tutor-meta { flex: 1; min-width: 0; }
-  .dark-tutor-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-  .dark-tutor-name { font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; }
+  .dark-tutor-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .dark-tutor-name { font-size: 21px; font-weight: 700; color: #1D1D1F; letter-spacing: -0.02em; }
   .dark-tutor-style {
-    font-size: 14px; font-weight: 400; padding: 0; border-radius: 0;
-    background: transparent; color: #86868B; border: none;
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--tc-accent, #0071E3) 10%, transparent);
+    color: var(--tc-accent, #0071E3);
   }
   .dark-tutor-quote {
-    font-size: 14px; color: #A1A1A6; line-height: 1.6; margin-bottom: 12px;
+    font-size: 14px; color: #515154; line-height: 1.6;
+  }
+  .dark-tutor-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .dark-tutor-tag {
+    font-size: 12px; padding: 3px 10px; border-radius: 8px;
+    background: #F5F5F7; color: #515154;
+  }
+  .dark-tutor-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding-top: 14px; border-top: 1px solid rgba(0, 0, 0, 0.06);
   }
   .dark-tutor-play {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 14px; font-weight: 500; color: #2997FF;
+    padding: 8px 14px; border-radius: 999px; border: none;
+    background: #F5F5F7; color: #1D1D1F;
+    font-size: 13.5px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: background .15s;
   }
+  .dark-tutor-play:hover { background: #E8E8ED; }
+  .dark-tutor-follow {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 16px; border-radius: 999px; border: none;
+    background: var(--tc-accent, #0071E3); color: #FFFFFF;
+    font-size: 13.5px; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: opacity .15s;
+  }
+  .dark-tutor-follow:hover { opacity: .9; }
 
-  /* ── 段 3：Apple #F5F5F7 暖银灰纯净学科广场（中性灰头图 · 防公式裁切 · 信息做减法） ── */
+  /* ── 段 3：考研选课大厅（学科广场） ── */
   .band-subjects {
-    background: #F5F5F7;
-    padding: 120px 0 128px;
+    background: #F5F7FB;
+    padding: 40px 0 96px;
   }
   .band-subjects .plaza-section { padding: 0; }
-  .band-subjects .plaza-section + .plaza-section { margin-top: 72px; }
-  .band-subjects .plaza-sec-head { margin-bottom: 28px; }
-  .band-subjects .plaza-sec-title { font-size: 32px; font-weight: 600; letter-spacing: -0.025em; }
-  .band-subjects .plaza-sec-hint { font-size: 15px; color: #6E6E73; }
+  .band-subjects .plaza-section + .plaza-section { margin-top: 56px; }
+  .band-subjects .plaza-sec-head { margin-bottom: 24px; }
+  .band-subjects .plaza-sec-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #1D1D1F; }
+  .band-subjects .plaza-sec-hint { font-size: 14.5px; color: #6E6E73; }
+  .card-hot-list {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px dashed rgba(15, 30, 61, 0.10);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card-hot-label {
+    font-size: 12px; font-weight: 600; color: #86868B; margin-bottom: 2px;
+  }
+  .card-hot-item {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 7px 10px; border-radius: 10px; border: none;
+    background: #F5F7FB; color: #1D1D1F; font-size: 13px; font-weight: 500;
+    font-family: inherit; cursor: pointer; text-align: left;
+    transition: background .15s, color .15s;
+  }
+  .card-hot-item:hover {
+    background: color-mix(in srgb, var(--c1, #0071E3) 10%, #FFFFFF);
+    color: var(--c1, #0071E3);
+  }
+  .card-hot-arrow { font-size: 12px; color: var(--c1, #0071E3); flex-shrink: 0; }
 
   /* ── 学科专属 Apple 系统色（每科只在 3 处上色，正文死守黑灰） ── */
   .card.subj-calculus    { --c1: #0071E3; --c2: #5E5CE6; }
@@ -2976,7 +3153,7 @@
     min-height: calc(100vh - 54px);
   }
   #view-compare .cmp-head {
-    background: #000000;
+    background: linear-gradient(135deg, #0F1E3D 0%, #162B54 100%);
     color: #FFFFFF;
     border-bottom: none;
     padding: 36px 0 40px;
@@ -3032,8 +3209,8 @@
   #view-compare .cmp-meta {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
-    background: #1C1C1E;
-    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     padding: 18px 22px;
   }
@@ -3216,7 +3393,7 @@
     padding-bottom: 84px;
   }
   #view-sop .sop-head {
-    background: #000000;
+    background: linear-gradient(135deg, #0F1E3D 0%, #162B54 100%);
     color: #FFFFFF;
     border-bottom: none;
     padding: 36px 0 40px;
@@ -3258,8 +3435,8 @@
   .sop-meta-grid {
     display: grid; grid-template-columns: 0.85fr 1.25fr 1.1fr;
     gap: 18px; width: 100%;
-    background: #1C1C1E;
-    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     padding: 18px 22px;
   }
@@ -3426,17 +3603,28 @@
      ══════════════════════════════════════════════════════════ -->
 <div class="view active" id="view-home">
 
-  <!-- 段 1：纯净白极简 Hero（删除浮动小卡，手动优雅两行断句） -->
+  <!-- 段 1：猿辅导活力教育风首屏（左介绍 + 右即时试听体验卡） -->
   <section class="band-hero">
     <div class="wrap">
-      <div class="plaza-badge">考研数学 · AI 精讲</div>
-      <h1 class="plaza-title">不只是给答案。<br>两种讲法，把每道考研题<span class="plaza-title-accent">讲透</span>。</h1>
-      <p class="plaza-sub">严密求解，再分步精讲：题型归类、路线对比、易错防坑。</p>
-      <div class="plaza-cta-row">
-        <button class="btn-glass-primary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">探索学科体系</button>
-        <button class="btn-glass-secondary" onclick="go('solver')">拍照或输题解题</button>
+      <div class="hero-split">
+        <div>
+          <div class="plaza-badge">高校教研精调 · 考研数学 AI 名师课堂</div>
+          <h1 class="plaza-title">不只是给答案。<br>两种讲法，把每道考研题<span class="plaza-title-accent">讲透</span>。</h1>
+          <p class="plaza-sub">先由高校审校 SOP 定位母题与防坑边界，再由 AI Milo 与 AI Clara 分步语音精讲，做一道题通一类题。</p>
+          <div class="hero-metrics">
+            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>11 套母题 SOP</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot"></span>22 节双师语音精讲</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot green"></span>同济 / 浙大教研审校</span>
+          </div>
+          <div class="plaza-cta-row">
+            <button class="btn-yuan-primary" onclick="go('solver')">立即拍照 / 输题求解 →</button>
+            <button class="btn-yuan-secondary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">逛逛学科选课大厅</button>
+          </div>
+          <div class="plaza-cta-hint">支持口语描述、LaTeX 输入与题目拍照，自动匹配母题与易错防坑卡</div>
+        </div>
+
+        <div class="hero-try-card" id="heroTryCard"></div>
       </div>
-      <div class="plaza-cta-hint">支持题目输入与照片上传，自动匹配母题与防错卡</div>
     </div>
   </section>
 
@@ -3461,13 +3649,13 @@
     </div>
   </section>
 
-  <!-- 段 3：Apple #F5F5F7 暖银灰纯净学科广场 -->
+  <!-- 段 3：猿辅导活力教育风 · 考研选课大厅 -->
   <div class="band-subjects" id="subjectMap">
     <section class="plaza-section">
       <div class="wrap">
         <div class="plaza-sec-head">
-          <h2 class="plaza-sec-title">已上线学科</h2>
-          <span class="plaza-sec-hint">均支持 AI Milo · AI Clara 双师精讲，点击进入查看大类、小类与精调经典题</span>
+          <h2 class="plaza-sec-title">考研核心学科 · 选课大厅</h2>
+          <span class="plaza-sec-hint">点击学科进入完整知识树，或直接点击下方热门母题试听精讲</span>
         </div>
         <div class="cards" id="subjectCards"></div>
       </div>
@@ -3809,7 +3997,17 @@ function renderSubjectCards() {
   const box = document.getElementById('subjectCards');
   box.innerHTML = SUBJECTS.map(s => {
     const subCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
-    const probCount = countProblemsOfSubject(s.name);
+    const probList = (window.CLASSIC_PROBLEMS || []).filter(p => p.subject === s.name);
+    const probCount = probList.length;
+    const hotHtml = probList.length ? `
+      <div class="card-hot-list">
+        <div class="card-hot-label">🔥 热门母题直达</div>
+        ${probList.slice(0, 2).map(p => `
+          <button type="button" class="card-hot-item" onclick="openProblem('${p.id}')">
+            <span>${escapeHtml(p.subcategory)}</span>
+            <span class="card-hot-arrow">精调对照 →</span>
+          </button>`).join('')}
+      </div>` : '';
     return `
       <article class="card subj-${escapeHtml(s.key)}">
         <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}"></div>
@@ -3830,7 +4028,8 @@ function renderSubjectCards() {
               <span class="stat-label">母题精讲</span>
             </div>
           </div>
-          <button class="btn-learn" onclick="openSubject('${s.key}')">进入学科</button>
+          ${hotHtml}
+          <button class="btn-learn" onclick="openSubject('${s.key}')">进入${escapeHtml(s.name)}体系 →</button>
         </div>
       </article>`;
   }).join('');
@@ -4989,6 +5188,93 @@ function initDynamicMathBg() {
   resetTimer();
 }
 
+const HERO_TRY_SAMPLES = [
+  {
+    label: '泰勒展开求极限',
+    problemId: 'p-lim-taylor',
+    subject: '高数 · 经典必刷',
+    source: '同济《高等数学》第八版 上册',
+    tex: '\\lim_{x\\to 0}\\frac{\\sin x - x}{x^{3}}',
+    miloHint: '一步步确认展开阶数与余项',
+    claraHint: '先定阶，再套结论 30 秒速解'
+  },
+  {
+    label: '1^∞ 型极限',
+    problemId: 'p-1inf-power',
+    subject: '高数 · 高频考点',
+    source: '同济《高等数学》第八版 习题 1-6',
+    tex: '\\lim_{x\\to 0}(1+2x)^{\\frac{1}{x}}',
+    miloHint: '拆解底数与指数结构防跳步',
+    claraHint: '直接归约到 e^lim(u·v) 模板'
+  },
+  {
+    label: '特征值与特征向量',
+    problemId: 'p-linalg-eigen',
+    subject: '线性代数 · 压轴母题',
+    source: '同济《线性代数》第六版 习题 5-2',
+    tex: '|\\lambda E - A| = 0 \\implies (\\lambda_i E - A)\\xi = 0',
+    miloHint: '写全通解 kξ 与重根验证',
+    claraHint: '特征多项式 + 迹与行列式双验算'
+  }
+];
+let _heroTryIdx = 0;
+
+function selectHeroTry(idx) {
+  _heroTryIdx = idx;
+  renderHeroTryCard();
+}
+
+function renderHeroTryCard() {
+  const host = document.getElementById('heroTryCard');
+  if (!host) return;
+  const cur = HERO_TRY_SAMPLES[_heroTryIdx] || HERO_TRY_SAMPLES[0];
+  host.innerHTML = `
+    <div class="hero-try-head">
+      <span class="hero-try-title">🔥 高频必刷真题 · 1 秒试听</span>
+      <span class="hero-try-live">双师语音就绪</span>
+    </div>
+    <div class="hero-try-tabs">
+      ${HERO_TRY_SAMPLES.map((item, i) => `
+        <button type="button" class="hero-try-tab ${i === _heroTryIdx ? 'active' : ''}" onclick="selectHeroTry(${i})">${escapeHtml(item.label)}</button>
+      `).join('')}
+    </div>
+    <div class="hero-try-formula" id="heroTryFormula"></div>
+    <div class="hero-try-meta">
+      <span><b>${escapeHtml(cur.subject)}</b></span>
+      <span>${escapeHtml(cur.source)}</span>
+    </div>
+    <div class="hero-try-tutors">
+      <div class="hero-try-tutor">
+        <b>AI Milo · 脉络精讲</b>
+        <span>${escapeHtml(cur.miloHint)}</span>
+      </div>
+      <div class="hero-try-tutor">
+        <b>AI Clara · 题型归约</b>
+        <span>${escapeHtml(cur.claraHint)}</span>
+      </div>
+    </div>
+    <div class="hero-try-actions">
+      <button type="button" class="hero-try-go" onclick="solveFromProblem('${cur.problemId}')">🎧 听 AI 老师讲这题 →</button>
+      <button type="button" class="hero-try-cmp" onclick="openProblem('${cur.problemId}')">看精调对照</button>
+    </div>`;
+
+  const formulaEl = document.getElementById('heroTryFormula');
+  if (formulaEl) {
+    if (typeof katex !== 'undefined') {
+      try { katex.render(cur.tex, formulaEl, { throwOnError: false, displayMode: true }); }
+      catch { formulaEl.textContent = cur.tex; }
+    } else {
+      formulaEl.textContent = cur.tex;
+    }
+  }
+}
+
+function followTeacherFromHome(teacherId) {
+  if (typeof subscribeTeacher === 'function') subscribeTeacher(teacherId);
+  else if (typeof setActiveTeacher === 'function') setActiveTeacher(teacherId);
+  go('solver');
+}
+
 function renderPlazaMascots() {
   const host = document.getElementById('plazaMascotsHost');
   if (!host || typeof TEACHERS === 'undefined' || typeof renderMascotSvg !== 'function') return;
@@ -5008,30 +5294,38 @@ function renderPlazaMascots() {
         </div>`).join('')}
     </div>
     <div class="dark-tutors-head">
-      <div class="dark-tutors-title">两位 AI 老师，两种讲法</div>
-      <div class="dark-tutors-sub">进入学科即可二选一订阅，点击头像试听开场白</div>
+      <div class="dark-tutors-title">考研名师课堂 · 两位 AI 老师任选</div>
+      <div class="dark-tutors-sub">同一套标准思维链，两种教学节奏——试听语音，选择更适合你的讲法</div>
     </div>
     <div class="dark-tutors">
       ${TEACHERS.map(t => `
-        <button type="button" class="dark-tutor-card" style="--tc-accent:${t.accent}"
-                onclick="pokeTeacherMascot(event, '${t.id}', this.querySelector('.mascot-wrap'))">
-          <span class="dark-tutor-ava">
-            <span class="mascot-wrap" data-mascot-id="${t.id}">${renderMascotSvg(t)}</span>
-          </span>
-          <span class="dark-tutor-meta">
-            <span class="dark-tutor-top">
-              <span class="dark-tutor-name">${escapeHtml(t.name)}</span>
-              <span class="dark-tutor-style">${escapeHtml(t.school)}</span>
+        <div class="dark-tutor-card" style="--tc-accent:${t.accent}">
+          <div class="dark-tutor-row">
+            <span class="dark-tutor-ava" style="cursor:pointer" onclick="pokeTeacherMascot(event, '${t.id}', this.querySelector('.mascot-wrap'))">
+              <span class="mascot-wrap" data-mascot-id="${t.id}">${renderMascotSvg(t)}</span>
             </span>
-            <span class="dark-tutor-quote">“${escapeHtml(t.greeting)}”</span>
-            <span class="dark-tutor-play">▶ 点击试听语音</span>
-          </span>
-        </button>`).join('')}
+            <div class="dark-tutor-meta">
+              <div class="dark-tutor-top">
+                <span class="dark-tutor-name">${escapeHtml(t.name)}</span>
+                <span class="dark-tutor-style">${escapeHtml(t.school)}</span>
+              </div>
+              <div class="dark-tutor-quote">“${escapeHtml(t.greeting)}”</div>
+            </div>
+          </div>
+          <div class="dark-tutor-tags">
+            ${(t.tags || []).map(tag => `<span class="dark-tutor-tag">${escapeHtml(tag)}</span>`).join('')}
+          </div>
+          <div class="dark-tutor-foot">
+            <button type="button" class="dark-tutor-play" onclick="pokeTeacherMascot(event, '${t.id}', this.closest('.dark-tutor-card').querySelector('.mascot-wrap'))">▶ 试听老师语音</button>
+            <button type="button" class="dark-tutor-follow" onclick="followTeacherFromHome('${t.id}')">跟他学并去解题 →</button>
+          </div>
+        </div>`).join('')}
     </div>`;
 }
 
 window.addEventListener('load', function () {
   initDynamicMathBg();
+  renderHeroTryCard();
   renderPlazaMascots();
   renderSubjectCards();
   renderSampleChips();
