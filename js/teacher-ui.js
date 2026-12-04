@@ -18,6 +18,8 @@
   let storageUnavailable = false;
   let teacherRow = null;
   let explanation = null;
+  let dualControllers = [];
+  let dualCompareMode = false;
 
   /* ── 订阅状态 ── */
 
@@ -574,12 +576,88 @@
    *
    * mountId：要把卡片塞进哪个容器（缺省 resultShell）。
    */
+  function abortDualExplain() {
+    dualControllers.forEach(c => { try { c.abort(); } catch (_) {} });
+    dualControllers = [];
+  }
+
+  function renderDualExplain(ctx, mountId) {
+    const host = mountId
+      ? document.getElementById(mountId)
+      : (document.getElementById('teacherExplainHost') || document.getElementById('resultShell'));
+    if (!host) return;
+    if (explanation) { explanation.controller.abort(); explanation = null; }
+    abortDualExplain();
+    if (!ctx || !ctx.sop) { host.innerHTML = ''; return; }
+
+    dualCompareMode = true;
+    const shell = document.getElementById('resultShell');
+    if (shell) shell.classList.add('is-dual-wide');
+
+    host.innerHTML = `
+      <div class="dual-explain-wrap">
+        <div class="dual-explain-bar">
+          <div class="dual-bar-left">
+            <span class="dual-bar-pill">双师同台对比</span>
+            <span class="dual-bar-sub">同一条审校 SOP，两种截然不同的教学讲法</span>
+          </div>
+          <button type="button" class="dual-back-btn" onclick="toggleDualExplain(false)">← 返回单师精讲</button>
+        </div>
+        <div class="dual-explain-grid">
+          ${TEACHERS.map(t => `
+            <div class="te-card dual-col-card" style="--tc-accent:${t.accent};--tc-soft:${t.accentSoft}">
+              <div class="te-head">
+                <div class="te-avatar">${renderAvatarContent(t, true)}</div>
+                <div>
+                  <div class="te-name">${escapeHtml(t.name)}</div>
+                  <div class="te-meta">${escapeHtml(t.school || t.tagline)}</div>
+                </div>
+                <span class="dual-style-chip">${escapeHtml(t.tagline)}</span>
+              </div>
+              <div class="te-body" id="dualBody-${t.id}">
+                <div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(t.name)} 正在备课…</div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="te-card dual-sop-foot">
+          ${renderSopMeta(ctx)}
+        </div>
+      </div>`;
+
+    TEACHERS.forEach(t => {
+      const body = document.getElementById('dualBody-' + t.id);
+      if (!body) return;
+      const controller = new AbortController();
+      dualControllers.push(controller);
+      requestExplain(t, ctx, body, controller.signal);
+    });
+  }
+
+  function toggleDualExplain(force) {
+    const ctx = window.__lastSolved;
+    if (!ctx || !ctx.sop) return;
+    const next = typeof force === 'boolean' ? force : !dualCompareMode;
+    if (next) {
+      renderDualExplain(ctx, ctx.mountId);
+    } else {
+      dualCompareMode = false;
+      abortDualExplain();
+      const shell = document.getElementById('resultShell');
+      if (shell) shell.classList.remove('is-dual-wide');
+      renderTeacherExplain(ctx, ctx.mountId);
+    }
+  }
+
   function renderTeacherExplain(ctx, mountId) {
     // ctx: { sop, question, res }
     const host = mountId
       ? document.getElementById(mountId)
       : (document.getElementById('teacherExplainHost') || document.getElementById('resultShell'));
     if (!host) return;
+    dualCompareMode = false;
+    abortDualExplain();
+    const shell = document.getElementById('resultShell');
+    if (shell) shell.classList.remove('is-dual-wide');
     if (explanation) explanation.controller.abort();
     explanation = null;
     if (!ctx || !ctx.sop) { host.innerHTML = ''; return; }
@@ -681,6 +759,7 @@
         </div>
         <div class="te-switch" role="group" aria-label="切换讲解老师">
           ${renderTeacherSwitch(t?.id, 'switchExplainTeacher')}
+          <button type="button" class="te-dual-btn" onclick="toggleDualExplain(true)" title="左右并排对比两位老师的讲法">⇄ 双师对比</button>
         </div>
       </div>`;
   }
@@ -824,6 +903,7 @@
   }
 
   /* ── 暴露 ── */
+  window.toggleDualExplain = toggleDualExplain;
   window.pokeTeacherMascot = pokeTeacherMascot;
   window.renderMascotSvg = renderMascotSvg;
   window.playTeacherGreeting = playTeacherGreeting;
