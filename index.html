@@ -5475,7 +5475,7 @@ function renderPlazaMascots() {
           </div>
           <div class="dark-tutor-foot">
             <button type="button" class="dark-tutor-play" onclick="pokeTeacherMascot(event, '${t.id}', this.closest('.dark-tutor-card').querySelector('.mascot-wrap'))">▶ 试听老师语音</button>
-            <button type="button" class="dark-tutor-follow" onclick="followTeacherFromHome('${t.id}')">跟他学并去解题 →</button>
+            <button type="button" class="dark-tutor-follow" onclick="followTeacherFromHome('${t.id}')">${t.id === 'kira' ? '跟她学并去解题 →' : '跟他学并去解题 →'}</button>
           </div>
         </div>`).join('')}
     </div>`;
