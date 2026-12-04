@@ -4191,7 +4191,7 @@ function openProblem(problemId) {
       ${statRow('讲解方式', `自由发挥，${bareLen} 字`, sop ? `固定 ${sop.steps.length} 步，其中 ${whyCount} 步带「为什么」` : '—')}
       ${statRow('易错点', '0 条', `${pitCount} 条明确标注`)}
       ${statRow('验算', '不保证做', hasVerify ? `必做（${escapeHtml(sop.verification.method)}）` : '—')}
-      ${statRow('可追溯', '无出处、无人核对', reviewers.length ? `${escapeHtml(sop.provenance.source)}<br>${reviewers.map(r => escapeHtml(r.name + ' ' + r.role)).join('、')} 审校` : '—')}
+      ${statRow('可追溯', '无出处、无人核对', reviewers.length ? `${escapeHtml(sop.provenance.source)}<br>${reviewers.map(r => escapeHtml(r.name + (r.role && r.role !== '审校' ? ' ' + r.role : ''))).join('、')} 审校` : '—')}
       ${statRow('下次问到', '长度和路径都可能不同', '同一份，逐字一致')}
     </div>`;
 
