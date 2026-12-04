@@ -100,9 +100,16 @@
     }
     try { window.speechSynthesis?.cancel(); } catch (_) {}
     if (explainSpeechBarId) {
-      updateVoiceBarUI(explainSpeechBarId, false, '数学公式已自动转译为中文口语');
+      updateVoiceBarUI(explainSpeechBarId, false, '真人级神经语音已就绪 · 点击收听');
       explainSpeechBarId = null;
     }
+  }
+
+  function fmtSec(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
   function toggleExplainSpeech(barId, teacherId) {
@@ -120,16 +127,32 @@
     const mySession = ++explainSpeechSession;
     explainSpeechBarId = barId;
 
-    // 预留真声 MP3 映射通道（若配置了 window.EXPLAIN_AUDIO_MAP["id__sopId"] 则优先播真声）
+    // 优先播放预生成的真人级神经语音 MP3（assets/audio/explain/{teacherId}__{sopId}.mp3）
     const sopId = window.__lastSolved?.sop?.id || '';
-    const audioUrl = window.EXPLAIN_AUDIO_MAP && window.EXPLAIN_AUDIO_MAP[`${teacherId}__${sopId}`];
+    const mapped = window.EXPLAIN_AUDIO_MAP && window.EXPLAIN_AUDIO_MAP[`${teacherId}__${sopId}`];
+    const audioUrl = mapped || (sopId ? `assets/audio/explain/${teacherId}__${sopId}.mp3` : '');
     if (audioUrl && typeof Audio !== 'undefined') {
-      updateVoiceBarUI(barId, true, '正在播放老师真声精讲…');
+      updateVoiceBarUI(barId, true, '正在加载老师语音…');
       const a = new Audio(audioUrl);
       explainAudioEl = a;
+      a.ontimeupdate = () => {
+        if (mySession !== explainSpeechSession) return;
+        const dur = a.duration ? ` / ${fmtSec(a.duration)}` : '';
+        updateVoiceBarUI(barId, true, `正在语音讲解 · ${fmtSec(a.currentTime)}${dur}`);
+      };
       a.onended = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
-      a.onerror = () => { if (mySession === explainSpeechSession) speakExplainText(barId, t, rawText, mySession); };
-      a.play().catch(() => { if (mySession === explainSpeechSession) speakExplainText(barId, t, rawText, mySession); });
+      a.onerror = () => {
+        if (mySession === explainSpeechSession) {
+          explainAudioEl = null;
+          speakExplainText(barId, t, rawText, mySession);
+        }
+      };
+      a.play().catch(() => {
+        if (mySession === explainSpeechSession) {
+          explainAudioEl = null;
+          speakExplainText(barId, t, rawText, mySession);
+        }
+      });
       return;
     }
 
@@ -891,18 +914,37 @@
           <div class="te-src-body">
             <div class="te-src-steps">
               ${s.steps.map((st, i) => `
-                <div class="te-src-step">
-                  <span class="te-src-num">${i + 1}</span>
-                  <span class="te-src-step-title">${escapeHtml(st.title)}</span>
+                <div class="te-src-step-card">
+                  <div class="te-src-step-head">
+                    <span class="te-src-num">${i + 1}</span>
+                    <span class="te-src-step-title">${escapeHtml(st.title)}</span>
+                  </div>
+                  ${st.why ? `<div class="te-src-step-why"><b>为什么：</b>${md(st.why)}</div>` : ''}
+                  ${st.body ? `
+                    <details class="te-src-step-more">
+                      <summary>展开标准推导</summary>
+                      <div class="te-src-step-formula">${md(st.body)}</div>
+                    </details>` : ''}
                 </div>`).join('')}
             </div>
+
+            ${s.verification && s.verification.body ? `
+              <div class="te-src-verify">
+                <b>必做验算 · ${escapeHtml(s.verification.method || '结果核对')}</b>
+                <div class="te-src-verify-body">${md(s.verification.body)}</div>
+              </div>` : ''}
+
             ${s.pitfalls && s.pitfalls.length ? `
               <div class="te-src-pit">
                 <b>这题最容易错的地方</b>
                 <ul>${s.pitfalls.map(p => `<li>${md(p)}</li>`).join('')}</ul>
               </div>` : ''}
-            <div class="te-src-foot">
-              出处：${escapeHtml(s.provenance.source)} · ${reviewersText}
+
+            <div class="te-src-foot-row">
+              <div class="te-src-foot">
+                出处：${escapeHtml(s.provenance.source)} · ${reviewersText}
+              </div>
+              <button type="button" class="te-src-open-btn" onclick="openSop('${escapeHtml(s.id)}')">查看完整 SOP 档案 →</button>
             </div>
           </div>
         </details>
@@ -1077,7 +1119,7 @@
         const btn = bar.querySelector('.te-voice-btn');
         if (btn) btn.disabled = false;
         const st = bar.querySelector('.te-voice-status');
-        if (st) st.textContent = '数学公式已自动转译为中文口语';
+        if (st) st.textContent = '真人级神经语音已就绪 · 点击收听';
       }
     }
     if (typeof renderMathIn === 'function') renderMathIn(body);
