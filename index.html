@@ -1215,7 +1215,7 @@
   .bg-stage {
     position: fixed; inset: 0; z-index: -1;
     pointer-events: none; overflow: hidden;
-    background: linear-gradient(180deg, #F5F8FC 0%, #F9FBFD 55%, #F4F7FB 100%);
+    background: linear-gradient(180deg, #E6ECF4 0%, #EDF2F8 52%, #E8EEF5 100%);
   }
   /* 单一主色：克制的建筑光学普鲁士蓝光束（彻底告别五彩大光球） */
   .bg-beam {
@@ -1247,14 +1247,10 @@
     mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.35) 100%);
   }
 
-  /* 极细腻纸感微颗粒 */
-  .bg-grain {
-    position: absolute; inset: 0;
-    opacity: 0.12; mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-  }
+  /* 去掉浅色噪点蒙层，保持玻璃般清澈锐利 */
+  .bg-grain { display: none; }
 
-  /* ── 立体空间景深「半透明演草纸 / 磨砂玻璃」动态公式卡 ── */
+  /* ── 立体空间景深「清脆演草纸」动态公式卡（去雾提锐） ── */
   .bg-formulas {
     position: absolute; inset: 0; overflow: hidden;
   }
@@ -1265,39 +1261,42 @@
   .bg-formula-item {
     position: absolute;
     display: flex; flex-direction: column; gap: 5px;
-    padding: 11px 15px;
+    padding: 11px 16px;
     border-radius: 14px;
-    /* 数学演草纸点阵微纹理 + 半透明磨砂玻璃 */
-    background-color: rgba(255, 255, 255, 0.72);
-    background-image: radial-gradient(rgba(22, 50, 92, 0.14) 1px, transparent 1px);
+    /* 清脆白瓷演草纸 + 极细点阵网格 + 左侧书签蓝线 */
+    background-color: rgba(255, 255, 255, 0.94);
+    background-image: radial-gradient(rgba(22, 50, 92, 0.13) 1px, transparent 1px);
     background-size: 12px 12px;
-    backdrop-filter: blur(12px) saturate(145%);
-    -webkit-backdrop-filter: blur(12px) saturate(145%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(22, 50, 92, 0.11);
+    border-left: 3px solid rgba(0, 113, 227, 0.72);
     box-shadow:
-      0 14px 32px -12px rgba(22, 50, 92, 0.14),
-      0 2px 6px rgba(22, 50, 92, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.92);
-    color: rgba(22, 50, 92, 0.72);
+      0 14px 30px -12px rgba(15, 38, 74, 0.16),
+      0 2px 6px rgba(15, 38, 74, 0.06);
+    color: #16325C;
     white-space: nowrap;
     user-select: none;
     transform: rotate(var(--rot, 0deg)) scale(var(--sc, 1));
     transition: opacity .75s ease, transform .75s cubic-bezier(.22, 1, .36, 1);
   }
-  /* 远景景深公式卡：缩小、轻微模糊、低透明度 */
+  /* 远景景深公式卡：取消模糊，靠缩小 + 柔和透明 + 浅墨色自然拉出清晰景深 */
   .bg-formula-item.is-far {
-    filter: blur(1.4px);
-    box-shadow: 0 8px 20px -10px rgba(22, 50, 92, 0.10);
+    filter: none;
+    background-color: rgba(255, 255, 255, 0.78);
+    border-left-color: rgba(22, 50, 92, 0.25);
+    box-shadow: 0 8px 18px -10px rgba(15, 38, 74, 0.10);
+  }
+  .bg-formula-item.is-far .bg-formula-tex {
+    color: rgba(22, 50, 92, 0.56);
   }
   .bg-formula-meta {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em;
-    color: rgba(0, 113, 227, 0.72);
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+    color: #0071E3;
     text-transform: uppercase;
   }
   .bg-formula-tex {
     font-size: 15.5px;
-    color: rgba(22, 50, 92, 0.78);
+    color: #16325C;
     line-height: 1.38;
   }
   .bg-formula-item.is-swapping {
@@ -3475,7 +3474,7 @@ function initDynamicMathBg() {
   // 前后景深分层：2 张清晰近景演草纸卡（左右微倾 -3deg / +2.5deg）+ 3 张远景微模糊景深卡（scale 0.85, blur 1.4px, opacity 0.36）
   const CHAINS = [
     {
-      left: '2.0%', top: '12%', side: 'top', depth: 'near', op: 0.86, rot: -3, sc: 1,
+      left: '2.0%', top: '12%', side: 'top', depth: 'near', op: 0.96, rot: -3, sc: 1,
       steps: [
         { meta: 'CALC · 01  泰勒展开', tex: '\\sin x = x - \\frac{x^3}{6} + o(x^3)' },
         { meta: 'CALC · 02  代入化简', tex: '\\lim_{x\\to 0}\\frac{\\sin x - x}{x^3} = \\lim_{x\\to 0}\\frac{-x^3/6}{x^3}' },
@@ -3483,7 +3482,7 @@ function initDynamicMathBg() {
       ],
     },
     {
-      right: '2.0%', top: '13%', side: 'top', depth: 'near', op: 0.86, rot: 2.5, sc: 1,
+      right: '2.0%', top: '13%', side: 'top', depth: 'near', op: 0.96, rot: 2.5, sc: 1,
       steps: [
         { meta: 'LINALG · 01  特征方程', tex: '\\det(A - \\lambda I) = 0' },
         { meta: 'LINALG · 02  求解特征值', tex: '(\\lambda - 3)(\\lambda - 1) = 0' },
@@ -3491,7 +3490,7 @@ function initDynamicMathBg() {
       ],
     },
     {
-      left: '1.2%', top: '52%', side: 'mid', depth: 'far', op: 0.36, rot: 3.6, sc: 0.85,
+      left: '1.2%', top: '52%', side: 'mid', depth: 'far', op: 0.56, rot: 3.6, sc: 0.84,
       steps: [
         { meta: 'INTEGRAL · 积分中值定理', tex: '\\int_a^b f(x)\\,dx = f(\\xi)(b - a)' },
         { meta: 'INTEGRAL · 牛顿-莱布尼茨', tex: '\\int_a^b f(x)\\,dx = F(b) - F(a)' },
@@ -3499,7 +3498,7 @@ function initDynamicMathBg() {
       ],
     },
     {
-      right: '1.2%', top: '54%', side: 'mid', depth: 'far', op: 0.36, rot: -3.2, sc: 0.85,
+      right: '1.2%', top: '54%', side: 'mid', depth: 'far', op: 0.56, rot: -3.2, sc: 0.84,
       steps: [
         { meta: 'PROB · 贝叶斯公式', tex: 'P(A\\mid B) = \\frac{P(A)P(B\\mid A)}{P(B)}' },
         { meta: 'PROB · 全概率展开', tex: 'P(B) = \\sum_i P(A_i)P(B\\mid A_i)' },
@@ -3507,7 +3506,7 @@ function initDynamicMathBg() {
       ],
     },
     {
-      left: '3.2%', top: '81%', side: 'bottom', depth: 'far', op: 0.34, rot: -2.2, sc: 0.84,
+      left: '3.2%', top: '81%', side: 'bottom', depth: 'far', op: 0.52, rot: -2.2, sc: 0.84,
       steps: [
         { meta: 'EULER · 欧拉恒等式', tex: 'e^{i\\pi} + 1 = 0' },
         { meta: 'LIMIT · 重要极限', tex: '\\lim_{x\\to 0}(1 + x)^{\\frac{1}{x}} = e' },
