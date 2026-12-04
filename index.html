@@ -2317,6 +2317,68 @@
   .hero-try-tab.active {
     background: var(--yuan-navy); color: #FFFFFF; font-weight: 600;
   }
+  .hero-try-input-row {
+    display: flex; gap: 8px; margin-bottom: 14px;
+  }
+  .hero-try-input {
+    flex: 1; min-width: 0; padding: 9px 13px; border-radius: 11px;
+    border: 1.5px solid rgba(15, 30, 61, 0.12); background: #F7F9FC;
+    font-size: 13.5px; color: #1D1D1F; font-family: inherit; outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  .hero-try-input:focus { border-color: #0071E3; background: #FFFFFF; }
+  .hero-try-run {
+    padding: 9px 14px; border-radius: 11px; border: none;
+    background: var(--yuan-orange); color: #FFFFFF;
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    cursor: pointer; white-space: nowrap; transition: background .15s;
+  }
+  .hero-try-run:hover { background: var(--yuan-orange-hover); }
+  .hero-try-sop-box {
+    background: #F4F8FF; border-radius: 14px; padding: 12px 14px;
+    margin-bottom: 14px; border: 1px solid rgba(0, 113, 227, 0.12);
+  }
+  .hero-try-sop-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; font-size: 12.5px;
+  }
+  .hero-try-sop-badge {
+    font-weight: 700; color: #0071E3;
+  }
+  .hero-try-sop-score {
+    color: #059669; font-weight: 600; font-size: 12px;
+  }
+  .hero-try-sop-steps {
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .hero-try-sop-step {
+    font-size: 12.5px; color: #1D1D1F; line-height: 1.45;
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .hero-try-sop-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
+    background: #0071E3; color: #FFFFFF; font-size: 11px; font-weight: 700;
+  }
+  .soon-collapse-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; padding: 16px 22px; border-radius: 16px;
+    background: #FFFFFF; border: 1px solid rgba(15, 30, 61, 0.07);
+    box-shadow: 0 4px 16px rgba(15, 30, 61, 0.04);
+  }
+  .soon-collapse-info {
+    font-size: 14px; color: #515154; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .soon-collapse-info b { color: #1D1D1F; font-weight: 600; }
+  .soon-collapse-btn {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(15, 30, 61, 0.14);
+    background: #F5F7FB; color: #1D1D1F; font-size: 13px; font-weight: 500;
+    font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  .soon-collapse-btn:hover { background: #E8EEF8; }
+  .soon-drawer { display: none; margin-top: 18px; }
+  .soon-drawer.open { display: block; }
+
   .hero-try-formula {
     background: #F7F9FC; border-radius: 16px; padding: 18px 16px;
     min-height: 74px; display: flex; align-items: center; justify-content: center;
@@ -2422,7 +2484,7 @@
     transition: opacity .35s ease, transform .35s var(--apple-ease);
   }
   .taylor-stage.is-fading { opacity: 0; transform: translateY(6px); }
-  .taylor-stage .katex { font-size: 1.65em; color: #FFFFFF; }
+  .taylor-stage .katex { font-size: 1.48em; line-height: 1.25 !important; color: #FFFFFF; }
   .taylor-note {
     text-align: center; margin-top: 10px;
     font-size: 14.5px; color: #CBD5E1;
@@ -2587,13 +2649,14 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
 
-  /* 颜色第 2 处：头图公式渐变字（含分数线、根号线、矩阵 SVG 括号显色保护） */
+  /* 颜色第 2 处：头图公式原生高锐度矢量色（去掉 background-clip:text 防止 KaTeX 上下标与分式线基线错位） */
   .card-cover .katex {
-    font-size: 34px;
-    background: linear-gradient(135deg, var(--c1), var(--c2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
+    font-size: 32px;
+    line-height: 1.25 !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: var(--c1) !important;
   }
   .card-cover .katex .frac-line,
   .card-cover .katex .sqrt-line {
@@ -3663,11 +3726,16 @@
 
     <section class="plaza-section">
       <div class="wrap">
-        <div class="plaza-sec-head">
-          <h2 class="plaza-sec-title">更多学科</h2>
-          <span class="plaza-sec-hint">高中与通识学科正在陆续精调中</span>
+        <div class="soon-collapse-bar">
+          <div class="soon-collapse-info">
+            <b>学科拓展路线图</b>
+            <span>化学 · 物理 · 语文 · 英语正在教研精调中（当前专注考研数学垂直精讲）</span>
+          </div>
+          <button type="button" class="soon-collapse-btn" id="soonToggleBtn" onclick="toggleSoonSubjects()">展开拓展学科 ▾</button>
         </div>
-        <div class="cards-soon" id="comingSoonCards"></div>
+        <div class="soon-drawer" id="soonDrawer">
+          <div class="cards-soon" id="comingSoonCards"></div>
+        </div>
       </div>
     </section>
   </div>
@@ -5218,53 +5286,143 @@ const HERO_TRY_SAMPLES = [
   }
 ];
 let _heroTryIdx = 0;
+let _heroTryLiveResult = null;
+
+function toggleSoonSubjects() {
+  const drawer = document.getElementById('soonDrawer');
+  const btn = document.getElementById('soonToggleBtn');
+  if (!drawer || !btn) return;
+  const open = drawer.classList.toggle('open');
+  btn.textContent = open ? '收起拓展学科 ▴' : '展开拓展学科 ▾';
+  if (open) {
+    setTimeout(() => {
+      document.querySelectorAll('#comingSoonCards .card-cover[data-tex]').forEach(el => {
+        const k = el.querySelector('.katex');
+        if (k) { k.style.fontSize = ''; fitCover(el); }
+      });
+    }, 30);
+  }
+}
 
 function selectHeroTry(idx) {
   _heroTryIdx = idx;
+  _heroTryLiveResult = null;
   renderHeroTryCard();
+}
+
+async function runHeroTryQuick() {
+  const inp = document.getElementById('heroTryInput');
+  const raw = (inp && inp.value.trim()) || '';
+  if (!raw) { if (inp) inp.focus(); return; }
+  const btn = document.querySelector('.hero-try-run');
+  if (btn) { btn.disabled = true; btn.textContent = '拆解中…'; }
+  try {
+    const res = await SOPResolve.resolve(raw, SOP_LIBRARY, { judge: AI_JUDGE });
+    _heroTryLiveResult = { query: raw, res };
+    renderHeroTryCard();
+  } catch (e) {
+    _heroTryLiveResult = { query: raw, error: e.message };
+    renderHeroTryCard();
+  } finally {
+    const b = document.querySelector('.hero-try-run');
+    if (b) { b.disabled = false; b.textContent = '试跑 SOP'; }
+  }
+}
+
+function solveFromHeroTry() {
+  if (_heroTryLiveResult && _heroTryLiveResult.query) {
+    const input = document.getElementById('problemInput');
+    if (input) input.value = _heroTryLiveResult.query;
+    go('solver');
+    setTimeout(() => { solve(); }, 60);
+    return;
+  }
+  const cur = HERO_TRY_SAMPLES[_heroTryIdx] || HERO_TRY_SAMPLES[0];
+  solveFromProblem(cur.problemId);
 }
 
 function renderHeroTryCard() {
   const host = document.getElementById('heroTryCard');
   if (!host) return;
   const cur = HERO_TRY_SAMPLES[_heroTryIdx] || HERO_TRY_SAMPLES[0];
+  const defaultSop = (window.SOP_LIBRARY || []).find(s =>
+    s.id === ((window.CLASSIC_PROBLEMS || []).find(p => p.id === cur.problemId) || {}).sopId
+  );
+
+  let sopPreviewHtml = '';
+  if (_heroTryLiveResult && _heroTryLiveResult.res) {
+    const r = _heroTryLiveResult.res;
+    if (r.sop) {
+      sopPreviewHtml = `
+        <div class="hero-try-sop-box">
+          <div class="hero-try-sop-head">
+            <span class="hero-try-sop-badge">✓ 原位命中 SOP：${escapeHtml(r.sop.subject)} · ${escapeHtml(r.sop.subcategory)}</span>
+            <span class="hero-try-sop-score">置信 ${Math.round((r.score || 0) * 100)}%</span>
+          </div>
+          <div class="hero-try-sop-steps">
+            ${r.sop.steps.slice(0, 3).map((st, idx) => `
+              <div class="hero-try-sop-step"><span class="hero-try-sop-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></div>
+            `).join('')}
+          </div>
+        </div>`;
+    } else {
+      sopPreviewHtml = `
+        <div class="hero-try-sop-box" style="background:#FFF7ED;border-color:rgba(255,107,0,0.2);">
+          <div class="hero-try-sop-head">
+            <span class="hero-try-sop-badge" style="color:#C2410C;">! 防胡编边界拦截：该题暂未收录</span>
+            <span class="hero-try-sop-score" style="color:#C2410C;">拒绝凭空编造</span>
+          </div>
+          <div class="hero-try-sop-step">仅讲解经过教授审校的母题，可点击右下角进入完整工作台查看相近推荐。</div>
+        </div>`;
+    }
+  } else if (defaultSop) {
+    sopPreviewHtml = `
+      <div class="hero-try-sop-box">
+        <div class="hero-try-sop-head">
+          <span class="hero-try-sop-badge">SOP 思维链拆解预览 · 共 ${defaultSop.steps.length} 步</span>
+          <span class="hero-try-sop-score">已审校 v${defaultSop.version}</span>
+        </div>
+        <div class="hero-try-sop-steps">
+          ${defaultSop.steps.slice(0, 3).map((st, idx) => `
+            <div class="hero-try-sop-step"><span class="hero-try-sop-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></div>
+          `).join('')}
+        </div>
+      </div>`;
+  }
+
   host.innerHTML = `
     <div class="hero-try-head">
-      <span class="hero-try-title">🔥 高频必刷真题 · 1 秒试听</span>
-      <span class="hero-try-live">双师语音就绪</span>
+      <span class="hero-try-title">🔥 高频必刷真题 · 即时 SOP 拆解</span>
+      <span class="hero-try-live">免跳转试跑</span>
+    </div>
+    <div class="hero-try-input-row">
+      <input class="hero-try-input" id="heroTryInput" type="text"
+             value="${_heroTryLiveResult ? escapeHtml(_heroTryLiveResult.query) : ''}"
+             placeholder="输入数学题试跑 SOP，如 lim(x→0)(1+2x)^(1/x)"
+             onkeydown="if(event.key==='Enter')runHeroTryQuick()">
+      <button type="button" class="hero-try-run" onclick="runHeroTryQuick()">试跑 SOP</button>
     </div>
     <div class="hero-try-tabs">
       ${HERO_TRY_SAMPLES.map((item, i) => `
-        <button type="button" class="hero-try-tab ${i === _heroTryIdx ? 'active' : ''}" onclick="selectHeroTry(${i})">${escapeHtml(item.label)}</button>
+        <button type="button" class="hero-try-tab ${i === _heroTryIdx && !_heroTryLiveResult ? 'active' : ''}" onclick="selectHeroTry(${i})">${escapeHtml(item.label)}</button>
       `).join('')}
     </div>
-    <div class="hero-try-formula" id="heroTryFormula"></div>
-    <div class="hero-try-meta">
-      <span><b>${escapeHtml(cur.subject)}</b></span>
-      <span>${escapeHtml(cur.source)}</span>
-    </div>
-    <div class="hero-try-tutors">
-      <div class="hero-try-tutor">
-        <b>AI Milo · 脉络精讲</b>
-        <span>${escapeHtml(cur.miloHint)}</span>
-      </div>
-      <div class="hero-try-tutor">
-        <b>AI Clara · 题型归约</b>
-        <span>${escapeHtml(cur.claraHint)}</span>
-      </div>
-    </div>
+    ${_heroTryLiveResult ? '' : `<div class="hero-try-formula" id="heroTryFormula"></div>`}
+    ${sopPreviewHtml}
     <div class="hero-try-actions">
-      <button type="button" class="hero-try-go" onclick="solveFromProblem('${cur.problemId}')">🎧 听 AI 老师讲这题 →</button>
+      <button type="button" class="hero-try-go" onclick="solveFromHeroTry()">🎧 听完整双师语音精讲 →</button>
       <button type="button" class="hero-try-cmp" onclick="openProblem('${cur.problemId}')">看精调对照</button>
     </div>`;
 
-  const formulaEl = document.getElementById('heroTryFormula');
-  if (formulaEl) {
-    if (typeof katex !== 'undefined') {
-      try { katex.render(cur.tex, formulaEl, { throwOnError: false, displayMode: true }); }
-      catch { formulaEl.textContent = cur.tex; }
-    } else {
-      formulaEl.textContent = cur.tex;
+  if (!_heroTryLiveResult) {
+    const formulaEl = document.getElementById('heroTryFormula');
+    if (formulaEl) {
+      if (typeof katex !== 'undefined') {
+        try { katex.render(cur.tex, formulaEl, { throwOnError: false, displayMode: true }); }
+        catch { formulaEl.textContent = cur.tex; }
+      } else {
+        formulaEl.textContent = cur.tex;
+      }
     }
   }
 }
