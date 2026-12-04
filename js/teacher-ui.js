@@ -757,6 +757,9 @@
         }).join('')}
       </div>`;
     restoreTeacherFocus(host, focusedId);
+    if (typeof window.syncSolverTeacherHint === 'function') {
+      window.syncSolverTeacherHint(activeId);
+    }
   }
 
   function clearTeacher() {
@@ -879,6 +882,7 @@
                  <div class="te-empty-title">选择一位老师开始讲解</div>
                </div>`}
         </div>
+        ${renderStuckHelper(ctx, cur)}
         ${renderSopMeta(ctx)}
       </div>`;
 
@@ -896,6 +900,47 @@
    * 为什么保留：讲解是 AI 生成的口语，学生/家长需要一个能对账的锚。
    * 为什么不展开：一展开就把老师的节奏打断了，主次要分明。
    */
+  function renderStuckHelper(ctx, cur) {
+    const s = ctx && ctx.sop;
+    if (!s || !s.steps || !s.steps.length) return '';
+    const whySteps = s.steps.map((st, idx) => ({ st, idx })).filter(x => x.st.why);
+    if (!whySteps.length) return '';
+    const who = cur ? cur.name : 'AI 老师';
+    return `
+      <div class="te-stuck" id="teStuckBox">
+        <div class="te-stuck-head">
+          <span class="te-stuck-title">💡 卡壳点追问</span>
+          <span class="te-stuck-sub">点一下某一步，${escapeHtml(who)}帮你换个直觉说法</span>
+        </div>
+        <div class="te-stuck-btns">
+          ${whySteps.slice(0, 4).map(({ st, idx }) => `
+            <button type="button" class="te-stuck-btn" onclick="askStuckStep(${idx}, this)">第 ${idx + 1} 步「${escapeHtml(st.title)}」没看懂</button>
+          `).join('')}
+        </div>
+        <div class="te-stuck-answer" id="teStuckAnswer" style="display:none"></div>
+      </div>`;
+  }
+
+  window.askStuckStep = function (stepIdx, btnEl) {
+    const ctx = window.__lastSolved;
+    const box = document.getElementById('teStuckAnswer');
+    if (!ctx || !ctx.sop || !box) return;
+    const st = ctx.sop.steps[stepIdx];
+    if (!st) return;
+    document.querySelectorAll('.te-stuck-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    const cur = getActiveTeacher();
+    const prefix = cur && cur.id === 'kira'
+      ? '抓核心一句话：'
+      : '别急，我们换个最直白的说法来确认这一步：';
+    const content = st.why || st.body || '这一步按标准推导衔接上一步条件即可。';
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div class="te-stuck-ans-title">第 ${stepIdx + 1} 步 · ${escapeHtml(st.title)}</div>
+      <div class="te-stuck-ans-body">${escapeHtml(prefix)}${typeof md === 'function' ? md(content) : escapeHtml(content)}</div>`;
+    if (typeof fitFormulasSoon === 'function') fitFormulasSoon(box);
+  };
+
   function renderSopMeta(ctx) {
     const s = ctx.sop;
     const reviewersText = (s.provenance.reviewers || []).map(r => {
