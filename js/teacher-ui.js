@@ -552,11 +552,22 @@
     const activeId = readTeacherId();
     const focusedId = focusedTeacherId(host);
     host.innerHTML = `
-      <span>${activeId ? '讲解老师' : '选择一位讲解老师'}</span>
-      <div class="te-switch st-switch" role="group" aria-label="切换讲解老师">
-        ${renderTeacherSwitch(activeId, 'setActiveTeacher')}
-      </div>
-      <button type="button" class="st-pick" onclick="manageTeacherSubscriptions()">管理订阅</button>`;
+      <div class="solver-tutor-grid" role="radiogroup" aria-label="选择讲解老师">
+        ${TEACHERS.map(t => {
+          const on = t.id === activeId;
+          return `
+            <button type="button" class="solver-tutor-card ${on ? 'on' : ''}"
+                    data-teacher-id="${t.id}" role="radio" aria-checked="${on}"
+                    onclick="setActiveTeacher('${t.id}')">
+              <span class="solver-tutor-ava">${renderAvatarContent(t, false)}</span>
+              <span class="solver-tutor-info">
+                <span class="solver-tutor-name">${escapeHtml(t.name)}</span>
+                <span class="solver-tutor-tag">${escapeHtml(t.tagline)}</span>
+              </span>
+              <span class="solver-tutor-state">${on ? '✓ 当前讲解' : '选 TA 讲'}</span>
+            </button>`;
+        }).join('')}
+      </div>`;
     restoreTeacherFocus(host, focusedId);
   }
 
@@ -598,8 +609,8 @@
       <div class="dual-explain-wrap">
         <div class="dual-explain-bar">
           <div class="dual-bar-left">
-            <span class="dual-bar-pill">双师同台对比</span>
-            <span class="dual-bar-sub">同一条审校 SOP，两种截然不同的教学讲法</span>
+            <span class="dual-bar-title">双师同台对比</span>
+            <span class="dual-bar-sub">同一条审校 SOP · 两种截然不同的教学讲法</span>
           </div>
           <button type="button" class="dual-back-btn" onclick="toggleDualExplain(false)">← 返回单师精讲</button>
         </div>
@@ -610,9 +621,8 @@
                 <div class="te-avatar">${renderAvatarContent(t, true)}</div>
                 <div>
                   <div class="te-name">${escapeHtml(t.name)}</div>
-                  <div class="te-meta">${escapeHtml(t.school || t.tagline)}</div>
+                  <div class="te-meta">${escapeHtml(t.tagline)}</div>
                 </div>
-                <span class="dual-style-chip">${escapeHtml(t.tagline)}</span>
               </div>
               <div class="te-body" id="dualBody-${t.id}">
                 <div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(t.name)} 正在备课…</div>
