@@ -2185,206 +2185,269 @@
   }
   .bg-beam, .bg-fluted, .bg-grain, .bg-formulas { display: none; }
 
-  /* ── 段 1：纯净白极简 Hero ── */
   .band-hero {
     position: relative;
-    background: radial-gradient(70% 80% at 50% -10%, rgba(0, 113, 227, 0.055), transparent 72%), #FFFFFF;
-    padding: 92px 0 84px;
+    background: #FFFFFF;
+    padding: 112px 0 104px;
     text-align: center;
     overflow: hidden;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .band-hero .plaza-badge {
+    background: transparent; border: none; box-shadow: none;
+    padding: 0; margin-bottom: 18px;
+    font-size: 14px; font-weight: 600; color: var(--apple-blue);
+    letter-spacing: 0.02em;
+  }
+  .band-hero .plaza-badge::before { display: none; }
+  .band-hero .plaza-title,
+  .dark-title,
+  .plaza-sec-title {
+    text-wrap: balance;
+    word-break: keep-all;
   }
   .band-hero .plaza-title {
-    max-width: 860px;
-    font-size: clamp(36px, 4.8vw, 56px);
-    line-height: 1.13;
-    letter-spacing: -0.036em;
-    margin-bottom: 20px;
+    max-width: 920px;
+    font-size: clamp(42px, 5.4vw, 72px);
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: -0.025em;
+    color: var(--apple-ink);
+    margin: 0 auto 22px;
+  }
+  .band-hero .plaza-title-accent {
+    background: none; -webkit-background-clip: initial; background-clip: initial;
+    color: var(--apple-blue);
   }
   .band-hero .plaza-sub {
-    max-width: 640px;
-    font-size: 17.5px;
-    margin-bottom: 34px;
+    max-width: 36em;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #6E6E73;
+    text-wrap: balance;
+    margin: 0 auto 38px;
   }
-  .hero-note-card {
-    position: absolute; top: 50%; transform: translateY(-50%) rotate(var(--rot, -3deg));
-    padding: 12px 16px; border-radius: 16px;
-    background-color: rgba(255, 255, 255, 0.92);
-    background-image: radial-gradient(rgba(22, 50, 92, 0.11) 1px, transparent 1px);
-    background-size: 12px 12px;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.10);
-    pointer-events: none; user-select: none;
-    text-align: left;
+  .band-hero .plaza-cta-hint {
+    margin-top: 18px; font-size: 14px; color: #6E6E73;
   }
-  .hero-note-left { left: max(20px, calc(50% - 690px)); --rot: -3deg; }
-  .hero-note-right { right: max(20px, calc(50% - 690px)); --rot: 2.5deg; }
-  .hero-note-k {
-    display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
-    color: var(--apple-blue); margin-bottom: 4px;
-  }
-  .hero-note-v { display: block; font-size: 14px; color: #1D1D1F; opacity: 0.72; }
-  @media (max-width: 1320px) { .hero-note-card { display: none; } }
 
-  /* ── 段 2：深邃石墨黑（Apple Pro 级暗黑科技展区） ── */
+  /* ── 段 2：Apple Pro 纯黑展区（无霓虹光晕 · 去盒子化 · 一屏一主角） ── */
   .band-dark {
     position: relative;
-    background:
-      radial-gradient(56% 44% at 50% 0%, rgba(0, 113, 227, 0.22), transparent 70%),
-      radial-gradient(36% 36% at 15% 82%, rgba(217, 119, 6, 0.12), transparent 72%),
-      radial-gradient(36% 36% at 85% 82%, rgba(139, 92, 246, 0.14), transparent 72%),
-      #0B0F19;
+    background: #000000;
     color: #F5F5F7;
-    padding: 84px 0 92px;
+    padding: 124px 0 128px;
     overflow: hidden;
-  }
-  .dark-eyebrow {
-    text-align: center;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-    color: #60A5FA; margin-bottom: 12px;
   }
   .dark-title {
     text-align: center;
-    font-size: clamp(28px, 3.6vw, 42px); font-weight: 700;
-    letter-spacing: -0.03em; line-height: 1.2; color: #FFFFFF;
-    margin-bottom: 12px;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 600;
+    letter-spacing: -0.025em; line-height: 1.12; color: #FFFFFF;
+    margin: 0 auto 16px; max-width: 780px;
   }
   .dark-sub {
-    text-align: center; max-width: 620px; margin: 0 auto 40px;
-    font-size: 15.5px; color: rgba(245, 245, 247, 0.66); line-height: 1.65;
+    text-align: center; max-width: 36em; margin: 0 auto 64px;
+    font-size: 18px; color: #A1A1A6; line-height: 1.55;
+    text-wrap: balance;
   }
 
-  /* 暗黑核心主角：经典泰勒展开动态公式黑板 */
+  /* 无边框全宽居中：经典泰勒展开公式成为该段唯一主角 */
   .taylor-board {
-    max-width: 980px; margin: 0 auto 28px;
-    padding: 28px 32px 24px;
-    border-radius: 26px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025)),
-      radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-    background-size: auto, 18px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    max-width: 1020px; margin: 0 auto 72px;
+    padding: 20px 0 28px;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: none;
   }
   .taylor-top {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 28px;
   }
   .taylor-label {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em;
-    color: #93C5FD; text-transform: uppercase;
+    font-family: inherit;
+    font-size: 14px; font-weight: 600; letter-spacing: 0;
+    color: #A1A1A6; text-transform: none;
   }
-  .taylor-label::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: #38BDF8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-  }
-  .taylor-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+  .taylor-label::before { display: none; }
+  .taylor-tabs { display: inline-flex; gap: 8px; flex-wrap: wrap; }
   .taylor-tab {
-    padding: 5px 12px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    color: rgba(245, 245, 247, 0.68);
-    font-size: 12px; font-weight: 500; font-family: inherit;
+    padding: 7px 14px; border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #A1A1A6;
+    font-size: 14px; font-weight: 500; font-family: inherit;
     cursor: pointer; transition: all .2s var(--apple-ease);
   }
-  .taylor-tab:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
+  .taylor-tab:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.4); }
   .taylor-tab.active {
     background: #0071E3; border-color: #0071E3; color: #FFFFFF;
-    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.45);
+    box-shadow: none;
   }
   .taylor-stage {
-    min-height: 82px;
+    min-height: 112px;
     display: flex; align-items: center; justify-content: center;
-    padding: 12px 8px; overflow-x: auto;
+    padding: 24px 8px; overflow-x: auto; overflow-y: visible;
     color: #FFFFFF;
     transition: opacity .35s ease, transform .35s var(--apple-ease);
   }
   .taylor-stage.is-fading { opacity: 0; transform: translateY(6px); }
-  .taylor-stage .katex { font-size: 1.55em; color: #F8FAFC; }
+  .taylor-stage .katex { font-size: 1.72em; color: #FFFFFF; }
   .taylor-note {
-    text-align: center; margin-top: 10px;
-    font-size: 13px; color: rgba(245, 245, 247, 0.64);
+    text-align: center; margin-top: 14px;
+    font-size: 15px; color: #A1A1A6;
   }
 
-  /* 深色区 4 项硬核教学壁垒 Bento 网格 */
+  /* 深色区 4 项壁垒：彻底去盒子化，4 列纯文字靠留白分组 */
   .dark-pillars {
-    max-width: 980px; margin: 0 auto 28px;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    max-width: 1020px; margin: 0 auto 76px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;
   }
   .dark-pillar {
-    padding: 20px 18px; border-radius: 22px;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    transition: transform .3s var(--apple-ease), background .25s, border-color .25s;
+    padding: 0; border-radius: 0;
+    background: transparent; border: none;
   }
-  .dark-pillar:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.075);
-    border-color: rgba(147, 197, 253, 0.28);
-  }
+  .dark-pillar:hover { transform: none; background: transparent; border-color: transparent; }
   .dark-pillar-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px; font-weight: 700; color: #60A5FA;
-    margin-bottom: 10px; display: block;
+    font-family: inherit;
+    font-size: 12px; font-weight: 600; color: #86868B;
+    margin-bottom: 10px; display: block; letter-spacing: 0.04em;
   }
   .dark-pillar-title {
-    font-size: 15px; font-weight: 600; color: #FFFFFF; margin-bottom: 6px;
+    font-size: 17px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px;
   }
   .dark-pillar-desc {
-    font-size: 12.5px; color: rgba(245, 245, 247, 0.62); line-height: 1.6;
+    font-size: 14px; color: #A1A1A6; line-height: 1.65;
   }
 
-  /* 深色区：AI Milo vs AI Clara 双师声场大卡 */
+  /* 深色区双师声场：#1C1C1E 纯色无描边大卡 + 纯文字风格说明（去彩色胶囊） */
+  .dark-tutors-head {
+    max-width: 1020px; margin: 0 auto 24px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .dark-tutors-title { font-size: 24px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; }
+  .dark-tutors-sub { font-size: 14px; color: #A1A1A6; }
   .dark-tutors {
-    max-width: 980px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    max-width: 1020px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
   }
   .dark-tutor-card {
     position: relative; text-align: left;
-    padding: 24px 26px; border-radius: 26px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 28px 30px; border-radius: 24px;
+    background: #1C1C1E;
+    border: none;
     cursor: pointer; font-family: inherit; color: #FFFFFF;
-    display: flex; align-items: center; gap: 18px;
-    transition: transform .32s var(--apple-ease), border-color .25s, background .25s, box-shadow .32s;
+    display: flex; align-items: center; gap: 20px;
+    transition: transform .3s var(--apple-ease), background .25s;
   }
   .dark-tutor-card:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: color-mix(in srgb, var(--tc-accent, #60A5FA) 55%, rgba(255,255,255,0.2));
-    box-shadow: 0 22px 48px -20px color-mix(in srgb, var(--tc-accent, #60A5FA) 40%, transparent);
+    transform: translateY(-3px);
+    background: #242426;
+    box-shadow: none;
   }
   .dark-tutor-ava {
     width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
-    position: relative;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc-accent, #60A5FA) 35%, transparent), 0 10px 24px rgba(0,0,0,0.4);
+    position: relative; box-shadow: none;
   }
   .dark-tutor-meta { flex: 1; min-width: 0; }
-  .dark-tutor-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-  .dark-tutor-name { font-size: 19px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.02em; }
+  .dark-tutor-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .dark-tutor-name { font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; }
   .dark-tutor-style {
-    font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
-    background: color-mix(in srgb, var(--tc-accent, #60A5FA) 22%, transparent);
-    color: #F8FAFC; border: 1px solid color-mix(in srgb, var(--tc-accent, #60A5FA) 45%, transparent);
+    font-size: 14px; font-weight: 400; padding: 0; border-radius: 0;
+    background: transparent; color: #86868B; border: none;
   }
   .dark-tutor-quote {
-    font-size: 13px; color: rgba(245, 245, 247, 0.72); line-height: 1.55; margin-bottom: 10px;
+    font-size: 14px; color: #A1A1A6; line-height: 1.6; margin-bottom: 12px;
   }
   .dark-tutor-play {
     display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 600; color: #93C5FD;
+    font-size: 14px; font-weight: 500; color: #2997FF;
   }
 
-  /* ── 段 3：Apple #F5F5F7 暖银灰纯净学科广场 ── */
+  /* ── 段 3：Apple #F5F5F7 暖银灰纯净学科广场（中性灰头图 · 防公式裁切 · 信息做减法） ── */
   .band-subjects {
     background: #F5F5F7;
-    padding: 84px 0 96px;
+    padding: 120px 0 128px;
   }
   .band-subjects .plaza-section { padding: 0; }
-  .band-subjects .plaza-section + .plaza-section { margin-top: 52px; }
+  .band-subjects .plaza-section + .plaza-section { margin-top: 72px; }
+  .band-subjects .plaza-sec-head { margin-bottom: 28px; }
+  .band-subjects .plaza-sec-title { font-size: 32px; font-weight: 600; letter-spacing: -0.025em; }
+  .band-subjects .plaza-sec-hint { font-size: 15px; color: #6E6E73; }
+
+  /* 学科卡统一中性灰底 + 纯黑公式 + 24px 安全边距防裁切 */
+  .card {
+    border-radius: 24px;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.10);
+  }
+  .card.is-flagship { border: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+  .card-cover {
+    height: auto; min-height: 164px;
+    padding: 28px 20px;
+    overflow: visible;
+    background: #F5F5F7 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .card-cover .katex { font-size: 34px; color: #1D1D1F !important; }
+  .cover-text-art {
+    font-family: inherit !important;
+    font-size: 20px !important; font-weight: 600 !important;
+    color: #6E6E73 !important; letter-spacing: 0 !important;
+  }
+  .card-body { padding: 26px 28px 28px; }
+  .card-name { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .card-desc { font-size: 15px; color: #6E6E73; line-height: 1.6; margin-bottom: 20px; }
+  .card-stats { padding-top: 18px; margin-bottom: 22px; border-top-color: rgba(0, 0, 0, 0.07); }
+  .stat + .stat { border-left-color: rgba(0, 0, 0, 0.07); }
+  .stat-num { font-size: 22px; font-weight: 600; color: #1D1D1F; }
+  .stat-label { font-size: 13px; color: #6E6E73; margin-top: 3px; }
+  .btn-learn {
+    padding: 12px 18px; font-size: 15px; font-weight: 500;
+    background: #F5F5F7; color: #0071E3; border: none;
+  }
+  .btn-learn:hover { background: #0071E3; color: #FFFFFF; box-shadow: none; }
+
+  /* 即将上线：统一灰调、去掉抢戏按钮、整体透明度 0.6 */
+  .card.is-soon {
+    opacity: 0.62; background: #FFFFFF; box-shadow: none;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .card.is-soon:hover { transform: none; box-shadow: none; }
+  .card.is-soon .card-cover { min-height: 120px; padding: 24px 16px; }
+  .card.is-soon .card-cover .katex { font-size: 24px; color: #6E6E73 !important; }
+  .card.is-soon .card-body { padding: 20px 22px 22px; }
+  .card.is-soon .card-name { font-size: 18px; }
+  .card.is-soon .card-desc { font-size: 14px; margin-bottom: 14px; }
+  .soon-foot-label {
+    margin-top: auto; font-size: 14px; font-weight: 500; color: #6E6E73;
+  }
+
+  /* 顶部导航极简统一：14px 纯文字链接，仅保留单一按钮 */
+  .nav-links { gap: 22px; }
+  .nav-tab {
+    padding: 4px 2px; border-radius: 0; background: transparent !important;
+    font-size: 14px; font-weight: 400; color: #6E6E73;
+  }
+  .nav-tab:hover { color: #1D1D1F; }
+  .nav-tab.active { color: #1D1D1F; font-weight: 600; }
+  .nav-teacher-pill {
+    background: transparent; border: none; box-shadow: none;
+    padding: 4px 2px; font-size: 14px; color: #0071E3; font-weight: 500;
+  }
+  .nav-teacher-pill:hover { background: transparent; transform: none; text-decoration: underline; }
+  .nav-cta {
+    padding: 6px 16px; font-size: 14px; border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.16); background: transparent; color: #1D1D1F;
+  }
 
   /* ── Apple Pro 级解题工作台（一体化输入中枢 + 分组母题 + 石墨黑题干头 + 双师并排对比） ── */
   #view-solver {
@@ -2667,46 +2730,37 @@
      ══════════════════════════════════════════════════════════ -->
 <div class="view active" id="view-home">
 
-  <!-- 段 1：纯净白极简 Hero -->
+  <!-- 段 1：纯净白极简 Hero（删除浮动小卡，手动优雅两行断句） -->
   <section class="band-hero">
-    <div class="hero-note-card hero-note-left" aria-hidden="true">
-      <span class="hero-note-k">TAYLOR · LOCAL</span>
-      <span class="hero-note-v" id="heroNoteLeft"></span>
-    </div>
-    <div class="hero-note-card hero-note-right" aria-hidden="true">
-      <span class="hero-note-k">LINALG · EIGEN</span>
-      <span class="hero-note-v" id="heroNoteRight"></span>
-    </div>
     <div class="wrap">
-      <div class="plaza-badge">考研数学 AI 精讲工作台 · 题型拆解 × 教材溯源 × 易错防坑</div>
-      <h1 class="plaza-title">不只是给答案 —— <span class="plaza-title-accent">两种讲法，把每道考研题讲透</span></h1>
-      <p class="plaza-sub">Milo 慢慢捋 · Clara 三步透 ｜ 先严密求解再分步精讲，附带题型归类、路线对比与易错防坑</p>
+      <div class="plaza-badge">考研数学 · AI 精讲</div>
+      <h1 class="plaza-title">不只是给答案。<br>两种讲法，把每道考研题<span class="plaza-title-accent">讲透</span>。</h1>
+      <p class="plaza-sub">严密求解，再分步精讲：题型归类、路线对比、易错防坑。</p>
       <div class="plaza-cta-row">
-        <button class="btn-glass-primary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">探索学科体系 ↓</button>
-        <button class="btn-glass-secondary" onclick="go('solver')">直接去拍照 / 输题解题 →</button>
+        <button class="btn-glass-primary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">探索学科体系</button>
+        <button class="btn-glass-secondary" onclick="go('solver')">拍照或输题解题</button>
       </div>
-      <div class="plaza-cta-hint">支持题目输入与拍照占位，自动匹配对应母题型与防错卡</div>
+      <div class="plaza-cta-hint">支持题目输入与照片上传，自动匹配母题与防错卡</div>
     </div>
   </section>
 
-  <!-- 段 2：深邃石墨黑（经典泰勒动态黑板 + 4 项教学壁垒 + 双师声场大卡） -->
+  <!-- 段 2：Apple Pro 纯黑展区（无光晕 · 泰勒公式主角 · 纯文字壁垒 · 双师声场） -->
   <section class="band-dark" id="showcaseDark">
     <div class="wrap">
-      <div class="dark-eyebrow">Rigorous Math SOP · Dual-Style Delivery</div>
-      <h2 class="dark-title">先严密推导，再按你听得懂的方式讲透</h2>
-      <p class="dark-sub">底层是高校教授与研究生精调的标准化思维链，上层是两位风格迥异的 AI 老师 —— 答案一致，路径由你选。</p>
+      <h2 class="dark-title">先严密推导，再按你的节奏讲透。</h2>
+      <p class="dark-sub">底层是高校教授与研究生精调的标准化思维链，上层是两位风格迥异的 AI 老师 —— 答案唯一，讲法由你选。</p>
 
-      <!-- 核心主角：经典泰勒展开动态公式黑板 -->
+      <!-- 核心主角：无边框全宽经典泰勒展开动态黑板 -->
       <div class="taylor-board">
         <div class="taylor-top">
-          <span class="taylor-label" id="taylorLabel">CLASSIC FORMULA · 完整 n 阶泰勒展开</span>
+          <span class="taylor-label" id="taylorLabel">经典公式 · 完整 n 阶带佩亚诺余项泰勒展开</span>
           <div class="taylor-tabs" id="taylorTabs"></div>
         </div>
         <div class="taylor-stage" id="taylorStage"></div>
         <div class="taylor-note" id="taylorNote"></div>
       </div>
 
-      <!-- 4 项硬核教学壁垒 + 双师声场试听大卡 -->
+      <!-- 4 列纯文字教学壁垒 + 双师声场大卡 -->
       <div id="plazaMascotsHost"></div>
     </div>
   </section>
@@ -2717,7 +2771,7 @@
       <div class="wrap">
         <div class="plaza-sec-head">
           <h2 class="plaza-sec-title">已上线学科</h2>
-          <span class="plaza-sec-hint">点进学科可二选一勾选订阅 AI 老师，并查看完整大类 / 小类与精调经典题</span>
+          <span class="plaza-sec-hint">均支持 AI Milo · AI Clara 双师精讲，点击进入查看大类、小类与精调经典题</span>
         </div>
         <div class="cards" id="subjectCards"></div>
       </div>
@@ -2726,8 +2780,8 @@
     <section class="plaza-section">
       <div class="wrap">
         <div class="plaza-sec-head">
-          <h2 class="plaza-sec-title">更多学科 · 即将上线</h2>
-          <span class="plaza-sec-hint">高中与通识学科正在由教研团队陆续精调 SOP 体系中</span>
+          <h2 class="plaza-sec-title">更多学科</h2>
+          <span class="plaza-sec-hint">高中与通识学科正在陆续精调中</span>
         </div>
         <div class="cards-soon" id="comingSoonCards"></div>
       </div>
@@ -3053,23 +3107,12 @@ function renderSubjectCards() {
   box.innerHTML = SUBJECTS.map(s => {
     const subCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
     const probCount = countProblemsOfSubject(s.name);
-    const teachers = typeof teachersOfSubject === 'function' ? teachersOfSubject(s.name) : [];
-    const teacherMini = teachers.length ? `
-      <div class="card-teachers-mini">
-        ${teachers.map(t => `<span class="mini-ava" title="${escapeHtml(t.name)}">${t.avatarImg ? `<img src="${escapeHtml(t.avatarImg)}" alt="${escapeHtml(t.name)}">` : escapeHtml(t.avatar)}</span>`).join('')}
-        <span>已入驻 ${teachers.map(t => escapeHtml(t.name)).join(' · ')}</span>
-      </div>` : '';
-    const isFlagship = s.key === 'calculus';
     return `
-      <article class="card ${isFlagship ? 'is-flagship' : ''}">
-        <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}">
-          ${isFlagship ? '<span class="card-flagship-tag">核心精讲 · 体系最全</span>' : ''}
-          <span class="card-live-tag">已上线</span>
-        </div>
+      <article class="card">
+        <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}"></div>
         <div class="card-body">
           <h3 class="card-name">${s.name}</h3>
           <p class="card-desc">${s.desc}</p>
-          ${teacherMini}
           <div class="card-stats">
             <div class="stat">
               <span class="stat-num">${s.categories.length}</span>
@@ -3083,12 +3126,8 @@ function renderSubjectCards() {
               <span class="stat-num">${probCount}</span>
               <span class="stat-label">母题精讲</span>
             </div>
-            <div class="stat">
-              <span class="stat-num">${s.professors}</span>
-              <span class="stat-label">教授审校</span>
-            </div>
           </div>
-          <button class="btn-learn" onclick="openSubject('${s.key}')">${isFlagship ? '进入核心体系 · 选老师 →' : '进入学科 · 选老师 →'}</button>
+          <button class="btn-learn" onclick="openSubject('${s.key}')">进入学科</button>
         </div>
       </article>`;
   }).join('');
@@ -3102,12 +3141,11 @@ function renderSubjectCards() {
         <article class="card is-soon">
           <div class="card-cover ${s.coverClass}" ${coverAttr}>
             ${coverInner}
-            <span class="card-soon-tag">即将上线</span>
           </div>
           <div class="card-body">
             <h3 class="card-name">${escapeHtml(s.name)}</h3>
             <p class="card-desc">${escapeHtml(s.desc)}</p>
-            <button type="button" class="btn-soon" onclick="showAppToast('「${escapeHtml(s.name)}」正在由教研团队精调 SOP 体系，敬请期待')">敬请期待</button>
+            <div class="soon-foot-label">即将上线</div>
           </div>
         </article>`;
     }).join('');
@@ -3980,26 +4018,26 @@ function initDynamicMathBg() {
   const FRAMES = [
     {
       tab: '完整泰勒公式',
-      label: 'CLASSIC FORMULA · 完整 n 阶带佩亚诺余项泰勒公式',
-      tex: 'f(x) = f(x_0) + f\'(x_0)(x - x_0) + \\frac{f\'\'(x_0)}{2!}(x - x_0)^2 + \\cdots + \\frac{f^{(n)}(x_0)}{n!}(x - x_0)^n + o\\big((x - x_0)^n\\big)',
+      label: '经典公式 · 完整 n 阶带佩亚诺余项泰勒展开',
+      tex: '\\displaystyle f(x) = f(x_0) + f\'(x_0)(x - x_0) + \\frac{f\'\'(x_0)}{2!}(x - x_0)^2 + \\cdots + \\frac{f^{(n)}(x_0)}{n!}(x - x_0)^n + o\\big((x - x_0)^n\\big)',
       note: '局部多项式逼近的灵魂 —— 考研求极限、中值定理证明与误差估计的第一底层工具',
     },
     {
       tab: '一阶线性逼近',
-      label: 'STEP 01 · 切线近似（一阶展开）',
-      tex: 'f(x) = f(x_0) + f\'(x_0)(x - x_0) + o(x - x_0)',
-      note: '等价无穷小替换的本质，就是只展开到一阶 —— 分子相消时必须往高阶展开',
+      label: '第一步 · 切线近似（一阶展开）',
+      tex: '\\displaystyle f(x) = f(x_0) + f\'(x_0)(x - x_0) + o(x - x_0)',
+      note: '等价无穷小替换的本质就是只展开到一阶 —— 分子相消时必须往高阶展开',
     },
     {
       tab: 'sin x 展开',
-      label: 'MACLAURIN · 高频母题核心展开',
-      tex: '\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - o(x^5) \\quad\\Longrightarrow\\quad \\lim_{x\\to 0}\\frac{\\sin x - x}{x^3} = -\\frac{1}{6}',
-      note: '分母为 x³ 时，分子展开到三阶即可定生死，省去反复洛必达求导的易错链',
+      label: '高频母题 · 正弦函数展开求极限',
+      tex: '\\displaystyle \\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - o(x^5) \\quad\\Longrightarrow\\quad \\lim_{x\\to 0}\\frac{\\sin x - x}{x^3} = -\\frac{1}{6}',
+      note: '分母为 x³ 时分子展开到三阶即可定生死，省去反复洛必达求导的易错链',
     },
     {
       tab: 'eˣ 与 ln(1+x)',
-      label: 'MACLAURIN · 考研高频对称展开',
-      tex: 'e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3), \\qquad \\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)',
+      label: '高频展开 · 指数与对数对称结构',
+      tex: '\\displaystyle e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3), \\qquad \\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3)',
       note: '记住符号规律与阶乘分母，一套 SOP 打通 1^∞ 型与 0/0 型极限',
     },
   ];
@@ -4057,10 +4095,10 @@ function renderPlazaMascots() {
   const host = document.getElementById('plazaMascotsHost');
   if (!host || typeof TEACHERS === 'undefined' || typeof renderMascotSvg !== 'function') return;
   const pillars = [
-    { num: '01 / TAXONOMY', title: '题型精准归类', desc: '按大类 → 小类定位母题，先认准题型再动笔，不靠关键词瞎蒙。' },
-    { num: '02 / PROVENANCE', title: '同济教材溯源', desc: '每一步都标清对应章节、定理与前置条件，高校教授与研究生逐题审校。' },
-    { num: '03 / STRATEGY', title: '多路线优劣对比', desc: '讲透为什么用泰勒不用洛必达，让你做一道题通一类题。' },
-    { num: '04 / GUARDRAIL', title: '高频陷阱防错卡', desc: '提前标出考场最易丢分的边界条件与漏乘点，没收录直接说没收录。' },
+    { num: '01', title: '题型精准归类', desc: '按大类、小类定位母题，先认准题型再动笔，不靠关键词猜测。' },
+    { num: '02', title: '同济教材溯源', desc: '每一步标清对应章节、定理与前置条件，高校教授与研究生逐题审校。' },
+    { num: '03', title: '多路线优劣对比', desc: '讲透为什么用泰勒不用洛必达，让你做一道题通一类题。' },
+    { num: '04', title: '高频陷阱防错卡', desc: '提前标出考场最易丢分的边界与漏乘点，没收录直接说没收录。' },
   ];
   host.innerHTML = `
     <div class="dark-pillars">
@@ -4070,6 +4108,10 @@ function renderPlazaMascots() {
           <div class="dark-pillar-title">${p.title}</div>
           <div class="dark-pillar-desc">${p.desc}</div>
         </div>`).join('')}
+    </div>
+    <div class="dark-tutors-head">
+      <div class="dark-tutors-title">两位 AI 老师，两种讲法</div>
+      <div class="dark-tutors-sub">进入学科即可二选一订阅，点击头像试听开场白</div>
     </div>
     <div class="dark-tutors">
       ${TEACHERS.map(t => `
@@ -4084,7 +4126,7 @@ function renderPlazaMascots() {
               <span class="dark-tutor-style">${escapeHtml(t.school)}</span>
             </span>
             <span class="dark-tutor-quote">“${escapeHtml(t.greeting)}”</span>
-            <span class="dark-tutor-play">▶ 点击头像试听真声开场白</span>
+            <span class="dark-tutor-play">▶ 点击试听语音</span>
           </span>
         </button>`).join('')}
     </div>`;
