@@ -2378,57 +2378,114 @@
   .band-subjects .plaza-sec-title { font-size: 32px; font-weight: 600; letter-spacing: -0.025em; }
   .band-subjects .plaza-sec-hint { font-size: 15px; color: #6E6E73; }
 
-  /* 学科卡统一中性灰底 + 纯黑公式 + 24px 安全边距防裁切 */
+  /* ── 学科专属 Apple 系统色（每科只在 3 处上色，正文死守黑灰） ── */
+  .card.subj-calculus    { --c1: #0071E3; --c2: #5E5CE6; }
+  .card.subj-linalg      { --c1: #00A383; --c2: #30B0C7; }
+  .card.subj-prob        { --c1: #E68600; --c2: #FF375F; }
+  .card.subj-gaokao-math { --c1: #5856D6; --c2: #0071E3; }
+  .card.subj-physics     { --c1: #0099B8; --c2: #30B0C7; }
+  .card.subj-chinese     { --c1: #C84B31; --c2: #FF6961; }
+  .card.subj-english     { --c1: #8944AB; --c2: #BF5AF2; }
+
   .card {
+    --c1: #0071E3; --c2: #5E5CE6;
     border-radius: 24px;
     background: #FFFFFF;
     border: none;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    transition: transform .32s var(--apple-ease), box-shadow .32s var(--apple-ease);
   }
   .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 22px 44px -14px color-mix(in srgb, var(--c1) 28%, transparent);
   }
   .card.is-flagship { border: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+
+  /* 颜色第 1 处：头图顶部 10% 学科色向下渐变回 #F5F5F7 */
   .card-cover {
     height: auto; min-height: 164px;
     padding: 28px 20px;
     overflow: visible;
-    background: #F5F5F7 !important;
+    background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--c1) 11%, #FFFFFF) 0%, #F5F5F7 78%) !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   }
-  .card-cover .katex { font-size: 34px; color: #1D1D1F !important; }
+
+  /* 颜色第 2 处：头图公式渐变字（含分数线、根号线、矩阵 SVG 括号显色保护） */
+  .card-cover .katex {
+    font-size: 34px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+  }
+  .card-cover .katex .frac-line,
+  .card-cover .katex .sqrt-line {
+    border-color: var(--c1) !important;
+    background-color: var(--c1) !important;
+  }
+  .card-cover .katex svg {
+    fill: var(--c1) !important;
+  }
   .cover-text-art {
     font-family: inherit !important;
     font-size: 20px !important; font-weight: 600 !important;
-    color: #6E6E73 !important; letter-spacing: 0 !important;
+    color: color-mix(in srgb, var(--c1) 52%, #6E6E73) !important;
+    letter-spacing: 0 !important;
   }
+
   .card-body { padding: 26px 28px 28px; }
-  .card-name { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .card-name {
+    font-size: 22px; font-weight: 600; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 9px; color: #1D1D1F;
+  }
+  .card-name-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--c1); flex-shrink: 0;
+  }
   .card-desc { font-size: 15px; color: #6E6E73; line-height: 1.6; margin-bottom: 20px; }
   .card-stats { padding-top: 18px; margin-bottom: 22px; border-top-color: rgba(0, 0, 0, 0.07); }
   .stat + .stat { border-left-color: rgba(0, 0, 0, 0.07); }
   .stat-num { font-size: 22px; font-weight: 600; color: #1D1D1F; }
   .stat-label { font-size: 13px; color: #6E6E73; margin-top: 3px; }
+
+  /* 颜色第 3 处：三张卡统一浅色学科底按钮，悬停整张卡时平滑变实心学科色 */
   .btn-learn {
     padding: 12px 18px; font-size: 15px; font-weight: 500;
-    background: #F5F5F7; color: #0071E3; border: none;
+    background: color-mix(in srgb, var(--c1) 10%, #FFFFFF);
+    color: var(--c1); border: none;
+    transition: background .25s var(--apple-ease), color .25s var(--apple-ease);
   }
-  .btn-learn:hover { background: #0071E3; color: #FFFFFF; box-shadow: none; }
+  .card:hover .btn-learn,
+  .btn-learn:hover {
+    background: var(--c1); color: #FFFFFF; box-shadow: none;
+  }
 
-  /* 即将上线：统一灰调、去掉抢戏按钮、整体透明度 0.6 */
+  /* 更多学科（即将上线）：干净白卡 + 约 48% 柔彩学科色，传达“精心筹备中”而非“没加载出” */
   .card.is-soon {
-    opacity: 0.62; background: #FFFFFF; box-shadow: none;
+    opacity: 1; background: #FFFFFF; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
     border: 1px solid rgba(0, 0, 0, 0.05);
   }
-  .card.is-soon:hover { transform: none; box-shadow: none; }
-  .card.is-soon .card-cover { min-height: 120px; padding: 24px 16px; }
-  .card.is-soon .card-cover .katex { font-size: 24px; color: #6E6E73 !important; }
+  .card.is-soon:hover { transform: none; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03); }
+  .card.is-soon .card-cover {
+    min-height: 120px; padding: 24px 16px;
+    background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--c1) 7%, #FFFFFF) 0%, #F5F5F7 80%) !important;
+  }
+  .card.is-soon .card-cover .katex {
+    font-size: 24px;
+    background: none; -webkit-background-clip: initial; background-clip: initial;
+    color: color-mix(in srgb, var(--c1) 48%, #86868B) !important;
+  }
+  .card.is-soon .card-cover .katex .frac-line,
+  .card.is-soon .card-cover .katex .sqrt-line {
+    border-color: color-mix(in srgb, var(--c1) 48%, #86868B) !important;
+    background-color: color-mix(in srgb, var(--c1) 48%, #86868B) !important;
+  }
   .card.is-soon .card-body { padding: 20px 22px 22px; }
-  .card.is-soon .card-name { font-size: 18px; }
-  .card.is-soon .card-desc { font-size: 14px; margin-bottom: 14px; }
+  .card.is-soon .card-name { font-size: 18px; color: #3A3A3C; }
+  .card.is-soon .card-name-dot { opacity: 0.48; }
+  .card.is-soon .card-desc { font-size: 14px; color: #86868B; margin-bottom: 14px; }
   .soon-foot-label {
-    margin-top: auto; font-size: 14px; font-weight: 500; color: #6E6E73;
+    margin-top: auto; font-size: 13.5px; font-weight: 500; color: #86868B;
   }
 
   /* 顶部导航极简统一：14px 纯文字链接，仅保留单一按钮 */
@@ -3108,10 +3165,10 @@ function renderSubjectCards() {
     const subCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
     const probCount = countProblemsOfSubject(s.name);
     return `
-      <article class="card">
+      <article class="card subj-${escapeHtml(s.key)}">
         <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}"></div>
         <div class="card-body">
-          <h3 class="card-name">${s.name}</h3>
+          <h3 class="card-name"><span class="card-name-dot" aria-hidden="true"></span>${s.name}</h3>
           <p class="card-desc">${s.desc}</p>
           <div class="card-stats">
             <div class="stat">
@@ -3138,12 +3195,12 @@ function renderSubjectCards() {
       const coverAttr = s.coverTex ? `data-tex="${escapeHtml(s.coverTex)}"` : '';
       const coverInner = s.coverText ? `<span class="cover-text-art">${escapeHtml(s.coverText)}</span>` : '';
       return `
-        <article class="card is-soon">
+        <article class="card is-soon subj-${escapeHtml(s.key)}">
           <div class="card-cover ${s.coverClass}" ${coverAttr}>
             ${coverInner}
           </div>
           <div class="card-body">
-            <h3 class="card-name">${escapeHtml(s.name)}</h3>
+            <h3 class="card-name"><span class="card-name-dot" aria-hidden="true"></span>${escapeHtml(s.name)}</h3>
             <p class="card-desc">${escapeHtml(s.desc)}</p>
             <div class="soon-foot-label">即将上线</div>
           </div>
