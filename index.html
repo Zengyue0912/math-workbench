@@ -1923,6 +1923,243 @@
     border-top: 1px solid rgba(255, 255, 255, 0.72);
   }
 
+  /* ══════════════════════════════════════════════════════════
+     Apple.com 级工业设计质感升维层
+     （大留白字阶 · 52px 超薄毛玻璃顶栏 · #0071E3 药丸按钮 · 26px Bento 大圆角）
+     ══════════════════════════════════════════════════════════ */
+  :root {
+    --apple-blue: #0071E3;
+    --apple-blue-hover: #0077ED;
+    --apple-ink: #1D1D1F;
+    --apple-muted: #6E6E73;
+    --apple-surface: #F5F5F7;
+    --apple-ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    color: var(--apple-ink);
+    background: #FBFBFD;
+  }
+
+  /* 超薄 52px Apple 液态毛玻璃导航栏 */
+  .nav {
+    height: 54px;
+    background: rgba(251, 251, 253, 0.78);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: none;
+  }
+  .logo { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; color: var(--apple-ink); }
+  .logo-mark {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: linear-gradient(145deg, #1D1D1F 0%, #0071E3 100%);
+    box-shadow: 0 2px 6px rgba(0, 113, 227, 0.22);
+  }
+  .logo-sub-pill {
+    font-size: 10.5px; font-weight: 500; color: var(--apple-muted);
+    background: rgba(0, 0, 0, 0.04); border: none;
+    padding: 2px 8px;
+  }
+  .nav-tab { font-size: 13px; padding: 6px 13px; color: var(--apple-muted); }
+  .nav-tab.active {
+    color: var(--apple-ink); font-weight: 600;
+    background: rgba(0, 0, 0, 0.055); border-color: transparent; box-shadow: none;
+  }
+  .nav-teacher-pill {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    font-size: 12px; padding: 4px 11px 4px 6px;
+  }
+  .nav-cta {
+    padding: 6px 14px; border-radius: 999px; font-size: 12.5px;
+    border-color: rgba(0, 0, 0, 0.14); color: var(--apple-ink);
+  }
+
+  /* ── 首屏：Apple 发布会级大留白 + 展示级字阶 ── */
+  .plaza-hero {
+    padding: 78px 0 54px;
+  }
+  .plaza-badge {
+    padding: 6px 14px; margin-bottom: 22px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    font-size: 12px; font-weight: 500; color: var(--apple-muted);
+    letter-spacing: 0.01em;
+  }
+  .plaza-badge::before { background: var(--apple-blue); }
+  .plaza-title {
+    max-width: 840px; margin: 0 auto 18px;
+    font-size: clamp(34px, 4.6vw, 54px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.14;
+    color: var(--apple-ink);
+  }
+  .plaza-title-accent {
+    background: linear-gradient(100deg, #1D1D1F 0%, #0071E3 68%, #2563EB 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .plaza-sub {
+    max-width: 660px; margin: 0 auto 32px;
+    font-size: 17px; font-weight: 400;
+    color: var(--apple-muted); line-height: 1.65;
+    letter-spacing: -0.01em;
+  }
+
+  /* Apple 标志性全圆角药丸主/次按钮 */
+  .plaza-cta-row { gap: 14px; }
+  .btn-glass-primary {
+    padding: 12px 26px; border-radius: 999px;
+    background: var(--apple-blue); color: #FFFFFF;
+    font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.28);
+    transition: background .2s var(--apple-ease), transform .25s var(--apple-ease), box-shadow .25s var(--apple-ease);
+  }
+  .btn-glass-primary:hover {
+    background: var(--apple-blue-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0, 113, 227, 0.34);
+  }
+  .btn-glass-secondary {
+    padding: 12px 24px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(0, 113, 227, 0.38);
+    color: var(--apple-blue);
+    font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+    box-shadow: none;
+    transition: all .22s var(--apple-ease);
+  }
+  .btn-glass-secondary:hover {
+    background: var(--apple-blue); color: #FFFFFF;
+    border-color: var(--apple-blue);
+    transform: translateY(-1px);
+  }
+  .plaza-cta-hint {
+    margin-top: 14px; font-size: 12.5px; color: #86868B;
+  }
+
+  /* ── Apple Bento Grid 教学实力便当盒 ── */
+  .plaza-proof-bar {
+    max-width: 980px; margin: 46px auto 0;
+    padding: 20px; border-radius: 26px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    gap: 16px;
+  }
+  .proof-grid { gap: 12px; }
+  .proof-item {
+    padding: 16px 16px; border-radius: 18px;
+    background: var(--apple-surface);
+    border: 1px solid transparent;
+    transition: transform .3s var(--apple-ease), background .25s var(--apple-ease), box-shadow .3s var(--apple-ease);
+  }
+  .proof-item:hover {
+    background: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.12);
+    border-color: rgba(0, 0, 0, 0.05);
+  }
+  .proof-item-top {
+    font-size: 13.5px; font-weight: 600; color: var(--apple-ink);
+    letter-spacing: -0.01em; margin-bottom: 5px;
+  }
+  .proof-dot { width: 5px; height: 5px; background: var(--apple-blue); }
+  .proof-item-desc { font-size: 12px; color: var(--apple-muted); line-height: 1.55; }
+  .proof-tutors-row {
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    padding-top: 14px;
+  }
+  .proof-tutors-hint { font-size: 12.5px; color: var(--apple-muted); }
+  .proof-tutors-hint b { color: var(--apple-ink); font-weight: 600; }
+  .plaza-mascots {
+    background: var(--apple-surface); border: none; box-shadow: none;
+    padding: 5px 8px;
+  }
+  .plaza-mascot-btn {
+    background: #FFFFFF; border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  /* ── 学科大圆角 Bento 展示卡片 ── */
+  .plaza-section { padding: 26px 0 52px; }
+  .plaza-sec-title {
+    font-size: 26px; font-weight: 700; letter-spacing: -0.028em; color: var(--apple-ink);
+  }
+  .plaza-sec-hint { font-size: 13.5px; color: var(--apple-muted); }
+  .cards { gap: 22px; }
+  .card {
+    border-radius: 26px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 12px 34px -18px rgba(0, 0, 0, 0.10);
+    transition: transform .36s var(--apple-ease), box-shadow .36s var(--apple-ease), border-color .3s var(--apple-ease);
+  }
+  .card:hover {
+    transform: translateY(-5px) scale(1.006);
+    box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.15);
+    border-color: rgba(0, 0, 0, 0.10);
+  }
+  .card.is-flagship {
+    border-color: rgba(0, 113, 227, 0.24);
+    box-shadow: 0 18px 46px -20px rgba(0, 113, 227, 0.18);
+  }
+  .card-flagship-tag {
+    background: var(--apple-ink); color: #FFFFFF;
+    font-size: 11px; font-weight: 600; padding: 4px 11px;
+    letter-spacing: 0.01em;
+  }
+  .card-cover {
+    height: 146px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+  .card-body { padding: 24px 26px 24px; }
+  .card-name { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; color: var(--apple-ink); }
+  .card-desc { font-size: 13.5px; color: var(--apple-muted); line-height: 1.65; }
+  .stat-num { font-size: 21px; font-weight: 700; color: var(--apple-ink); letter-spacing: -0.03em; }
+  .stat-label { font-size: 11.5px; color: #86868B; }
+  .btn-learn {
+    border-radius: 999px; padding: 11px 16px;
+    background: var(--apple-surface); color: var(--apple-ink);
+    border: 1px solid transparent;
+    font-size: 13.5px; font-weight: 600;
+    transition: all .24s var(--apple-ease);
+  }
+  .btn-learn:hover {
+    background: var(--apple-blue); color: #FFFFFF;
+    border-color: var(--apple-blue);
+    box-shadow: 0 8px 18px rgba(0, 113, 227, 0.24);
+  }
+  .card.is-soon { border-radius: 22px; background: rgba(255, 255, 255, 0.84); }
+  .btn-soon { border-radius: 999px; background: var(--apple-surface); border: none; color: var(--apple-muted); }
+  .btn-soon:hover { background: #E8E8ED; color: var(--apple-ink); }
+
+  /* 学科页与解题工作台也统一大圆角质感 */
+  .subj-kpi, .cat-group, .teacher-card, .solver-glass-panel, .res-card, .te-card, .cmp-col, .cmp-summary {
+    border-radius: 22px;
+    border-color: rgba(0, 0, 0, 0.06);
+  }
+  .teacher-go-solver, .btn-solve { border-radius: 999px; }
+
+  /* Apple 级丝滑入场动效 */
+  @keyframes appleFadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #view-home.active .plaza-badge { animation: appleFadeUp .55s var(--apple-ease) both; }
+  #view-home.active .plaza-title { animation: appleFadeUp .65s var(--apple-ease) .06s both; }
+  #view-home.active .plaza-sub { animation: appleFadeUp .65s var(--apple-ease) .12s both; }
+  #view-home.active .plaza-cta-row { animation: appleFadeUp .65s var(--apple-ease) .18s both; }
+  #view-home.active .plaza-proof-bar { animation: appleFadeUp .75s var(--apple-ease) .24s both; }
+
   @media (max-width: 960px) {
     .proof-grid { grid-template-columns: repeat(2, 1fr); }
     .cards-soon { grid-template-columns: repeat(2, 1fr); }
@@ -1983,7 +2220,7 @@
   <section class="plaza-hero">
     <div class="wrap">
       <div class="plaza-badge">考研数学 AI 精讲工作台 · 题型拆解 × 教材溯源 × 易错防坑</div>
-      <h1 class="plaza-title">不只是给答案 —— 两种讲法，把每道考研题讲透</h1>
+      <h1 class="plaza-title">不只是给答案 —— <span class="plaza-title-accent">两种讲法，把每道考研题讲透</span></h1>
       <p class="plaza-sub">Milo 慢慢捋 · Clara 三步透 ｜ 先严密求解再分步精讲，附带题型归类、路线对比与易错防坑</p>
       <div class="plaza-cta-row">
         <button class="btn-glass-primary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">浏览学科广场 ↓</button>
