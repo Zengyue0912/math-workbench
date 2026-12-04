@@ -4726,7 +4726,7 @@ function openLoginModal() {
         <div class="login-note">当前为本地演示模式，账号信息仅保存在你的浏览器中。</div>
       </div>`;
   }
-  mask.classList.add('show');
+  mask.classList.add('open');
   setTimeout(() => {
     const inp = document.getElementById('loginNameInput');
     if (inp) inp.focus();
@@ -4735,7 +4735,7 @@ function openLoginModal() {
 
 function closeLoginModal() {
   const mask = document.getElementById('loginMask');
-  if (mask) mask.classList.remove('show');
+  if (mask) mask.classList.remove('open');
 }
 
 function submitDemoLogin() {
