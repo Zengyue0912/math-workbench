@@ -3290,6 +3290,73 @@
   #view-sop .ans-value { font-size: 22px; color: #1D1D1F; }
   #view-sop .pitfall-list li { font-size: 15px; color: #3A3A3C; }
 
+  /* ── 轻量高校体验登录弹窗（Apple 极简风） ── */
+  .nav-cta.logged {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #F5F5F7; color: #1D1D1F; border: none;
+    font-weight: 500;
+  }
+  .nav-cta.logged::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: #34C759; flex-shrink: 0;
+  }
+  .login-modal {
+    width: min(420px, calc(100vw - 32px));
+    background: #FFFFFF; border-radius: 24px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+    overflow: hidden; border: none;
+  }
+  .login-head {
+    padding: 24px 26px 8px;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .login-title {
+    font-size: 21px; font-weight: 600; color: #1D1D1F; letter-spacing: -0.02em;
+  }
+  .login-sub {
+    font-size: 13.5px; color: #6E6E73; margin-top: 5px; line-height: 1.5;
+  }
+  .login-body { padding: 18px 26px 26px; display: flex; flex-direction: column; gap: 16px; }
+  .login-field label {
+    display: block; font-size: 13px; font-weight: 500; color: #1D1D1F; margin-bottom: 7px;
+  }
+  .login-input {
+    width: 100%; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.12); background: #F5F5F7;
+    font-size: 14.5px; color: #1D1D1F; font-family: inherit;
+    outline: none; transition: border-color .15s, background .15s;
+  }
+  .login-input:focus { border-color: #0071E3; background: #FFFFFF; }
+  .login-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .login-role-btn {
+    padding: 9px 8px; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #F5F5F7; color: #3A3A3C; font-size: 13px; font-weight: 500;
+    font-family: inherit; cursor: pointer; transition: all .15s;
+  }
+  .login-role-btn.on {
+    background: #1D1D1F; color: #FFFFFF; border-color: #1D1D1F;
+  }
+  .login-submit {
+    width: 100%; padding: 12px 18px; border-radius: 999px; border: none;
+    background: #0071E3; color: #FFFFFF; font-size: 15px; font-weight: 500;
+    font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  .login-submit:hover { background: #0077ED; }
+  .login-logout {
+    width: 100%; padding: 11px 18px; border-radius: 999px; border: none;
+    background: #F5F5F7; color: #1D1D1F; font-size: 14px; font-weight: 500;
+    font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  .login-logout:hover { background: #E8E8ED; }
+  .login-note {
+    font-size: 12px; color: #86868B; text-align: center; line-height: 1.5;
+  }
+  .login-profile-card {
+    background: #F5F5F7; border-radius: 16px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3A3A3C;
+  }
+  .login-profile-card b { color: #1D1D1F; font-size: 16px; }
+
   @media (max-width: 720px) {
     .solver-tutor-grid { grid-template-columns: 1fr; }
     .te-body { padding: 20px; font-size: 16px; }
@@ -3349,6 +3416,7 @@
       <a href="#" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
       <button class="nav-teacher-pill" id="navTeacherPill" onclick="go('solver')" title="查看已订阅老师并去解题"></button>
       <button class="nav-import" id="navImport" style="display:none" onclick="openImport()">导入包</button>
+      <button class="nav-cta" id="navLoginBtn" onclick="openLoginModal()">登录</button>
     </div>
   </div>
 </nav>
@@ -3521,6 +3589,13 @@
   <div class="cmp-body">
     <div class="wrap" id="cmpBodyInner"></div>
   </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     高校体验登录弹窗（本地持久化演示账号）
+     ══════════════════════════════════════════════════════════ -->
+<div class="modal-mask" id="loginMask" onclick="if(event.target===this)closeLoginModal()">
+  <div class="login-modal" id="loginModalBox"></div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -4563,6 +4638,123 @@ dz.addEventListener('drop', e => {
    ══════════════════════════════════════════════════════════ */
 
 let impFilePromise = null;
+
+/* ══════════════════════════════════════════════════════════
+   轻量高校体验登录（localStorage 持久化）
+   ══════════════════════════════════════════════════════════ */
+const DEMO_USER_KEY = 'jingti_demo_user_v1';
+let _loginRole = '考研备考';
+
+function getDemoUser() {
+  try {
+    const raw = localStorage.getItem(DEMO_USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
+function renderNavUser() {
+  const btn = document.getElementById('navLoginBtn');
+  if (!btn) return;
+  const user = getDemoUser();
+  if (user && user.name) {
+    btn.textContent = user.name;
+    btn.classList.add('logged');
+    btn.title = `${user.name}（${user.role || '高校体验'}）· 点击管理账号`;
+  } else {
+    btn.textContent = '登录';
+    btn.classList.remove('logged');
+    btn.title = '登录精题研习体验账号';
+  }
+}
+
+function pickLoginRole(role) {
+  _loginRole = role;
+  document.querySelectorAll('.login-role-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.role === role);
+  });
+}
+
+function openLoginModal() {
+  const mask = document.getElementById('loginMask');
+  const box = document.getElementById('loginModalBox');
+  if (!mask || !box) return;
+  const user = getDemoUser();
+  const subTeacher = (typeof getSubscribedTeacher === 'function') ? getSubscribedTeacher() : null;
+
+  if (user) {
+    box.innerHTML = `
+      <div class="login-head">
+        <div>
+          <div class="login-title">高校体验账号</div>
+          <div class="login-sub">当前已登录，你的 AI 老师订阅已自动同步</div>
+        </div>
+        <button class="modal-x" onclick="closeLoginModal()" aria-label="关闭">×</button>
+      </div>
+      <div class="login-body">
+        <div class="login-profile-card">
+          <b>${escapeHtml(user.name)}</b>
+          <span>身份：${escapeHtml(user.role || '考研备考')}</span>
+          <span>当前订阅老师：${subTeacher ? escapeHtml(subTeacher.name) : '未订阅'}</span>
+        </div>
+        <button type="button" class="login-submit" onclick="closeLoginModal();go('solver')">进入解题工作台</button>
+        <button type="button" class="login-logout" onclick="logoutDemoUser()">退出登录</button>
+      </div>`;
+  } else {
+    _loginRole = '考研备考';
+    box.innerHTML = `
+      <div class="login-head">
+        <div>
+          <div class="login-title">登录精题研习</div>
+          <div class="login-sub">高校路演体验版 · 登录后同步你的 AI 老师订阅与学习偏好</div>
+        </div>
+        <button class="modal-x" onclick="closeLoginModal()" aria-label="关闭">×</button>
+      </div>
+      <div class="login-body">
+        <div class="login-field">
+          <label for="loginNameInput">昵称或校园邮箱（选填）</label>
+          <input class="login-input" id="loginNameInput" type="text" placeholder="如：同济同学 / 张老师" autocomplete="off" onkeydown="if(event.key==='Enter')submitDemoLogin()">
+        </div>
+        <div class="login-field">
+          <label>选择身份</label>
+          <div class="login-roles">
+            <button type="button" class="login-role-btn on" data-role="考研备考" onclick="pickLoginRole('考研备考')">考研备考</button>
+            <button type="button" class="login-role-btn" data-role="在校本科生" onclick="pickLoginRole('在校本科生')">在校本科生</button>
+            <button type="button" class="login-role-btn" data-role="高校教师" onclick="pickLoginRole('高校教师')">高校教师</button>
+          </div>
+        </div>
+        <button type="button" class="login-submit" onclick="submitDemoLogin()">一键体验登录</button>
+        <div class="login-note">当前为本地演示模式，账号信息仅保存在你的浏览器中。</div>
+      </div>`;
+  }
+  mask.classList.add('show');
+  setTimeout(() => {
+    const inp = document.getElementById('loginNameInput');
+    if (inp) inp.focus();
+  }, 50);
+}
+
+function closeLoginModal() {
+  const mask = document.getElementById('loginMask');
+  if (mask) mask.classList.remove('show');
+}
+
+function submitDemoLogin() {
+  const inp = document.getElementById('loginNameInput');
+  const name = (inp && inp.value.trim()) || '高校体验同学';
+  try {
+    localStorage.setItem(DEMO_USER_KEY, JSON.stringify({ name, role: _loginRole, at: Date.now() }));
+  } catch {}
+  renderNavUser();
+  closeLoginModal();
+}
+
+function logoutDemoUser() {
+  try { localStorage.removeItem(DEMO_USER_KEY); } catch {}
+  renderNavUser();
+  closeLoginModal();
+}
+
+renderNavUser();
 
 function openImport() {
   document.getElementById('importMask').classList.add('open');
