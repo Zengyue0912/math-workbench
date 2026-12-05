@@ -82,11 +82,12 @@
     bar.classList.toggle('is-playing', !!playing);
     const btn = bar.querySelector('.te-voice-btn');
     const st = bar.querySelector('.te-voice-status');
-    const name = bar.dataset.teacherName || 'AI 老师';
+    const name = bar.dataset.teacherName || '老师';
+    const shortName = name.replace(/^AI\s+/i, '');
     if (btn) {
       btn.innerHTML = playing
-        ? '<span class="te-voice-ico">■</span><span>停止语音讲解</span>'
-        : `<span class="te-voice-ico">▶</span><span>听 ${escapeHtml(name)} 语音讲这题</span>`;
+        ? '<span class="te-voice-ico">■</span><span>停止语音</span>'
+        : `<span class="te-voice-ico">▶</span><span>听 ${escapeHtml(shortName)} 讲这题</span>`;
       btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
     if (st && statusText !== undefined) st.textContent = statusText;
@@ -100,7 +101,7 @@
     }
     try { window.speechSynthesis?.cancel(); } catch (_) {}
     if (explainSpeechBarId) {
-      updateVoiceBarUI(explainSpeechBarId, false, '真人级神经语音已就绪 · 点击收听');
+      updateVoiceBarUI(explainSpeechBarId, false, '语音已就绪，点一下就能听。');
       explainSpeechBarId = null;
     }
   }
@@ -198,14 +199,15 @@
 
   function renderVoiceBar(barId, t) {
     if (!t) return '';
+    const shortName = (t.name || '老师').replace(/^AI\s+/i, '');
     return `
       <div class="te-voice-bar is-disabled" id="${barId}" data-teacher-name="${escapeHtml(t.name)}">
         <button type="button" class="te-voice-btn" disabled aria-pressed="false"
                 onclick="toggleExplainSpeech('${barId}', '${t.id}')">
-          <span class="te-voice-ico">▶</span><span>听 ${escapeHtml(t.name)} 语音讲这题</span>
+          <span class="te-voice-ico">▶</span><span>听 ${escapeHtml(shortName)} 讲这题</span>
         </button>
         <span class="te-voice-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="te-voice-status">讲解生成中…</span>
+        <span class="te-voice-status">正在组织讲法…</span>
       </div>`;
   }
 
@@ -760,7 +762,7 @@
                 <span class="solver-tutor-name">${escapeHtml(t.name)}</span>
                 <span class="solver-tutor-tag">${escapeHtml(t.tagline)}</span>
               </span>
-              <span class="solver-tutor-state">${on ? '✓ 当前讲解' : '选 TA 讲'}</span>
+              <span class="solver-tutor-state">${on ? '正在讲' : '让 ' + escapeHtml((t.name || '').replace(/^AI\s+/i, '')) + ' 讲'}</span>
             </button>`;
         }).join('')}
       </div>`;
@@ -809,10 +811,10 @@
       <div class="dual-explain-wrap">
         <div class="dual-explain-bar">
           <div class="dual-bar-left">
-            <span class="dual-bar-title">双师同台对比</span>
-            <span class="dual-bar-sub">同一条审校 SOP · 两种截然不同的教学讲法</span>
+            <span class="dual-bar-title">同一道题，两种讲法</span>
+            <span class="dual-bar-sub">同一条思路，Milo 慢慢讲，Clara 直奔解法。</span>
           </div>
-          <button type="button" class="dual-back-btn" onclick="toggleDualExplain(false)">← 返回单师精讲</button>
+          <button type="button" class="dual-back-btn" onclick="toggleDualExplain(false)">← 返回一位老师讲</button>
         </div>
         <div class="dual-explain-grid">
           ${TEACHERS.map(t => `
@@ -826,7 +828,7 @@
               </div>
               ${renderVoiceBar('dualVoice-' + t.id, t)}
               <div class="te-body" id="dualBody-${t.id}">
-                <div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(t.name)} 正在备课…</div>
+                <div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> <span class="te-loading-msg">正在读题…</span></div>
               </div>
             </div>`).join('')}
         </div>
@@ -885,9 +887,9 @@
         ${renderVoiceBar('singleVoiceBar', cur)}
         <div class="te-body" id="teBody">
           ${cur
-            ? `<div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> ${escapeHtml(cur.name)} 正在备课…</div>`
+            ? `<div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> <span class="te-loading-msg">正在读题…</span></div>`
             : `<div class="te-empty">
-                 <div class="te-empty-title">选择一位老师开始讲解</div>
+                 <div class="te-empty-title">选一位老师，马上开始讲</div>
                </div>`}
         </div>
         ${renderStuckHelper(ctx, cur)}
@@ -898,7 +900,15 @@
     const body = host.querySelector('.te-body');
     const controller = new AbortController();
     explanation = { ctx, mountId, body, teacherId: cur?.id ?? null, controller };
-    if (cur) requestExplain(cur, ctx, body, controller.signal, 'singleVoiceBar');
+    const loadingStages = ['正在读题…', '正在定位母题…', '正在组织讲法…'];
+    let stageIdx = 0;
+    const stageTimer = setInterval(() => {
+      const msgEl = body.querySelector('.te-loading-msg');
+      if (!msgEl || signal.aborted) { clearInterval(stageTimer); return; }
+      stageIdx = (stageIdx + 1) % loadingStages.length;
+      msgEl.textContent = loadingStages[stageIdx];
+    }, 900);
+    if (cur) requestExplain(cur, ctx, body, controller.signal, 'singleVoiceBar').finally(() => clearInterval(stageTimer));
     else if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
   }
 
@@ -913,16 +923,15 @@
     if (!s || !s.steps || !s.steps.length) return '';
     const whySteps = s.steps.map((st, idx) => ({ st, idx })).filter(x => x.st.why);
     if (!whySteps.length) return '';
-    const who = cur ? cur.name : 'AI 老师';
     return `
       <div class="te-stuck" id="teStuckBox">
         <div class="te-stuck-head">
-          <span class="te-stuck-title">💡 卡壳点追问</span>
-          <span class="te-stuck-sub">点一下某一步，${escapeHtml(who)}帮你换个直觉说法</span>
+          <span class="te-stuck-title">卡住了？点一下那一步。</span>
+          <span class="te-stuck-sub">点一步，换个说法再讲一遍。</span>
         </div>
         <div class="te-stuck-btns">
           ${whySteps.slice(0, 4).map(({ st, idx }) => `
-            <button type="button" class="te-stuck-btn" onclick="askStuckStep(${idx}, this)">第 ${idx + 1} 步「${escapeHtml(st.title)}」没看懂</button>
+            <button type="button" class="te-stuck-btn" onclick="askStuckStep(${idx}, this)">第 ${idx + 1} 步 · ${escapeHtml(st.title)}</button>
           `).join('')}
         </div>
         <div class="te-stuck-answer" id="teStuckAnswer" style="display:none"></div>
@@ -937,15 +946,11 @@
     if (!st) return;
     document.querySelectorAll('.te-stuck-btn').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
-    const cur = getActiveTeacher();
-    const prefix = cur && cur.id === 'kira'
-      ? '抓核心一句话：'
-      : '别急，我们换个最直白的说法来确认这一步：';
-    const content = st.why || st.body || '这一步按标准推导衔接上一步条件即可。';
+    const content = st.why || st.body || '卡住的地方，往往就是关键处。这一步紧承上一步条件展开即可。';
     box.style.display = 'block';
     box.innerHTML = `
-      <div class="te-stuck-ans-title">第 ${stepIdx + 1} 步 · ${escapeHtml(st.title)}</div>
-      <div class="te-stuck-ans-body">${escapeHtml(prefix)}${typeof md === 'function' ? md(content) : escapeHtml(content)}</div>`;
+      <div class="te-stuck-ans-title">一句话说清 · 第 ${stepIdx + 1} 步</div>
+      <div class="te-stuck-ans-body">${typeof md === 'function' ? md(content) : escapeHtml(content)}</div>`;
     if (typeof fitFormulasSoon === 'function') fitFormulasSoon(box);
   };
 
@@ -960,8 +965,8 @@
       <div class="te-src">
         <details>
           <summary>
-            <span class="te-src-title">这道题的讲解取自哪条 SOP</span>
-            <span class="te-src-hint">${escapeHtml(s.subcategory)} · v${s.version} · 共 ${s.steps.length} 步</span>
+            <span class="te-src-title">讲法来源 · ${escapeHtml(s.subcategory)} · v${s.version} · 共 ${s.steps.length} 步</span>
+            <span class="te-src-hint">查看标准推导与验算</span>
             <span class="te-src-caret">▼</span>
           </summary>
           <div class="te-src-body">
@@ -1024,9 +1029,9 @@
           <div class="te-name">${t ? escapeHtml(t.name) : '未订阅老师'}</div>
           <div class="te-meta">${t ? escapeHtml(t.tagline) : '选择后自动订阅'}</div>
         </div>
-        <div class="te-switch" role="group" aria-label="切换讲解老师">
+        <div class="te-switch" role="group" aria-label="换一位老师讲">
           ${renderTeacherSwitch(t?.id, 'switchExplainTeacher')}
-          <button type="button" class="te-dual-btn" onclick="toggleDualExplain(true)" title="左右并排对比两位老师的讲法">⇄ 双师对比</button>
+          <button type="button" class="te-dual-btn" onclick="toggleDualExplain(true)" title="同一道题，两种讲法">⇄ 同一道题，两种讲法</button>
         </div>
       </div>`;
   }
@@ -1186,7 +1191,7 @@
         const btn = bar.querySelector('.te-voice-btn');
         if (btn) btn.disabled = false;
         const st = bar.querySelector('.te-voice-status');
-        if (st) st.textContent = '真人级神经语音已就绪 · 点击收听';
+        if (st) st.textContent = '语音已就绪，点一下就能听。';
       }
     }
     if (typeof renderMathIn === 'function') renderMathIn(body);

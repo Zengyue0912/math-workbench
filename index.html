@@ -4001,8 +4001,8 @@
 
   <section class="solver-hero">
     <div class="wrap">
-      <h1 class="solver-title">输入一道题，看完整的精讲思路。</h1>
-      <p class="solver-sub">先定位母题 SOP，再由你选择的老师分步讲透。</p>
+      <h1 class="solver-title">每一道题，都讲得明白。</h1>
+      <p class="solver-sub">先找到它的母题，再一步一步讲透。</p>
 
       <!-- 44px 高清卡通头像 · 醒目 2 列双师切换卡 -->
       <div class="solver-tutor-wrap" id="solverTeacher"></div>
@@ -4039,7 +4039,7 @@
         <div class="preview-strip" id="previewStrip">
           <div class="preview-label">公式实时预览</div>
           <div class="preview-render" id="previewRender"></div>
-          <div class="preview-note">用 $...$ 或 $$...$$ 包裹的片段会自动渲染成数学符号</div>
+          <div class="preview-note">写公式时，用 $ 包起来，就能直接看到数学符号。</div>
         </div>
 
         <div class="solver-toolbar">
@@ -4050,12 +4050,12 @@
             <button type="button" class="solver-upload-btn" onclick="toggleQrPopover(event)">
               <span>📱</span><span>手机传图同步</span>
             </button>
-            <span class="solver-paste-hint">支持 Ctrl+V 粘贴截图 / 拖拽图片</span>
+            <span class="solver-paste-hint">支持粘贴截图、拖拽图片。</span>
             <div class="qr-popover" id="qrPopover" onclick="event.stopPropagation()">
-              <div class="qr-popover-title">手机拍纸质真题 · 同步到当前工作台</div>
-              <div class="qr-popover-sub">复制下方链接发到手机微信，在手机端打开即可直接拍照或选图识题：</div>
+              <div class="qr-popover-title">用手机拍题，同步到这里。</div>
+              <div class="qr-popover-sub">把链接发到手机微信，打开就能拍照或选图。</div>
               <div class="qr-popover-url" id="qrPopoverUrl"></div>
-              <button type="button" class="qr-copy-btn" onclick="copyMobileSolverUrl()">复制手机端访问链接</button>
+              <button type="button" class="qr-copy-btn" onclick="copyMobileSolverUrl()">复制链接</button>
             </div>
           </div>
           <span class="judge-badge" id="judgeBadge"></span>
@@ -4070,7 +4070,7 @@
             <button type="button" class="sample-tab" data-group="other" onclick="switchSampleGroup('other')">线代 · 概率</button>
             <button type="button" class="sample-tab is-miss-tab" data-group="miss" onclick="switchSampleGroup('miss')">超纲 / 边界防错题</button>
           </div>
-          <span style="font-size:14px;color:#6E6E73;">点击题目立即体验精讲</span>
+          <span style="font-size:14px;color:#6E6E73;">点一道题，先看它怎么讲。</span>
         </div>
         <div class="sample-chips" id="sampleChips"></div>
       </div>
@@ -4524,7 +4524,7 @@ function renderSampleChips() {
 
   box.innerHTML = items.map(({ q, r }) => {
     const cls = r.matched ? 'chip chip-hit' : 'chip chip-miss';
-    const title = r.matched ? '已收录：' + r.matched.subcategory
+    const title = r.matched ? r.matched.subcategory
                             : '超纲 / 边界防错（最高匹配度 ' + Math.round(r.best.score * 100) + '%）';
     const tex = SAMPLE_CHIP_TEX[q];
     let labelHtml = escapeHtml(q);
@@ -4566,11 +4566,11 @@ window.syncSolverTeacherHint = function (activeId) {
   const inp = document.getElementById('problemInput');
   const hint = document.getElementById('solverTutorHint');
   if (activeId === 'kira') {
-    if (inp) inp.placeholder = '直接发题或 Ctrl+V 粘贴截图 — AI Clara 帮你 3 步锁定母题模板与速算切入点';
-    if (hint) hint.textContent = '已切换 AI Clara：题型归约 · 先认结构再直奔最快解法';
+    if (inp) inp.placeholder = '发一道题，或粘贴截图。Clara 会先认清它的类型。';
+    if (hint) hint.textContent = '已换成 Clara。先认结构，再直奔最简解法。';
   } else {
-    if (inp) inp.placeholder = '输入数学题或 Ctrl+V 粘贴截图 — AI Milo 会先举小例子，再一步步带你确认';
-    if (hint) hint.textContent = '已切换 AI Milo：脉络精讲 · 每一步确认“为什么”，稳扎稳打不跳步';
+    if (inp) inp.placeholder = '发一道题，或粘贴截图。Milo 会先举个例子，再陪你一步一步来。';
+    if (hint) hint.textContent = '已换成 Milo。一步一步来，每一步都说清为什么。';
   }
 };
 
@@ -5060,26 +5060,24 @@ const AI_JUDGE = AI_ONLINE
   ? SOPResolve.createRemoteJudge(LLM_CONF)
   : SOPResolve.createLocalJudge();
 
-/* 给用户看当前用的是什么判定器 —— 去开发味，聚焦学习价值 */
+/* 给用户看当前收录情况 —— 短、准、暖 */
 function judgeBadge() {
   const sopN = (window.SOP_LIBRARY && window.SOP_LIBRARY.length) || 11;
-  return AI_ONLINE
-    ? { text: '实时识题 · ' + sopN + ' 类精调母题精准匹配', cls: 'live' }
-    : { text: '支持拍照识题 · ' + sopN + ' 类精调母题精准匹配', cls: 'live' };
+  return { text: '已收录 ' + sopN + ' 类母题。', cls: 'live' };
 }
 
 const TIER_UI = {
-  'rule-strong': { label: '规则判定', cls: 'tag-ok', note: '符号特征完整，规则直接定案' },
-  'ai-confirmed': { label: 'AI 语义确认', cls: 'tag-info', note: '规则判不准，由语义识别补上' },
-  'ai-rejected': { label: 'AI 判定不匹配', cls: 'tag-miss', note: '规则给了候选，但语义判定否掉' },
-  'none': { label: '未收录', cls: 'tag-miss', note: '库中没有对应小类' },
+  'rule-strong': { label: '已确认母题', cls: 'tag-ok', note: '已确认是这道题的母题。' },
+  'ai-confirmed': { label: '已确认母题', cls: 'tag-info', note: '已确认是这道题的母题。' },
+  'ai-rejected': { label: '暂未收录', cls: 'tag-miss', note: '这道题暂不在已收录母题范围内。' },
+  'none': { label: '暂未收录', cls: 'tag-miss', note: '这道题暂不在已收录母题范围内。' },
 };
 
 function renderTrace(trace) {
   if (!trace || !trace.length) return '';
   return `
     <details class="trace">
-      <summary class="trace-summary">判定依据 · ${trace.length} 步</summary>
+      <summary class="trace-summary">为什么是它 · ${trace.length} 步</summary>
       <div class="trace-body">
         ${trace.map(t => `
           <div class="trace-row">
@@ -5095,11 +5093,16 @@ async function solve() {
   const raw = input.value.trim();
   const shell = document.getElementById('resultShell');
 
-  if (!raw) { input.focus(); return; }
+  if (!raw) {
+    shell.style.display = 'block';
+    shell.innerHTML = `<div class="res-card" style="border:none;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.04);"><div class="no-match" style="padding:32px 24px;"><div class="nm-title" style="font-size:18px;">先发一道题，我再开始讲。</div><p class="nm-desc" style="margin:8px auto 0;color:#6E6E73;">在上方输入题目、粘贴截图，或点下方任意一道例题试试。</p></div></div>`;
+    input.focus();
+    return;
+  }
 
   const btn = document.querySelector('.btn-solve');
   const btnText = btn ? btn.textContent : '';
-  if (btn) { btn.disabled = true; btn.textContent = '判定中…'; }
+  if (btn) { btn.disabled = true; btn.textContent = '正在定位母题…'; }
 
   let res;
   try {
@@ -5107,11 +5110,11 @@ async function solve() {
   } catch (e) {
     if (btn) { btn.disabled = false; btn.textContent = btnText; }
     shell.style.display = 'block';
-    shell.innerHTML = `<div class="res-card"><div class="res-head"><span class="res-head-title">判定失败</span><span class="tag tag-miss">错误</span></div>
+    shell.innerHTML = `<div class="res-card"><div class="res-head"><span class="res-head-title">这道题没看清</span><span class="tag tag-miss">请重试</span></div>
       <div class="no-match"><div class="nm-title">${escapeHtml(e.message)}</div></div></div>`;
     return;
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = btnText || '求解'; }
+    if (btn) { btn.disabled = false; btn.textContent = btnText || '开始精讲'; }
   }
 
   shell.style.display = 'block';
@@ -5120,27 +5123,17 @@ async function solve() {
   if (res.sop) {
     const s = res.sop;
 
-    /* 结果页 = 老师讲题。
-       头部不放"识别结果"这种系统话术，只留一行能对账的元信息；
-       正文由选中的老师从头讲到尾，SOP 退到卡片底部折叠区。 */
     shell.innerHTML = `
       <div class="solution-head">
-        <div class="res-question-label">你的题目</div>
+        <div class="res-question-label">这道题</div>
         <div class="res-question-body">${md(raw)}</div>
         <div class="solution-meta">
           <span class="tag ${ui.cls}">${ui.label}</span>
-          <span>归属母题：${escapeHtml(s.subject)} · ${escapeHtml(s.subcategory)}</span>
+          <span>${escapeHtml(s.subject)} · ${escapeHtml(s.subcategory)} · v${s.version}</span>
           <span class="sm-dot">·</span>
-          <span>v${s.version}</span>
-          <span class="sm-dot">·</span>
-          <span>规则置信 ${Math.round((res.score || 0) * 100)}%</span>
+          <span>${ui.note}</span>
         </div>
         ${renderTrace(res.trace)}
-        ${res.tier === 'ai-confirmed' ? `
-        <div class="tier-note tier-note-ai">
-          <b>${ui.label}</b>：规则引擎只给到 ${Math.round((res.score || 0) * 100)}%，
-          是语义识别把这道题认了出来 —— 但仍受候选集约束，不会凭空造出库里没有的 SOP。
-        </div>` : ''}
       </div>
       <div id="solutionBody"></div>`;
 

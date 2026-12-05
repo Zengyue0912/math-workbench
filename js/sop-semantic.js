@@ -312,7 +312,7 @@ async function resolve(input, sopList, opts) {
   if (best && score >= THRESHOLD.DIRECT) {
     trace.push({
       stage: '路由',
-      detail: `≥0.85，规则直接定案，不调 AI（省成本，结果可复现）`,
+      detail: '已按规则确认，讲法一致',
     });
     return {
       tier: TIER.RULE_STRONG,
