@@ -483,6 +483,7 @@
       el.setAttribute('aria-live', 'polite');
       document.body.appendChild(el);
     }
+    el.style.display = 'flex';
     el.style.setProperty('--tc-accent', t.accent);
     el.style.setProperty('--tc-soft', t.accentSoft);
     el.innerHTML = `
@@ -496,18 +497,25 @@
       </div>
       <div class="greet-actions">
         <button type="button" class="greet-btn" title="再听一遍" onclick="playTeacherGreeting('${t.id}'${customText && customText !== t.greeting ? ', ' + JSON.stringify(customText).replace(/"/g, '&quot;') : ''})">↻</button>
-        <button type="button" class="greet-btn" title="关闭" onclick="dismissTeacherGreeting()">×</button>
+        <button type="button" class="greet-btn" title="关闭" aria-label="关闭语音提示" onclick="dismissTeacherGreeting()">×</button>
       </div>`;
-    requestAnimationFrame(() => el.classList.add('show'));
+    requestAnimationFrame(() => {
+      if (el.style.display !== 'none') el.classList.add('show');
+    });
     if (greetTimer) clearTimeout(greetTimer);
     greetTimer = setTimeout(() => {
-      el.classList.remove('show');
+      dismissTeacherGreeting();
     }, 6800);
   }
 
   function dismissTeacherGreeting() {
+    if (greetTimer) { clearTimeout(greetTimer); greetTimer = null; }
     stopTeacherGreeting();
-    document.getElementById('teacherGreetToast')?.classList.remove('show');
+    const el = document.getElementById('teacherGreetToast');
+    if (el) {
+      el.classList.remove('show');
+      el.style.display = 'none';
+    }
   }
 
   function pickNaturalVoice(t) {
@@ -1047,6 +1055,14 @@
     let acc = '';
     const stillMine = () => !signal.aborted && body.isConnected;
 
+    const setVoiceBarError = msg => {
+      if (!voiceBarId) return;
+      const bar = document.getElementById(voiceBarId);
+      if (!bar) return;
+      const st = bar.querySelector('.te-voice-status');
+      if (st) st.textContent = msg;
+    };
+
     let res;
     try {
       res = await apiFetch('api/explain/stream', {
@@ -1061,6 +1077,7 @@
       });
     } catch (e) {
       if (!stillMine()) return;
+      setVoiceBarError('讲解加载中断 · 请点击重试');
       // 拿不到接口地址 ≠ 请求失败。前者是"你还没起服务/链接不完整"，要说清怎么补救
       if (e.kind) {
         body.innerHTML = `
@@ -1093,7 +1110,10 @@
       } else {
         try { const j = await res.json(); if (j.error) msg = j.error; } catch (_) {}
       }
-      if (stillMine()) body.innerHTML = `<div class="te-err">${escapeHtml(msg)}</div>`;
+      if (stillMine()) {
+        setVoiceBarError('语音服务暂未就绪');
+        body.innerHTML = `<div class="te-err">${escapeHtml(msg)}</div>`;
+      }
       return;
     }
 
@@ -1142,6 +1162,7 @@
     body.classList.remove('te-streaming');
 
     if (error) {
+      setVoiceBarError('讲解生成中断 · 请重试');
       body.innerHTML = acc
         ? md(acc) + `<div class="te-err" style="margin-top:10px">${escapeHtml(error)}</div>`
         : `<div class="te-err">${escapeHtml(error)}</div>`;
@@ -1150,6 +1171,7 @@
     }
 
     if (!acc.trim()) {
+      setVoiceBarError('未收到讲解内容');
       body.innerHTML = `<div class="te-err">这次没生成出内容，可以再试一次</div>`;
       return;
     }

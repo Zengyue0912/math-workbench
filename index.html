@@ -126,7 +126,10 @@
   }
   .dz-title { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
   .dz-hint { font-size: 13px; color: var(--text-3); }
-  .dz-input { display: none; }
+  .dz-input {
+    position: absolute; width: 1px; height: 1px;
+    opacity: 0; overflow: hidden; pointer-events: none;
+  }
 
   .or-divider {
     max-width: 620px; margin: 26px auto;
@@ -2879,6 +2882,22 @@
   .te-stuck-ans-title { font-size: 13px; font-weight: 700; color: #0071E3; margin-bottom: 5px; }
   .te-stuck-ans-body { font-size: 14.5px; line-height: 1.7; color: #1D1D1F; }
 
+  .greet-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    background: #F5F5F7; color: #515154; font-size: 16px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .greet-btn:hover { background: #E5E5EA; color: #1D1D1F; }
+  .footer-doc-list {
+    display: flex; flex-direction: column; gap: 10px; max-height: 55vh; overflow-y: auto;
+  }
+  .footer-doc-item {
+    padding: 12px 14px; border-radius: 14px; background: #F5F7FB;
+    font-size: 13.5px; line-height: 1.6; color: #3A3A3C;
+  }
+  .footer-doc-item b { color: #1D1D1F; display: block; margin-bottom: 3px; font-size: 14.5px; }
+
   .solver-tutor-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
   }
@@ -3814,6 +3833,22 @@
   .te-stuck-ans-title { font-size: 13px; font-weight: 700; color: #0071E3; margin-bottom: 5px; }
   .te-stuck-ans-body { font-size: 14.5px; line-height: 1.7; color: #1D1D1F; }
 
+  .greet-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    background: #F5F5F7; color: #515154; font-size: 16px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .greet-btn:hover { background: #E5E5EA; color: #1D1D1F; }
+  .footer-doc-list {
+    display: flex; flex-direction: column; gap: 10px; max-height: 55vh; overflow-y: auto;
+  }
+  .footer-doc-item {
+    padding: 12px 14px; border-radius: 14px; background: #F5F7FB;
+    font-size: 13.5px; line-height: 1.6; color: #3A3A3C;
+  }
+  .footer-doc-item b { color: #1D1D1F; display: block; margin-bottom: 3px; font-size: 14.5px; }
+
   .solver-tutor-grid { grid-template-columns: 1fr; }
     .te-body { padding: 20px; font-size: 16px; }
   }
@@ -3868,7 +3903,7 @@
       </span>
     </button>
     <div class="nav-links">
-      <a href="#" id="nav-home" class="nav-tab active" onclick="go('home');return false;">学科广场</a>
+      <a href="#subjectMap" id="nav-home" class="nav-tab active" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},40);return false;">学科广场</a>
       <a href="#" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
       <button class="nav-teacher-pill" id="navTeacherPill" onclick="go('solver')" title="查看已订阅老师并去解题"></button>
       <button class="nav-import" id="navImport" style="display:none" onclick="openImport()">导入包</button>
@@ -4008,16 +4043,16 @@
 
         <div class="solver-toolbar">
           <div class="solver-upload-group">
-            <button type="button" class="solver-upload-btn" onclick="document.getElementById('fileInput').click()">
+            <label for="fileInput" class="solver-upload-btn" style="cursor:pointer;">
               <span>📷</span><span>上传题目照片</span>
-            </button>
+            </label>
             <button type="button" class="solver-upload-btn" onclick="toggleQrPopover(event)">
-              <span>📱</span><span>手机扫码传图</span>
+              <span>📱</span><span>手机传图同步</span>
             </button>
             <span class="solver-paste-hint">支持 Ctrl+V 粘贴截图 / 拖拽图片</span>
             <div class="qr-popover" id="qrPopover" onclick="event.stopPropagation()">
               <div class="qr-popover-title">手机拍纸质真题 · 同步到当前工作台</div>
-              <div class="qr-popover-sub">用手机浏览器打开下方链接即可直接拍照或选图识题：</div>
+              <div class="qr-popover-sub">复制下方链接发到手机微信，在手机端打开即可直接拍照或选图识题：</div>
               <div class="qr-popover-url" id="qrPopoverUrl"></div>
               <button type="button" class="qr-copy-btn" onclick="copyMobileSolverUrl()">复制手机端访问链接</button>
             </div>
@@ -4153,12 +4188,16 @@
   <div class="wrap">
     <span>精题研习 · 让每一道经典题都讲得明白</span>
     <div class="footer-right">
-      <a href="#">教授名录</a>
-      <a href="#">修订记录</a>
-      <a href="#">收录原则</a>
+      <a href="#" onclick="openFooterDoc('mentors');return false;">教授名录</a>
+      <a href="#" onclick="openFooterDoc('revisions');return false;">修订记录</a>
+      <a href="#" onclick="openFooterDoc('principles');return false;">收录原则</a>
     </div>
   </div>
 </footer>
+
+<div class="modal-mask" id="footerDocMask" onclick="if(event.target===this)closeFooterDoc()">
+  <div class="login-modal" style="width:min(540px,calc(100vw - 32px));" id="footerDocBox"></div>
+</div>
 
 <script src="js/sop-engine.js"></script>
 <script src="js/subjects.js"></script>
@@ -4223,7 +4262,7 @@ function md(text) {
     const tex = m[1] || m[2] || m[3] || m[4];
     const isDisplay = !!(m[1] || m[2]);
     try {
-      html += katex.renderToString(tex, { throwOnError: false, displayMode: isDisplay });
+      html += katex.renderToString(tex, { throwOnError: false, errorColor: '#6E6E73', displayMode: isDisplay });
     } catch (e) { html += escapeHtml(m[0]); }
     cursor = m.index + m[0].length;
   }
@@ -4237,12 +4276,31 @@ function md(text) {
 
 function renderPlainTex(text) {
   if (!text) return '';
+  // 先整块捕获裸 \begin{...}...\end{...}（如矩阵），避免内部换行与 & 被拆碎报错
+  const envRe = /\\begin\{([a-zA-Z*]+)\}[\s\S]*?\\end\{\1\}/g;
+  if (envRe.test(text)) {
+    envRe.lastIndex = 0;
+    let outEnv = '', pos = 0, em;
+    while ((em = envRe.exec(text)) !== null) {
+      outEnv += renderPlainTexInline(text.slice(pos, em.index));
+      try { outEnv += katex.renderToString(em[0], { throwOnError: false, errorColor: '#6E6E73', displayMode: true }); }
+      catch (e) { outEnv += escapeHtml(em[0]); }
+      pos = em.index + em[0].length;
+    }
+    outEnv += renderPlainTexInline(text.slice(pos));
+    return outEnv;
+  }
+  return renderPlainTexInline(text);
+}
+
+function renderPlainTexInline(text) {
+  if (!text) return '';
   // 裸 LaTeX：\命令{参数} 或 带上下标的标识符
   const re = /\\[a-zA-Z]+(?:\{[^{}]*\})*(?:_\{[^{}]*\}|\^\{[^{}]*\}|_[A-Za-z0-9]|\^[A-Za-z0-9])*|[A-Za-z0-9)\]]+[_^](?:\{[^{}]*\}|[A-Za-z0-9])/g;
   let out = '', last = 0, m;
   while ((m = re.exec(text)) !== null) {
     out += escapeHtml(text.slice(last, m.index));
-    try { out += katex.renderToString(m[0], { throwOnError: false, displayMode: false }); }
+    try { out += katex.renderToString(m[0], { throwOnError: false, errorColor: '#6E6E73', displayMode: false }); }
     catch (e) { out += escapeHtml(m[0]); }
     last = m.index + m[0].length;
   }
@@ -4757,9 +4815,12 @@ function solveFromProblem(problemId) {
   const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
   if (!p) return;
   const sop = SOP_LIBRARY.find(x => x.id === p.sopId);
-  const queryText = (sop && sop.examples && sop.examples[0])
+  let queryText = (sop && sop.examples && sop.examples[0])
     || (sop && sop.sample)
     || p.question;
+  if (queryText && !queryText.includes('$') && /\\begin\{|\\frac|\\lim|\\int/.test(queryText)) {
+    queryText = '$' + queryText + '$';
+  }
   const input = document.getElementById('problemInput');
   if (input) input.value = queryText;
   go('solver');
@@ -5372,6 +5433,62 @@ function logoutDemoUser() {
 
 renderNavUser();
 
+function openFooterDoc(type) {
+  const mask = document.getElementById('footerDocMask');
+  const box = document.getElementById('footerDocBox');
+  if (!mask || !box) return;
+  let title = '', sub = '', listHtml = '';
+
+  if (type === 'mentors') {
+    title = '高校审校教授与教研团队名录';
+    sub = '所有母题 SOP 均经高校数学系教授与研究生逐轮精调审校';
+    const seen = new Set();
+    const items = [];
+    (window.CLASSIC_PROBLEMS || []).forEach(p => {
+      if (p.mentor && !seen.has(p.mentor.name)) {
+        seen.add(p.mentor.name);
+        items.push(`<div class="footer-doc-item"><b>${escapeHtml(p.mentor.name)} · ${escapeHtml(p.mentor.title)}</b>${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.dept)} · 主审「${escapeHtml(p.subject)}」</div>`);
+      }
+      if (p.student && !seen.has(p.student.name)) {
+        seen.add(p.student.name);
+        items.push(`<div class="footer-doc-item"><b>${escapeHtml(p.student.name)} · ${escapeHtml(p.student.role)}</b>${escapeHtml(p.student.school)} · 精调「${escapeHtml(p.subcategory)}」(${p.rounds} 轮)</div>`);
+      }
+    });
+    listHtml = items.join('');
+  } else if (type === 'revisions') {
+    title = '母题 SOP 版本修订记录';
+    sub = `当前共收录 ${SOP_LIBRARY.length} 条已审校母题 SOP`;
+    listHtml = SOP_LIBRARY.map(s => `
+      <div class="footer-doc-item">
+        <b>${escapeHtml(s.subject)} · ${escapeHtml(s.subcategory)}（v${s.version}）</b>
+        出处：${escapeHtml(s.provenance.source)} · 共 ${s.steps.length} 步思维链
+      </div>`).join('');
+  } else {
+    title = '精题研习 · 4 条核心收录原则';
+    sub = '宁可拒答，绝不凭空编造解题步骤';
+    const ps = [
+      ['01 · 教材溯源原则', '每条母题 SOP 必须对应权威教材章节与习题编号（如同济《高等数学》第八版、浙大《概率论》第四版）。'],
+      ['02 · 必须讲清“为什么”', '关键转换步骤必须说明动机与前置条件，禁止无依据跳步。'],
+      ['03 · 强制必做验算', '每道题必须配有可执行验算方法（数值代入、求导回代、迹与行列式校验等）。'],
+      ['04 · 边界诚实拒答', '超出当前母题库的题目直接拦截提示未收录，杜绝大模型“一本正经胡说八道”。']
+    ];
+    listHtml = ps.map(([k, v]) => `<div class="footer-doc-item"><b>${k}</b>${v}</div>`).join('');
+  }
+
+  box.innerHTML = `
+    <div class="login-head">
+      <div><div class="login-title">${title}</div><div class="login-sub">${sub}</div></div>
+      <button class="modal-x" onclick="closeFooterDoc()" aria-label="关闭">×</button>
+    </div>
+    <div class="login-body"><div class="footer-doc-list">${listHtml}</div></div>`;
+  mask.classList.add('open');
+}
+
+function closeFooterDoc() {
+  const mask = document.getElementById('footerDocMask');
+  if (mask) mask.classList.remove('open');
+}
+
 function openImport() {
   document.getElementById('importMask').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -5709,7 +5826,7 @@ function renderHeroTryCard() {
             <span class="hero-try-sop-score">置信 ${Math.round((r.score || 0) * 100)}%</span>
           </div>
           <div class="hero-try-sop-steps">
-            ${r.sop.steps.slice(0, 3).map((st, idx) => `
+            ${r.sop.steps.map((st, idx) => `
               <div class="hero-try-sop-step"><span class="hero-try-sop-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></div>
             `).join('')}
           </div>
@@ -5732,7 +5849,7 @@ function renderHeroTryCard() {
           <span class="hero-try-sop-score">已审校 v${defaultSop.version}</span>
         </div>
         <div class="hero-try-sop-steps">
-          ${defaultSop.steps.slice(0, 3).map((st, idx) => `
+          ${defaultSop.steps.map((st, idx) => `
             <div class="hero-try-sop-step"><span class="hero-try-sop-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></div>
           `).join('')}
         </div>
@@ -5759,7 +5876,7 @@ function renderHeroTryCard() {
     ${_heroTryLiveResult ? '' : `<div class="hero-try-formula" id="heroTryFormula"></div>`}
     ${sopPreviewHtml}
     <div class="hero-try-actions">
-      <button type="button" class="hero-try-go" onclick="solveFromHeroTry()">🎧 听完整双师语音精讲 →</button>
+      <button type="button" class="hero-try-go" onclick="solveFromHeroTry()">🎧 进入工作台听 AI 讲解 →</button>
       <button type="button" class="hero-try-cmp" onclick="openProblem('${cur.problemId}')">看精调对照</button>
     </div>`;
 

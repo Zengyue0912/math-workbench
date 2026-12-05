@@ -313,7 +313,7 @@ const SOP_LIBRARY = [
       ]
     },
     "provenance": {
-      "source": "同济《高等数学》第七版 上册 · 习题 2-4",
+      "source": "同济《高等数学》第八版 上册 · 习题 2-4",
       "initial": "研究生初稿 · 2026-10-08",
       "reviewers": [
         {
@@ -445,7 +445,7 @@ const SOP_LIBRARY = [
       ]
     },
     "provenance": {
-      "source": "同济《高等数学》第七版 上册 · 习题 1-8",
+      "source": "同济《高等数学》第八版 上册 · 习题 1-8",
       "initial": "研究生初稿 · 2026-10-05",
       "reviewers": [
         {
@@ -572,7 +572,7 @@ const SOP_LIBRARY = [
       ]
     },
     "provenance": {
-      "source": "同济《高等数学》第七版 上册 · 习题 1-7",
+      "source": "同济《高等数学》第八版 上册 · 习题 1-7",
       "initial": "研究生初稿 · 2026-10-03",
       "reviewers": [
         {
@@ -698,7 +698,7 @@ const SOP_LIBRARY = [
       ]
     },
     "provenance": {
-      "source": "同济《高等数学》第七版 上册 · 习题 4-3",
+      "source": "同济《高等数学》第八版 上册 · 习题 4-3",
       "initial": "研究生初稿 · 2026-10-25",
       "reviewers": [
         {

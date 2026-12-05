@@ -352,7 +352,7 @@ async function resolve(input, sopList, opts) {
         stage: 'AI 语义',
         detail: verdict.sopId
           ? `判为「${(candidates.find(c => c.id === verdict.sopId) || {}).subcategory || verdict.sopId}」，置信 ${Math.round((verdict.confidence || 0) * 100)}%：${verdict.reason}`
-          : `判为不匹配：${verdict.reason}`,
+          : `语义核对未定案：${verdict.reason}`,
       });
     } catch (e) {
       trace.push({ stage: 'AI', detail: '调用失败（' + e.message + '），降级为规则结果' });
@@ -458,7 +458,7 @@ async function resolve(input, sopList, opts) {
         stage: 'AI 语义',
         detail: verdict.sopId
           ? `判为「${(allCandidates.find(c => c.id === verdict.sopId) || {}).subcategory || verdict.sopId}」，置信 ${Math.round((verdict.confidence || 0) * 100)}%：${verdict.reason}`
-          : `判为不匹配：${verdict.reason}`,
+          : `语义核对未定案：${verdict.reason}`,
       });
     } catch (e) {
       trace.push({ stage: 'AI', detail: '调用失败（' + e.message + '），维持未收录' });
