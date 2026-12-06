@@ -4501,8 +4501,193 @@
   }
   .jtyx-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ── 3D 考研数学知识星图 & 高清公式抽屉 ── */
+  .qs-kind-graph { background: #ECFDF5; color: #047857; }
+  .kg-home-banner {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px;
+    align-items: center;
+    background: linear-gradient(135deg, #0D1C38 0%, #162B54 60%, #1E3A70 100%);
+    color: #FFFFFF; border-radius: 24px; padding: 26px 28px;
+    border: 1px solid rgba(147, 197, 253, 0.20);
+    box-shadow: 0 18px 42px rgba(15, 30, 61, 0.16);
+    margin-bottom: 18px;
+  }
+  .kg-home-kicker {
+    display: inline-block; font-size: 11.5px; font-weight: 800; color: #FDBA74;
+    background: rgba(255, 107, 0, 0.16); border: 1px solid rgba(255, 107, 0, 0.35);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .kg-home-title { font-size: 23px; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .kg-home-desc { font-size: 14px; line-height: 1.65; color: rgba(226, 232, 240, 0.88); margin: 0 0 16px; }
+  .kg-home-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .kg-home-btn {
+    padding: 10px 18px; border-radius: 12px; border: none;
+    background: #FF6B00; color: #FFFFFF; font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: background .15s, transform .15s;
+  }
+  .kg-home-btn:hover { background: #E55E00; transform: translateY(-1px); }
+  .kg-home-subtag { font-size: 12px; color: rgba(191, 219, 254, 0.9); }
+  .kg-home-preview {
+    background: rgba(7, 16, 34, 0.55); border: 1px solid rgba(147, 197, 253, 0.18);
+    border-radius: 18px; height: 190px; position: relative; overflow: hidden; cursor: pointer;
+  }
+  .kg-home-preview canvas { width: 100%; height: 100%; display: block; }
+  .kg-home-preview-tag {
+    position: absolute; right: 10px; bottom: 10px;
+    font-size: 11px; font-weight: 700; color: #E2E8F0;
+    background: rgba(7, 16, 34, 0.72); border: 1px solid rgba(147, 197, 253, 0.25);
+    padding: 3px 9px; border-radius: 999px;
+  }
+
+  .kg-shell { padding: 26px 0 56px; }
+  .kg-top {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .kg-kicker { font-size: 12px; font-weight: 800; color: #FF6B00; }
+  .kg-h1 { font-size: 26px; font-weight: 900; color: #0F1E3D; margin: 2px 0 0; letter-spacing: -0.02em; }
+  .kg-kpi-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kg-kpi {
+    padding: 5px 11px; border-radius: 999px; background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.10); font-size: 12px; color: #475569;
+    font-variant-numeric: tabular-nums;
+  }
+  .kg-kpi b { color: #0F1E3D; margin-right: 3px; }
+  .kg-kpi.is-ok { background: #ECFDF5; border-color: rgba(5, 150, 105, 0.25); color: #065F46; }
+  .kg-kpi.is-ok b { color: #059669; }
+  .kg-kpi.is-warn { background: #FFF7F0; border-color: rgba(255, 107, 0, 0.30); color: #9A3412; }
+  .kg-kpi.is-warn b { color: #EA580C; }
+
+  .kg-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .kg-filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kg-pill {
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.12); background: #FFFFFF;
+    color: #334155; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .kg-pill.on { background: #162B54; color: #FFFFFF; border-color: #162B54; }
+  .kg-tools-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kg-search {
+    width: 245px; max-width: 100%; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.16); background: #FFFFFF;
+    font-size: 12.5px; color: #0F172A; outline: none;
+  }
+  .kg-search:focus { border-color: #FF6B00; box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14); }
+  .kg-mode-seg {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: #E2E8F0; border: 1px solid rgba(22, 43, 84, 0.08);
+  }
+  .kg-seg-btn {
+    padding: 4px 11px; border-radius: 999px; border: none; background: transparent;
+    color: #475569; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .kg-seg-btn.on { background: #FFFFFF; color: #0F1E3D; box-shadow: 0 2px 6px rgba(15, 30, 61, 0.10); }
+
+  .kg-main {
+    display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr); gap: 18px;
+    align-items: start;
+  }
+  .kg-stage-wrap {
+    position: relative; border-radius: 22px; overflow: hidden;
+    height: 600px; background: #071022;
+    border: 1px solid rgba(22, 43, 84, 0.22);
+    box-shadow: 0 18px 42px rgba(15, 30, 61, 0.16);
+  }
+  .kg-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  .kg-canvas-hud {
+    position: absolute; left: 14px; right: 14px; top: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .kg-hud-tip {
+    font-size: 11.5px; color: rgba(226, 232, 240, 0.85);
+    background: rgba(7, 16, 34, 0.65); border: 1px solid rgba(147, 197, 253, 0.18);
+    padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+  }
+  .kg-hud-btns { display: flex; gap: 6px; pointer-events: auto; }
+  .kg-hud-btn {
+    padding: 4px 9px; border-radius: 999px;
+    border: 1px solid rgba(147, 197, 253, 0.24);
+    background: rgba(13, 28, 56, 0.78); color: #E2E8F0;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .kg-hud-btn:hover { background: #FF6B00; border-color: #FF6B00; color: #FFFFFF; }
+  .kg-legend {
+    position: absolute; left: 14px; bottom: 12px;
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(7, 16, 34, 0.72); border: 1px solid rgba(147, 197, 253, 0.18);
+    font-size: 11px; color: #CBD5E1; pointer-events: none;
+  }
+  .kg-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .kg-lg-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+  .kg-lg-ring { width: 9px; height: 9px; border-radius: 999px; display: inline-block; border: 2px solid #FF6B00; }
+  .kg-lg-ring.is-ok { border-color: #10B981; }
+  .kg-lg-line.is-cross { width: 14px; height: 0; border-top: 2px dashed #FBBF24; display: inline-block; }
+
+  .kg-drawer {
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.10);
+    border-radius: 22px; padding: 20px;
+    box-shadow: 0 10px 30px rgba(15, 30, 61, 0.06);
+    max-height: 600px; overflow-y: auto;
+  }
+  .kg-drawer-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .kg-subj-tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .kg-st-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .kg-st-badge.is-weak { background: #FFF7F0; color: #C2410C; border: 1px solid rgba(255, 107, 0, 0.30); }
+  .kg-st-badge.is-ok { background: #ECFDF5; color: #047857; border: 1px solid rgba(5, 150, 105, 0.28); }
+  .kg-st-badge.is-ready { background: #EFF6FF; color: #1D4ED8; border: 1px solid rgba(37, 99, 235, 0.25); }
+  .kg-st-badge.is-topic { background: #F1F5F9; color: #475569; }
+  .kg-drawer-title { font-size: 20px; font-weight: 900; color: #0F1E3D; margin: 0 0 6px; }
+  .kg-drawer-summary { font-size: 13.5px; line-height: 1.65; color: #475569; margin: 0 0 14px; }
+  .kg-cta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .kg-cta-primary {
+    flex: 1; min-width: 170px; padding: 10px 14px; border-radius: 12px; border: none;
+    background: #FF6B00; color: #FFFFFF; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .kg-cta-primary:hover { background: #E55E00; }
+  .kg-cta-ghost {
+    padding: 10px 13px; border-radius: 12px;
+    border: 1px solid rgba(22, 43, 84, 0.14); background: #F8FAFC;
+    color: #162B54; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .kg-cta-ghost:hover { background: #EEF4FF; }
+  .kg-sec-title { font-size: 12px; font-weight: 800; color: #162B54; letter-spacing: 0.02em; margin-bottom: 8px; }
+  .kg-f-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .kg-f-card {
+    padding: 11px 13px; border-radius: 14px;
+    background: #F8FAFC; border: 1px solid rgba(22, 43, 84, 0.08);
+  }
+  .kg-f-name { font-size: 12px; font-weight: 800; color: #162B54; margin-bottom: 4px; }
+  .kg-f-math { overflow-x: auto; overflow-y: hidden; padding: 3px 0; text-align: center; }
+  .kg-f-tip { font-size: 12px; line-height: 1.55; color: #475569; margin-top: 4px; }
+  .kg-pit-box {
+    padding: 11px 13px; border-radius: 14px;
+    background: #FFFBEB; border: 1px solid rgba(217, 119, 6, 0.25);
+  }
+  .kg-pit-k { font-size: 12px; font-weight: 800; color: #92400E; margin-bottom: 4px; }
+  .kg-pit-v { font-size: 12.5px; line-height: 1.6; color: #78350F; }
+  .kg-rel-box { display: flex; flex-direction: column; gap: 9px; }
+  .kg-rel-row { display: flex; flex-direction: column; gap: 5px; }
+  .kg-rel-k { font-size: 11.5px; font-weight: 700; color: #64748B; }
+  .kg-rel-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .kg-rel-chip {
+    padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.14); background: #FFFFFF;
+    color: #162B54; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .kg-rel-chip:hover { background: #FFF4EC; border-color: #FF6B00; color: #C2410C; }
+  .kg-rel-pre { color: #FF6B00; margin-right: 4px; font-weight: 800; }
+
   @media (max-width: 960px) {
-    .wb-workbench-grid, .lt-grid, .nb-hero, .nb-list { grid-template-columns: 1fr; }
+    .wb-workbench-grid, .lt-grid, .nb-hero, .nb-list, .kg-main, .kg-home-banner { grid-template-columns: 1fr; }
+    .kg-stage-wrap { height: 440px; }
+    .kg-drawer { max-height: none; }
     .wb-board { position: static; }
     .vd-opts { grid-template-columns: 1fr; }
     .dual-explain-grid { grid-template-columns: 1fr; }
@@ -4517,7 +4702,7 @@
     .nav-links { gap: 5px; flex-wrap: nowrap; }
     .nav-tab { font-size: 12.5px; white-space: nowrap; padding: 5px 5px; }
     .nav-search-btn { padding: 5px 8px; }
-    .nav-search-kbd, .nav-search-txt { display: none; }
+    .nav-search-kbd, .nav-search-txt, .nav-short-hide { display: none; }
     .nav-import { display: none !important; }
     .nav-cta { font-size: 12.5px; padding: 5px 10px; white-space: nowrap; flex-shrink: 0; }
     .band-hero { padding: 40px 0 46px; }
@@ -4576,6 +4761,7 @@
     <div class="nav-links">
       <a href="#subjectMap" id="nav-home" class="nav-tab active" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},40);return false;">学科广场</a>
       <a href="#solver" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
+      <a href="#graph" id="nav-graph" class="nav-tab" onclick="go('graph');return false;"><span class="nav-short-hide">知识</span>星图</a>
       <a href="#notebook" id="nav-notebook" class="nav-tab" onclick="go('notebook');return false;">错题本<span class="nb-nav-count"></span></a>
       <button type="button" class="nav-search-btn" onclick="openQuickSearch()" title="全局母题快搜 (Ctrl+K)" aria-label="全局母题快搜">
         <span aria-hidden="true">⌕</span><span class="nav-search-txt">快搜</span><span class="nav-search-kbd">Ctrl K</span>
@@ -4655,6 +4841,22 @@
 
     <section class="plaza-section">
       <div class="wrap">
+        <div class="kg-home-banner">
+          <div>
+            <span class="kg-home-kicker">NEW · 三维方法网 × 全套必背公式</span>
+            <h3 class="kg-home-title">考研数学 3D 知识星图</h3>
+            <p class="kg-home-desc">39 个高数 / 线代 / 概率核心节点按前置依赖与跨科桥梁立体互联，实时同步你的错题本薄弱预警，点击任意星体即可查看全套 KaTeX 高频公式并直达双师精讲或 SymPy 试算。</p>
+            <div class="kg-home-actions">
+              <button type="button" class="kg-home-btn" onclick="go('graph')">进入 3D 知识星图 →</button>
+              <span class="kg-home-subtag">支持 3D 旋转 / 2D 平面一键切换</span>
+            </div>
+          </div>
+          <div class="kg-home-preview" onclick="go('graph')" role="button" tabindex="0" aria-label="打开 3D 知识星图" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('graph');}">
+            <canvas id="homeGraphMini"></canvas>
+            <span class="kg-home-preview-tag">点击探索全屏星图 ↗</span>
+          </div>
+        </div>
+
         <div class="soon-collapse-bar">
           <div class="soon-collapse-info">
             <b>学科拓展路线图</b>
@@ -4871,6 +5073,13 @@
   <div class="wrap" id="notebookRoot"></div>
 </div>
 
+<!-- ══════════════════════════════════════════════════════════
+     视图六：考研数学 3D 知识星图 & 高频公式抽屉
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-graph">
+  <div class="wrap" id="graphRoot"></div>
+</div>
+
 <footer class="footer">
   <div class="wrap">
     <span>精题研习 · 让每一道经典题都讲得明白</span>
@@ -4916,6 +5125,8 @@
 <script src="data/classic-problems.js"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
+<script src="data/knowledge-graph.js"></script>
+<script src="js/knowledge-3d.js"></script>
 <script src="js/study-hub.js"></script>
 <script src="js/sop-semantic.js"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
@@ -5271,13 +5482,14 @@ function go(view) {
   const target = document.getElementById('view-' + view);
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-tab').forEach(a => a.classList.remove('active'));
-  const navKey = view === 'solver' ? 'solver' : (view === 'notebook' ? 'notebook' : 'home');
+  const navKey = view === 'solver' ? 'solver' : (view === 'notebook' ? 'notebook' : (view === 'graph' ? 'graph' : 'home'));
   const navEl = document.getElementById('nav-' + navKey);
   if (navEl) navEl.classList.add('active');
   const navPill = document.getElementById('navTeacherPill');
-  if (navPill) navPill.style.display = (view === 'solver' || view === 'notebook') ? 'none' : '';
+  if (navPill) navPill.style.display = (view === 'solver' || view === 'notebook' || view === 'graph') ? 'none' : '';
   if (view === 'solver' && typeof renderSolverTeacher === 'function') renderSolverTeacher();
   if (view === 'notebook' && typeof renderNotebookView === 'function') renderNotebookView();
+  if (view === 'graph' && typeof renderGraphView === 'function') renderGraphView();
   window.scrollTo({ top: 0, behavior: 'instant' });
   history.replaceState(null, '', view === 'home' ? '#' : '#' + view);
 }
@@ -6776,8 +6988,9 @@ window.addEventListener('load', function () {
   renderSolverTeacher();
   renderNavTeacherPill();
   if (typeof updateNotebookNavBadge === 'function') updateNotebookNavBadge();
+  if (typeof initHomeGraphMini === 'function') initHomeGraphMini('homeGraphMini');
   const initHash = (location.hash || '').replace(/^#/, '');
-  if (initHash === 'solver' || initHash === 'notebook') {
+  if (initHash === 'solver' || initHash === 'notebook' || initHash === 'graph') {
     go(initHash);
   }
 

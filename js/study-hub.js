@@ -525,6 +525,28 @@
         action: () => { closeQuickSearch(); go('notebook'); },
       });
     });
+    if (window.KNOWLEDGE_GRAPH && Array.isArray(window.KNOWLEDGE_GRAPH.nodes)) {
+      window.KNOWLEDGE_GRAPH.nodes.forEach(node => {
+        if (node.tier === 'sop') return; // SOP 已在前面收录，避免重复
+        const subjName = (window.KNOWLEDGE_GRAPH.subjects[node.subject] || {}).name || '数学';
+        const fNames = (node.formulas || []).map(f => f.name).join(' · ');
+        items.push({
+          kind: 'graph',
+          badge: '3D 星图 · ' + subjName,
+          title: node.label,
+          sub: fNames || node.summary || '',
+          blob: [
+            node.label, subjName, node.summary, node.pitfall,
+            (node.formulas || []).map(f => f.name + ' ' + f.latex + ' ' + (f.tip || '')).join(' '),
+          ].join(' ').toLowerCase(),
+          action: () => {
+            closeQuickSearch();
+            go('graph');
+            setTimeout(() => { if (typeof focusGraphNode === 'function') focusGraphNode(node.id); }, 40);
+          },
+        });
+      });
+    }
     return items;
   }
 
