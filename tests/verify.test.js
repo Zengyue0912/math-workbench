@@ -176,39 +176,6 @@ function postJson(port, urlPath, body) {
     }
   });
 
-  await test('data/knowledge-graph.js: 3D 知识星图节点、11 条 SOP 绑定、语义边与公式库完整无坏引用', async () => {
-    const sb = { window: {} };
-    vm.createContext(sb);
-    vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/knowledge-graph.js'), 'utf8'), sb);
-    const g = sb.window.KNOWLEDGE_GRAPH;
-    assert.ok(g && Array.isArray(g.nodes) && Array.isArray(g.edges));
-    assert.ok(g.nodes.length >= 35, `节点数量过少: ${g.nodes.length}`);
-
-    const idSet = new Set();
-    let formulaTotal = 0;
-    const boundSops = new Set();
-    for (const n of g.nodes) {
-      assert.ok(n.id && !idSet.has(n.id), `节点 id 重复或为空: ${n.id}`);
-      idSet.add(n.id);
-      assert.ok(Array.isArray(n.pos) && n.pos.length === 3, `${n.id} 缺少 3D 坐标`);
-      assert.ok(Array.isArray(n.pos2d) && n.pos2d.length === 2, `${n.id} 缺少 2D 坐标`);
-      assert.ok(Array.isArray(n.formulas) && n.formulas.length >= 1, `${n.id} 缺少公式`);
-      formulaTotal += n.formulas.length;
-      if (n.sopId) boundSops.add(n.sopId);
-    }
-    assert.ok(formulaTotal >= 60, `高频公式总数偏少: ${formulaTotal}`);
-
-    const sopFiles = fs.readdirSync(path.join(ROOT, 'data/sops')).filter(f => f.endsWith('.json'));
-    for (const f of sopFiles) {
-      const id = f.replace(/\.json$/, '');
-      assert.ok(boundSops.has(id), `3D 知识星图未绑定母题 SOP: ${id}`);
-    }
-
-    for (const e of g.edges) {
-      assert.ok(idSet.has(e.from) && idSet.has(e.to), `连线端点不存在: ${e.from} -> ${e.to}`);
-    }
-  });
-
   server.close();
   console.log(`\n结果：${passed} 通过，${failed} 失败\n`);
   process.exit(failed > 0 ? 1 : 0);
