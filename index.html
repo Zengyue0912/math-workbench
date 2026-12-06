@@ -4546,6 +4546,248 @@
     .nb-list { grid-template-columns: 1fr !important; }
     .nb-item { break-inside: avoid; border: 1px solid #94A3B8 !important; box-shadow: none !important; padding-bottom: 64px; }
   }
+  /* ══════════════════════════════════════════════════════════
+     商业教育大厂统一视觉精修层（对标猿辅导 / 学而思 / 粉笔）
+     统一色系：深海蓝 #0F1E3D + 活力橙 #FF6B00 + 清爽浅冰白 #F5F8FF
+     ══════════════════════════════════════════════════════════ */
+  .ui-ico { display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+  .sympy-run-btn, .nb-btn-primary, .nb-btn-ghost, .nb-save-btn, .vd-fb-btn, .lt-gen-btn, .hero-try-go, .card-hot-label, .hero-try-title, .lt-badge-bar {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .card-hot-label, .hero-try-title { justify-content: flex-start; }
+
+  /* ── 顶栏磨砂商业质感 ── */
+  .nav {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(15, 30, 61, 0.08) !important;
+    box-shadow: 0 2px 14px rgba(15, 30, 61, 0.04);
+  }
+  .nav-tab {
+    border-radius: 999px !important;
+    padding: 6px 13px !important;
+    transition: background .16s, color .16s !important;
+  }
+  .nav-tab:hover { background: #F1F5FF !important; color: #0F1E3D !important; }
+  .nav-tab.active {
+    background: #FFF3E8 !important;
+    color: #D94E00 !important;
+    font-weight: 700 !important;
+  }
+  .nav-tab.active::after { display: none !important; }
+  .nav-cta {
+    background: #162B54 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #162B54 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(22, 43, 84, 0.16);
+    transition: background .16s, transform .16s !important;
+  }
+  .nav-cta:hover { background: #0F1E3D !important; transform: translateY(-1px); }
+
+  /* ── 首页首屏与学科大厅精修 ── */
+  .band-hero {
+    background:
+      radial-gradient(680px 360px at 14% 12%, rgba(59, 130, 246, 0.10), transparent 65%),
+      radial-gradient(520px 320px at 88% 18%, rgba(255, 107, 0, 0.09), transparent 65%),
+      linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%) !important;
+  }
+  .plaza-badge {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(255, 107, 0, 0.24) !important;
+    color: #C2410C !important;
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.08);
+  }
+  .btn-yuan-primary {
+    background: linear-gradient(135deg, #FF7A1A 0%, #FF5500 100%) !important;
+    box-shadow: 0 10px 26px rgba(255, 107, 0, 0.30) !important;
+  }
+  .btn-yuan-primary:hover {
+    box-shadow: 0 14px 32px rgba(255, 107, 0, 0.38) !important;
+    transform: translateY(-2px);
+  }
+  .hero-try-card {
+    border: 1px solid rgba(22, 43, 84, 0.10) !important;
+    box-shadow: 0 22px 54px rgba(15, 30, 61, 0.10), 0 2px 6px rgba(15, 30, 61, 0.04) !important;
+    border-radius: 24px !important;
+  }
+  .hero-try-go {
+    background: linear-gradient(135deg, #FF7A1A 0%, #FF5500 100%) !important;
+    box-shadow: 0 8px 20px rgba(255, 107, 0, 0.24);
+  }
+  .band-subjects {
+    background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%) !important;
+  }
+  .cards .card {
+    border: 1px solid rgba(22, 43, 84, 0.09) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 10px 28px rgba(15, 30, 61, 0.06) !important;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+  }
+  .cards .card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 20px 44px rgba(15, 30, 61, 0.11) !important;
+    border-color: rgba(255, 107, 0, 0.28) !important;
+  }
+
+  /* ── 拍照解题页（#solver）：商业大厂深海蓝拱顶 + 跨边界悬浮搜索坞 ── */
+  #view-solver {
+    background: #F5F8FF;
+    min-height: calc(100vh - 60px);
+  }
+  .solver-hero {
+    position: relative !important;
+    padding: 46px 0 36px !important;
+    background: transparent !important;
+  }
+  .solver-hero::before {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 0; height: 345px;
+    background:
+      radial-gradient(620px 260px at 82% 16%, rgba(255, 107, 0, 0.22), transparent 65%),
+      radial-gradient(560px 280px at 15% 18%, rgba(59, 130, 246, 0.28), transparent 65%),
+      linear-gradient(160deg, #0D1D3E 0%, #152E5E 58%, #1C3D7A 100%);
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+    z-index: 0;
+  }
+  .solver-hero > .wrap { position: relative; z-index: 1; }
+  .solver-title {
+    color: #FFFFFF !important;
+    font-size: clamp(28px, 4vw, 40px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.025em !important;
+    margin-bottom: 10px !important;
+  }
+  .solver-sub {
+    color: rgba(226, 232, 240, 0.88) !important;
+    font-size: 15.5px !important;
+    margin-bottom: 14px !important;
+  }
+  .solver-trust-strip {
+    display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .solver-trust-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #E2E8F0; font-size: 12px; font-weight: 600;
+    backdrop-filter: blur(8px);
+  }
+  .solver-trust-pill i {
+    width: 6px; height: 6px; border-radius: 999px; background: #FF8A3D; display: inline-block;
+  }
+  .solver-tutor-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(7, 16, 36, 0.18) !important;
+  }
+  .solver-tutor-card .solver-tutor-name { color: #FFFFFF !important; }
+  .solver-tutor-card .solver-tutor-tag { color: rgba(226, 232, 240, 0.80) !important; }
+  .solver-tutor-card .solver-tutor-state {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #E2E8F0 !important;
+  }
+  .solver-tutor-card.on {
+    background: #FFFFFF !important;
+    border-color: #FF6B00 !important;
+    box-shadow: 0 14px 34px rgba(13, 29, 62, 0.24), 0 0 0 2px rgba(255, 107, 0, 0.22) !important;
+  }
+  .solver-tutor-card.on .solver-tutor-name { color: #0F1E3D !important; }
+  .solver-tutor-card.on .solver-tutor-tag { color: #475569 !important; }
+  .solver-tutor-card.on .solver-tutor-state {
+    background: #FFF3E8 !important; color: #D94E00 !important; font-weight: 800 !important;
+  }
+  .solver-tutor-hint {
+    color: rgba(219, 234, 254, 0.90) !important;
+    margin-bottom: 16px !important;
+  }
+  .solver-box {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(22, 43, 84, 0.10) !important;
+    border-radius: 24px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 22px 54px rgba(13, 29, 62, 0.13), 0 2px 8px rgba(13, 29, 62, 0.04) !important;
+  }
+  .solver-input-row {
+    background: #F6F9FF !important;
+    border: 1.5px solid rgba(22, 43, 84, 0.10) !important;
+    border-radius: 16px !important;
+    padding: 6px 6px 6px 14px !important;
+    transition: border-color .16s, box-shadow .16s !important;
+  }
+  .solver-input-row:focus-within {
+    background: #FFFFFF !important;
+    border-color: #FF6B00 !important;
+    box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.12) !important;
+  }
+  .btn-solve {
+    background: linear-gradient(135deg, #FF7A1A 0%, #FF5500 100%) !important;
+    color: #FFFFFF !important;
+    border-radius: 12px !important;
+    padding: 11px 24px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 20px rgba(255, 107, 0, 0.28) !important;
+    transition: transform .15s, box-shadow .15s !important;
+  }
+  .btn-solve:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 12px 26px rgba(255, 107, 0, 0.36) !important;
+  }
+  .solver-upload-btn {
+    background: #F8FAFC !important;
+    border: 1px solid rgba(22, 43, 84, 0.12) !important;
+    color: #1E293B !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    transition: background .15s, border-color .15s, color .15s !important;
+  }
+  .solver-upload-btn:hover {
+    background: #FFF5ED !important;
+    border-color: rgba(255, 107, 0, 0.35) !important;
+    color: #C2410C !important;
+  }
+  .samples-plain {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(22, 43, 84, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 18px 22px !important;
+    margin-top: 20px !important;
+    box-shadow: 0 8px 26px rgba(15, 30, 61, 0.05) !important;
+  }
+  .sample-tab.active {
+    color: #0F1E3D !important;
+    border-bottom-color: #FF6B00 !important;
+  }
+  .sample-chip {
+    background: #F7FAFF !important;
+    border: 1px solid rgba(22, 43, 84, 0.10) !important;
+    transition: background .15s, border-color .15s, transform .15s !important;
+  }
+  .sample-chip:hover {
+    background: #FFF6EE !important;
+    border-color: rgba(255, 107, 0, 0.38) !important;
+    transform: translateY(-1px);
+  }
+  .result-area { padding-top: 12px !important; }
+  .solution-head {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(22, 43, 84, 0.09) !important;
+    border-radius: 20px !important;
+    padding: 18px 22px !important;
+    box-shadow: 0 8px 24px rgba(15, 30, 61, 0.05) !important;
+    margin-bottom: 18px !important;
+  }
+  @media (max-width: 640px) {
+    .solver-hero::before { height: 478px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+    .solver-box { padding: 14px !important; border-radius: 20px !important; }
+    .samples-plain { padding: 14px !important; }
+    .nav-tab { padding: 5px 7px !important; }
+  }
 </style>
 </head>
 <body>
@@ -4680,6 +4922,11 @@
     <div class="wrap">
       <h1 class="solver-title">每一道题，都讲得明白。</h1>
       <p class="solver-sub">先找到它的母题，再一步一步讲透。</p>
+      <div class="solver-trust-strip" aria-label="核心教研保障">
+        <span class="solver-trust-pill"><i></i>高校教授审校母题 SOP</span>
+        <span class="solver-trust-pill"><i></i>双师语音 × 同步动态板书</span>
+        <span class="solver-trust-pill"><i></i>SymPy 符号与数值实算</span>
+      </div>
 
       <!-- 44px 高清卡通头像 · 醒目 2 列双师切换卡 -->
       <div class="solver-tutor-wrap" id="solverTeacher"></div>
@@ -4724,10 +4971,10 @@
         <div class="solver-toolbar">
           <div class="solver-upload-group">
             <label for="fileInput" class="solver-upload-btn" style="cursor:pointer;">
-              <span>📷</span><span>上传题目照片</span>
+              <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>上传题目照片</span>
             </label>
             <button type="button" class="solver-upload-btn" onclick="toggleQrPopover(event)">
-              <span>📱</span><span>手机传图同步</span>
+              <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>手机传图同步</span>
             </button>
             <span class="solver-paste-hint">支持粘贴截图、拖拽图片。</span>
             <div class="qr-popover" id="qrPopover" onclick="event.stopPropagation()">
@@ -5083,7 +5330,7 @@ function renderSubjectCards() {
     const probCount = probList.length;
     const hotHtml = probList.length ? `
       <div class="card-hot-list">
-        <div class="card-hot-label">🔥 热门母题直达</div>
+        <div class="card-hot-label"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>热门母题直达</span></div>
         ${probList.slice(0, 2).map(p => `
           <button type="button" class="card-hot-item" onclick="openProblem('${p.id}')">
             <span>${escapeHtml(p.subcategory)}</span>
@@ -5896,7 +6143,7 @@ async function solve() {
 
       <div class="lt-grid">
         <div class="lt-card">
-          <div class="lt-badge-bar">⚡ SymPy 实时符号演算 + 实时推演辅助版</div>
+          <div class="lt-badge-bar"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>SymPy 实时符号演算 + 实时推演辅助版</span></div>
           <div class="lt-title">暂未收录进教授审校母题库，但不会让你空手而归</div>
           <p class="lt-desc">
             已明确标注为<b>非人工审校的长尾辅助模式</b>：系统会先尝试调用后端 Python SymPy 符号引擎给出确定性计算结果，再按最相近母题思路帮你拆解。
@@ -5910,10 +6157,10 @@ async function solve() {
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="lt-gen-btn" id="ltGenBtn" onclick="runLongTailGeneralize()">
-              ✨ 按最相近母题生成「实时推演版」讲解
+              <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-5.2 3.4L16.7 20 12 16.5 7.3 20l1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg><span>按最相近母题生成「实时推演版」讲解</span>
             </button>
             <button type="button" class="nb-save-btn" onclick="toggleQuickNotebook('${escapeHtml(topCand ? topCand.sop.id : '')}', decodeURIComponent('${safeQ}'), this)">
-              ☆ 收录错题本
+              <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>收录错题本</span>
             </button>
           </div>
           <div class="lt-gen-out" id="ltGenOut" style="display:none"></div>
@@ -5986,7 +6233,7 @@ async function runLongTailGeneralize() {
       ? 'AI 实时推演版（已锚定 SymPy 结果 · 未经人工审校）'
       : 'SymPy 验算 + 相近母题迁移版（未经人工审校）';
     out.innerHTML = `
-      <div style="font-size:12px;font-weight:800;color:#92400E;margin-bottom:8px;">⚠ ${escapeHtml(modeTag)}</div>
+      <div style="font-size:12px;font-weight:800;color:#92400E;margin-bottom:8px;display:flex;align-items:center;gap:6px;"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>${escapeHtml(modeTag)}</span></div>
       <div>${md(data.explain)}</div>`;
     fitFormulasSoon(out);
   } catch (e) {
@@ -6667,7 +6914,7 @@ function renderHeroTryCard() {
 
   host.innerHTML = `
     <div class="hero-try-head">
-      <span class="hero-try-title">🔥 高频必刷真题 · 即时 SOP 拆解</span>
+      <span class="hero-try-title"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>高频必刷真题 · 即时 SOP 拆解</span></span>
       <span class="hero-try-live">免跳转试跑</span>
     </div>
     <div class="hero-try-input-row">
@@ -6686,7 +6933,7 @@ function renderHeroTryCard() {
     ${_heroTryLiveResult ? '' : `<div class="hero-try-formula" id="heroTryFormula"></div>`}
     ${sopPreviewHtml}
     <div class="hero-try-actions">
-      <button type="button" class="hero-try-go" onclick="solveFromHeroTry()">🎧 进入工作台听 AI 讲解 →</button>
+      <button type="button" class="hero-try-go" onclick="solveFromHeroTry()"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>进入工作台听 AI 讲解 →</span></button>
       <button type="button" class="hero-try-cmp" onclick="openProblem('${cur.problemId}')">看精调对照</button>
     </div>`;
 

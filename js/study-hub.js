@@ -124,6 +124,14 @@
     return { added: true, item };
   }
 
+  const ICO = {
+    star: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    starFill: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    printer: '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+    download: '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+    book: '<svg class="ui-ico" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#162B54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  };
+
   function renderNotebookActionBtn(sopId, question) {
     const saved = isSavedInNotebook(sopId, question);
     const safeSop = esc(sopId || '');
@@ -131,7 +139,7 @@
     return `
       <button type="button" class="nb-save-btn ${saved ? 'is-saved' : ''}" id="nbQuickSaveBtn"
               onclick="toggleQuickNotebook('${safeSop}', decodeURIComponent('${safeQ}'), this)">
-        ${saved ? '★ 已入错题本' : '☆ 收录错题本'}
+        ${saved ? ICO.starFill + '<span>已入错题本</span>' : ICO.star + '<span>收录错题本</span>'}
       </button>`;
   }
 
@@ -139,7 +147,7 @@
     const res = upsertNotebookItem({ sopId, question, cause: '方法没想起' });
     if (btnEl) {
       btnEl.classList.add('is-saved');
-      btnEl.textContent = '★ 已入错题本';
+      btnEl.innerHTML = ICO.starFill + '<span>已入错题本</span>';
     }
     if (typeof showToast === 'function') {
       showToast(res.added ? '已收录到「我的错题本」，可在顶栏随时复盘。' : '该题已在错题本中，已置为待重刷。');
@@ -220,7 +228,7 @@
         <div class="vd-fb-actions">
           <button type="button" class="vd-fb-btn is-primary"
                   onclick="saveVariantToNotebook('${esc(sopId)}', '${esc(v.id)}', decodeURIComponent('${safeQ}'), decodeURIComponent('${safeNote}'), this)">
-            ☆ 记入错题本（掉进易错坑）
+            ${ICO.star}<span>记入错题本（掉进易错坑）</span>
           </button>
           ${typeof v.relatedStepIdx === 'number' ? `
             <button type="button" class="vd-fb-btn" onclick="if(typeof askStuckStep==='function') askStuckStep(${v.relatedStepIdx})">
@@ -234,7 +242,7 @@
   function saveVariantToNotebook(sopId, variantId, question, note, btnEl) {
     upsertNotebookItem({ sopId, variantId, question, cause: '掉进易错坑', note });
     if (btnEl) {
-      btnEl.textContent = '★ 已收入错题本';
+      btnEl.innerHTML = ICO.starFill + '<span>已收入错题本</span>';
       btnEl.disabled = true;
     }
   }
@@ -347,8 +355,8 @@
               <div class="nb-stat-pill is-ok"><b>${masteredCount}</b><span>已攻克</span></div>
             </div>
             <div class="nb-hero-actions">
-              <button type="button" class="nb-btn-primary" onclick="printNotebookSheet()">🖨 打印 A4 重做卷</button>
-              <button type="button" class="nb-btn-ghost" onclick="exportNotebookMarkdown()">↓ 导出 Markdown</button>
+              <button type="button" class="nb-btn-primary" onclick="printNotebookSheet()">${ICO.printer}<span>打印 A4 重做卷</span></button>
+              <button type="button" class="nb-btn-ghost" onclick="exportNotebookMarkdown()">${ICO.download}<span>导出 Markdown</span></button>
               <button type="button" class="nb-btn-ghost" onclick="go('solver')">去拍照 / 输题继续刷 →</button>
             </div>
           </div>
@@ -407,9 +415,9 @@
               </article>`).join('')}
           </div>` : `
           <div class="nb-empty">
-            <div class="nb-empty-ico">📒</div>
+            <div class="nb-empty-ico">${ICO.book}</div>
             <div class="nb-empty-title">${all.length ? '当前筛选条件下没有错题' : '错题本还是空的'}</div>
-            <p class="nb-empty-desc">在解题精讲页点击「☆ 收录错题本」，或在同源变式小测做错时一键加入，就会自动归档到这里。</p>
+            <p class="nb-empty-desc">在解题精讲页点击「收录错题本」，或在同源变式小测做错时一键加入，就会自动归档到这里。</p>
             <button type="button" class="nb-btn-primary" onclick="go('solver')">去刷一道母题试试 →</button>
           </div>`}
       </div>`;
