@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>精题研习 · 拍一道题，看完整的思维链</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="精题研习 · 考研数学 AI 精讲工作台：高校审校母题 SOP + 双师语音分步精讲。">
+<title>精题研习 · 每一道题，都讲得明白</title>
 
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script defer src="vendor/katex/katex.min.js"></script>
@@ -2876,9 +2878,36 @@
   .te-stuck-btn:hover, .te-stuck-btn.active {
     background: #0071E3; color: #FFFFFF; border-color: #0071E3;
   }
+  /* ── impeccable + Vercel Web Interface Guidelines 表面细节、焦点环与动效纪律 ── */
+  html, body { overflow-x: clip; }
+  ::selection { background: rgba(0, 113, 227, 0.16); color: #1D1D1F; }
+  input, textarea { caret-color: #0071E3; }
+  a { text-underline-offset: 3px; }
+  button, a, summary, input, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 113, 227, 0.12);
+  }
+  :where(button, a, input, summary, [tabindex]):focus-visible {
+    outline: 2px solid #0071E3 !important;
+    outline-offset: 2px !important;
+  }
+  .stat-num, .subj-kpi-num, .hero-try-sop-score, .te-voice-status, .nm-cand-score {
+    font-variant-numeric: tabular-nums;
+  }
+  .modal-mask { overscroll-behavior: contain; }
+  .greet-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   .te-stuck-answer {
     margin-top: 12px; padding: 14px 16px; border-radius: 14px;
-    background: #FFFFFF; border-left: 3px solid #0071E3;
+    background: #F4F8FF; border: 1px solid rgba(0, 113, 227, 0.16);
   }
   .te-stuck-ans-title { font-size: 13px; font-weight: 700; color: #0071E3; margin-bottom: 5px; }
   .te-stuck-ans-body { font-size: 14.5px; line-height: 1.7; color: #1D1D1F; }
@@ -3827,9 +3856,36 @@
   .te-stuck-btn:hover, .te-stuck-btn.active {
     background: #0071E3; color: #FFFFFF; border-color: #0071E3;
   }
+  /* ── impeccable + Vercel Web Interface Guidelines 表面细节、焦点环与动效纪律 ── */
+  html, body { overflow-x: clip; }
+  ::selection { background: rgba(0, 113, 227, 0.16); color: #1D1D1F; }
+  input, textarea { caret-color: #0071E3; }
+  a { text-underline-offset: 3px; }
+  button, a, summary, input, label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(0, 113, 227, 0.12);
+  }
+  :where(button, a, input, summary, [tabindex]):focus-visible {
+    outline: 2px solid #0071E3 !important;
+    outline-offset: 2px !important;
+  }
+  .stat-num, .subj-kpi-num, .hero-try-sop-score, .te-voice-status, .nm-cand-score {
+    font-variant-numeric: tabular-nums;
+  }
+  .modal-mask { overscroll-behavior: contain; }
+  .greet-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   .te-stuck-answer {
     margin-top: 12px; padding: 14px 16px; border-radius: 14px;
-    background: #FFFFFF; border-left: 3px solid #0071E3;
+    background: #F4F8FF; border: 1px solid rgba(0, 113, 227, 0.16);
   }
   .te-stuck-ans-title { font-size: 13px; font-weight: 700; color: #0071E3; margin-bottom: 5px; }
   .te-stuck-ans-body { font-size: 14.5px; line-height: 1.7; color: #1D1D1F; }
@@ -4006,20 +4062,21 @@
 
       <!-- 44px 高清卡通头像 · 醒目 2 列双师切换卡 -->
       <div class="solver-tutor-wrap" id="solverTeacher"></div>
-      <div class="solver-tutor-hint" id="solverTutorHint"></div>
+      <div class="solver-tutor-hint" id="solverTutorHint" aria-live="polite"></div>
 
       <div class="solver-box" id="dropzone">
-        <input type="file" class="dz-input" id="fileInput" accept="image/*" onchange="onFileChosen(this)">
+        <input type="file" class="dz-input" id="fileInput" accept="image/*" aria-label="上传题目照片" onchange="onFileChosen(this)">
 
         <div class="ocr-confirm-box" id="ocrConfirmBox">
-          <div class="ocr-thumb-wrap"><img id="ocrThumbImg" alt="题目截图预览"></div>
+          <div class="ocr-thumb-wrap"><img id="ocrThumbImg" width="84" height="64" decoding="async" alt="题目截图预览"></div>
           <div class="ocr-confirm-main">
             <div class="ocr-confirm-head">
               <span class="ocr-confirm-title" id="ocrConfirmTitle">已载入题目图片 · 请核对或微调识别文本</span>
               <button type="button" class="ocr-confirm-close" onclick="clearOcrBox()">移除图片 ×</button>
             </div>
             <input type="text" class="ocr-confirm-input" id="ocrConfirmInput"
-                   placeholder="核对识别出的数学式（如把 x^2 改为 x^3），确认无误后点击右侧开始精讲"
+                   name="ocr_problem" autocomplete="off" spellcheck="false" aria-label="核对识别出的数学题文本"
+                   placeholder="核对识别出的数学式（如把 x^2 改为 x^3），确认无误后点击右侧开始精讲…"
                    onkeydown="if(event.key==='Enter')applyOcrAndSolve()">
             <div class="ocr-confirm-actions">
               <button type="button" class="ocr-confirm-go" onclick="applyOcrAndSolve()">确认文本并开始精讲 →</button>
@@ -4030,7 +4087,8 @@
 
         <div class="solver-input-row">
           <input type="text" class="text-input" id="problemInput"
-                 placeholder="输入数学题，支持中文口语或 LaTeX，例如 lim(x→0)(sin x - x)/x³"
+                 name="math_problem" autocomplete="off" spellcheck="false" aria-label="输入数学题"
+                 placeholder="发一道题，或粘贴截图。Milo 会先举个例子，再陪你一步一步来。"
                  oninput="renderPreview(this.value)"
                  onkeydown="if(event.key==='Enter')solve()">
           <button class="btn-solve" onclick="solve()">开始精讲</button>
@@ -4080,7 +4138,7 @@
   <!-- 解题结果区 -->
   <div class="result-area">
     <div class="wrap">
-      <div class="result-shell" id="resultShell" style="display:none;"></div>
+      <div class="result-shell" id="resultShell" aria-live="polite" style="display:none;"></div>
     </div>
   </div>
 
@@ -4132,7 +4190,7 @@
 <!-- ══════════════════════════════════════════════════════════
      高校体验登录弹窗（本地持久化演示账号）
      ══════════════════════════════════════════════════════════ -->
-<div class="modal-mask" id="loginMask" onclick="if(event.target===this)closeLoginModal()">
+<div class="modal-mask" id="loginMask" role="dialog" aria-modal="true" aria-label="登录精题研习" onclick="if(event.target===this)closeLoginModal()">
   <div class="login-modal" id="loginModalBox"></div>
 </div>
 
@@ -4140,7 +4198,7 @@
      导入 SOP 包（模态）
      只在后端可用时通过导航按钮打开。file:// 打开时按钮不显示。
      ══════════════════════════════════════════════════════════ -->
-<div class="modal-mask" id="importMask" onclick="if(event.target===this)closeImport()">
+<div class="modal-mask" id="importMask" role="dialog" aria-modal="true" aria-label="导入 SOP 包" onclick="if(event.target===this)closeImport()">
   <div class="modal">
     <div class="modal-head">
       <span class="modal-title">导入 SOP 包</span>
@@ -4196,7 +4254,7 @@
   </div>
 </footer>
 
-<div class="modal-mask" id="footerDocMask" onclick="if(event.target===this)closeFooterDoc()">
+<div class="modal-mask" id="footerDocMask" role="dialog" aria-modal="true" aria-label="教研说明" onclick="if(event.target===this)closeFooterDoc()">
   <div class="login-modal" style="width:min(540px,calc(100vw - 32px));" id="footerDocBox"></div>
 </div>
 
@@ -5277,6 +5335,15 @@ document.addEventListener('click', () => {
   if (pop) pop.classList.remove('show');
 });
 
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeLoginModal();
+  closeFooterDoc();
+  if (typeof closeImport === 'function') closeImport();
+  const pop = document.getElementById('qrPopover');
+  if (pop) pop.classList.remove('show');
+});
+
 document.addEventListener('paste', e => {
   const solverView = document.getElementById('view-solver');
   if (!solverView || !solverView.classList.contains('active')) return;
@@ -5857,8 +5924,9 @@ function renderHeroTryCard() {
     </div>
     <div class="hero-try-input-row">
       <input class="hero-try-input" id="heroTryInput" type="text"
+             name="hero_try_problem" autocomplete="off" spellcheck="false" aria-label="在首页试跑 SOP"
              value="${_heroTryLiveResult ? escapeHtml(_heroTryLiveResult.query) : ''}"
-             placeholder="输入数学题试跑 SOP，如 lim(x→0)(1+2x)^(1/x)"
+             placeholder="输入数学题试跑 SOP，如 lim(x→0)(1+2x)^(1/x)…"
              onkeydown="if(event.key==='Enter')runHeroTryQuick()">
       <button type="button" class="hero-try-run" onclick="runHeroTryQuick()">试跑 SOP</button>
     </div>

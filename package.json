@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "build": "node scripts/build-sops.mjs",
-    "test": "node tests/schema.test.js && node tests/match.test.js && node tests/dual.test.js && node tests/zip.test.js && node tests/server.test.js",
+    "test": "node tests/schema.test.js && node tests/match.test.js && node tests/dual.test.js && node tests/zip.test.js && node tests/server.test.js && node tests/audit.test.js",
     "test:import": "node tests/import.test.js",
     "test:all": "npm test && npm run test:import",
     "gen:explain": "node scripts/gen-explanations.mjs"
