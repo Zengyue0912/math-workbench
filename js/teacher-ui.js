@@ -235,19 +235,46 @@
   }
 
   function scrubExplainAudio(barId, valStr) {
-    if (!explainAudioEl || !Number.isFinite(explainAudioEl.duration) || explainAudioEl.duration <= 0) return;
     const ratio = Math.min(1, Math.max(0, Number(valStr) / 1000));
-    const targetSec = ratio * explainAudioEl.duration;
-    explainAudioEl.currentTime = targetSec;
-    syncBoardToTime(barId, targetSec, explainAudioEl.duration);
-    const dur = ` / ${fmtSec(explainAudioEl.duration)}`;
-    updateVoiceBarUI(barId, !explainAudioEl.paused, `${explainAudioEl.paused ? '已定位' : '正在语音讲解'} · ${fmtSec(targetSec)}${dur}`);
+    const sop = window.__lastSolved && window.__lastSolved.sop;
+    if (explainAudioEl && Number.isFinite(explainAudioEl.duration) && explainAudioEl.duration > 0) {
+      const targetSec = ratio * explainAudioEl.duration;
+      explainAudioEl.currentTime = targetSec;
+      syncBoardToTime(barId, targetSec, explainAudioEl.duration);
+      const dur = ` / ${fmtSec(explainAudioEl.duration)}`;
+      updateVoiceBarUI(barId, !explainAudioEl.paused, `${explainAudioEl.paused ? '已定位' : '正在语音讲解'} · ${fmtSec(targetSec)}${dur}`);
+      return;
+    }
+    // 音频未启动时拖动进度条，也同步高亮对应步骤
+    if (barId === 'singleVoiceBar' && sop) {
+      const { steps, pitfallStart } = computeStepRanges(sop, 1000);
+      const pos = ratio * 1000;
+      if (pos >= pitfallStart) highlightBoardStep(-1, true, false);
+      else {
+        const found = steps.find(s => pos >= s.start && pos < s.end) || steps[steps.length - 1];
+        if (found) highlightBoardStep(found.idx, false, false);
+      }
+    }
+  }
+
+  function setVoiceSliderToStep(barId, sop, stepIdx) {
+    const bar = document.getElementById(barId);
+    if (!bar || !sop) return;
+    const slider = bar.querySelector('.te-voice-seek');
+    if (!slider) return;
+    const { steps } = computeStepRanges(sop, 1000);
+    const target = steps[stepIdx];
+    if (target) {
+      slider.value = String(Math.min(1000, Math.max(0, Math.round(target.start))));
+    }
   }
 
   function seekExplainToStep(stepIdx) {
     const sop = window.__lastSolved && window.__lastSolved.sop;
     if (!sop || !sop.steps || !sop.steps[stepIdx]) return;
     highlightBoardStep(stepIdx, false, false);
+    // 无论语音是否已加载，先立刻把进度条移动到该步骤对应位置
+    setVoiceSliderToStep('singleVoiceBar', sop, stepIdx);
     if (explainAudioEl && explainSpeechBarId === 'singleVoiceBar' && Number.isFinite(explainAudioEl.duration) && explainAudioEl.duration > 0) {
       const { steps } = computeStepRanges(sop, explainAudioEl.duration);
       const target = steps[stepIdx];
@@ -256,6 +283,7 @@
         explainAudioEl.playbackRate = explainPlaybackRate;
         explainPausedByUser = false;
         explainAudioEl.play().catch(() => {});
+        syncBoardToTime('singleVoiceBar', explainAudioEl.currentTime, explainAudioEl.duration);
         updateVoiceBarUI('singleVoiceBar', true, `已跳至第 ${stepIdx + 1} 步 · ${fmtSec(explainAudioEl.currentTime)} / ${fmtSec(explainAudioEl.duration)}`);
       }
       return;
@@ -1325,6 +1353,7 @@
     if (!st) return;
     pauseExplainForFollowup(`已暂停语音 · 正在细讲第 ${stepIdx + 1} 步`);
     highlightBoardStep(stepIdx, false, true);
+    setVoiceSliderToStep('singleVoiceBar', ctx.sop, stepIdx);
     document.querySelectorAll('.te-stuck-btn').forEach(b => b.classList.remove('active'));
     if (btnEl && btnEl.classList.contains('te-stuck-btn')) btnEl.classList.add('active');
     const pitHint = ctx.sop.pitfalls && ctx.sop.pitfalls[0]
@@ -1510,6 +1539,41 @@
       if (st) st.textContent = msg;
     };
 
+    const finalizeExplain = text => {
+      if (!stillMine()) return;
+      body.classList.remove('te-streaming');
+      body.innerHTML = md(text);
+      if (voiceBarId) {
+        explainTextCache[voiceBarId] = text;
+        const bar = document.getElementById(voiceBarId);
+        if (bar) {
+          bar.classList.remove('is-disabled');
+          const btn = bar.querySelector('.te-voice-btn');
+          if (btn) btn.disabled = false;
+          const st = bar.querySelector('.te-voice-status');
+          if (st) st.textContent = '语音已就绪，点一下就能听。';
+        }
+      }
+      if (typeof renderMathIn === 'function') renderMathIn(body);
+      else if (window.renderMathInElement) renderMathInElement(body);
+      if (typeof fitFormulas === 'function') requestAnimationFrame(() => fitFormulas(body));
+    };
+
+    // 静态托管（如 GitHub Pages）无法响应 POST /api/explain/stream，自动回退读取预生成的精讲 JSON
+    const tryStaticFallback = async () => {
+      try {
+        const staticUrl = `data/explanations/${encodeURIComponent(t.id)}__${encodeURIComponent(ctx.sop.id)}.json`;
+        const sr = await fetch(staticUrl, { signal });
+        if (!sr.ok) return false;
+        const sj = await sr.json();
+        if (sj && typeof sj.text === 'string' && sj.text.trim()) {
+          finalizeExplain(sj.text);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    };
+
     let res;
     try {
       res = await apiFetch('api/explain/stream', {
@@ -1524,8 +1588,9 @@
       });
     } catch (e) {
       if (!stillMine()) return;
+      if (await tryStaticFallback()) return;
+      if (!stillMine()) return;
       setVoiceBarError('讲解加载中断 · 请点击重试');
-      // 拿不到接口地址 ≠ 请求失败。前者是"你还没起服务/链接不完整"，要说清怎么补救
       if (e.kind) {
         body.innerHTML = `
           <div class="te-err te-err-block">
@@ -1548,12 +1613,15 @@
     }
 
     if (!res.ok || !res.body) {
+      if (res.status === 404 || res.status === 405 || res.status === 501 || res.status === 503) {
+        if (await tryStaticFallback()) return;
+      }
+      if (!stillMine()) return;
       let msg = `HTTP ${res.status}`;
-      // 403 基本都是分享链接参数缺失/失效，不是"服务器坏了"，要说人话
       if (res.status === 403) {
         msg = '访问链接不完整或已失效，请用完整的分享链接重新打开页面';
       } else if (res.status === 503) {
-        msg = '讲解服务暂不可用（未配置模型），请稍后重试';
+        msg = '讲解服务暂不可用，请稍后重试';
       } else {
         try { const j = await res.json(); if (j.error) msg = j.error; } catch (_) {}
       }
@@ -1624,21 +1692,7 @@
     }
 
     // 收尾：一次性渲染成完整的 markdown + 公式，并激活语音讲解播放条
-    body.innerHTML = md(acc);
-    if (voiceBarId) {
-      explainTextCache[voiceBarId] = acc;
-      const bar = document.getElementById(voiceBarId);
-      if (bar) {
-        bar.classList.remove('is-disabled');
-        const btn = bar.querySelector('.te-voice-btn');
-        if (btn) btn.disabled = false;
-        const st = bar.querySelector('.te-voice-status');
-        if (st) st.textContent = '语音已就绪，点一下就能听。';
-      }
-    }
-    if (typeof renderMathIn === 'function') renderMathIn(body);
-    else if (window.renderMathInElement) renderMathInElement(body);
-    if (typeof fitFormulas === 'function') requestAnimationFrame(() => fitFormulas(body));
+    finalizeExplain(acc);
   }
 
   /* ── 暴露 ── */
