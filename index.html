@@ -3949,7 +3949,562 @@
     .te-body { padding: 20px; font-size: 16px; }
   }
 
+  /* ══════════════════════════════════════════════════════════
+     工作台竞品合并升级样式：双栏动态板书 · SymPy 验算 · 直觉画板 · 变式小测 · 错题本 · 快搜
+     ══════════════════════════════════════════════════════════ */
+  .nav-search-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.14);
+    background: #F8FAFC; color: #334155;
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .nav-search-btn:hover { background: #EEF4FF; border-color: rgba(37,99,235,0.3); color: #162B54; }
+  .nav-search-kbd {
+    font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 1px 5px; border-radius: 5px;
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.12); color: #64748B;
+  }
+  .nb-nav-count {
+    display: none; align-items: center; justify-content: center;
+    min-width: 17px; height: 17px; padding: 0 5px; margin-left: 4px;
+    border-radius: 999px; background: #FF6B00; color: #FFFFFF;
+    font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+
+  /* ── 结果页宽屏双栏工作台（左讲台 + 右同步动态板书） ── */
+  #resultShell.is-workbench-wide {
+    max-width: 1160px !important;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .wb-workbench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+    gap: 22px;
+    align-items: start;
+  }
+  .wb-podium-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+  /* ── 音频进度时间轴与倍速控制 ── */
+  .te-voice-bar.has-timeline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 13px 16px;
+  }
+  .te-voice-top {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .te-voice-speed {
+    margin-left: auto;
+    padding: 4px 9px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.16);
+    background: #FFFFFF; color: #162B54;
+    font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+    cursor: pointer; transition: background .15s, border-color .15s;
+  }
+  .te-voice-speed:hover { background: #FFF4EC; border-color: #FF6B00; color: #C2410C; }
+  .te-voice-track {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .te-voice-seek {
+    flex: 1; min-width: 160px; accent-color: #FF6B00; height: 5px; cursor: pointer;
+  }
+  .te-voice-step-pill {
+    font-size: 12px; font-weight: 600; color: #475569;
+    padding: 3px 10px; border-radius: 999px;
+    background: #F1F5F9; border: 1px solid rgba(22, 43, 84, 0.08);
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .te-voice-step-pill.is-active {
+    background: #FFF4EC; color: #C2410C; border-color: rgba(255, 107, 0, 0.35);
+  }
+  .te-voice-step-pill.is-pitfall {
+    background: #FEF3C7; color: #92400E; border-color: rgba(217, 119, 6, 0.45);
+  }
+
+  /* ── 随时打断追问输入框 ── */
+  .te-followup-row {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .te-followup-input {
+    flex: 1; min-width: 0;
+    padding: 9px 13px; border-radius: 12px;
+    border: 1px solid rgba(22, 43, 84, 0.14); background: #FFFFFF;
+    font-size: 13.5px; color: #0F172A; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .te-followup-input:focus {
+    border-color: #FF6B00; box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.14);
+  }
+  .te-followup-send {
+    padding: 9px 15px; border-radius: 12px; border: none;
+    background: #162B54; color: #FFFFFF;
+    font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: background .15s;
+  }
+  .te-followup-send:hover { background: #1E3A70; }
+  .te-stuck-ans-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .te-stuck-resume {
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid rgba(255, 107, 0, 0.35);
+    background: #FFF4EC; color: #C2410C;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .te-stuck-resume:hover { background: #FF6B00; color: #FFFFFF; }
+
+  /* ── 右栏：同步动态板书（Sticky 吸附） ── */
+  .wb-board {
+    position: sticky; top: 76px;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.10);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 10px 30px rgba(15, 30, 61, 0.06);
+    display: flex; flex-direction: column; gap: 14px;
+    min-width: 0;
+  }
+  .wb-board-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(22, 43, 84, 0.08);
+  }
+  .wb-board-kicker {
+    font-size: 11.5px; font-weight: 700; color: #FF6B00; letter-spacing: 0.02em;
+  }
+  .wb-board-title {
+    font-size: 16px; font-weight: 800; color: #0F1E3D; margin-top: 2px;
+  }
+  .wb-board-hint {
+    font-size: 11.5px; color: #64748B; background: #F1F5F9;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .wb-steps-list { display: flex; flex-direction: column; gap: 10px; }
+  .wb-step-card {
+    padding: 12px 14px; border-radius: 14px;
+    background: #F8FAFC; border: 1px solid rgba(22, 43, 84, 0.08);
+    cursor: pointer; transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+  }
+  .wb-step-card:hover {
+    background: #F1F5FF; border-color: rgba(37, 99, 235, 0.25);
+  }
+  .wb-step-card.is-speaking {
+    background: #FFF9F4;
+    border-color: #FF6B00;
+    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.14);
+  }
+  .wb-step-top {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .wb-step-num {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: #162B54; color: #FFFFFF;
+    font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .wb-step-card.is-speaking .wb-step-num { background: #FF6B00; }
+  .wb-step-title {
+    font-size: 13.5px; font-weight: 700; color: #0F1E3D; flex: 1; min-width: 0;
+  }
+  .wb-step-ask {
+    padding: 3px 8px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.14);
+    background: #FFFFFF; color: #475569;
+    font-size: 11.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+  }
+  .wb-step-ask:hover { border-color: #FF6B00; color: #C2410C; background: #FFF4EC; }
+  .wb-step-body {
+    font-size: 13px; line-height: 1.65; color: #1E293B; overflow-x: auto; overflow-y: hidden; padding: 2px 0;
+  }
+  .wb-step-body p { margin: 4px 0; }
+  .wb-step-why {
+    margin-top: 6px; padding-top: 6px;
+    border-top: 1px dashed rgba(22, 43, 84, 0.10);
+    font-size: 12.2px; line-height: 1.6; color: #475569;
+  }
+  .wb-step-why b { color: #162B54; }
+  .wb-answer-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 14px; border-radius: 14px;
+    background: #0F1E3D; color: #FFFFFF; flex-wrap: wrap;
+  }
+  .wb-answer-k { font-size: 12px; font-weight: 700; color: #93C5FD; }
+  .wb-answer-v { font-size: 15px; font-weight: 700; color: #FFFFFF; }
+  .wb-answer-v .katex { color: #FFFFFF; }
+
+  .wb-pitfall-alert {
+    padding: 13px 14px; border-radius: 14px;
+    background: #FFFBEB; border: 1px solid rgba(217, 119, 6, 0.25);
+    transition: box-shadow .22s, border-color .22s, transform .22s;
+  }
+  .wb-pitfall-alert.is-popped {
+    border-color: #D97706;
+    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.22);
+    transform: translateY(-2px);
+  }
+  .wb-pitfall-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .wb-pitfall-badge {
+    font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: #D97706; color: #FFFFFF;
+  }
+  .wb-pitfall-sub { font-size: 12px; color: #92400E; font-weight: 600; }
+  .wb-pitfall-list { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.65; color: #78350F; }
+  .wb-pitfall-list li { margin: 3px 0; }
+  .wb-board-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-top: 10px; border-top: 1px solid rgba(22, 43, 84, 0.08);
+    font-size: 12px; color: #64748B; flex-wrap: wrap;
+  }
+
+  /* ── SymPy 实时验算卡 ── */
+  .sympy-card {
+    padding: 14px; border-radius: 16px;
+    background: #F4F9F6; border: 1px solid rgba(5, 150, 105, 0.20);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sympy-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sympy-card-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: #064E3B; }
+  .sympy-dot { width: 8px; height: 8px; border-radius: 999px; background: #10B981; }
+  .sympy-engine-tag {
+    font-size: 11px; font-weight: 700; color: #047857;
+    background: #D1FAE5; padding: 2px 8px; border-radius: 999px;
+  }
+  .sympy-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sympy-preset-btn {
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid rgba(5, 150, 105, 0.24); background: #FFFFFF;
+    color: #065F46; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .sympy-preset-btn.on, .sympy-preset-btn:hover { background: #059669; color: #FFFFFF; border-color: #059669; }
+  .sympy-expr-preview {
+    padding: 8px 12px; border-radius: 10px; background: #FFFFFF;
+    border: 1px solid rgba(5, 150, 105, 0.12); text-align: center; overflow-x: auto; overflow-y: hidden;
+  }
+  .sympy-run-btn {
+    width: 100%; padding: 9px 14px; border-radius: 11px; border: none;
+    background: #059669; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: background .15s;
+  }
+  .sympy-run-btn:hover { background: #047857; }
+  .sympy-loading { font-size: 12.5px; color: #047857; text-align: center; padding: 8px; }
+  .sympy-ok-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .sympy-ok-badge { font-size: 12px; font-weight: 800; color: #059669; }
+  .sympy-approx { font-size: 12px; color: #475569; font-variant-numeric: tabular-nums; }
+  .sympy-exact {
+    padding: 6px 10px; border-radius: 10px; background: #FFFFFF;
+    border: 1px solid rgba(5, 150, 105, 0.18); text-align: center; overflow-x: auto; overflow-y: hidden;
+  }
+  .sympy-series { margin-top: 6px; font-size: 12px; color: #334155; }
+  .sympy-sub-k { font-weight: 700; color: #065F46; }
+  .sympy-series-math { overflow-x: auto; overflow-y: hidden; margin-top: 2px; padding: 3px 0; }
+  .sympy-checks {
+    margin-top: 8px; display: flex; flex-direction: column; gap: 4px;
+    background: #FFFFFF; border-radius: 10px; padding: 8px 10px;
+    border: 1px solid rgba(5, 150, 105, 0.12);
+  }
+  .sympy-check-row {
+    display: flex; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-variant-numeric: tabular-nums;
+  }
+  .sympy-check-x { color: #64748B; }
+  .sympy-check-val { color: #0F172A; font-weight: 700; }
+  .sympy-fallback, .sympy-err { font-size: 12.5px; color: #92400E; background: #FEF3C7; padding: 8px 10px; border-radius: 10px; }
+
+  /* ── 交互式 SVG 直觉画板 ── */
+  .mv-card {
+    padding: 14px; border-radius: 16px;
+    background: #F7FAFF; border: 1px solid rgba(37, 99, 235, 0.16);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .mv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mv-title { font-size: 13px; font-weight: 800; color: #0F1E3D; }
+  .mv-badge { font-size: 11px; font-weight: 700; color: #2563EB; background: #DBEAFE; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .mv-desc { font-size: 12px; color: #475569; line-height: 1.5; }
+  .mv-stage { background: #FFFFFF; border-radius: 12px; border: 1px solid rgba(22, 43, 84, 0.08); padding: 4px; }
+  .mv-svg { width: 100%; height: auto; display: block; }
+  .mv-slider-row { display: flex; align-items: center; gap: 10px; }
+  .mv-slider-label { font-size: 12px; font-weight: 700; color: #162B54; white-space: nowrap; }
+  .mv-slider { flex: 1; accent-color: #FF6B00; cursor: pointer; }
+  .mv-slider-val { font-size: 12px; font-weight: 800; color: #FF6B00; font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+  .mv-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .mv-metric {
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.08);
+    border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .mv-metric span { font-size: 10.5px; color: #64748B; }
+  .mv-metric b { font-size: 12.5px; color: #0F1E3D; font-variant-numeric: tabular-nums; }
+  .mv-metric.is-accent { border-color: rgba(255, 107, 0, 0.35); background: #FFF9F4; }
+  .mv-metric.is-accent b { color: #C2410C; }
+
+  /* ── 同源变式检测小测 ── */
+  .vd-card {
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.10);
+    border-radius: 22px; padding: 20px 22px;
+    box-shadow: 0 8px 26px rgba(15, 30, 61, 0.05);
+  }
+  .vd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .vd-kicker { font-size: 11.5px; font-weight: 700; color: #FF6B00; }
+  .vd-title { font-size: 17px; font-weight: 800; color: #0F1E3D; margin-top: 2px; }
+  .vd-sub { font-size: 12px; color: #64748B; }
+  .vd-list { display: flex; flex-direction: column; gap: 16px; }
+  .vd-item {
+    padding: 15px 16px; border-radius: 16px;
+    background: #F8FAFC; border: 1px solid rgba(22, 43, 84, 0.08);
+  }
+  .vd-level {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: #162B54; background: #E2E8F0; padding: 2px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .vd-q { font-size: 14.5px; line-height: 1.7; color: #0F172A; margin-bottom: 12px; }
+  .vd-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .vd-opt {
+    display: flex; align-items: center; gap: 9px; text-align: left;
+    padding: 10px 12px; border-radius: 12px;
+    border: 1px solid rgba(22, 43, 84, 0.12); background: #FFFFFF;
+    cursor: pointer; transition: border-color .15s, background .15s;
+    overflow-x: auto; overflow-y: hidden;
+  }
+  .vd-opt:hover { border-color: #2563EB; background: #F5F9FF; }
+  .vd-opt.is-right { border-color: #059669; background: #ECFDF5; }
+  .vd-opt.is-wrong { border-color: #DC2626; background: #FEF2F2; }
+  .vd-opt-key {
+    width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+    background: #F1F5F9; color: #162B54; font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .vd-opt.is-right .vd-opt-key { background: #059669; color: #FFFFFF; }
+  .vd-opt.is-wrong .vd-opt-key { background: #DC2626; color: #FFFFFF; }
+  .vd-feedback { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.65; }
+  .vd-feedback.is-ok { background: #ECFDF5; border: 1px solid rgba(5, 150, 105, 0.25); color: #064E3B; }
+  .vd-feedback.is-err { background: #FEF2F2; border: 1px solid rgba(220, 38, 38, 0.22); color: #7F1D1D; }
+  .vd-fb-title { font-weight: 800; margin-bottom: 5px; }
+  .vd-fb-pit { margin-bottom: 5px; }
+  .vd-fb-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .vd-fb-btn {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1px solid rgba(22, 43, 84, 0.16); background: #FFFFFF; color: #162B54; cursor: pointer;
+  }
+  .vd-fb-btn.is-primary { background: #FF6B00; color: #FFFFFF; border-color: #FF6B00; }
+  .vd-fb-btn:disabled { opacity: 0.65; cursor: default; }
+
+  /* ── 错题本快捷收藏按钮 & 双轨长尾卡片 ── */
+  .nb-save-btn {
+    padding: 6px 11px; border-radius: 999px;
+    border: 1px solid rgba(255, 107, 0, 0.35); background: #FFF7F0;
+    color: #C2410C; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: background .15s, color .15s; white-space: nowrap;
+  }
+  .nb-save-btn:hover, .nb-save-btn.is-saved { background: #FF6B00; color: #FFFFFF; border-color: #FF6B00; }
+
+  .tag-track2 {
+    background: #FEF3C7; color: #92400E; border: 1px solid rgba(217, 119, 6, 0.35);
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .lt-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; margin-top: 18px; }
+  .lt-card {
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.10);
+    border-radius: 20px; padding: 20px; box-shadow: 0 8px 24px rgba(15, 30, 61, 0.05);
+  }
+  .lt-badge-bar {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px;
+    background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+  }
+  .lt-title { font-size: 18px; font-weight: 800; color: #0F1E3D; margin-bottom: 6px; }
+  .lt-desc { font-size: 13.5px; line-height: 1.65; color: #475569; margin-bottom: 14px; }
+  .lt-gen-btn {
+    padding: 10px 18px; border-radius: 12px; border: none;
+    background: #FF6B00; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: background .15s;
+  }
+  .lt-gen-btn:hover { background: #E55E00; }
+  .lt-gen-out {
+    margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+    background: #FFFBF5; border: 1px solid rgba(217, 119, 6, 0.25);
+    font-size: 14px; line-height: 1.75; color: #1E293B;
+  }
+  .lt-nearest-card {
+    padding: 12px 14px; border-radius: 14px; background: #F8FAFC;
+    border: 1px solid rgba(22, 43, 84, 0.08); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .lt-nearest-name { font-size: 14px; font-weight: 700; color: #0F1E3D; }
+  .lt-nearest-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
+  .lt-apply-btn {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(37, 99, 235, 0.25);
+    background: #FFFFFF; color: #2563EB; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .lt-apply-btn:hover { background: #2563EB; color: #FFFFFF; }
+
+  /* ── 视图五：我的错题本 & 薄弱 SOP 雷达图 ── */
+  .nb-wrap { padding: 34px 0 64px; }
+  .nb-hero {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px;
+    align-items: stretch; margin-bottom: 24px;
+  }
+  .nb-hero-left {
+    background: #162B54; color: #FFFFFF; border-radius: 24px; padding: 28px 30px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .nb-kicker { font-size: 12px; font-weight: 700; color: #FDBA74; letter-spacing: 0.03em; }
+  .nb-h1 { font-size: 28px; font-weight: 900; margin: 6px 0 8px; letter-spacing: -0.02em; }
+  .nb-sub { font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.82); margin: 0 0 18px; }
+  .nb-stat-pills { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .nb-stat-pill {
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px; padding: 10px 16px; min-width: 88px;
+    display: flex; flex-direction: column;
+  }
+  .nb-stat-pill b { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .nb-stat-pill span { font-size: 12px; color: rgba(255,255,255,0.75); }
+  .nb-stat-pill.is-warn b { color: #FDBA74; }
+  .nb-stat-pill.is-ok b { color: #6EE7B7; }
+  .nb-hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nb-btn-primary {
+    padding: 10px 16px; border-radius: 12px; border: none;
+    background: #FF6B00; color: #FFFFFF; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .nb-btn-primary:hover { background: #E55E00; }
+  .nb-btn-ghost {
+    padding: 10px 15px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+    color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .nb-btn-ghost:hover { background: rgba(255,255,255,0.16); }
+
+  .nb-radar-card {
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.10);
+    border-radius: 24px; padding: 20px 22px;
+    box-shadow: 0 10px 30px rgba(15, 30, 61, 0.06);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .nb-radar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .nb-radar-title { font-size: 15px; font-weight: 800; color: #0F1E3D; }
+  .nb-radar-hint { font-size: 11.5px; color: #64748B; }
+  .nb-radar-svg { width: 100%; max-width: 280px; margin: 4px auto; display: block; }
+  .nb-weak-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 9px 12px; border-radius: 12px; background: #FFF7F0;
+    border: 1px solid rgba(255, 107, 0, 0.22); font-size: 12.5px; color: #7C2D12;
+  }
+  .nb-weak-go {
+    padding: 4px 10px; border-radius: 999px; border: none;
+    background: #FF6B00; color: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .nb-toolbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .nb-filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nb-chip {
+    padding: 6px 13px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.12); background: #FFFFFF;
+    color: #334155; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .nb-chip.on { background: #162B54; color: #FFFFFF; border-color: #162B54; }
+  .nb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .nb-item {
+    background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.10);
+    border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 4px 16px rgba(15, 30, 61, 0.04);
+  }
+  .nb-item.is-mastered { opacity: 0.78; background: #F8FAFC; }
+  .nb-item-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nb-tag-sub { font-size: 11.5px; font-weight: 800; background: #DBEAFE; color: #1D4ED8; padding: 2px 8px; border-radius: 999px; }
+  .nb-tag-sop { font-size: 12px; font-weight: 700; color: #0F1E3D; }
+  .nb-cause-select {
+    font-size: 12px; padding: 3px 8px; border-radius: 8px;
+    border: 1px solid rgba(217, 119, 6, 0.30); background: #FFFBEB; color: #92400E; font-weight: 600;
+  }
+  .nb-item-date { margin-left: auto; font-size: 11.5px; color: #94A3B8; font-variant-numeric: tabular-nums; }
+  .nb-item-q { font-size: 14.5px; line-height: 1.65; color: #0F172A; }
+  .nb-note-input {
+    width: 100%; padding: 8px 11px; border-radius: 10px;
+    border: 1px solid rgba(22, 43, 84, 0.10); background: #F8FAFC; font-size: 12.5px; color: #334155;
+  }
+  .nb-item-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .nb-act-primary {
+    padding: 6px 12px; border-radius: 999px; border: none;
+    background: #162B54; color: #FFFFFF; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .nb-act-btn {
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.14); background: #FFFFFF; color: #334155;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .nb-act-del {
+    margin-left: auto; padding: 6px 10px; border-radius: 999px;
+    border: none; background: transparent; color: #94A3B8; font-size: 12px; cursor: pointer;
+  }
+  .nb-act-del:hover { color: #DC2626; background: #FEF2F2; }
+  .nb-empty {
+    text-align: center; background: #FFFFFF; border: 1px solid rgba(22, 43, 84, 0.09);
+    border-radius: 22px; padding: 48px 24px;
+  }
+  .nb-empty-ico { font-size: 36px; margin-bottom: 10px; }
+  .nb-empty-title { font-size: 18px; font-weight: 800; color: #0F1E3D; margin-bottom: 6px; }
+  .nb-empty-desc { font-size: 14px; color: #64748B; max-width: 460px; margin: 0 auto 18px; line-height: 1.65; }
+
+  /* ── 全局母题快搜模态框（Ctrl+K） ── */
+  .qs-modal {
+    width: min(620px, calc(100vw - 28px));
+    background: #FFFFFF; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 24px 64px rgba(15, 30, 61, 0.24);
+    border: 1px solid rgba(22, 43, 84, 0.12);
+  }
+  .qs-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px; border-bottom: 1px solid rgba(22, 43, 84, 0.08);
+  }
+  .qs-input {
+    flex: 1; border: none; outline: none; font-size: 15.5px; color: #0F172A; background: transparent;
+  }
+  .qs-esc {
+    font-size: 11px; padding: 3px 7px; border-radius: 6px;
+    background: #F1F5F9; color: #64748B; border: 1px solid rgba(22, 43, 84, 0.10); cursor: pointer;
+  }
+  .qs-list { max-height: 390px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .qs-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: 12px; border: none; background: transparent; cursor: pointer;
+  }
+  .qs-item.is-active, .qs-item:hover { background: #F1F5FF; }
+  .qs-badge {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+  }
+  .qs-kind-sop { background: #DBEAFE; color: #1D4ED8; }
+  .qs-kind-problem { background: #FFF4EC; color: #C2410C; }
+  .qs-kind-notebook { background: #FEF3C7; color: #92400E; }
+  .qs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .qs-title { font-size: 14px; font-weight: 700; color: #0F1E3D; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qs-sub { font-size: 12px; color: #64748B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qs-enter { font-size: 12px; color: #94A3B8; }
+  .qs-empty { padding: 28px 16px; text-align: center; font-size: 13.5px; color: #64748B; }
+  .qs-foot {
+    padding: 9px 16px; background: #F8FAFC; border-top: 1px solid rgba(22, 43, 84, 0.08);
+    font-size: 11.5px; color: #64748B; display: flex; justify-content: space-between;
+  }
+
+  /* 轻量 Toast */
+  .jtyx-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(16px);
+    background: #0F1E3D; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(15, 30, 61, 0.28);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9999;
+  }
+  .jtyx-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   @media (max-width: 960px) {
+    .wb-workbench-grid, .lt-grid, .nb-hero, .nb-list { grid-template-columns: 1fr; }
+    .wb-board { position: static; }
+    .vd-opts { grid-template-columns: 1fr; }
     .dual-explain-grid { grid-template-columns: 1fr; }
     .dark-pillars { grid-template-columns: repeat(2, 1fr); }
     .dark-tutors { grid-template-columns: 1fr; }
@@ -3957,12 +4512,14 @@
     .subj-kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .nav .wrap { gap: 8px; padding: 0 14px; }
-    .logo { font-size: 16px; white-space: nowrap; flex-shrink: 0; }
-    .nav-links { gap: 8px; flex-wrap: nowrap; }
-    .nav-tab { font-size: 13px; white-space: nowrap; padding: 5px 6px; }
+    .nav .wrap { gap: 6px; padding: 0 12px; }
+    .logo { font-size: 15.5px; white-space: nowrap; flex-shrink: 0; }
+    .nav-links { gap: 5px; flex-wrap: nowrap; }
+    .nav-tab { font-size: 12.5px; white-space: nowrap; padding: 5px 5px; }
+    .nav-search-btn { padding: 5px 8px; }
+    .nav-search-kbd, .nav-search-txt { display: none; }
     .nav-import { display: none !important; }
-    .nav-cta { font-size: 13px; padding: 6px 12px; white-space: nowrap; flex-shrink: 0; }
+    .nav-cta { font-size: 12.5px; padding: 5px 10px; white-space: nowrap; flex-shrink: 0; }
     .band-hero { padding: 40px 0 46px; }
     .band-dark { padding: 56px 0 64px; }
     .taylor-board { padding: 20px 16px; border-radius: 20px; }
@@ -3974,8 +4531,20 @@
     .plaza-title { font-size: 30px; }
     .cards-soon { grid-template-columns: 1fr; }
     .solver-glass-panel { padding: 22px 16px; border-radius: 16px; }
-    .nav-teacher-pill span.nav-pill-txt { display: none; }
+    .nav-teacher-pill { display: none !important; }
     .greet-toast { right: 16px; bottom: 16px; }
+    .mv-metrics { grid-template-columns: 1fr; }
+  }
+
+  /* ── A4 可打印错题重做卷（对标橙果错题本） ── */
+  @media print {
+    .nav, .footer, .bg-stage, .nb-hero-actions, .nb-toolbar, .nb-item-actions, .nb-cause-select, .nb-radar-card, .jtyx-toast { display: none !important; }
+    body { background: #FFFFFF !important; color: #000000 !important; }
+    .nb-hero { grid-template-columns: 1fr !important; }
+    .nb-hero-left { background: #FFFFFF !important; color: #000000 !important; border: 1px solid #CBD5E1; padding: 14px; }
+    .nb-sub { color: #334155 !important; }
+    .nb-list { grid-template-columns: 1fr !important; }
+    .nb-item { break-inside: avoid; border: 1px solid #94A3B8 !important; box-shadow: none !important; padding-bottom: 64px; }
   }
 </style>
 </head>
@@ -4006,7 +4575,11 @@
     </button>
     <div class="nav-links">
       <a href="#subjectMap" id="nav-home" class="nav-tab active" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},40);return false;">学科广场</a>
-      <a href="#" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
+      <a href="#solver" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
+      <a href="#notebook" id="nav-notebook" class="nav-tab" onclick="go('notebook');return false;">错题本<span class="nb-nav-count"></span></a>
+      <button type="button" class="nav-search-btn" onclick="openQuickSearch()" title="全局母题快搜 (Ctrl+K)" aria-label="全局母题快搜">
+        <span aria-hidden="true">⌕</span><span class="nav-search-txt">快搜</span><span class="nav-search-kbd">Ctrl K</span>
+      </button>
       <button class="nav-teacher-pill" id="navTeacherPill" onclick="go('solver')" title="查看已订阅老师并去解题"></button>
       <button class="nav-import" id="navImport" style="display:none" onclick="openImport()">导入包</button>
       <button class="nav-cta" id="navLoginBtn" onclick="openLoginModal()">登录</button>
@@ -4291,6 +4864,13 @@
   </div>
 </div>
 
+<!-- ══════════════════════════════════════════════════════════
+     视图五：我的错题本 & 薄弱 SOP 雷达图
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-notebook">
+  <div class="wrap" id="notebookRoot"></div>
+</div>
+
 <footer class="footer">
   <div class="wrap">
     <span>精题研习 · 让每一道经典题都讲得明白</span>
@@ -4302,6 +4882,26 @@
   </div>
 </footer>
 
+<!-- 全局母题快搜面板（Ctrl+K） -->
+<div class="modal-mask" id="quickSearchMask" role="dialog" aria-modal="true" aria-label="全局母题快搜" onclick="if(event.target===this)closeQuickSearch()">
+  <div class="qs-modal">
+    <div class="qs-head">
+      <span aria-hidden="true" style="font-size:17px;color:#64748B">⌕</span>
+      <input type="text" id="quickSearchInput" class="qs-input"
+             placeholder="搜母题、考点、教材章节或错题（如：泰勒、特征值、贝叶斯、分部积分）…"
+             oninput="renderQuickSearchResults(this.value)" />
+      <button type="button" class="qs-esc" onclick="closeQuickSearch()">ESC</button>
+    </div>
+    <div class="qs-list" id="quickSearchList"></div>
+    <div class="qs-foot">
+      <span>↑ ↓ 选择 · ↵ 回车直达精讲</span>
+      <span>支持 11 类母题 SOP · 9 道经典题 · 个人错题本</span>
+    </div>
+  </div>
+</div>
+
+<div class="jtyx-toast" id="jtyxToast" role="status" aria-live="polite"></div>
+
 <div class="modal-mask" id="footerDocMask" role="dialog" aria-modal="true" aria-label="教研说明" onclick="if(event.target===this)closeFooterDoc()">
   <div class="login-modal" style="width:min(540px,calc(100vw - 32px));" id="footerDocBox"></div>
 </div>
@@ -4310,10 +4910,13 @@
 <script src="js/subjects.js"></script>
 <script src="js/api.js"></script>
 <script src="js/teachers.js"></script>
+<script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js"></script>
 <script src="js/sop-library.js"></script>
 <script src="data/classic-problems.js"></script>
 <script src="data/bare-answers.js"></script>
+<script src="data/variants.js"></script>
+<script src="js/study-hub.js"></script>
 <script src="js/sop-semantic.js"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
 <script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
@@ -4653,17 +5256,28 @@ function useSample(q) {
    视图路由
    ══════════════════════════════════════════════════════════ */
 
+function showToast(msg) {
+  const el = document.getElementById('jtyxToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__jtyxToastTimer);
+  window.__jtyxToastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
 function go(view) {
   if (typeof stopExplainSpeech === 'function') stopExplainSpeech();
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('view-' + view);
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-tab').forEach(a => a.classList.remove('active'));
-  const navEl = document.getElementById('nav-' + (view === 'solver' ? 'solver' : 'home'));
+  const navKey = view === 'solver' ? 'solver' : (view === 'notebook' ? 'notebook' : 'home');
+  const navEl = document.getElementById('nav-' + navKey);
   if (navEl) navEl.classList.add('active');
   const navPill = document.getElementById('navTeacherPill');
-  if (navPill) navPill.style.display = (view === 'solver') ? 'none' : '';
+  if (navPill) navPill.style.display = (view === 'solver' || view === 'notebook') ? 'none' : '';
   if (view === 'solver' && typeof renderSolverTeacher === 'function') renderSolverTeacher();
+  if (view === 'notebook' && typeof renderNotebookView === 'function') renderNotebookView();
   window.scrollTo({ top: 0, behavior: 'instant' });
   history.replaceState(null, '', view === 'home' ? '#' : '#' + view);
 }
@@ -5247,53 +5861,139 @@ async function solve() {
     window.__lastSolved = { sop: s, question: raw, res, mountId: 'solutionBody' };
     renderTeacherExplain(window.__lastSolved, 'solutionBody');
   } else {
-    // 未命中：不能讲，讲就是编。清掉上一次的教师讲解。
+    // 未命中审校母题库 → 启动「轨 2：长尾题双轨兜底（SymPy 符号计算 + 最相近母题框架 + AI 实时推演版）」
     window.__lastSolved = null;
-    // 未命中 —— 产品铁律，必须明说
-    const ranked = (res.candidates || []).filter(c => c.score > 0).slice(0, 6);
+    shell.classList.add('is-workbench-wide');
+    const ranked = (res.candidates || []).filter(c => c.score > 0).slice(0, 3);
+    const topCand = ranked[0] || (SOP_LIBRARY && SOP_LIBRARY[0] ? { sop: SOP_LIBRARY[0], score: 0 } : null);
+    window.__lastLongTail = { question: raw, nearestSopId: topCand ? topCand.sop.id : '', sympyResult: null };
 
-    const candsHtml = ranked.length
-      ? ranked.map(c => {
+    const nearestHtml = ranked.length
+      ? ranked.slice(0, 2).map(c => {
           const pct = Math.round(c.score * 100);
-          return `<div class="nm-cand ${pct < 30 ? 'low' : ''}">
-                    <span class="nm-cand-name">${escapeHtml(c.sop.subcategory)}</span>
-                    <span class="nm-cand-score">${pct}%</span>
-                  </div>`;
+          return `
+            <div class="lt-nearest-card">
+              <div>
+                <div class="lt-nearest-name">${escapeHtml(c.sop.subcategory)}</div>
+                <div class="lt-nearest-sub">${escapeHtml(c.sop.subject)} · ${escapeHtml(c.sop.category)} · 关联度 ${pct}%</div>
+              </div>
+              <button type="button" class="lt-apply-btn" onclick="openSop('${escapeHtml(c.sop.id)}')">套用框架 →</button>
+            </div>`;
         }).join('')
-      : `<div class="nm-cand low"><span class="nm-cand-name">与已收录的小类都没有关联，建议换个说法再试</span></div>`;
+      : `<div class="lt-nearest-card"><div><div class="lt-nearest-name">未匹配到高关联母题</div><div class="lt-nearest-sub">可直接查看左侧 SymPy 符号计算结果，或换标准数学表达再试</div></div></div>`;
 
+    const safeQ = encodeURIComponent(raw);
     shell.innerHTML = `
       <div class="solution-head">
         <div class="res-question-label">你的题目</div>
         <div class="res-question-body">${md(raw)}</div>
         <div class="solution-meta">
-          <span class="tag ${ui.cls}">${ui.label}</span>
-          <span>防胡编边界拦截</span>
-          <span class="sm-dot">·</span>
-          <span>最高规则分 ${Math.round((res.score || 0) * 100)}%</span>
+          <span class="tag-track2">轨 2 · 长尾题实时辅助（非教授审校母题）</span>
+          <span>不编造伪审校过程，已启用 SymPy 符号演算与相近母题框架</span>
         </div>
         ${renderTrace(res.trace)}
       </div>
-      <div class="res-card" style="margin-top:20px;border:none;border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,0.05);overflow:hidden;">
-        <div class="no-match" style="padding:40px 32px;">
-          <div class="nm-icon" style="background:#F5F5F7;color:#1D1D1F;border:none;">✓</div>
-          <div class="nm-title">这一类题暂时没有收录，已拒绝胡编</div>
-          <p class="nm-desc" style="max-width:560px;margin:10px auto 24px;font-size:15px;line-height:1.75;color:#6E6E73;">
-            这个系统只讲<b style="color:#1D1D1F;">经过高校教授审校的经典题</b>。没收录的题，AI 不会硬编一个看起来对的过程给你——那样反而会误导你的解题思路。
+
+      <div class="lt-grid">
+        <div class="lt-card">
+          <div class="lt-badge-bar">⚡ SymPy 实时符号演算 + 实时推演辅助版</div>
+          <div class="lt-title">暂未收录进教授审校母题库，但不会让你空手而归</div>
+          <p class="lt-desc">
+            已明确标注为<b>非人工审校的长尾辅助模式</b>：系统会先尝试调用后端 Python SymPy 符号引擎给出确定性计算结果，再按最相近母题思路帮你拆解。
           </p>
-          <div class="nm-cands" style="max-width:580px;margin:0 auto;text-align:left;background:#F5F5F7;border:none;border-radius:18px;padding:18px 22px;">
-            <div class="nm-cands-title" style="color:#6E6E73;margin-bottom:10px;">${ranked.length ? '以下已收录小类可能与你的题目相近：' : '当前题干与已收录的 11 条母题 SOP 均无足够关联'}</div>
-            ${candsHtml}
+          <div class="sympy-card" style="margin-bottom:14px;">
+            <div class="sympy-card-head">
+              <div class="sympy-card-title"><span class="sympy-dot"></span><span>SymPy 自动演算结果</span></div>
+              <span class="sympy-engine-tag">确定性计算</span>
+            </div>
+            <div id="ltSympyBox"><div class="sympy-loading">正在尝试提取数学表达式并执行 SymPy 符号演算…</div></div>
           </div>
-          <div style="margin-top:24px;">
-            <button class="cmp-solve-cta" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'});},80)">去看看已收录的学科体系 →</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="lt-gen-btn" id="ltGenBtn" onclick="runLongTailGeneralize()">
+              ✨ 按最相近母题生成「实时推演版」讲解
+            </button>
+            <button type="button" class="nb-save-btn" onclick="toggleQuickNotebook('${escapeHtml(topCand ? topCand.sop.id : '')}', decodeURIComponent('${safeQ}'), this)">
+              ☆ 收录错题本
+            </button>
+          </div>
+          <div class="lt-gen-out" id="ltGenOut" style="display:none"></div>
+        </div>
+
+        <div class="lt-card">
+          <div class="lt-title" style="font-size:16px;">最相近的已审校母题参考</div>
+          <p class="lt-desc" style="margin-bottom:12px;">
+            考研真题和模拟卷常在经典母题上改系数或套壳，点右侧按钮可直接核对完整 SOP 思维链：
+          </p>
+          ${nearestHtml}
+          <div style="margin-top:14px;">
+            <button class="btn-ghost" style="width:100%;" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},80)">查看全部 11 类已审校母题体系 →</button>
           </div>
         </div>
       </div>`;
+
+    // 异步执行后端 SymPy 自动演算
+    autoVerifyLongTail(raw);
   }
 
   fitFormulasSoon(shell);
   setTimeout(() => shell.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+
+async function autoVerifyLongTail(question) {
+  const box = document.getElementById('ltSympyBox');
+  if (!box) return;
+  try {
+    const r = await apiFetch('api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'auto', question }),
+    });
+    const data = await r.json();
+    if (window.__lastLongTail && window.__lastLongTail.question === question) {
+      window.__lastLongTail.sympyResult = data && data.ok ? data : null;
+    }
+    if (typeof renderSympyResultInto === 'function') {
+      renderSympyResultInto(box, data);
+    }
+  } catch (e) {
+    box.innerHTML = `<div class="sympy-fallback">未能自动提取标准表达式，可点击下方按钮查看最相近母题迁移思路。</div>`;
+  }
+}
+
+async function runLongTailGeneralize() {
+  const ctx = window.__lastLongTail;
+  const out = document.getElementById('ltGenOut');
+  const btn = document.getElementById('ltGenBtn');
+  if (!ctx || !out) return;
+  if (btn) { btn.disabled = true; btn.textContent = '正在结合 SymPy 锚点组织推演…'; }
+  out.style.display = 'block';
+  out.innerHTML = '<div class="sympy-loading">正在生成长尾题实时推演讲解…</div>';
+  try {
+    const cur = typeof getActiveTeacher === 'function' ? getActiveTeacher() : null;
+    const r = await apiFetch('api/explain/generalize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        teacherId: cur ? cur.id : 'songhao',
+        question: ctx.question,
+        nearestSopId: ctx.nearestSopId,
+        sympyResult: ctx.sympyResult,
+      }),
+    });
+    const data = await r.json();
+    if (!data || !data.ok) throw new Error((data && data.error) || '推演失败');
+    const modeTag = data.mode === 'ai-realtime'
+      ? 'AI 实时推演版（已锚定 SymPy 结果 · 未经人工审校）'
+      : 'SymPy 验算 + 相近母题迁移版（未经人工审校）';
+    out.innerHTML = `
+      <div style="font-size:12px;font-weight:800;color:#92400E;margin-bottom:8px;">⚠ ${escapeHtml(modeTag)}</div>
+      <div>${md(data.explain)}</div>`;
+    fitFormulasSoon(out);
+  } catch (e) {
+    out.innerHTML = `<div class="sympy-err">实时推演暂不可用：${escapeHtml(e.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '↻ 重新生成实时推演版'; }
+  }
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -6075,6 +6775,11 @@ window.addEventListener('load', function () {
   /* AI 教师：初始化解题区与顶部导航的订阅指示条 */
   renderSolverTeacher();
   renderNavTeacherPill();
+  if (typeof updateNotebookNavBadge === 'function') updateNotebookNavBadge();
+  const initHash = (location.hash || '').replace(/^#/, '');
+  if (initHash === 'solver' || initHash === 'notebook') {
+    go(initHash);
+  }
 
   window.addEventListener('resize', function () {
     clearTimeout(t);

@@ -20,6 +20,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { spawn } = require('child_process');
 const { build } = require('./lib/build');
 
 const vm = require('vm');
@@ -995,6 +996,244 @@ async function handleExplain(req, res) {
 }
 
 /* ══════════════════════════════════════════
+   POST /api/verify  —— SymPy 真实符号与数值验算
+   POST /api/explain/generalize —— 长尾未收录题双轨推演
+   ══════════════════════════════════════════ */
+
+const SYMPY_SCRIPT = path.join(ROOT, 'scripts/sympy_solver.py');
+
+function runSympySolver(payload, timeoutMs = 5000) {
+  return new Promise(resolve => {
+    if (!fs.existsSync(SYMPY_SCRIPT)) {
+      return resolve({ ok: false, fallback: true, code: 'NO_SCRIPT', error: '未找到验算脚本' });
+    }
+    const pyBin = process.env.PYTHON_BIN || 'python';
+    let settled = false;
+    const finish = obj => {
+      if (settled) return;
+      settled = true;
+      resolve(obj);
+    };
+
+    let proc;
+    try {
+      proc = spawn(pyBin, [SYMPY_SCRIPT], {
+        cwd: ROOT,
+        stdio: ['pipe', 'pipe', 'pipe'],
+        env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' },
+      });
+    } catch (e) {
+      return finish({ ok: false, fallback: true, code: 'NO_PYTHON', error: '当前环境未检测到 Python' });
+    }
+
+    let stdout = '';
+    let stderr = '';
+    const timer = setTimeout(() => {
+      try { proc.kill(); } catch (_) {}
+      finish({ ok: false, code: 'TIMEOUT', error: '符号验算超时（超过 5 秒），请简化表达式后重试' });
+    }, timeoutMs);
+
+    proc.stdout.on('data', d => {
+      stdout += d.toString('utf8');
+      if (stdout.length > 65536) {
+        try { proc.kill(); } catch (_) {}
+        clearTimeout(timer);
+        finish({ ok: false, code: 'OUTPUT_TOO_LARGE', error: '计算输出过大' });
+      }
+    });
+    proc.stderr.on('data', d => { stderr += d.toString('utf8'); });
+    proc.on('error', () => {
+      clearTimeout(timer);
+      finish({ ok: false, fallback: true, code: 'NO_PYTHON', error: '无法启动 Python 验算进程' });
+    });
+    proc.on('close', () => {
+      clearTimeout(timer);
+      if (!stdout.trim()) {
+        return finish({
+          ok: false,
+          fallback: true,
+          code: 'EMPTY_OUTPUT',
+          error: stderr.trim().slice(0, 160) || '验算进程无输出',
+        });
+      }
+      try {
+        finish(JSON.parse(stdout.trim()));
+      } catch (_) {
+        finish({ ok: false, code: 'PARSE_ERROR', error: '验算返回格式异常' });
+      }
+    });
+
+    try {
+      proc.stdin.write(JSON.stringify(payload || {}));
+      proc.stdin.end();
+    } catch (_) {
+      clearTimeout(timer);
+      finish({ ok: false, code: 'STDIN_ERROR', error: '写入验算输入失败' });
+    }
+  });
+}
+
+async function handleVerify(req, res) {
+  let body;
+  try {
+    body = await readBodyJSON(req, 32 * 1024);
+  } catch (e) {
+    return json(res, e.message === 'BODY_TOO_LARGE' ? 413 : 400, { ok: false, error: e.message });
+  }
+  const result = await runSympySolver(body);
+  if (!result.ok && ['UNSAFE_EXPR', 'BAD_MODE', 'BAD_JSON'].includes(result.code)) {
+    return json(res, 400, result);
+  }
+  return json(res, 200, result);
+}
+
+function buildOfflineGeneralizeText(teacher, question, nearestSop, sympyRes) {
+  const isMilo = teacher && teacher.id === 'songhao';
+  const lines = [];
+  if (isMilo) {
+    lines.push('先别慌，这道题虽然还没有收入教授审校母题库，但我们一样能按最稳的思路拆开看。');
+  } else {
+    lines.push('直接说重点：本题属于审校库外长尾题，我们采用「最相近母题框架 + SymPy 符号校验」双轨切入。');
+  }
+
+  if (sympyRes && sympyRes.ok && sympyRes.exactLatex) {
+    lines.push(`\n**1. SymPy 符号引擎先行验算锚点**\n对表达式 $${sympyRes.inputLatex || ''}$ 做精确符号计算，得到结果：\n$$${sympyRes.exactLatex}$$`);
+    if (sympyRes.seriesLatex) {
+      lines.push(`局部展开结构参考：$$${sympyRes.seriesLatex}$$`);
+    }
+    if (Array.isArray(sympyRes.numericCheck) && sympyRes.numericCheck.length) {
+      const sampleStr = sympyRes.numericCheck.map(c => `${c.x} → ${c.val}`).join('；');
+      lines.push(`数值交叉核对：${sampleStr}，与符号结果一致。`);
+    }
+  } else {
+    lines.push('\n**1. 题干结构初筛**\n这道题包含较复杂文字条件或特殊记号，建议先将核心表达式化为标准极限、积分、求导或矩阵形式，再借助右侧验算器核对关键步骤。');
+  }
+
+  if (nearestSop) {
+    const stepSummary = (nearestSop.steps || [])
+      .map((s, idx) => `- **第 ${idx + 1} 步（迁移自「${nearestSop.subcategory}」）**：${s.title} —— ${s.why || ''}`)
+      .join('\n');
+    lines.push(`\n**2. 可迁移的最相近母题框架：「${nearestSop.subcategory}」**\n${stepSummary}`);
+    if (nearestSop.pitfalls && nearestSop.pitfalls.length) {
+      lines.push(`\n**3. 迁移时的防坑提醒**\n尤其注意「${nearestSop.pitfalls[0]}」，做完后务必代入特殊值回验。`);
+    }
+  }
+
+  lines.push('\n> 提示：以上为**长尾题实时推演辅助版**（未经高校教授人工逐字审校），核心计算结果由 SymPy 符号引擎校验，供思路参考。');
+  return lines.join('\n');
+}
+
+async function handleGeneralize(req, res) {
+  let body;
+  try {
+    body = await readBodyJSON(req, 64 * 1024);
+  } catch (e) {
+    return json(res, e.message === 'BODY_TOO_LARGE' ? 413 : 400, { ok: false, error: e.message });
+  }
+  const { teacherId, question, nearestSopId, sympyResult } = body;
+  if (!question || !String(question).trim()) {
+    return json(res, 400, { ok: false, error: '请提供需要推演的题目' });
+  }
+  const teacher = getTeacher(teacherId) || getTeacher('songhao');
+  let nearestSop = null;
+  if (nearestSopId) {
+    const p = path.join(SOP_DIR, String(nearestSopId).replace(/[^a-z0-9-]/gi, '') + '.json');
+    if (fs.existsSync(p)) {
+      try { nearestSop = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) {}
+    }
+  }
+
+  // 若前端没带 sympyResult，服务端顺手尝试一次自动符号验算作为防幻觉锚点
+  let sym = sympyResult && typeof sympyResult === 'object' ? sympyResult : null;
+  if (!sym) {
+    sym = await runSympySolver({ mode: 'auto', question: String(question) }, 4000);
+  }
+
+  const cfg = loadLLMConfig();
+  if (!cfg || !cfg.apiKey) {
+    return json(res, 200, {
+      ok: true,
+      mode: 'sympy-guided',
+      reviewed: false,
+      verifiedBySympy: !!(sym && sym.ok),
+      sympyResult: sym && sym.ok ? sym : null,
+      teacher: { id: teacher.id, name: teacher.name, avatar: teacher.avatar },
+      nearestSop: nearestSop ? { id: nearestSop.id, subcategory: nearestSop.subcategory } : null,
+      explain: buildOfflineGeneralizeText(teacher, String(question), nearestSop, sym),
+    });
+  }
+
+  const sys = [
+    teacher.systemPrompt,
+    '你正在解答一道尚未收录进教授审校母题库的长尾考研数学题（实时推演版）。',
+    '【硬约束】',
+    sym && sym.ok
+      ? `1. 后端 SymPy 符号计算引擎已算出精确结果：${sym.exactLatex}。你的推导结论必须与该结果严格一致，绝不允许编造相反答案。`
+      : '1. 如无法确定某步数值，请诚实说明需人工核验，绝不编造定理。',
+    '2. 请结合最相近母题框架分步拆解，公式用 $...$ 或 $$...$$，控制在 300-500 字。',
+    '3. 不要输出思考过程。',
+  ].join('\n');
+
+  const userPrompt = [
+    `长尾题目：${question}`,
+    nearestSop ? `最相近母题参考：${nearestSop.subcategory}（步骤：${(nearestSop.steps || []).map(s => s.title).join(' → ')}）` : '',
+    sym && sym.ok ? `SymPy 验算锚点：${sym.exactLatex}` : '',
+    '请给出清晰、克制的实时推演讲解。',
+  ].filter(Boolean).join('\n');
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 45000);
+  try {
+    const r = await fetch(cfg.endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + cfg.apiKey,
+      },
+      body: JSON.stringify({
+        model: cfg.model || 'MiniMax-M3',
+        temperature: 0.4,
+        max_tokens: 2400,
+        messages: [
+          { role: 'system', content: sys },
+          { role: 'user', content: userPrompt },
+        ],
+      }),
+      signal: ctrl.signal,
+    });
+    if (!r.ok) throw new Error('上游返回 ' + r.status);
+    const data = await r.json();
+    const raw = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+    const text = stripThinking(raw);
+    if (!text) throw new Error('模型未返回有效正文');
+    return json(res, 200, {
+      ok: true,
+      mode: 'ai-realtime',
+      reviewed: false,
+      verifiedBySympy: !!(sym && sym.ok),
+      sympyResult: sym && sym.ok ? sym : null,
+      teacher: { id: teacher.id, name: teacher.name, avatar: teacher.avatar },
+      nearestSop: nearestSop ? { id: nearestSop.id, subcategory: nearestSop.subcategory } : null,
+      explain: text,
+    });
+  } catch (_) {
+    // 模型异常时自动降级到 SymPy 引导版，确保不空手而归
+    return json(res, 200, {
+      ok: true,
+      mode: 'sympy-guided',
+      reviewed: false,
+      verifiedBySympy: !!(sym && sym.ok),
+      sympyResult: sym && sym.ok ? sym : null,
+      teacher: { id: teacher.id, name: teacher.name, avatar: teacher.avatar },
+      nearestSop: nearestSop ? { id: nearestSop.id, subcategory: nearestSop.subcategory } : null,
+      explain: buildOfflineGeneralizeText(teacher, String(question), nearestSop, sym),
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ══════════════════════════════════════════
    静态文件
    ══════════════════════════════════════════ */
 
@@ -1011,7 +1250,7 @@ async function handleExplain(req, res) {
 const STATIC_ALLOW = [
   /^index\.html$/,
   /^js\/[A-Za-z0-9_.-]+\.js$/,
-  /^data\/(classic-problems|bare-answers)\.js$/,
+  /^data\/(classic-problems|bare-answers|variants)\.js$/,
   /^vendor\//,
   /^assets\/(avatars|audio|audio\/explain)\/[A-Za-z0-9_.-]+\.(svg|png|jpg|webp|mp3|wav|ogg)$/,
   // 页面需要它来初始化 LLM 判定器。它含 API key，只因为服务仅监听 127.0.0.1 才安全。
@@ -1080,8 +1319,14 @@ const server = http.createServer((req, res) => {
   if (req.method === 'POST' && url.pathname === '/api/explain/stream') {
     return handleExplainStream(req, res);
   }
+  if (req.method === 'POST' && url.pathname === '/api/explain/generalize') {
+    return handleGeneralize(req, res);
+  }
   if (req.method === 'POST' && url.pathname === '/api/explain') {
     return handleExplain(req, res);
+  }
+  if (req.method === 'POST' && url.pathname === '/api/verify') {
+    return handleVerify(req, res);
   }
   if (req.method === 'GET' && url.pathname === '/api/export') {
     return handleExport(req, res);

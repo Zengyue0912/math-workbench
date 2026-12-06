@@ -23,6 +23,9 @@
   let explainSpeechSession = 0;
   let explainSpeechBarId = null;
   let explainAudioEl = null;
+  let explainPlaybackRate = 1.0;
+  let explainPausedByUser = false;
+  let lastSyncedStepKey = null;
   const explainTextCache = {};
 
   /* ── LaTeX 公式 → 自然中文口语转译（绝不念出反斜杠和花括号） ── */
@@ -76,6 +79,94 @@
     return s;
   }
 
+  function computeStepRanges(sop, duration) {
+    if (!sop || !Array.isArray(sop.steps) || !sop.steps.length || !Number.isFinite(duration) || duration <= 0) {
+      return { steps: [], pitfallStart: duration || 0 };
+    }
+    const n = sop.steps.length;
+    if (Array.isArray(sop.audioCues) && sop.audioCues.length === n) {
+      const steps = sop.audioCues.map((start, i) => ({
+        idx: i,
+        title: sop.steps[i].title,
+        start: Number(start) || 0,
+        end: i + 1 < n ? Number(sop.audioCues[i + 1]) : duration * 0.88,
+      }));
+      return { steps, pitfallStart: duration * 0.88 };
+    }
+    const weights = sop.steps.map(st =>
+      32 + String(st.title || '').length * 1.4 + String(st.body || '').length * 0.45 + String(st.why || '').length * 0.35
+    );
+    const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+    const stepWindow = duration * 0.84;
+    let cursor = 0;
+    const steps = sop.steps.map((st, i) => {
+      const span = (weights[i] / totalW) * stepWindow;
+      const item = { idx: i, title: st.title, start: cursor, end: cursor + span };
+      cursor += span;
+      return item;
+    });
+    return { steps, pitfallStart: stepWindow };
+  }
+
+  function highlightBoardStep(stepIdx, isPitfall, scrollIntoView) {
+    const key = isPitfall ? 'pitfall' : (stepIdx >= 0 ? 's-' + stepIdx : 'none');
+    const changed = key !== lastSyncedStepKey;
+    lastSyncedStepKey = key;
+
+    document.querySelectorAll('.wb-step-card').forEach(card => {
+      const idx = Number(card.dataset.stepIdx);
+      const active = !isPitfall && idx === stepIdx;
+      card.classList.toggle('is-speaking', active);
+      if (active && changed && scrollIntoView) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+      }
+    });
+
+    const pitCard = document.getElementById('wbPitfallAlert');
+    if (pitCard) {
+      pitCard.classList.toggle('is-popped', !!isPitfall);
+      if (isPitfall && changed && scrollIntoView) {
+        try { pitCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+      }
+    }
+
+    const pill = document.getElementById('teVoiceStepPill');
+    if (pill) {
+      const sop = window.__lastSolved && window.__lastSolved.sop;
+      if (isPitfall) {
+        pill.textContent = '防坑提醒 · 核对易错点';
+        pill.className = 'te-voice-step-pill is-pitfall';
+      } else if (stepIdx >= 0 && sop && sop.steps && sop.steps[stepIdx]) {
+        pill.textContent = `同步板书 · 第 ${stepIdx + 1} 步 ${sop.steps[stepIdx].title}`;
+        pill.className = 'te-voice-step-pill is-active';
+      } else {
+        pill.textContent = '同步板书 · 点击右侧步骤可跳转';
+        pill.className = 'te-voice-step-pill';
+      }
+    }
+  }
+
+  function syncBoardToTime(barId, currentTime, duration) {
+    const bar = document.getElementById(barId);
+    if (bar && Number.isFinite(duration) && duration > 0) {
+      const slider = bar.querySelector('.te-voice-seek');
+      if (slider && document.activeElement !== slider) {
+        slider.value = String(Math.min(1000, Math.max(0, Math.round((currentTime / duration) * 1000))));
+      }
+    }
+    if (barId !== 'singleVoiceBar') return;
+    const sop = window.__lastSolved && window.__lastSolved.sop;
+    if (!sop) return;
+    const { steps, pitfallStart } = computeStepRanges(sop, duration);
+    if (!steps.length) return;
+    if (currentTime >= pitfallStart) {
+      highlightBoardStep(-1, true, true);
+      return;
+    }
+    const found = steps.find(s => currentTime >= s.start && currentTime < s.end) || steps[steps.length - 1];
+    highlightBoardStep(found.idx, false, true);
+  }
+
   function updateVoiceBarUI(barId, playing, statusText) {
     const bar = document.getElementById(barId);
     if (!bar) return;
@@ -86,8 +177,8 @@
     const shortName = name.replace(/^AI\s+/i, '');
     if (btn) {
       btn.innerHTML = playing
-        ? '<span class="te-voice-ico">■</span><span>停止语音</span>'
-        : `<span class="te-voice-ico">▶</span><span>听 ${escapeHtml(shortName)} 讲这题</span>`;
+        ? '<span class="te-voice-ico">❚❚</span><span>暂停语音</span>'
+        : `<span class="te-voice-ico">▶</span><span>${explainPausedByUser && explainSpeechBarId === barId ? '继续播放' : '听 ' + escapeHtml(shortName) + ' 讲这题'}</span>`;
       btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
     if (st && statusText !== undefined) st.textContent = statusText;
@@ -95,15 +186,82 @@
 
   function stopExplainSpeech() {
     explainSpeechSession++;
+    explainPausedByUser = false;
+    lastSyncedStepKey = null;
     if (explainAudioEl) {
       try { explainAudioEl.pause(); explainAudioEl.currentTime = 0; } catch (_) {}
       explainAudioEl = null;
     }
     try { window.speechSynthesis?.cancel(); } catch (_) {}
     if (explainSpeechBarId) {
+      const prevBar = document.getElementById(explainSpeechBarId);
+      const slider = prevBar && prevBar.querySelector('.te-voice-seek');
+      if (slider) slider.value = '0';
       updateVoiceBarUI(explainSpeechBarId, false, '语音已就绪，点一下就能听。');
       explainSpeechBarId = null;
     }
+    highlightBoardStep(-1, false, false);
+  }
+
+  function pauseExplainForFollowup(reasonText) {
+    if (explainAudioEl && !explainAudioEl.paused && explainSpeechBarId) {
+      try { explainAudioEl.pause(); } catch (_) {}
+      explainPausedByUser = true;
+      updateVoiceBarUI(explainSpeechBarId, false, reasonText || '已暂停语音，正在解答你的追问');
+    }
+  }
+
+  function resumeExplainSpeech() {
+    if (explainAudioEl && explainPausedByUser && explainSpeechBarId) {
+      explainPausedByUser = false;
+      explainAudioEl.playbackRate = explainPlaybackRate;
+      explainAudioEl.play().catch(() => {});
+      const dur = explainAudioEl.duration ? ` / ${fmtSec(explainAudioEl.duration)}` : '';
+      updateVoiceBarUI(explainSpeechBarId, true, `正在语音讲解 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
+    } else if (window.__lastSolved) {
+      const cur = getActiveTeacher();
+      if (cur) toggleExplainSpeech('singleVoiceBar', cur.id);
+    }
+  }
+
+  function cycleExplainSpeed(barId) {
+    const speeds = [1.0, 1.25, 0.85];
+    const idx = speeds.indexOf(explainPlaybackRate);
+    explainPlaybackRate = speeds[(idx + 1) % speeds.length];
+    if (explainAudioEl) explainAudioEl.playbackRate = explainPlaybackRate;
+    document.querySelectorAll('.te-voice-speed').forEach(b => {
+      b.textContent = explainPlaybackRate.toFixed(explainPlaybackRate === 0.85 || explainPlaybackRate === 1.25 ? 2 : 1) + '×';
+    });
+  }
+
+  function scrubExplainAudio(barId, valStr) {
+    if (!explainAudioEl || !Number.isFinite(explainAudioEl.duration) || explainAudioEl.duration <= 0) return;
+    const ratio = Math.min(1, Math.max(0, Number(valStr) / 1000));
+    const targetSec = ratio * explainAudioEl.duration;
+    explainAudioEl.currentTime = targetSec;
+    syncBoardToTime(barId, targetSec, explainAudioEl.duration);
+    const dur = ` / ${fmtSec(explainAudioEl.duration)}`;
+    updateVoiceBarUI(barId, !explainAudioEl.paused, `${explainAudioEl.paused ? '已定位' : '正在语音讲解'} · ${fmtSec(targetSec)}${dur}`);
+  }
+
+  function seekExplainToStep(stepIdx) {
+    const sop = window.__lastSolved && window.__lastSolved.sop;
+    if (!sop || !sop.steps || !sop.steps[stepIdx]) return;
+    highlightBoardStep(stepIdx, false, false);
+    if (explainAudioEl && explainSpeechBarId === 'singleVoiceBar' && Number.isFinite(explainAudioEl.duration) && explainAudioEl.duration > 0) {
+      const { steps } = computeStepRanges(sop, explainAudioEl.duration);
+      const target = steps[stepIdx];
+      if (target) {
+        explainAudioEl.currentTime = Math.max(0, target.start + 0.05);
+        explainAudioEl.playbackRate = explainPlaybackRate;
+        explainPausedByUser = false;
+        explainAudioEl.play().catch(() => {});
+        updateVoiceBarUI('singleVoiceBar', true, `已跳至第 ${stepIdx + 1} 步 · ${fmtSec(explainAudioEl.currentTime)} / ${fmtSec(explainAudioEl.duration)}`);
+      }
+      return;
+    }
+    const cur = getActiveTeacher();
+    if (cur) toggleExplainSpeech('singleVoiceBar', cur.id, stepIdx);
   }
 
   function fmtSec(sec) {
@@ -113,8 +271,23 @@
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  function toggleExplainSpeech(barId, teacherId) {
-    if (explainSpeechBarId === barId) {
+  function toggleExplainSpeech(barId, teacherId, startAtStepIdx) {
+    if (explainSpeechBarId === barId && startAtStepIdx === undefined) {
+      if (explainAudioEl) {
+        if (explainAudioEl.paused) {
+          explainPausedByUser = false;
+          explainAudioEl.playbackRate = explainPlaybackRate;
+          explainAudioEl.play().catch(() => {});
+          const dur = explainAudioEl.duration ? ` / ${fmtSec(explainAudioEl.duration)}` : '';
+          updateVoiceBarUI(barId, true, `正在语音讲解 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
+        } else {
+          explainAudioEl.pause();
+          explainPausedByUser = true;
+          const dur = explainAudioEl.duration ? ` / ${fmtSec(explainAudioEl.duration)}` : '';
+          updateVoiceBarUI(barId, false, `已暂停 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
+        }
+        return;
+      }
       stopExplainSpeech();
       return;
     }
@@ -129,17 +302,27 @@
     explainSpeechBarId = barId;
 
     // 优先播放预生成的真人级神经语音 MP3（assets/audio/explain/{teacherId}__{sopId}.mp3）
-    const sopId = window.__lastSolved?.sop?.id || '';
+    const sop = window.__lastSolved && window.__lastSolved.sop;
+    const sopId = sop?.id || '';
     const mapped = window.EXPLAIN_AUDIO_MAP && window.EXPLAIN_AUDIO_MAP[`${teacherId}__${sopId}`];
     const audioUrl = mapped || (sopId ? `assets/audio/explain/${teacherId}__${sopId}.mp3` : '');
     if (audioUrl && typeof Audio !== 'undefined') {
       updateVoiceBarUI(barId, true, '正在加载老师语音…');
       const a = new Audio(audioUrl);
+      a.playbackRate = explainPlaybackRate;
       explainAudioEl = a;
+      a.onloadedmetadata = () => {
+        if (mySession !== explainSpeechSession) return;
+        if (typeof startAtStepIdx === 'number' && sop && Number.isFinite(a.duration)) {
+          const { steps } = computeStepRanges(sop, a.duration);
+          if (steps[startAtStepIdx]) a.currentTime = Math.max(0, steps[startAtStepIdx].start + 0.05);
+        }
+      };
       a.ontimeupdate = () => {
         if (mySession !== explainSpeechSession) return;
         const dur = a.duration ? ` / ${fmtSec(a.duration)}` : '';
-        updateVoiceBarUI(barId, true, `正在语音讲解 · ${fmtSec(a.currentTime)}${dur}`);
+        updateVoiceBarUI(barId, !a.paused, `正在语音讲解 · ${fmtSec(a.currentTime)}${dur}`);
+        syncBoardToTime(barId, a.currentTime, a.duration);
       };
       a.onended = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
       a.onerror = () => {
@@ -197,17 +380,28 @@
     nextSeg();
   }
 
-  function renderVoiceBar(barId, t) {
+  function renderVoiceBar(barId, t, withTimeline) {
     if (!t) return '';
     const shortName = (t.name || '老师').replace(/^AI\s+/i, '');
+    const speedLabel = explainPlaybackRate.toFixed(explainPlaybackRate === 0.85 || explainPlaybackRate === 1.25 ? 2 : 1) + '×';
     return `
-      <div class="te-voice-bar is-disabled" id="${barId}" data-teacher-name="${escapeHtml(t.name)}">
-        <button type="button" class="te-voice-btn" disabled aria-pressed="false"
-                onclick="toggleExplainSpeech('${barId}', '${t.id}')">
-          <span class="te-voice-ico">▶</span><span>听 ${escapeHtml(shortName)} 讲这题</span>
-        </button>
-        <span class="te-voice-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="te-voice-status">正在组织讲法…</span>
+      <div class="te-voice-bar is-disabled ${withTimeline ? 'has-timeline' : ''}" id="${barId}" data-teacher-name="${escapeHtml(t.name)}">
+        <div class="te-voice-top">
+          <button type="button" class="te-voice-btn" disabled aria-pressed="false"
+                  onclick="toggleExplainSpeech('${barId}', '${t.id}')">
+            <span class="te-voice-ico">▶</span><span>听 ${escapeHtml(shortName)} 讲这题</span>
+          </button>
+          <span class="te-voice-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="te-voice-status">正在组织讲法…</span>
+          ${withTimeline ? `
+            <button type="button" class="te-voice-speed" onclick="cycleExplainSpeed('${barId}')" title="切换语速">${speedLabel}</button>` : ''}
+        </div>
+        ${withTimeline ? `
+          <div class="te-voice-track">
+            <input type="range" class="te-voice-seek" min="0" max="1000" value="0" aria-label="语音播放进度"
+                   oninput="scrubExplainAudio('${barId}', this.value)" />
+            <span class="te-voice-step-pill" id="teVoiceStepPill">同步板书 · 点击右侧步骤可跳转</span>
+          </div>` : ''}
       </div>`;
   }
 
@@ -861,6 +1055,66 @@
     }
   }
 
+  function renderDynamicBoard(ctx) {
+    const s = ctx && ctx.sop;
+    if (!s) return '';
+    const reviewersText = (s.provenance.reviewers || []).map(r => {
+      const role = String(r.role || '').trim();
+      return escapeHtml(role && !role.includes('审校') ? `${r.name} ${role}审校` : `${r.name} ${role || '审校'}`);
+    }).join('、');
+
+    const sympyHtml = typeof window.renderSympyPanelHtml === 'function' ? window.renderSympyPanelHtml(s.id) : '';
+    const visualHtml = typeof window.renderVisualWidgetHtml === 'function' ? window.renderVisualWidgetHtml(s.id) : '';
+
+    return `
+      <aside class="wb-board" id="wbBoard" aria-label="同步动态板书">
+        <div class="wb-board-head">
+          <div>
+            <div class="wb-board-kicker">同步板书 · 随语音自动高亮</div>
+            <div class="wb-board-title">${escapeHtml(s.subcategory)} · 共 ${s.steps.length} 步</div>
+          </div>
+          <span class="wb-board-hint">点卡片可跳播</span>
+        </div>
+
+        <div class="wb-steps-list">
+          ${s.steps.map((st, i) => `
+            <div class="wb-step-card" data-step-idx="${i}" onclick="seekExplainToStep(${i})">
+              <div class="wb-step-top">
+                <span class="wb-step-num">${i + 1}</span>
+                <span class="wb-step-title">${escapeHtml(st.title)}</span>
+                <button type="button" class="wb-step-ask" onclick="event.stopPropagation(); askStuckStep(${i}, this)">卡住了</button>
+              </div>
+              <div class="wb-step-body">${md(st.body)}</div>
+              ${st.why ? `<div class="wb-step-why"><b>关键思路：</b>${md(st.why)}</div>` : ''}
+            </div>`).join('')}
+        </div>
+
+        <div class="wb-answer-strip">
+          <span class="wb-answer-k">最终结论</span>
+          <span class="wb-answer-v">${md('$' + s.answer.latex + '$')}</span>
+        </div>
+
+        ${s.pitfalls && s.pitfalls.length ? `
+          <div class="wb-pitfall-alert" id="wbPitfallAlert">
+            <div class="wb-pitfall-head">
+              <span class="wb-pitfall-badge">防坑警报</span>
+              <span class="wb-pitfall-sub">讲到易错点时自动浮现提醒</span>
+            </div>
+            <ul class="wb-pitfall-list">
+              ${s.pitfalls.map(p => `<li>${md(p)}</li>`).join('')}
+            </ul>
+          </div>` : ''}
+
+        ${sympyHtml}
+        ${visualHtml}
+
+        <div class="wb-board-foot">
+          <div class="wb-board-src">出处：${escapeHtml(s.provenance.source)} · ${reviewersText}</div>
+          <button type="button" class="te-src-open-btn" onclick="openSop('${escapeHtml(s.id)}')">完整 SOP 档案 →</button>
+        </div>
+      </aside>`;
+  }
+
   function renderTeacherExplain(ctx, mountId) {
     // ctx: { sop, question, res }
     const host = mountId
@@ -870,7 +1124,10 @@
     dualCompareMode = false;
     abortDualExplain();
     const shell = document.getElementById('resultShell');
-    if (shell) shell.classList.remove('is-dual-wide');
+    if (shell) {
+      shell.classList.remove('is-dual-wide');
+      shell.classList.add('is-workbench-wide');
+    }
     if (explanation) explanation.controller.abort();
     explanation = null;
     if (!ctx || !ctx.sop) { host.innerHTML = ''; return; }
@@ -881,22 +1138,39 @@
     host.style.setProperty('--tc-accent', cur ? cur.accent : '#2563EB');
     host.style.setProperty('--tc-soft', cur ? cur.accentSoft : '#EFF4FF');
 
+    const bookmarkBtnHtml = typeof window.renderNotebookActionBtn === 'function'
+      ? window.renderNotebookActionBtn(ctx.sop.id, ctx.question)
+      : '';
+
     host.innerHTML = `
-      <div class="te-card">
-        ${renderTeHead(cur)}
-        ${renderVoiceBar('singleVoiceBar', cur)}
-        <div class="te-body" id="teBody">
-          ${cur
-            ? `<div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> <span class="te-loading-msg">正在读题…</span></div>`
-            : `<div class="te-empty">
-                 <div class="te-empty-title">选一位老师，马上开始讲</div>
-               </div>`}
+      <div class="wb-workbench-grid">
+        <div class="wb-podium-col">
+          <div class="te-card">
+            ${renderTeHead(cur, bookmarkBtnHtml)}
+            ${renderVoiceBar('singleVoiceBar', cur, true)}
+            <div class="te-body" id="teBody">
+              ${cur
+                ? `<div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> <span class="te-loading-msg">正在读题…</span></div>`
+                : `<div class="te-empty">
+                     <div class="te-empty-title">选一位老师，马上开始讲</div>
+                   </div>`}
+            </div>
+            ${renderStuckHelper(ctx, cur)}
+          </div>
+          <div id="variantDrillHost"></div>
         </div>
-        ${renderStuckHelper(ctx, cur)}
-        ${renderSopMeta(ctx)}
+        ${renderDynamicBoard(ctx)}
       </div>`;
 
     restoreTeacherFocus(host, focusedId);
+    if (typeof window.renderVariantDrillInto === 'function') {
+      window.renderVariantDrillInto('variantDrillHost', ctx.sop.id, ctx.question);
+    }
+    if (typeof window.recordStudyTouch === 'function') {
+      window.recordStudyTouch(ctx.sop.id);
+    }
+    if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
+
     const body = host.querySelector('.te-body');
     const controller = new AbortController();
     explanation = { ctx, mountId, body, teacherId: cur?.id ?? null, controller };
@@ -904,7 +1178,7 @@
     let stageIdx = 0;
     const stageTimer = setInterval(() => {
       const msgEl = body.querySelector('.te-loading-msg');
-      if (!msgEl || signal.aborted) { clearInterval(stageTimer); return; }
+      if (!msgEl || controller.signal.aborted) { clearInterval(stageTimer); return; }
       stageIdx = (stageIdx + 1) % loadingStages.length;
       msgEl.textContent = loadingStages[stageIdx];
     }, 900);
@@ -926,13 +1200,19 @@
     return `
       <div class="te-stuck" id="teStuckBox">
         <div class="te-stuck-head">
-          <span class="te-stuck-title">卡住了？点一下那一步。</span>
-          <span class="te-stuck-sub">点一步，换个说法再讲一遍。</span>
+          <span class="te-stuck-title">听不懂随时打断追问</span>
+          <span class="te-stuck-sub">点任意步骤或直接发问，语音会自动暂停并聚焦该步板书。</span>
         </div>
         <div class="te-stuck-btns">
-          ${whySteps.slice(0, 4).map(({ st, idx }) => `
+          ${whySteps.slice(0, 5).map(({ st, idx }) => `
             <button type="button" class="te-stuck-btn" onclick="askStuckStep(${idx}, this)">第 ${idx + 1} 步 · ${escapeHtml(st.title)}</button>
           `).join('')}
+        </div>
+        <div class="te-followup-row">
+          <input type="text" class="te-followup-input" id="teFollowupInput"
+                 placeholder="直接打断发问，如：为什么这步不能直接用等价无穷小？"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault(); askCustomFollowup();}" />
+          <button type="button" class="te-followup-send" onclick="askCustomFollowup()">打断追问</button>
         </div>
         <div class="te-stuck-answer" id="teStuckAnswer" style="display:none"></div>
       </div>`;
@@ -944,13 +1224,75 @@
     if (!ctx || !ctx.sop || !box) return;
     const st = ctx.sop.steps[stepIdx];
     if (!st) return;
+    pauseExplainForFollowup(`已暂停语音 · 正在细讲第 ${stepIdx + 1} 步`);
+    highlightBoardStep(stepIdx, false, true);
     document.querySelectorAll('.te-stuck-btn').forEach(b => b.classList.remove('active'));
-    if (btnEl) btnEl.classList.add('active');
-    const content = st.why || st.body || '卡住的地方，往往就是关键处。这一步紧承上一步条件展开即可。';
+    if (btnEl && btnEl.classList.contains('te-stuck-btn')) btnEl.classList.add('active');
+    const pitHint = ctx.sop.pitfalls && ctx.sop.pitfalls[0]
+      ? `\n\n**避坑提示**：${ctx.sop.pitfalls[Math.min(stepIdx, ctx.sop.pitfalls.length - 1)]}`
+      : '';
+    const content = (st.why || st.body || '这一步紧承上一步条件展开即可。') + pitHint;
     box.style.display = 'block';
     box.innerHTML = `
-      <div class="te-stuck-ans-title">一句话说清 · 第 ${stepIdx + 1} 步</div>
+      <div class="te-stuck-ans-top">
+        <span class="te-stuck-ans-title">打断细讲 · 第 ${stepIdx + 1} 步（${escapeHtml(st.title)}）</span>
+        <button type="button" class="te-stuck-resume" onclick="resumeExplainSpeech()">▶ 继续听讲</button>
+      </div>
       <div class="te-stuck-ans-body">${typeof md === 'function' ? md(content) : escapeHtml(content)}</div>`;
+    if (typeof fitFormulasSoon === 'function') fitFormulasSoon(box);
+  };
+
+  window.askCustomFollowup = function () {
+    const ctx = window.__lastSolved;
+    const inp = document.getElementById('teFollowupInput');
+    const box = document.getElementById('teStuckAnswer');
+    if (!ctx || !ctx.sop || !inp || !box) return;
+    const q = inp.value.trim();
+    if (!q) { inp.focus(); return; }
+    pauseExplainForFollowup('已暂停语音 · 正在回答你的追问');
+
+    const s = ctx.sop;
+    let matchedStepIdx = -1;
+    const stepNumM = q.match(/第\s*([1-9])\s*步/);
+    if (stepNumM) matchedStepIdx = Number(stepNumM[1]) - 1;
+    if (matchedStepIdx < 0 || !s.steps[matchedStepIdx]) {
+      let bestScore = -1;
+      s.steps.forEach((st, idx) => {
+        const blob = (st.title + ' ' + st.body + ' ' + (st.why || '')).toLowerCase();
+        let sc = 0;
+        for (const token of q.toLowerCase().split(/[\s，。？！,?!]+/).filter(x => x.length >= 2)) {
+          if (blob.includes(token)) sc += 2;
+        }
+        if (sc > bestScore) { bestScore = sc; matchedStepIdx = idx; }
+      });
+      if (bestScore <= 0) matchedStepIdx = 0;
+    }
+
+    const st = s.steps[matchedStepIdx];
+    const isPitfallQ = /错|坑|不能|等价|直接|为什么|漏/.test(q);
+    highlightBoardStep(matchedStepIdx, isPitfallQ && /错|坑/.test(q), true);
+    const cur = getActiveTeacher();
+    const prefix = cur && cur.id === 'songhao'
+      ? '好问题，我们先停一下，把你卡住的这个点单独拎出来讲透：'
+      : '抓得很准，直击核心给你拆一下这个疑问：';
+    const pieces = [
+      prefix,
+      `**对应步骤（第 ${matchedStepIdx + 1} 步 · ${st.title}）**：${st.why || st.body}`,
+    ];
+    if (isPitfallQ && s.pitfalls && s.pitfalls.length) {
+      pieces.push(`**高频避坑对照**：${s.pitfalls.slice(0, 2).join('；')}`);
+    }
+    if (/验算|例子|数|试/.test(q) && s.verification && s.verification.body) {
+      pieces.push(`**验算切入**：${s.verification.body}`);
+    }
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div class="te-stuck-ans-top">
+        <span class="te-stuck-ans-title">追问解答 · 「${escapeHtml(q)}」</span>
+        <button type="button" class="te-stuck-resume" onclick="resumeExplainSpeech()">▶ 继续听讲</button>
+      </div>
+      <div class="te-stuck-ans-body">${typeof md === 'function' ? md(pieces.join('\n\n')) : escapeHtml(pieces.join('\n\n'))}</div>`;
+    inp.value = '';
     if (typeof fitFormulasSoon === 'function') fitFormulasSoon(box);
   };
 
@@ -1021,7 +1363,7 @@
     }).join('');
   }
 
-  function renderTeHead(t) {
+  function renderTeHead(t, extraBtnHtml) {
     return `
       <div class="te-head">
         <div class="te-avatar">${renderAvatarContent(t, true)}</div>
@@ -1031,7 +1373,8 @@
         </div>
         <div class="te-switch" role="group" aria-label="换一位老师讲">
           ${renderTeacherSwitch(t?.id, 'switchExplainTeacher')}
-          <button type="button" class="te-dual-btn" onclick="toggleDualExplain(true)" title="同一道题，两种讲法">⇄ 同一道题，两种讲法</button>
+          <button type="button" class="te-dual-btn" onclick="toggleDualExplain(true)" title="同一道题，两种讲法">⇄ 双师对照</button>
+          ${extraBtnHtml || ''}
         </div>
       </div>`;
   }
@@ -1202,6 +1545,12 @@
   /* ── 暴露 ── */
   window.toggleExplainSpeech = toggleExplainSpeech;
   window.stopExplainSpeech = stopExplainSpeech;
+  window.pauseExplainForFollowup = pauseExplainForFollowup;
+  window.resumeExplainSpeech = resumeExplainSpeech;
+  window.cycleExplainSpeed = cycleExplainSpeed;
+  window.scrubExplainAudio = scrubExplainAudio;
+  window.seekExplainToStep = seekExplainToStep;
+  window.highlightBoardStep = highlightBoardStep;
   window.toggleDualExplain = toggleDualExplain;
   window.pokeTeacherMascot = pokeTeacherMascot;
   window.renderMascotSvg = renderMascotSvg;
