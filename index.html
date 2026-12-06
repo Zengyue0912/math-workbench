@@ -4788,6 +4788,682 @@
     .samples-plain { padding: 14px !important; }
     .nav-tab { padding: 5px 7px !important; }
   }
+
+  /* ══════════════════════════════════════════════════════════
+     商业级学习工作台升级 · 首页驾驶舱 + 白板点阵微交互 + 真题模考 + 热力图
+     ══════════════════════════════════════════════════════════ */
+  .hub-cockpit-band {
+    background: linear-gradient(180deg, #F4F7FC 0%, #FFFFFF 100%);
+    padding: 26px 0 36px;
+    border-bottom: 1px solid rgba(22, 43, 84, 0.06);
+  }
+  .hub-cockpit-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .hub-cockpit-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F1E3D;
+    letter-spacing: -0.02em;
+  }
+  .hub-cockpit-sub {
+    font-size: 13px;
+    color: #64748B;
+  }
+  .hub-cockpit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .hub-card {
+    text-align: left;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.09);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(15, 30, 61, 0.04);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    position: relative;
+  }
+  .hub-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 107, 0, 0.42);
+    box-shadow: 0 14px 32px rgba(15, 30, 61, 0.09);
+  }
+  .hub-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hub-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hub-ico.is-orange { background: #FFF2E6; color: #EA580C; }
+  .hub-ico.is-navy { background: #EEF2FF; color: #1E3A8A; }
+  .hub-ico.is-emerald { background: #ECFDF5; color: #059669; }
+  .hub-ico.is-violet { background: #F5F3FF; color: #6D28D9; }
+  .hub-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #334155;
+  }
+  .hub-pill.is-hot { background: #FFF2E6; color: #C2410C; }
+  .hub-pill.is-ok { background: #ECFDF5; color: #047857; }
+  .hub-card-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F1E3D;
+    line-height: 1.3;
+  }
+  .hub-card-desc {
+    font-size: 12.8px;
+    color: #64748B;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .hub-card-go {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #162B54;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hub-card:hover .hub-card-go { color: #FF6B00; }
+
+  /* ── 右栏同步推导白板：工程点阵纸纹 + 教研可信徽章 + 每步确认微交互 ── */
+  .wb-board {
+    background-color: #FAFCFF !important;
+    background-image: radial-gradient(rgba(22, 43, 84, 0.085) 1px, transparent 1px) !important;
+    background-size: 18px 18px !important;
+    border: 1px solid rgba(22, 43, 84, 0.11) !important;
+    box-shadow: 0 12px 32px rgba(15, 30, 61, 0.06) !important;
+  }
+  .wb-trust-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ECFDF5 0%, #F0FDF4 100%);
+    border: 1px solid rgba(5, 150, 105, 0.24);
+  }
+  .wb-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #047857;
+  }
+  .wb-trust-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #065F46;
+    opacity: 0.85;
+  }
+  .wb-confirm-bar {
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.08);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+  }
+  .wb-confirm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+  .wb-confirm-label { font-weight: 700; color: #0F1E3D; }
+  .wb-confirm-stat b { color: #059669; }
+  .wb-confirm-track {
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .wb-confirm-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10B981, #059669);
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+  .wb-step-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .wb-step-ok {
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(5, 150, 105, 0.28);
+    background: #FFFFFF;
+    color: #047857;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .wb-step-ok:hover { background: #ECFDF5; }
+  .wb-step-ok.on {
+    background: #059669;
+    border-color: #059669;
+    color: #FFFFFF;
+  }
+  .wb-step-card.is-understood {
+    border-color: rgba(5, 150, 105, 0.35) !important;
+    background: rgba(236, 253, 245, 0.45) !important;
+  }
+  @keyframes wbStepPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); border-color: #FF6B00; }
+    35%, 65% { box-shadow: 0 0 0 5px rgba(255, 107, 0, 0.28); border-color: #FF6B00; background: #FFF7ED; }
+  }
+  .wb-step-card.is-pulse {
+    animation: wbStepPulse 0.9s ease 2;
+  }
+
+  /* ── 变式题错因诊断标签 & 定位回板书按钮 ── */
+  .vd-fb-title {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vd-cause-badge, .ex-cause-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #FEE2E2;
+    color: #B91C1C;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .vd-fb-btn.is-locate {
+    border-color: rgba(22, 43, 84, 0.25) !important;
+    color: #0F1E3D !important;
+    background: #EEF2FF !important;
+    font-weight: 700;
+  }
+  .vd-fb-btn.is-locate:hover {
+    background: #E0E7FF !important;
+  }
+
+  /* ── 错题本：11 大母题热力图 + 错因条 + 一键组卷专练 ── */
+  .nb-heatmap-card, .nb-redrill-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.09);
+    border-radius: 20px;
+    padding: 20px 22px;
+    margin: 18px 0;
+    box-shadow: 0 8px 24px rgba(15, 30, 61, 0.04);
+  }
+  .nb-redrill-card {
+    border-color: rgba(255, 107, 0, 0.35);
+    background: linear-gradient(180deg, #FFFBF7 0%, #FFFFFF 100%);
+  }
+  .nb-redrill-head, .nb-hm-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .nb-hm-title { font-size: 16.5px; font-weight: 800; color: #0F1E3D; }
+  .nb-hm-sub { font-size: 12.5px; color: #64748B; margin-top: 3px; }
+  .nb-hm-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #475569;
+  }
+  .nb-hm-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .nb-hm-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .nb-hm-legend i.lv0 { background: #E2E8F0; }
+  .nb-hm-legend i.lv1 { background: #FCA5A5; }
+  .nb-hm-legend i.lv2 { background: #FDBA74; }
+  .nb-hm-legend i.lv3 { background: #34D399; }
+  .nb-hm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .nb-hm-cell {
+    text-align: left;
+    padding: 12px 13px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .nb-hm-cell:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 30, 61, 0.08); }
+  .nb-hm-cell.is-lv0 { background: #F8FAFC; border-color: #E2E8F0; color: #334155; }
+  .nb-hm-cell.is-lv1 { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+  .nb-hm-cell.is-lv2 { background: #FFF7ED; border-color: #FED7AA; color: #9A3412; }
+  .nb-hm-cell.is-lv3 { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .nb-hm-subj { font-size: 11px; font-weight: 700; opacity: 0.78; }
+  .nb-hm-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .nb-hm-meta { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+  .nb-cause-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .nb-cause-label { font-size: 12.5px; font-weight: 700; color: #475569; }
+  .qs-kind-exam { background: #FFF2E6 !important; color: #C2410C !important; }
+
+  /* ── 视图六：历年真题 & 限时微模考（#view-exam） ── */
+  #view-exam { padding: 28px 0 64px; }
+  .ex-wrap { max-width: 1140px; margin: 0 auto; }
+  .ex-hero {
+    background: linear-gradient(135deg, #0F1E3D 0%, #162B54 62%, #1E3A6E 100%);
+    border-radius: 24px;
+    padding: 28px 30px;
+    color: #FFFFFF;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 24px;
+    box-shadow: 0 18px 44px rgba(15, 30, 61, 0.16);
+    margin-bottom: 22px;
+  }
+  .ex-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FDBA74;
+    background: rgba(255, 107, 0, 0.16);
+    border: 1px solid rgba(255, 107, 0, 0.35);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .ex-h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+  }
+  .ex-sub { font-size: 14px; color: rgba(255, 255, 255, 0.8); line-height: 1.65; margin: 0 0 18px; }
+  .ex-kpi-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ex-kpi {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 10px 16px;
+    min-width: 112px;
+  }
+  .ex-kpi.is-accent { background: rgba(255, 107, 0, 0.18); border-color: rgba(255, 107, 0, 0.4); }
+  .ex-kpi b { display: block; font-size: 18px; font-weight: 800; color: #FFFFFF; }
+  .ex-kpi span { font-size: 11.5px; color: rgba(255, 255, 255, 0.76); }
+  .ex-papers-col { display: flex; flex-direction: column; gap: 12px; }
+  .ex-paper-card {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0F1E3D;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ex-paper-card.is-featured { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18); border: 1.5px solid #FF6B00; }
+  .ex-paper-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ex-paper-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #162B54;
+    background: #EFF4FF;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .ex-paper-hot {
+    font-size: 11px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #FF6B00;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ex-paper-title { font-size: 15.5px; font-weight: 800; color: #0F1E3D; }
+  .ex-paper-desc { font-size: 12.5px; color: #64748B; line-height: 1.5; }
+  .ex-paper-start {
+    align-self: flex-start;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #FF7A1A 0%, #FF6B00 100%);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(255, 107, 0, 0.28);
+  }
+  .ex-paper-start:hover { filter: brightness(1.05); }
+  .ex-history-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.08);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+  .ex-hist-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: #0F1E3D; }
+  .ex-hist-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ex-hist-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .ex-hist-chip em { font-style: normal; font-weight: 800; color: #FF6B00; }
+  .ex-hist-chip i { font-style: normal; color: #64748B; font-size: 11.5px; }
+  .ex-sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .ex-sec-title { font-size: 20px; font-weight: 800; color: #0F1E3D; margin: 0 0 3px; }
+  .ex-sec-hint { font-size: 13px; color: #64748B; }
+  .ex-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ex-filter-group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ex-card, .ex-rep-item {
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.09);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(15, 30, 61, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ex-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .ex-year { font-size: 12px; font-weight: 800; color: #162B54; background: #EEF2FF; padding: 3px 10px; border-radius: 999px; }
+  .ex-subj { font-size: 12px; font-weight: 700; color: #475569; background: #F1F5F9; padding: 3px 9px; border-radius: 999px; }
+  .ex-diff { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: auto; }
+  .ex-diff.is-easy { background: #ECFDF5; color: #047857; }
+  .ex-diff.is-mid { background: #FFF7ED; color: #C2410C; }
+  .ex-diff.is-hard { background: #FEF2F2; color: #B91C1C; }
+  .ex-q { font-size: 15px; line-height: 1.75; color: #0F1E3D; font-weight: 600; }
+  .ex-opts, .ex-mock-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .ex-opt {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #E2E8F0;
+    background: #F8FAFC;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s ease;
+  }
+  .ex-opt:hover { border-color: #FF6B00; background: #FFFBF7; }
+  .ex-opt.is-picked { border-color: #162B54; background: #EEF2FF; box-shadow: 0 0 0 2px rgba(22, 43, 84, 0.14); }
+  .ex-opt.is-right { border-color: #059669; background: #ECFDF5; }
+  .ex-opt.is-wrong { border-color: #DC2626; background: #FEF2F2; }
+  .ex-opt-key {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0F1E3D;
+    flex-shrink: 0;
+  }
+  .ex-opt.is-picked .ex-opt-key { background: #162B54; border-color: #162B54; color: #FFFFFF; }
+  .ex-opt.is-right .ex-opt-key { background: #059669; border-color: #059669; color: #FFFFFF; }
+  .ex-opt.is-wrong .ex-opt-key { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
+  .ex-opt-body { font-size: 14px; color: #0F1E3D; overflow-x: auto; }
+  .ex-fb {
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ex-fb.is-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+  .ex-fb.is-err { background: #FEF2F2; border: 1px solid #FECACA; color: #7F1D1D; }
+  .ex-fb-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 800; }
+  .ex-fb-pit, .ex-fb-exp { color: #1E293B; }
+  .ex-fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .ex-act-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: none;
+    background: #162B54;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ex-act-primary:hover { background: #0F1E3D; }
+  .ex-act-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.2);
+    background: #FFFFFF;
+    color: #0F1E3D;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ex-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
+  .ex-tags { display: flex; gap: 8px; font-size: 12px; color: #64748B; }
+  .ex-link-sop { background: none; border: none; color: #162B54; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .ex-link-sop:hover { color: #FF6B00; }
+
+  /* ── 模考考场 & 成绩单 ── */
+  .ex-mock-wrap { max-width: 1100px; margin: 0 auto; }
+  .ex-mock-topbar {
+    position: sticky;
+    top: 70px;
+    z-index: 20;
+    background: #0F1E3D;
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 12px 30px rgba(15, 30, 61, 0.22);
+    margin-bottom: 18px;
+  }
+  .ex-mock-tb-left, .ex-mock-tb-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .ex-mock-exit, .ex-mock-pause {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ex-mock-title { font-size: 14.5px; font-weight: 800; }
+  .ex-mock-prog { font-size: 13px; color: rgba(255, 255, 255, 0.85); }
+  .ex-mock-clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 17px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+  .ex-mock-clock.is-urgent { background: #DC2626; color: #FFFFFF; }
+  .ex-mock-submit {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: none;
+    background: #FF6B00;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ex-mock-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 18px;
+    align-items: start;
+  }
+  .ex-mock-main, .ex-mock-sheet {
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.09);
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 26px rgba(15, 30, 61, 0.05);
+  }
+  .ex-mock-qhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ex-mock-qnum { font-size: 14px; font-weight: 800; color: #0F1E3D; }
+  .ex-flag-btn {
+    margin-left: auto;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ex-flag-btn.on { background: #FEF3C7; border-color: #F59E0B; color: #B45309; }
+  .ex-mock-qbody { font-size: 17px; line-height: 1.85; color: #0F1E3D; font-weight: 600; margin-bottom: 18px; }
+  .ex-mock-nav { display: flex; justify-content: space-between; margin-top: 22px; }
+  .ex-sheet-title { font-size: 14.5px; font-weight: 800; color: #0F1E3D; margin-bottom: 12px; }
+  .ex-sheet-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .ex-sheet-cell {
+    height: 36px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    font-size: 13px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+  }
+  .ex-sheet-cell.is-done { background: #162B54; border-color: #162B54; color: #FFFFFF; }
+  .ex-sheet-cell.is-flag { border-color: #F59E0B; box-shadow: inset 0 0 0 2px #F59E0B; }
+  .ex-sheet-cell.is-cur { outline: 2.5px solid #FF6B00; outline-offset: 2px; }
+  .ex-sheet-legend { display: flex; gap: 12px; margin-top: 14px; font-size: 12px; color: #64748B; }
+  .ex-sheet-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .ex-sheet-legend i { width: 10px; height: 10px; border-radius: 3px; background: #E2E8F0; display: inline-block; }
+  .ex-sheet-legend i.is-done { background: #162B54; }
+  .ex-sheet-legend i.is-flag { background: #F59E0B; }
+
+  .ex-report-hero {
+    background: linear-gradient(135deg, #0F1E3D 0%, #162B54 100%);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 26px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: 24px;
+  }
+  .ex-rep-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ex-rep-actions .nb-btn-ghost { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.24); }
+  .ex-rep-score-card {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0F1E3D;
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .ex-rep-score { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; }
+  .ex-rep-score b { font-size: 40px; font-weight: 900; color: #FF6B00; line-height: 1; }
+  .ex-rep-score span { font-size: 15px; font-weight: 700; color: #475569; }
+  .ex-rep-bars { display: flex; flex-direction: column; gap: 9px; }
+  .ex-rep-bar-row { display: grid; grid-template-columns: 96px 1fr 40px; align-items: center; gap: 10px; font-size: 12.5px; }
+  .ex-rep-track { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .ex-rep-fill { height: 100%; background: linear-gradient(90deg, #162B54, #FF6B00); border-radius: 999px; }
+  .ex-rep-list { display: flex; flex-direction: column; gap: 14px; }
+  .ex-rep-badge { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .ex-rep-badge.is-ok { background: #ECFDF5; color: #047857; }
+  .ex-rep-badge.is-err { background: #FEF2F2; color: #B91C1C; }
+
+  @media (max-width: 960px) {
+    .hub-cockpit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ex-hero, .ex-report-hero, .ex-mock-grid { grid-template-columns: 1fr; }
+    .ex-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hub-cockpit-grid { grid-template-columns: 1fr; }
+    .ex-opts, .ex-mock-opts { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -4818,6 +5494,7 @@
     <div class="nav-links">
       <a href="#subjectMap" id="nav-home" class="nav-tab active" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},40);return false;">学科广场</a>
       <a href="#solver" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
+      <a href="#exam" id="nav-exam" class="nav-tab" onclick="go('exam');return false;">真题模考</a>
       <a href="#notebook" id="nav-notebook" class="nav-tab" onclick="go('notebook');return false;">错题本<span class="nb-nav-count"></span></a>
       <button type="button" class="nav-search-btn" onclick="openQuickSearch()" title="全局母题快搜 (Ctrl+K)" aria-label="全局母题快搜">
         <span aria-hidden="true">⌕</span><span class="nav-search-txt">快搜</span><span class="nav-search-kbd">Ctrl K</span>
@@ -4843,20 +5520,26 @@
           <h1 class="plaza-title">不只是给答案。<br>两种讲法，把每道考研题<span class="plaza-title-accent">讲透</span>。</h1>
           <p class="plaza-sub">先由高校审校 SOP 定位母题与防坑边界，再由 AI Milo 与 AI Clara 分步语音精讲，做一道题通一类题。</p>
           <div class="hero-metrics">
-            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>11 套母题 SOP</span>
-            <span class="hero-metric-item"><span class="hero-metric-dot"></span>22 节双师语音精讲</span>
-            <span class="hero-metric-item"><span class="hero-metric-dot green"></span>同济 / 浙大教研审校</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>11 套审校母题 SOP</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot"></span>22 节双师语音白板</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot green"></span>SymPy 确定性符号验算</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>历年真题限时微模考</span>
           </div>
           <div class="plaza-cta-row">
             <button class="btn-yuan-primary" onclick="go('solver')">立即拍照 / 输题求解 →</button>
-            <button class="btn-yuan-secondary" onclick="document.getElementById('subjectMap').scrollIntoView({behavior:'smooth'})">逛逛学科选课大厅</button>
+            <button class="btn-yuan-secondary" onclick="go('exam')">进入真题微模考</button>
           </div>
-          <div class="plaza-cta-hint">支持口语描述、LaTeX 输入与题目拍照，自动匹配母题与易错防坑卡</div>
+          <div class="plaza-cta-hint">支持口语描述、LaTeX 输入与题目拍照，每步可确认掌握度并联动防坑卡</div>
         </div>
 
         <div class="hero-try-card" id="heroTryCard"></div>
       </div>
     </div>
+  </section>
+
+  <!-- 段 1.5：商业级学习驾驶舱（四大核心模块直达入口 + 实时学情状态） -->
+  <section class="hub-cockpit-band" aria-label="学习工作台导航驾驶舱">
+    <div class="wrap" id="homeCockpitHost"></div>
   </section>
 
   <!-- 段 2：Apple Pro 纯黑展区（无光晕 · 泰勒公式主角 · 纯文字壁垒 · 双师声场） -->
@@ -5118,6 +5801,13 @@
   <div class="wrap" id="notebookRoot"></div>
 </div>
 
+<!-- ══════════════════════════════════════════════════════════
+     视图六：历年考研真题 & 限时微模考
+     ══════════════════════════════════════════════════════════ -->
+<div class="view" id="view-exam">
+  <div class="wrap" id="examRoot"></div>
+</div>
+
 <footer class="footer">
   <div class="wrap">
     <span>精题研习 · 让每一道经典题都讲得明白</span>
@@ -5157,13 +5847,16 @@
 <script src="js/subjects.js"></script>
 <script src="js/api.js"></script>
 <script src="js/teachers.js"></script>
+<script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js"></script>
 <script src="js/sop-library.js"></script>
 <script src="data/classic-problems.js"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
+<script src="data/real-exams.js"></script>
 <script src="js/study-hub.js"></script>
+<script src="js/exam-hub.js"></script>
 <script src="js/sop-semantic.js"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
 <script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
@@ -5518,13 +6211,15 @@ function go(view) {
   const target = document.getElementById('view-' + view);
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-tab').forEach(a => a.classList.remove('active'));
-  const navKey = view === 'solver' ? 'solver' : (view === 'notebook' ? 'notebook' : 'home');
+  const navKey = view === 'solver' ? 'solver' : (view === 'notebook' ? 'notebook' : (view === 'exam' ? 'exam' : 'home'));
   const navEl = document.getElementById('nav-' + navKey);
   if (navEl) navEl.classList.add('active');
   const navPill = document.getElementById('navTeacherPill');
-  if (navPill) navPill.style.display = (view === 'solver' || view === 'notebook') ? 'none' : '';
+  if (navPill) navPill.style.display = (view === 'solver' || view === 'notebook' || view === 'exam') ? 'none' : '';
+  if (view === 'home' && typeof renderHomeCockpit === 'function') renderHomeCockpit();
   if (view === 'solver' && typeof renderSolverTeacher === 'function') renderSolverTeacher();
   if (view === 'notebook' && typeof renderNotebookView === 'function') renderNotebookView();
+  if (view === 'exam' && typeof renderExamView === 'function') renderExamView();
   window.scrollTo({ top: 0, behavior: 'instant' });
   history.replaceState(null, '', view === 'home' ? '#' : '#' + view);
 }
@@ -7004,9 +7699,68 @@ function renderPlazaMascots() {
     </div>`;
 }
 
+function renderHomeCockpit() {
+  const host = document.getElementById('homeCockpitHost');
+  if (!host) return;
+  const ov = typeof getStudyOverview === 'function'
+    ? getStudyOverview()
+    : { notebookPending: 0, touchedSops: 0, totalSops: 11 };
+  const ex = typeof getExamSummary === 'function'
+    ? getExamSummary()
+    : { totalExams: 10, paperCount: 2, latest: null };
+
+  host.innerHTML = `
+    <div class="hub-cockpit-head">
+      <div class="hub-cockpit-title">一站式考研数学 AI 学习工作台</div>
+      <div class="hub-cockpit-sub">听懂母题 → 实时 SymPy 验算 → 真题限时模考 → 热力图错题闭环</div>
+    </div>
+    <div class="hub-cockpit-grid">
+      <button type="button" class="hub-card" onclick="go('solver')">
+        <div class="hub-card-top">
+          <span class="hub-ico is-orange" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <span class="hub-pill is-hot">左讲台 + 右白板</span>
+        </div>
+        <div class="hub-card-title">智能解题工作台</div>
+        <div class="hub-card-desc">拍照或输题自动匹配教研 SOP，双师同步语音配点阵白板、每步掌握确认与 SymPy 实算。</div>
+        <span class="hub-card-go">立即进入工作台 →</span>
+      </button>
+
+      <button type="button" class="hub-card" onclick="go('exam')">
+        <div class="hub-card-top">
+          <span class="hub-ico is-navy" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="hub-pill ${ex.latest ? 'is-ok' : 'is-hot'}">${ex.latest ? `上次 ${ex.latest.score}/${ex.latest.totalScore} 分` : `${ex.totalExams} 题 · ${ex.paperCount} 套卷`}</span>
+        </div>
+        <div class="hub-card-title">历年真题 & 限时模考</div>
+        <div class="hub-card-desc">2021–2025 考研高频真题精刷与 20/30 分钟倒计时微模考，交卷自动诊断并直达对应 SOP。</div>
+        <span class="hub-card-go">开始刷真题 / 模考 →</span>
+      </button>
+
+      <button type="button" class="hub-card" onclick="go('notebook')">
+        <div class="hub-card-top">
+          <span class="hub-ico is-emerald" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+          <span class="hub-pill ${ov.notebookPending > 0 ? 'is-hot' : 'is-ok'}">${ov.notebookPending > 0 ? `${ov.notebookPending} 题待重刷` : '热力图已就绪'}</span>
+        </div>
+        <div class="hub-card-title">错题本 & 掌握热力图</div>
+        <div class="hub-card-desc">11 大母题四档热力图 + 六维薄弱雷达 + 按错因一键组卷再练，支持打印 A4 重做卷。</div>
+        <span class="hub-card-go">查看学情与错题本 →</span>
+      </button>
+
+      <button type="button" class="hub-card" onclick="document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'})">
+        <div class="hub-card-top">
+          <span class="hub-ico is-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="hub-pill">已学 ${ov.touchedSops} / ${ov.totalSops} 类</span>
+        </div>
+        <div class="hub-card-title">教研审校 SOP 母题库</div>
+        <div class="hub-card-desc">覆盖高数、线性代数、概率论核心高频母题，标注教材出处、易错防坑卡与同源变式阶梯。</div>
+        <span class="hub-card-go">浏览学科选课大厅 →</span>
+      </button>
+    </div>`;
+}
+
 window.addEventListener('load', function () {
   initDynamicMathBg();
   renderHeroTryCard();
+  renderHomeCockpit();
   renderPlazaMascots();
   renderSubjectCards();
   renderSampleChips();
@@ -7024,7 +7778,7 @@ window.addEventListener('load', function () {
   renderNavTeacherPill();
   if (typeof updateNotebookNavBadge === 'function') updateNotebookNavBadge();
   const initHash = (location.hash || '').replace(/^#/, '');
-  if (initHash === 'solver' || initHash === 'notebook') {
+  if (initHash === 'solver' || initHash === 'notebook' || initHash === 'exam') {
     go(initHash);
   }
 

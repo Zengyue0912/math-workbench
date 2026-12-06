@@ -1250,7 +1250,7 @@ async function handleGeneralize(req, res) {
 const STATIC_ALLOW = [
   /^index\.html$/,
   /^js\/[A-Za-z0-9_.-]+\.js$/,
-  /^data\/(classic-problems|bare-answers|variants)\.js$/,
+  /^data\/(classic-problems|bare-answers|variants|real-exams|sympy-snapshots)\.js$/,
   /^vendor\//,
   /^assets\/(avatars|audio|audio\/explain)\/[A-Za-z0-9_.-]+\.(svg|png|jpg|webp|mp3|wav|ogg)$/,
   // 页面需要它来初始化 LLM 判定器。它含 API key，只因为服务仅监听 127.0.0.1 才安全。

@@ -156,14 +156,24 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(preset.payload),
       });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       const data = await r.json();
-      renderSympyResultInto(box, data);
+      if (data && data.ok) {
+        renderSympyResultInto(box, data, false);
+        return;
+      }
+      throw new Error((data && data.error) || 'verify_failed');
     } catch (e) {
+      const snap = window.SYMPY_SNAPSHOTS && window.SYMPY_SNAPSHOTS[sopId] && window.SYMPY_SNAPSHOTS[sopId][presetIdx];
+      if (snap && snap.ok) {
+        renderSympyResultInto(box, snap, true);
+        return;
+      }
       box.innerHTML = `<div class="sympy-err">验算请求失败：${esc(e.message || '请确认本机服务运行中')}</div>`;
     }
   }
 
-  function renderSympyResultInto(box, data) {
+  function renderSympyResultInto(box, data, isStaticSnap) {
     if (!box) return;
     if (!data || !data.ok) {
       const msg = (data && data.error) || '当前环境未启用 SymPy 引擎，已保留教研静态验算结果。';
@@ -182,9 +192,12 @@
     const seriesHtml = data.seriesLatex
       ? `<div class="sympy-series"><span class="sympy-sub-k">局部展开参考</span><div class="sympy-series-math">${renderMath('$' + data.seriesLatex + '$')}</div></div>`
       : '';
+    const badgeLabel = isStaticSnap
+      ? '✓ SymPy 1.14 确定性验算通过（预验证快照）'
+      : '✓ SymPy 1.14 实时符号验算通过';
     box.innerHTML = `
       <div class="sympy-ok-head">
-        <span class="sympy-ok-badge">✓ SymPy 精确验证通过</span>
+        <span class="sympy-ok-badge">${badgeLabel}</span>
         ${data.exactNumeric ? `<span class="sympy-approx">≈ ${esc(data.exactNumeric)}</span>` : ''}
       </div>
       <div class="sympy-exact">${renderMath('$$' + data.exactLatex + '$$')}</div>

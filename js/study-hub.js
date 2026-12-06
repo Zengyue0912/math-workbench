@@ -10,7 +10,16 @@
   const NB_KEY = 'jtyx_notebook_v1';
   const STATS_KEY = 'jtyx_study_stats_v1';
 
-  const CAUSE_TAGS = ['方法没想起', '掉进易错坑', '计算失误', '公式记混'];
+  const CAUSE_TAGS = ['展开阶数不足', '等价替换误用', '符号或系数失误', '公式条件记混', '方法没想起', '掉进易错坑'];
+
+  function inferCauseTag(pitfallText) {
+    const s = String(pitfallText || '');
+    if (/阶|展开|主部/.test(s)) return '展开阶数不足';
+    if (/等价|加减|相消/.test(s)) return '等价替换误用';
+    if (/负号|符号|系数|乘|除|还原/.test(s)) return '符号或系数失误';
+    if (/公式|条件|迹|行列式|伴随|未定式/.test(s)) return '公式条件记混';
+    return '掉进易错坑';
+  }
 
   function esc(s) {
     return String(s || '')
@@ -220,36 +229,163 @@
     } else {
       const safeQ = encodeURIComponent(v.question);
       const safeNote = encodeURIComponent(chosen.pitfall || v.explanation);
+      const causeTag = chosen.causeTag || inferCauseTag(chosen.pitfall);
       fb.className = 'vd-feedback is-err';
       fb.innerHTML = `
-        <div class="vd-fb-title">✗ 掉进高频坑了 · 正确答案是 ${esc(correctOpt ? correctOpt.key : '')}</div>
-        <div class="vd-fb-pit"><b>错因诊断：</b>${renderMath(chosen.pitfall || '思路略有偏差，请对照核心步骤核对。')}</div>
+        <div class="vd-fb-title">
+          <span>✗ 掉进高频坑了 · 正确答案是 ${esc(correctOpt ? correctOpt.key : '')}</span>
+          <span class="vd-cause-badge">错因归类：${esc(causeTag)}</span>
+        </div>
+        <div class="vd-fb-pit"><b>踩坑诊断：</b>${renderMath(chosen.pitfall || '思路略有偏差，请对照核心步骤核对。')}</div>
         <div class="vd-fb-body"><b>标准思路：</b>${renderMath(v.explanation)}</div>
         <div class="vd-fb-actions">
           <button type="button" class="vd-fb-btn is-primary"
-                  onclick="saveVariantToNotebook('${esc(sopId)}', '${esc(v.id)}', decodeURIComponent('${safeQ}'), decodeURIComponent('${safeNote}'), this)">
-            ${ICO.star}<span>记入错题本（掉进易错坑）</span>
+                  onclick="saveVariantToNotebook('${esc(sopId)}', '${esc(v.id)}', decodeURIComponent('${safeQ}'), decodeURIComponent('${safeNote}'), this, '${esc(causeTag)}')">
+            ${ICO.star}<span>记入错题本（${esc(causeTag)}）</span>
           </button>
           ${typeof v.relatedStepIdx === 'number' ? `
-            <button type="button" class="vd-fb-btn" onclick="if(typeof askStuckStep==='function') askStuckStep(${v.relatedStepIdx})">
-              回顾第 ${v.relatedStepIdx + 1} 步板书 →
+            <button type="button" class="vd-fb-btn is-locate" onclick="if(typeof focusSopStepCard==='function') focusSopStepCard(${v.relatedStepIdx}); else if(typeof askStuckStep==='function') askStuckStep(${v.relatedStepIdx});">
+              定位回第 ${v.relatedStepIdx + 1} 步板书与防坑卡 →
             </button>` : ''}
         </div>`;
     }
     if (typeof fitFormulasSoon === 'function') fitFormulasSoon(fb);
   }
 
-  function saveVariantToNotebook(sopId, variantId, question, note, btnEl) {
-    upsertNotebookItem({ sopId, variantId, question, cause: '掉进易错坑', note });
+  function saveVariantToNotebook(sopId, variantId, question, note, btnEl, causeTag) {
+    upsertNotebookItem({ sopId, variantId, question, cause: causeTag || '掉进易错坑', note });
     if (btnEl) {
       btnEl.innerHTML = ICO.starFill + '<span>已收入错题本</span>';
       btnEl.disabled = true;
     }
   }
 
-  /* ── 2. 我的错题本 & 薄弱 SOP 雷达图 ── */
+  /* ── 2. 我的错题本 & 薄弱 SOP 雷达图 & 知识点掌握热力图 ── */
   let nbFilterSubject = '全部';
   let nbFilterStatus = 'all';
+  let nbFilterCause = '全部';
+  let nbRedrillState = null;
+
+  function computeSopMasteryList() {
+    const stats = readStats();
+    const nb = readNotebook();
+    let stepChecks = {};
+    try { stepChecks = JSON.parse(localStorage.getItem('jtyx_step_checks_v1') || '{}') || {}; } catch (_) {}
+
+    return (window.SOP_LIBRARY || []).map(s => {
+      const st = stats[s.id] || { visits: 0, right: 0, wrong: 0 };
+      const pendingErr = nb.filter(x => x.sopId === s.id && x.status !== 'mastered').length;
+      const doneSteps = stepChecks[s.id] ? Object.keys(stepChecks[s.id]).length : 0;
+      const stepBonus = s.steps && s.steps.length ? Math.round((doneSteps / s.steps.length) * 20) : 0;
+
+      let score = 0;
+      let level = 'lv0'; // 未涉足
+      let label = '未开始';
+      const touched = st.visits > 0 || st.right > 0 || st.wrong > 0 || pendingErr > 0 || doneSteps > 0;
+      if (touched) {
+        score = 44 + Math.min(18, st.visits * 6) + Math.min(30, st.right * 16) + stepBonus - Math.min(28, st.wrong * 12) - pendingErr * 14;
+        score = Math.max(18, Math.min(99, score));
+        if (score >= 78 && pendingErr === 0) { level = 'lv3'; label = '已掌握'; }
+        else if (score >= 52) { level = 'lv2'; label = '巩固中'; }
+        else { level = 'lv1'; label = '薄弱待补'; }
+      }
+      return { sop: s, score, level, label, pendingErr, st };
+    });
+  }
+
+  function renderHeatmapSection() {
+    const items = computeSopMasteryList();
+    if (!items.length) return '';
+    return `
+      <section class="nb-heatmap-card" aria-label="11大母题掌握热力图">
+        <div class="nb-hm-head">
+          <div>
+            <div class="nb-hm-title">11 大考研母题掌握热力图</div>
+            <div class="nb-hm-sub">综合听讲确认步数、变式 / 真题正确率与待重刷错题实时着色，点击任意方格直达精讲</div>
+          </div>
+          <div class="nb-hm-legend">
+            <span><i class="lv0"></i>未开始</span>
+            <span><i class="lv1"></i>薄弱待补</span>
+            <span><i class="lv2"></i>巩固中</span>
+            <span><i class="lv3"></i>已掌握</span>
+          </div>
+        </div>
+        <div class="nb-hm-grid">
+          ${items.map(it => `
+            <button type="button" class="nb-hm-cell is-${it.level}" onclick="solveFromSop('${esc(it.sop.id)}')"
+                    title="${esc(it.sop.subject)} · ${esc(it.sop.subcategory)}（${esc(it.label)}）">
+              <span class="nb-hm-subj">${esc(it.sop.subject)}</span>
+              <span class="nb-hm-name">${esc(it.sop.subcategory)}</span>
+              <span class="nb-hm-meta">${it.level === 'lv0' ? '点击首学' : `${it.score}分 · ${it.label}`}${it.pendingErr ? ` · ${it.pendingErr}错` : ''}</span>
+            </button>`).join('')}
+        </div>
+      </section>`;
+  }
+
+  function startNotebookRedrill() {
+    const pending = readNotebook().filter(x => x.status !== 'mastered');
+    if (!pending.length) {
+      if (typeof showToast === 'function') showToast('当前没有待重刷的错题，先去刷真题或变式吧！');
+      return;
+    }
+    const questions = [];
+    const seen = new Set();
+    pending.forEach(item => {
+      const variants = (window.SOP_VARIANTS && window.SOP_VARIANTS[item.sopId]) || [];
+      const exams = (window.REAL_EXAMS || []).filter(e => e.sopId === item.sopId);
+      const pool = [...variants, ...exams];
+      const match = pool.find(q => q.id === item.variantId) || pool[0];
+      if (match && !seen.has(match.id)) {
+        seen.add(match.id);
+        questions.push({ nbId: item.id, sopId: item.sopId, q: match });
+      }
+    });
+    if (!questions.length) {
+      if (typeof showToast === 'function') showToast('暂未匹配到可重刷变式题，请点击单条错题回工作台重听。');
+      return;
+    }
+    nbRedrillState = { questions, idx: 0, picked: null, solved: 0 };
+    renderNotebookView();
+  }
+
+  function answerNotebookRedrill(optIdx) {
+    if (!nbRedrillState) return;
+    const cur = nbRedrillState.questions[nbRedrillState.idx];
+    const opt = cur.q.options[optIdx];
+    nbRedrillState.picked = optIdx;
+    const ok = !!(opt && opt.correct);
+    recordVariantAttempt(cur.sopId, ok);
+    if (ok) {
+      nbRedrillState.solved += 1;
+      const list = readNotebook();
+      const it = list.find(x => x.id === cur.nbId);
+      if (it) {
+        it.status = 'mastered';
+        it.updatedAt = new Date().toISOString();
+        saveNotebook(list);
+      }
+    }
+    renderNotebookView();
+  }
+
+  function nextNotebookRedrill() {
+    if (!nbRedrillState) return;
+    if (nbRedrillState.idx < nbRedrillState.questions.length - 1) {
+      nbRedrillState.idx += 1;
+      nbRedrillState.picked = null;
+      renderNotebookView();
+    } else {
+      const solved = nbRedrillState.solved;
+      nbRedrillState = null;
+      if (typeof showToast === 'function') showToast(`错题专练完成！本次新攻克 ${solved} 题。`);
+      renderNotebookView();
+    }
+  }
+
+  function closeNotebookRedrill() {
+    nbRedrillState = null;
+    renderNotebookView();
+  }
 
   function computeRadarDimensions() {
     const stats = readStats();
@@ -336,35 +472,86 @@
       if (nbFilterSubject !== '全部' && item.subject !== nbFilterSubject) return false;
       if (nbFilterStatus === 'review' && item.status === 'mastered') return false;
       if (nbFilterStatus === 'mastered' && item.status !== 'mastered') return false;
+      if (nbFilterCause !== '全部' && item.cause !== nbFilterCause) return false;
       return true;
     });
 
     const pendingCount = all.filter(x => x.status !== 'mastered').length;
     const masteredCount = all.filter(x => x.status === 'mastered').length;
 
+    // 错因分布统计
+    const causeCounts = {};
+    all.forEach(x => { causeCounts[x.cause || '掉进易错坑'] = (causeCounts[x.cause || '掉进易错坑'] || 0) + 1; });
+    const causeEntries = Object.entries(causeCounts).sort((a, b) => b[1] - a[1]);
+
+    const redrillHtml = nbRedrillState ? (() => {
+      const cur = nbRedrillState.questions[nbRedrillState.idx];
+      const q = cur.q;
+      const hasPicked = typeof nbRedrillState.picked === 'number';
+      const chosen = hasPicked ? q.options[nbRedrillState.picked] : null;
+      return `
+        <section class="nb-redrill-card" id="nbRedrillCard">
+          <div class="nb-redrill-head">
+            <div>
+              <span class="vd-kicker">智能错题组卷再练 · 做对自动标为已攻克</span>
+              <div class="nb-hm-title">错题专练第 ${nbRedrillState.idx + 1} / ${nbRedrillState.questions.length} 题</div>
+            </div>
+            <button type="button" class="nb-act-del" onclick="closeNotebookRedrill()">退出专练</button>
+          </div>
+          <div class="vd-q" style="margin:12px 0;">${renderMath(q.question)}</div>
+          <div class="vd-opts">
+            ${q.options.map((op, oi) => {
+              let cls = 'vd-opt';
+              if (hasPicked) {
+                if (op.correct) cls += ' is-right';
+                if (oi === nbRedrillState.picked && !op.correct) cls += ' is-wrong';
+              }
+              return `
+                <button type="button" class="${cls}" ${hasPicked ? 'disabled' : ''} onclick="answerNotebookRedrill(${oi})">
+                  <span class="vd-opt-key">${esc(op.key)}</span>
+                  <span class="vd-opt-body">${renderMath('$' + op.latex + '$')}</span>
+                </button>`;
+            }).join('')}
+          </div>
+          ${hasPicked ? `
+            <div class="vd-feedback ${chosen.correct ? 'is-ok' : 'is-err'}" style="margin-top:12px;">
+              <div class="vd-fb-title">${chosen.correct ? '✓ 重刷通过！已自动从待重刷移至「已攻克」' : '✗ 还是有偏差，建议回看 SOP 再巩固'}</div>
+              ${!chosen.correct && chosen.pitfall ? `<div class="vd-fb-pit"><b>踩坑点：</b>${renderMath(chosen.pitfall)}</div>` : ''}
+              <div class="vd-fb-body">${renderMath(q.explanation)}</div>
+              <div class="vd-fb-actions">
+                <button type="button" class="vd-fb-btn is-primary" onclick="nextNotebookRedrill()">
+                  ${nbRedrillState.idx < nbRedrillState.questions.length - 1 ? '下一道错题 →' : '完成本次专练 ✓'}
+                </button>
+                <button type="button" class="vd-fb-btn" onclick="solveFromSop('${esc(cur.sopId)}')">去听双师精讲 →</button>
+              </div>
+            </div>` : ''}
+        </section>`;
+    })() : '';
+
     host.innerHTML = `
       <div class="nb-wrap">
         <div class="nb-hero">
           <div class="nb-hero-left">
-            <span class="nb-kicker">学情沉淀 · 刷题闭环</span>
+            <span class="nb-kicker">学情沉淀 · 错因归集 · 闭环再练</span>
             <h1 class="nb-h1">我的考研数学错题本</h1>
-            <p class="nb-sub">错题自动按母题 SOP 与踩坑原因归类，支持一键回听双师讲解与导出 A4 重做卷。</p>
+            <p class="nb-sub">错题自动按母题 SOP 与踩坑原因归类，结合热力图定位薄弱点，支持一键组卷再练与导出 A4 重做卷。</p>
             <div class="nb-stat-pills">
               <div class="nb-stat-pill"><b>${all.length}</b><span>累计收录</span></div>
               <div class="nb-stat-pill is-warn"><b>${pendingCount}</b><span>待重刷</span></div>
               <div class="nb-stat-pill is-ok"><b>${masteredCount}</b><span>已攻克</span></div>
             </div>
             <div class="nb-hero-actions">
-              <button type="button" class="nb-btn-primary" onclick="printNotebookSheet()">${ICO.printer}<span>打印 A4 重做卷</span></button>
-              <button type="button" class="nb-btn-ghost" onclick="exportNotebookMarkdown()">${ICO.download}<span>导出 Markdown</span></button>
-              <button type="button" class="nb-btn-ghost" onclick="go('solver')">去拍照 / 输题继续刷 →</button>
+              <button type="button" class="nb-btn-primary" onclick="startNotebookRedrill()">一键组卷再练 (${pendingCount}) →</button>
+              <button type="button" class="nb-btn-ghost" onclick="printNotebookSheet()">${ICO.printer}<span>打印 A4 卷</span></button>
+              <button type="button" class="nb-btn-ghost" onclick="exportNotebookMarkdown()">${ICO.download}<span>导出 MD</span></button>
+              <button type="button" class="nb-btn-ghost" onclick="go('exam')">去刷真题模考 →</button>
             </div>
           </div>
 
           <div class="nb-radar-card">
             <div class="nb-radar-top">
-              <span class="nb-radar-title">个人薄弱 SOP 雷达图</span>
-              <span class="nb-radar-hint">随刷题与变式小测实时更新</span>
+              <span class="nb-radar-title">个人薄弱 SOP 六维雷达</span>
+              <span class="nb-radar-hint">随刷题与模考实时更新</span>
             </div>
             ${renderRadarSvg(dims)}
             <div class="nb-weak-bar">
@@ -373,6 +560,17 @@
             </div>
           </div>
         </div>
+
+        ${redrillHtml}
+        ${renderHeatmapSection()}
+
+        ${causeEntries.length ? `
+          <div class="nb-cause-bar">
+            <span class="nb-cause-label">按错因筛选：</span>
+            <button type="button" class="nb-chip ${nbFilterCause === '全部' ? 'on' : ''}" onclick="setNotebookFilter('cause', '全部')">全部错因</button>
+            ${causeEntries.map(([c, cnt]) => `
+              <button type="button" class="nb-chip ${nbFilterCause === c ? 'on' : ''}" onclick="setNotebookFilter('cause', '${esc(c)}')">${esc(c)} (${cnt})</button>`).join('')}
+          </div>` : ''}
 
         <div class="nb-toolbar">
           <div class="nb-filter-group" role="group" aria-label="按学科筛选">
@@ -428,6 +626,7 @@
   function setNotebookFilter(kind, val) {
     if (kind === 'subject') nbFilterSubject = val;
     if (kind === 'status') nbFilterStatus = val;
+    if (kind === 'cause') nbFilterCause = val;
     renderNotebookView();
   }
 
@@ -521,6 +720,16 @@
         sub: `${p.subcategory} · 对照实测`,
         blob: [p.subject, p.subcategory, p.question, p.source].join(' ').toLowerCase(),
         action: () => { closeQuickSearch(); solveFromProblem(p.id); },
+      });
+    });
+    (window.REAL_EXAMS || []).forEach(e => {
+      items.push({
+        kind: 'exam',
+        badge: e.year,
+        title: e.question.replace(/\$/g, '').slice(0, 64),
+        sub: `${e.subject} · ${e.difficulty} · 历年真题`,
+        blob: [e.year, e.subject, e.difficulty, e.question, (e.tags || []).join(' '), '真题', '模考'].join(' ').toLowerCase(),
+        action: () => { closeQuickSearch(); go('exam'); },
       });
     });
     readNotebook().forEach(n => {
@@ -621,12 +830,29 @@
   document.addEventListener('keydown', handleQuickSearchKeydown);
   document.addEventListener('DOMContentLoaded', updateNotebookNavBadge);
 
+  function getStudyOverview() {
+    const nb = readNotebook();
+    const mastery = computeSopMasteryList();
+    const masteredSops = mastery.filter(m => m.level === 'lv3').length;
+    const touchedSops = mastery.filter(m => m.level !== 'lv0').length;
+    return {
+      notebookTotal: nb.length,
+      notebookPending: nb.filter(x => x.status !== 'mastered').length,
+      masteredSops,
+      touchedSops,
+      totalSops: mastery.length || 11,
+    };
+  }
+
   /* ── 暴露全局接口 ── */
   window.renderVariantDrillInto = renderVariantDrillInto;
   window.answerVariant = answerVariant;
   window.saveVariantToNotebook = saveVariantToNotebook;
   window.renderNotebookActionBtn = renderNotebookActionBtn;
   window.toggleQuickNotebook = toggleQuickNotebook;
+  window.upsertNotebookItem = upsertNotebookItem;
+  window.recordVariantAttempt = recordVariantAttempt;
+  window.getStudyOverview = getStudyOverview;
   window.renderNotebookView = renderNotebookView;
   window.setNotebookFilter = setNotebookFilter;
   window.updateNotebookCause = updateNotebookCause;
@@ -635,6 +861,10 @@
   window.removeNotebookItem = removeNotebookItem;
   window.exportNotebookMarkdown = exportNotebookMarkdown;
   window.printNotebookSheet = printNotebookSheet;
+  window.startNotebookRedrill = startNotebookRedrill;
+  window.answerNotebookRedrill = answerNotebookRedrill;
+  window.nextNotebookRedrill = nextNotebookRedrill;
+  window.closeNotebookRedrill = closeNotebookRedrill;
   window.recordStudyTouch = recordStudyTouch;
   window.updateNotebookNavBadge = updateNotebookNavBadge;
   window.openQuickSearch = openQuickSearch;

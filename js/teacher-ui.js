@@ -1065,28 +1065,56 @@
 
     const sympyHtml = typeof window.renderSympyPanelHtml === 'function' ? window.renderSympyPanelHtml(s.id) : '';
     const visualHtml = typeof window.renderVisualWidgetHtml === 'function' ? window.renderVisualWidgetHtml(s.id) : '';
+    const checkedSteps = readStepChecks(s.id);
+    const checkedCount = s.steps.filter((_, i) => checkedSteps[i]).length;
+    const pct = s.steps.length ? Math.round((checkedCount / s.steps.length) * 100) : 0;
 
     return `
-      <aside class="wb-board" id="wbBoard" aria-label="同步动态板书">
+      <aside class="wb-board" id="wbBoard" data-sop-id="${escapeHtml(s.id)}" aria-label="同步动态板书">
+        <div class="wb-trust-banner">
+          <span class="wb-trust-pill">
+            <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span>教研 SOP 约束 · SymPy 符号验算</span>
+          </span>
+          <span class="wb-trust-meta">v${escapeHtml(s.version || '1.0')} · 已审校</span>
+        </div>
+
         <div class="wb-board-head">
           <div>
-            <div class="wb-board-kicker">同步板书 · 随语音自动高亮</div>
+            <div class="wb-board-kicker">右侧同步推导白板 · 随语音自动高亮</div>
             <div class="wb-board-title">${escapeHtml(s.subcategory)} · 共 ${s.steps.length} 步</div>
           </div>
           <span class="wb-board-hint">点卡片可跳播</span>
         </div>
 
+        <div class="wb-confirm-bar" id="wbConfirmBar">
+          <div class="wb-confirm-row">
+            <span class="wb-confirm-label">每步掌握确认</span>
+            <span class="wb-confirm-stat" id="wbConfirmStat">已确认 <b>${checkedCount}</b> / ${s.steps.length} 步</span>
+          </div>
+          <div class="wb-confirm-track"><div class="wb-confirm-fill" id="wbConfirmFill" style="width:${pct}%"></div></div>
+        </div>
+
         <div class="wb-steps-list">
-          ${s.steps.map((st, i) => `
-            <div class="wb-step-card" data-step-idx="${i}" onclick="seekExplainToStep(${i})">
+          ${s.steps.map((st, i) => {
+            const isOk = !!checkedSteps[i];
+            return `
+            <div class="wb-step-card ${isOk ? 'is-understood' : ''}" data-step-idx="${i}" onclick="seekExplainToStep(${i})">
               <div class="wb-step-top">
                 <span class="wb-step-num">${i + 1}</span>
                 <span class="wb-step-title">${escapeHtml(st.title)}</span>
-                <button type="button" class="wb-step-ask" onclick="event.stopPropagation(); askStuckStep(${i}, this)">卡住了</button>
+                <div class="wb-step-btns">
+                  <button type="button" class="wb-step-ok ${isOk ? 'on' : ''}"
+                          onclick="event.stopPropagation(); toggleStepUnderstood('${escapeHtml(s.id)}', ${i}, this)">
+                    ${isOk ? '✓ 已懂' : '听懂了'}
+                  </button>
+                  <button type="button" class="wb-step-ask" onclick="event.stopPropagation(); askStuckStep(${i}, this)">有点卡</button>
+                </div>
               </div>
               <div class="wb-step-body">${md(st.body)}</div>
               ${st.why ? `<div class="wb-step-why"><b>关键思路：</b>${md(st.why)}</div>` : ''}
-            </div>`).join('')}
+            </div>`;
+          }).join('')}
         </div>
 
         <div class="wb-answer-strip">
@@ -1114,6 +1142,68 @@
         </div>
       </aside>`;
   }
+
+  const STEP_CHECK_KEY = 'jtyx_step_checks_v1';
+
+  function readAllStepChecks() {
+    try {
+      const raw = localStorage.getItem(STEP_CHECK_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object') ? obj : {};
+    } catch (_) { return {}; }
+  }
+
+  function readStepChecks(sopId) {
+    const all = readAllStepChecks();
+    return (all[sopId] && typeof all[sopId] === 'object') ? all[sopId] : {};
+  }
+
+  window.toggleStepUnderstood = function (sopId, stepIdx, btnEl) {
+    const all = readAllStepChecks();
+    if (!all[sopId] || typeof all[sopId] !== 'object') all[sopId] = {};
+    const next = !all[sopId][stepIdx];
+    if (next) all[sopId][stepIdx] = true;
+    else delete all[sopId][stepIdx];
+    try { localStorage.setItem(STEP_CHECK_KEY, JSON.stringify(all)); } catch (_) {}
+
+    const card = btnEl ? btnEl.closest('.wb-step-card') : null;
+    if (card) card.classList.toggle('is-understood', next);
+    if (btnEl) {
+      btnEl.classList.toggle('on', next);
+      btnEl.textContent = next ? '✓ 已懂' : '听懂了';
+    }
+
+    const board = document.getElementById('wbBoard');
+    if (board) {
+      const cards = board.querySelectorAll('.wb-step-card');
+      const total = cards.length;
+      const done = board.querySelectorAll('.wb-step-card.is-understood').length;
+      const stat = document.getElementById('wbConfirmStat');
+      const fill = document.getElementById('wbConfirmFill');
+      if (stat) stat.innerHTML = `已确认 <b>${done}</b> / ${total} 步`;
+      if (fill) fill.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+    }
+    if (next && typeof window.recordStudyTouch === 'function') {
+      window.recordStudyTouch(sopId);
+    }
+  };
+
+  window.focusSopStepCard = function (stepIdx) {
+    const board = document.getElementById('wbBoard');
+    if (board) {
+      const card = board.querySelector(`.wb-step-card[data-step-idx="${stepIdx}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('is-pulse');
+        void card.offsetWidth;
+        card.classList.add('is-pulse');
+        setTimeout(() => card.classList.remove('is-pulse'), 2000);
+      }
+    }
+    if (typeof window.askStuckStep === 'function') {
+      window.askStuckStep(stepIdx);
+    }
+  };
 
   function renderTeacherExplain(ctx, mountId) {
     // ctx: { sop, question, res }
@@ -1168,6 +1258,15 @@
     }
     if (typeof window.recordStudyTouch === 'function') {
       window.recordStudyTouch(ctx.sop.id);
+    }
+    if (typeof window.runSopSympyVerify === 'function') {
+      const targetSopId = ctx.sop.id;
+      setTimeout(() => {
+        const card = document.getElementById('sympyCard');
+        if (card && card.dataset.sopId === targetSopId) {
+          window.runSopSympyVerify(targetSopId, 0);
+        }
+      }, 80);
     }
     if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
 
