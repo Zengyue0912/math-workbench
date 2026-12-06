@@ -2200,11 +2200,17 @@
 
   .band-hero {
     position: relative;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F2F7FF 100%);
-    padding: 58px 0 68px;
+    background-color: #F8FAFF;
+    background-image:
+      radial-gradient(640px 420px at 88% 12%, rgba(0, 113, 227, 0.09) 0%, transparent 70%),
+      radial-gradient(520px 360px at 10% 90%, rgba(255, 107, 0, 0.07) 0%, transparent 72%),
+      linear-gradient(rgba(15, 30, 61, 0.036) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 30, 61, 0.036) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    padding: 64px 0 76px;
     text-align: left;
     overflow: hidden;
-    border-bottom: 1px solid rgba(15, 30, 61, 0.06);
+    border-bottom: 1px solid rgba(15, 30, 61, 0.07);
   }
   .hero-split {
     display: grid;
@@ -2289,13 +2295,23 @@
     margin-top: 14px; font-size: 13px; color: #6E6E73;
   }
 
-  /* ── 首屏右侧：猿辅导式「高频真题 · 即时试听体验卡」 ── */
+  /* ── 首屏右侧：旗舰纵深感「高频真题 · 即时 SOP 拆解卡」 ── */
   .hero-try-card {
+    position: relative;
     background: #FFFFFF;
     border-radius: 24px;
-    padding: 24px 26px;
-    box-shadow: 0 18px 48px rgba(15, 30, 61, 0.09);
-    border: 1px solid rgba(15, 30, 61, 0.06);
+    padding: 26px 28px;
+    box-shadow:
+      0 24px 60px -16px rgba(15, 30, 61, 0.14),
+      0 4px 14px -2px rgba(15, 30, 61, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(15, 30, 61, 0.08);
+    overflow: hidden;
+  }
+  .hero-try-card::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #FF6B00 0%, #0071E3 100%);
   }
   .hero-try-head {
     display: flex; align-items: center; justify-content: space-between;
@@ -2429,12 +2445,14 @@
     .hero-try-card { text-align: left; }
   }
 
-  /* ── 段 2：深海智学蓝黑板 + 明亮网校名师课堂区 ── */
+  /* ── 段 2：剧场级聚光深海蓝黑板 + 明亮双师名师课堂区 ── */
   .band-dark {
     position: relative;
-    background: linear-gradient(180deg, #0F1E3D 0%, #15284E 55%, #F5F7FB 55%, #F5F7FB 100%);
+    background:
+      radial-gradient(780px 420px at 50% 18%, rgba(41, 151, 255, 0.20) 0%, transparent 68%),
+      linear-gradient(180deg, #0B162C 0%, #13264B 56%, #F5F7FB 56%, #F5F7FB 100%);
     color: #F5F5F7;
-    padding: 72px 0 68px;
+    padding: 78px 0 72px;
     overflow: hidden;
   }
   .dark-title {
@@ -2451,11 +2469,31 @@
 
   .taylor-board {
     max-width: 1060px; margin: 0 auto 44px;
-    padding: 24px 28px 26px;
+    padding: 26px 32px 28px;
     border-radius: 24px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    background-color: rgba(8, 17, 36, 0.68);
+    background-image:
+      radial-gradient(520px 200px at 50% 45%, rgba(41, 151, 255, 0.14) 0%, transparent 72%),
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 26px 26px, 26px 26px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 28px 64px -18px rgba(4, 10, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .taylor-foot-cta {
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 18px;
+  }
+  .taylor-practice-btn {
+    padding: 8px 18px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.09); color: #FFFFFF;
+    font-size: 13.5px; font-weight: 500; font-family: inherit;
+    cursor: pointer; transition: background-color .18s, border-color .18s, transform .18s;
+  }
+  .taylor-practice-btn:hover {
+    background: var(--yuan-orange); border-color: var(--yuan-orange);
+    transform: translateY(-1px);
   }
   .taylor-top {
     display: flex; align-items: center; justify-content: space-between;
@@ -2532,17 +2570,18 @@
   }
   .dark-tutor-card {
     position: relative; text-align: left;
-    padding: 26px 28px; border-radius: 24px;
-    background: #FFFFFF;
-    border: 1.5px solid rgba(15, 30, 61, 0.07);
-    box-shadow: 0 12px 32px rgba(15, 30, 61, 0.06);
+    padding: 28px 28px 24px; border-radius: 24px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tc-accent, #0071E3) 5%, #FFFFFF) 0%, #FFFFFF 42%);
+    border: 1.5px solid color-mix(in srgb, var(--tc-accent, #0071E3) 18%, rgba(15, 30, 61, 0.08));
+    box-shadow: 0 14px 36px -12px rgba(15, 30, 61, 0.09);
     font-family: inherit; color: #1D1D1F;
     display: flex; flex-direction: column; gap: 16px;
-    transition: transform .25s var(--apple-ease), box-shadow .25s;
+    transition: transform .25s var(--apple-ease), box-shadow .25s, border-color .25s;
   }
   .dark-tutor-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 40px rgba(15, 30, 61, 0.10);
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--tc-accent, #0071E3) 40%, transparent);
+    box-shadow: 0 22px 46px -14px color-mix(in srgb, var(--tc-accent, #0071E3) 22%, rgba(15, 30, 61, 0.12));
   }
   .dark-tutor-row {
     display: flex; align-items: center; gap: 18px;
@@ -3918,7 +3957,13 @@
     .subj-kpi-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 640px) {
-    .band-hero { padding: 62px 0 56px; }
+    .nav .wrap { gap: 8px; padding: 0 14px; }
+    .logo { font-size: 16px; white-space: nowrap; flex-shrink: 0; }
+    .nav-links { gap: 8px; flex-wrap: nowrap; }
+    .nav-tab { font-size: 13px; white-space: nowrap; padding: 5px 6px; }
+    .nav-import { display: none !important; }
+    .nav-cta { font-size: 13px; padding: 6px 12px; white-space: nowrap; flex-shrink: 0; }
+    .band-hero { padding: 40px 0 46px; }
     .band-dark { padding: 56px 0 64px; }
     .taylor-board { padding: 20px 16px; border-radius: 20px; }
     .taylor-stage .katex { font-size: 1.15em; }
@@ -4013,6 +4058,9 @@
         </div>
         <div class="taylor-stage" id="taylorStage"></div>
         <div class="taylor-note" id="taylorNote"></div>
+        <div class="taylor-foot-cta">
+          <button type="button" class="taylor-practice-btn" onclick="solveFromProblem('p-lim-taylor')">在解题页试练泰勒展开求极限 →</button>
+        </div>
       </div>
 
       <!-- 4 列纯文字教学壁垒 + 双师声场大卡 -->
