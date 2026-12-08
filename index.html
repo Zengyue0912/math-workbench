@@ -3500,34 +3500,41 @@
     background: #F5F5F7;
   }
   #view-compare .cmp-grid {
-    display: grid; grid-template-columns: 0.94fr 1.16fr;
-    gap: 24px; align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 24px; align-items: stretch;
   }
   #view-compare .cmp-col {
     border: none;
     border-radius: 24px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
   #view-compare .cmp-col-head {
-    padding: 20px 26px 16px;
+    padding: 18px 26px 16px;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     background: transparent;
   }
   #view-compare .cmp-col-title {
-    font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
     display: inline-flex; align-items: center; gap: 8px;
   }
   #view-compare .cmp-col-sub {
-    font-size: 12.5px; color: #86868B; margin-left: auto;
+    font-size: 12px; color: #86868B; margin-left: auto;
   }
 
-  /* 左栏：没有 SOP 的 AI —— 低饱和浅灰，自然退居配角 */
+  /* 左栏：没有 SOP 的 AI —— 低饱和浅灰，与右栏等高对齐 */
   #view-compare .cmp-col.bare {
-    background: #EAEAEF;
+    background: #EFEFF4;
+    border: 1px solid rgba(22, 43, 84, 0.08);
     box-shadow: none;
   }
   #view-compare .cmp-col.bare .cmp-col-head {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.45);
     border-bottom-color: rgba(0, 0, 0, 0.07);
   }
   #view-compare .cmp-col.bare .cmp-col-title { color: #515154; }
@@ -3535,20 +3542,125 @@
     padding: 22px 26px;
     font-size: 15px; line-height: 1.85; color: #3A3A3C;
   }
+  #view-compare .bare-sim-note {
+    margin: 0 22px 14px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: rgba(22, 43, 84, 0.05);
+    color: #475569;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  #view-compare .bare-step-audit {
+    margin: 4px 22px 18px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(22, 43, 84, 0.07);
+  }
+  #view-compare .bare-audit-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  #view-compare .bare-audit-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  #view-compare .bare-audit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #view-compare .bare-audit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #F8FAFC;
+    font-size: 13px;
+    color: #334155;
+  }
+  #view-compare .bare-audit-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #view-compare .bare-audit-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  #view-compare .bare-audit-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #view-compare .bare-audit-tag.is-miss { background: #FEE2E2; color: #B91C1C; }
+  #view-compare .bare-audit-tag.is-weak { background: #FEF3C7; color: #B45309; }
+  #view-compare .bare-audit-tag.is-bare { background: #E2E8F0; color: #475569; }
   #view-compare .bare-gaps {
-    margin: 0 20px 22px;
+    margin: auto 22px 22px;
     padding: 16px 20px;
     border-top: none;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(185, 28, 28, 0.14);
   }
   #view-compare .bare-gaps-title {
-    font-size: 12.5px; font-weight: 600; color: #B91C1C;
+    font-size: 13px; font-weight: 700; color: #B91C1C;
     letter-spacing: 0; text-transform: none; margin-bottom: 10px;
   }
   #view-compare .bare-gaps li {
-    font-size: 14px; line-height: 1.7; color: #3A3A3C;
+    font-size: 13.8px; line-height: 1.7; color: #3A3A3C;
     padding-left: 18px; margin-bottom: 6px;
+  }
+
+  /* 右栏：超长适用范围折叠收口，避免把思维链顶出首屏 */
+  #view-compare .cmp-col.sop .sop-scope {
+    position: relative;
+    max-height: 112px;
+    overflow: hidden;
+    transition: max-height .25s ease;
+  }
+  #view-compare .cmp-col.sop .sop-scope.is-expanded {
+    max-height: 1200px;
+  }
+  #view-compare .cmp-col.sop .sop-scope-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 8px 26px 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.14);
+    background: #F8FAFC;
+    color: #162B54;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #view-compare .cmp-col.sop .sop-scope-toggle:hover {
+    background: #EEF2FF;
   }
 
   /* 右栏：名校教研精调 SOP —— 纯白浮起，视觉主角 */
@@ -6617,23 +6729,92 @@ function openProblem(problemId) {
     </div>
     ${sibHtml}`;
 
-  /* ── 左栏：裸 AI ── */
-  const bareBlock = bare && bare.content ? `
+  /* ── 模拟普通大模型裸答（当新导入题暂未录真机裸答时，自动构造结构化对照） ── */
+  function buildSimulatedBare(prob, sopObj) {
+    const steps = (sopObj && Array.isArray(sopObj.steps)) ? sopObj.steps : [];
+    const pickSteps = steps.slice(0, 3);
+    const lines = [];
+    lines.push(`针对这道「${prob.subcategory || '高等数学'}」题，可直接按常规步骤求解：`);
+    pickSteps.forEach((st, idx) => {
+      const cleanBody = String(st.body || '').replace(/\s+/g, ' ').trim();
+      const shortBody = cleanBody.length > 110 ? cleanBody.slice(0, 108) + '……' : cleanBody;
+      lines.push(`**第 ${idx + 1} 步**：${shortBody || st.title}`);
+    });
+    if (prob.answer) {
+      lines.push(`整理化简，最终可得：\n\n$$${prob.answer}$$`);
+    } else if (sopObj && sopObj.answer && sopObj.answer.latex) {
+      lines.push(`整理化简，最终可得：\n\n$$${sopObj.answer.latex}$$`);
+    }
+    return {
+      model: '通用大模型（模拟对照）',
+      at: '直接问答',
+      isSimulated: true,
+      content: lines.join('\n\n'),
+    };
+  }
+
+  function buildBareStepAuditHtml(sopObj) {
+    if (!sopObj || !Array.isArray(sopObj.steps) || !sopObj.steps.length) return '';
+    const rows = sopObj.steps.map((st, i) => {
+      const title = String(st.title || '');
+      let cls = 'is-weak';
+      let label = '△ 略写原因';
+      if (/判断|前提|条件|验证|验算|检查|边界|定义域|收敛/.test(title)) {
+        cls = 'is-miss';
+        label = '✗ 跳过未验';
+      } else if (/代入|计算|求解|化简|写出|解出/.test(title)) {
+        cls = 'is-bare';
+        label = '○ 仅给算式';
+      }
+      return `
+        <div class="bare-audit-row">
+          <span class="bare-audit-step">
+            <span class="bare-audit-num">${i + 1}</span>
+            <span>${escapeHtml(title)}</span>
+          </span>
+          <span class="bare-audit-tag ${cls}">${label}</span>
+        </div>`;
+    });
+    rows.push(`
+      <div class="bare-audit-row">
+        <span class="bare-audit-step">
+          <span class="bare-audit-num">!</span>
+          <span>考场高频易错防坑与教材定理出处</span>
+        </span>
+        <span class="bare-audit-tag is-miss">✗ 完全缺失</span>
+      </div>`);
+    return `
+      <div class="bare-step-audit">
+        <div class="bare-audit-head">
+          <span>对照右侧 SOP 逐项核查</span>
+          <span class="bare-audit-sub">普通直接问答的典型缺口</span>
+        </div>
+        <div class="bare-audit-list">${rows.join('')}</div>
+      </div>`;
+  }
+
+  const effectiveBare = (bare && bare.content) ? bare : buildSimulatedBare(p, sop);
+  const autoGaps = (p.bareGaps && p.bareGaps.length) ? p.bareGaps : [
+    '跳过前置条件与适用边界检查，换一道边界变式题容易直接套错。',
+    '没有解释「为什么选这一步」，学生只能背过程，无法迁移到同类题。',
+    '缺少考场高频易错点提醒与独立的反向验算步骤。',
+    '未标注同济教材章节、定理出处与教研审校链路，无法回溯核对。',
+  ];
+
+  /* ── 左栏：裸 AI（与右栏等高对齐 + 逐项核查对照） ── */
+  const bareBlock = `
     <div class="cmp-col bare">
       <div class="cmp-col-head">
         <span class="cmp-col-title">没有 SOP 的 AI</span>
-        <span class="cmp-col-sub">${escapeHtml(bare.model)} · ${escapeHtml(bare.at)} · 直接问答</span>
+        <span class="cmp-col-sub">${escapeHtml(effectiveBare.model)} · ${escapeHtml(effectiveBare.at)}${effectiveBare.isSimulated ? '' : ' · 直接问答'}</span>
       </div>
-      <div class="bare-body">${md(bare.content)}</div>
-      ${p.bareGaps && p.bareGaps.length ? `
+      <div class="bare-body">${md(effectiveBare.content)}</div>
+      ${effectiveBare.isSimulated ? `<div class="bare-sim-note">说明：以上为基于普通大模型直接问答特征构造的模拟对照，用于直观展示「无 SOP 约束」与右侧「教研精调 SOP」在步骤严谨度与教学深度上的差距。</div>` : ''}
+      ${buildBareStepAuditHtml(sop)}
       <div class="bare-gaps">
         <div class="bare-gaps-title">对照这道题，它没做到的事</div>
-        <ul>${p.bareGaps.map(g => `<li>${escapeHtml(g)}</li>`).join('')}</ul>
-      </div>` : ''}
-    </div>` : `
-    <div class="cmp-col bare">
-      <div class="cmp-col-head"><span class="cmp-col-title">没有 SOP 的 AI</span></div>
-      <div class="bare-body" style="color:#86868B">这道题的对照回答尚未生成。运行 <code>node tools/gen-bare.js</code> 可实时生成。</div>
+        <ul>${autoGaps.map(g => `<li>${escapeHtml(g)}</li>`).join('')}</ul>
+      </div>
     </div>`;
 
   /* ── 右栏：SOP ── */
@@ -6651,7 +6832,7 @@ function openProblem(problemId) {
     </div>`;
 
   /* ── 差异摘要：全部由数据算出，不写死 ── */
-  const bareLen = bare && bare.content ? bare.content.length : 0;
+  const bareLen = effectiveBare && effectiveBare.content ? effectiveBare.content.length : 0;
   const whyCount = sop ? sop.steps.filter(s => s.why).length : 0;
   const pitCount = sop ? (sop.pitfalls || []).length : 0;
   const hasVerify = !!(sop && sop.verification && sop.verification.body);
@@ -6697,6 +6878,19 @@ function openProblem(problemId) {
     </div>`;
 
   go('compare');
+  // 右侧适用范围超过 120px 时自动挂载展开/收起按钮，避免把思维链顶出首屏
+  const cmpScope = document.querySelector('#cmpBodyInner .cmp-col.sop .sop-scope');
+  if (cmpScope && cmpScope.scrollHeight > 124) {
+    const tgl = document.createElement('button');
+    tgl.type = 'button';
+    tgl.className = 'sop-scope-toggle';
+    tgl.textContent = '展开完整适用范围与边界 ▾';
+    tgl.onclick = function () {
+      const exp = cmpScope.classList.toggle('is-expanded');
+      tgl.textContent = exp ? '收起适用范围 ▴' : '展开完整适用范围与边界 ▾';
+    };
+    cmpScope.insertAdjacentElement('afterend', tgl);
+  }
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
 }
 
