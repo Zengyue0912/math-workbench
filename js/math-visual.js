@@ -151,6 +151,9 @@
     box.innerHTML = '<div class="sympy-loading">SymPy 正在做符号推导与数值逼近…</div>';
 
     try {
+      if (window.__HAS_BACKEND === false || (typeof location !== 'undefined' && location.hostname.endsWith('github.io'))) {
+        throw new Error('static_host');
+      }
       const r = await apiFetch('api/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

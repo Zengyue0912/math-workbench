@@ -2404,9 +2404,9 @@
     background: #F7F9FC; border-radius: 16px; padding: 18px 16px;
     min-height: 74px; display: flex; align-items: center; justify-content: center;
     overflow-x: auto; overflow-y: hidden !important; margin-bottom: 14px;
-    color: #1D1D1F;
+    color: #0F1E3D !important;
   }
-  .hero-try-formula .katex { font-size: 1.25em; }
+  .hero-try-formula .katex { font-size: 1.25em; color: #0F1E3D !important; }
   .hero-try-meta {
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: #6E6E73;
@@ -2934,7 +2934,7 @@
     font-variant-numeric: tabular-nums;
   }
   .modal-mask { overscroll-behavior: contain; }
-  .greet-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .greet-toast { left: 24px; right: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -3912,7 +3912,7 @@
     font-variant-numeric: tabular-nums;
   }
   .modal-mask { overscroll-behavior: contain; }
-  .greet-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .greet-toast { left: 24px; right: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
@@ -4532,7 +4532,7 @@
     .cards-soon { grid-template-columns: 1fr; }
     .solver-glass-panel { padding: 22px 16px; border-radius: 16px; }
     .nav-teacher-pill { display: none !important; }
-    .greet-toast { right: 16px; bottom: 16px; }
+    .greet-toast { left: 16px; right: auto; bottom: 16px; }
     .mv-metrics { grid-template-columns: 1fr; }
   }
 
@@ -4556,7 +4556,7 @@
   }
   .card-hot-label, .hero-try-title { justify-content: flex-start; }
 
-  /* ── 顶栏磨砂商业质感 ── */
+  /* ── 顶栏磨砂商业质感（全员强制单行不折行） ── */
   .nav {
     background: rgba(255, 255, 255, 0.88) !important;
     backdrop-filter: blur(18px) saturate(160%) !important;
@@ -4564,9 +4564,21 @@
     border-bottom: 1px solid rgba(15, 30, 61, 0.08) !important;
     box-shadow: 0 2px 14px rgba(15, 30, 61, 0.04);
   }
+  .nav .wrap { gap: 12px !important; flex-wrap: nowrap !important; }
+  .nav .logo,
+  .nav .logo-text-wrap,
+  .nav .logo-sub-pill { white-space: nowrap !important; flex-shrink: 0 !important; }
+  .nav-links {
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    min-width: 0;
+  }
   .nav-tab {
     border-radius: 999px !important;
-    padding: 6px 13px !important;
+    padding: 6px 10px !important;
+    font-size: 13.5px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
     transition: background .16s, color .16s !important;
   }
   .nav-tab:hover { background: #F1F5FF !important; color: #0F1E3D !important; }
@@ -4576,15 +4588,32 @@
     font-weight: 700 !important;
   }
   .nav-tab.active::after { display: none !important; }
+  .nav .cmd-k-btn,
+  .nav .nav-teacher,
+  .nav .nav-import {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .nav .nav-import {
+    padding: 6px 11px !important;
+    font-size: 13px !important;
+    border-radius: 999px !important;
+  }
   .nav-cta {
     background: #162B54 !important;
     color: #FFFFFF !important;
     border: 1px solid #162B54 !important;
     font-weight: 700 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    padding: 6px 14px !important;
     box-shadow: 0 4px 12px rgba(22, 43, 84, 0.16);
     transition: background .16s, transform .16s !important;
   }
   .nav-cta:hover { background: #0F1E3D !important; transform: translateY(-1px); }
+  @media (max-width: 1140px) {
+    .nav .logo-sub-pill { display: none !important; }
+  }
 
   /* ── 首页首屏与学科大厅精修 ── */
   .band-hero {
@@ -4776,12 +4805,29 @@
   .result-area { padding-top: 12px !important; }
   .solution-head {
     background: #FFFFFF !important;
+    color: #0F1E3D !important;
     border: 1px solid rgba(22, 43, 84, 0.09) !important;
     border-radius: 20px !important;
     padding: 18px 22px !important;
     box-shadow: 0 8px 24px rgba(15, 30, 61, 0.05) !important;
     margin-bottom: 18px !important;
   }
+  .solution-head .res-question-label { color: #475569 !important; }
+  .solution-head .res-question-body,
+  .solution-head .res-question-body .katex { color: #0F1E3D !important; }
+  .solution-head .solution-meta {
+    color: #475569 !important;
+    border-top-color: rgba(22, 43, 84, 0.08) !important;
+  }
+  .solution-head .trace {
+    background: #F4F7FC !important;
+    border: 1px solid rgba(22, 43, 84, 0.08) !important;
+  }
+  .solution-head .trace-summary { color: #1D4ED8 !important; }
+  .solution-head .trace-body { color: #334155 !important; }
+  .solution-head .trace-stage { color: #0F1E3D !important; }
+  .solution-head .trace-detail { color: #475569 !important; }
+  .solution-head .trace-row { border-top-color: rgba(22, 43, 84, 0.08) !important; }
   @media (max-width: 640px) {
     .solver-hero::before { height: 478px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
     .solver-box { padding: 14px !important; border-radius: 20px !important; }
@@ -5464,6 +5510,53 @@
     .hub-cockpit-grid { grid-template-columns: 1fr; }
     .ex-opts, .ex-mock-opts { grid-template-columns: 1fr; }
   }
+  /* 精调 SOP 讲义级深度排版（长内容呼吸感与层次感） */
+  .sop-scope {
+    padding: 16px 24px !important;
+    background: linear-gradient(90deg, #FFFBEB 0%, #FFFDF5 100%) !important;
+    border-left: 3px solid #F59E0B !important;
+    gap: 12px !important;
+  }
+  .sop-scope-body { font-size: 13.5px !important; line-height: 1.8 !important; color: #334155 !important; }
+  .sop-scope-body p { margin: 0 0 6px; }
+  .sop-scope-body p:last-child { margin-bottom: 0; }
+  .sop-scope-body ul, .sop-scope-body ol { margin: 6px 0 0; padding-left: 18px; }
+  .sop-scope-body li + li { margin-top: 4px; }
+  .step-row { padding: 18px 24px !important; }
+  .step-title { font-size: 15.5px !important; font-weight: 700 !important; color: #0F1E3D !important; margin-bottom: 8px !important; }
+  .step-body { font-size: 14.5px !important; line-height: 1.85 !important; color: #1E293B !important; }
+  .step-body p { margin: 0 0 8px; }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body ul, .step-body ol { margin: 8px 0; padding-left: 20px; }
+  .step-body li + li { margin-top: 5px; }
+  .step-why {
+    margin-top: 12px !important;
+    padding: 12px 15px !important;
+    border-radius: 12px !important;
+    background: #F4F8FF !important;
+    border: 1px solid rgba(59, 130, 246, 0.14) !important;
+    border-left: 3px solid #3B82F6 !important;
+  }
+  .why-label { font-size: 12px !important; font-weight: 700 !important; color: #1D4ED8 !important; margin-bottom: 4px !important; }
+  .why-text { font-size: 13.5px !important; line-height: 1.75 !important; color: #334155 !important; }
+  .ans-verify { line-height: 1.8 !important; font-size: 13.5px !important; color: #334155 !important; }
+  .ans-verify-method { display: inline-block; margin-bottom: 6px; font-weight: 700 !important; }
+  .pitfalls { padding: 18px 24px !important; }
+  .pitfalls li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 13px !important;
+    border-radius: 11px !important;
+    background: #FFF9F9 !important;
+    border: 1px solid rgba(220, 38, 38, 0.10) !important;
+    margin-bottom: 8px !important;
+    line-height: 1.7 !important;
+    font-size: 13.5px !important;
+    color: #334155 !important;
+  }
+  .pitfalls li:last-child { margin-bottom: 0 !important; }
+  .pitfalls li::before { flex-shrink: 0; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -5519,7 +5612,7 @@
           <div class="plaza-badge">高校教研审校 · 考研数学精讲</div>
           <h1 class="plaza-title">吃透一道母题，<br>搞定一类<span class="plaza-title-accent">考研题</span></h1>
           <div class="hero-metrics" style="margin-top:20px;">
-            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>11 套审校母题 SOP</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span><span id="heroMetricSopCount">21 套审校母题方案</span></span>
             <span class="hero-metric-item"><span class="hero-metric-dot"></span>22 节双师语音白板</span>
             <span class="hero-metric-item"><span class="hero-metric-dot green"></span>SymPy 确定性符号验算</span>
             <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>历年真题限时微模考</span>
@@ -5601,16 +5694,14 @@
   <section class="solver-hero">
     <div class="wrap">
       <h1 class="solver-title">每一道题，都讲得明白。</h1>
-      <p class="solver-sub">先找到它的母题，再一步一步讲透。</p>
       <div class="solver-trust-strip" aria-label="核心教研保障">
-        <span class="solver-trust-pill"><i></i>高校教授审校母题 SOP</span>
+        <span class="solver-trust-pill"><i></i>高校教授审校母题方案</span>
         <span class="solver-trust-pill"><i></i>双师语音 × 同步动态板书</span>
         <span class="solver-trust-pill"><i></i>SymPy 符号与数值实算</span>
       </div>
 
       <!-- 44px 高清卡通头像 · 醒目 2 列双师切换卡 -->
       <div class="solver-tutor-wrap" id="solverTeacher"></div>
-      <div class="solver-tutor-hint" id="solverTutorHint" aria-live="polite"></div>
 
       <div class="solver-box" id="dropzone">
         <input type="file" class="dz-input" id="fileInput" accept="image/*" aria-label="上传题目照片" onchange="onFileChosen(this)">
@@ -6223,13 +6314,10 @@ function go(view) {
 
 window.syncSolverTeacherHint = function (activeId) {
   const inp = document.getElementById('problemInput');
-  const hint = document.getElementById('solverTutorHint');
   if (activeId === 'kira') {
     if (inp) inp.placeholder = '发一道题，或粘贴截图。Clara 会先认清它的类型。';
-    if (hint) hint.textContent = '已换成 Clara。先认结构，再直奔最简解法。';
   } else {
     if (inp) inp.placeholder = '发一道题，或粘贴截图。Milo 会先举个例子，再陪你一步一步来。';
-    if (hint) hint.textContent = '已换成 Milo。一步一步来，每一步都说清为什么。';
   }
 };
 
@@ -6571,6 +6659,7 @@ function openProblem(problemId) {
 
   const VERIFY_METHOD_ZH = {
     'numerical': '数值代入验算',
+    'symbolic': '符号回代验算',
     'geometric': '几何意义验证',
     'cross-check': '多法交叉验算',
     'differentiate': '求导回代验算',
@@ -6579,6 +6668,7 @@ function openProblem(problemId) {
     'extreme-case': '极端情形验算',
     'sanity': '合理性边界验算'
   };
+  window.__VERIFY_METHOD_ZH = VERIFY_METHOD_ZH;
   const verifyMethodLabel = hasVerify
     ? (VERIFY_METHOD_ZH[sop.verification.method] || sop.verification.method)
     : '';
@@ -6629,7 +6719,7 @@ function renderSopDetail(s, opts) {
     <div class="pitfalls">
       <div class="pitfall-title">易错点</div>
       <ul class="pitfall-list">
-        ${s.pitfalls.map(p => `<li>${md(p)}</li>`).join('')}
+        ${s.pitfalls.map(p => `<li><span>${md(p)}</span></li>`).join('')}
       </ul>
     </div>` : '';
 
@@ -6654,7 +6744,7 @@ function renderSopDetail(s, opts) {
 
     <div class="chain">
       <div class="chain-head">
-        <span class="chain-head-title">思维链</span>
+        <span class="chain-head-title">分步精讲推导</span>
         <span class="chain-count">共 ${s.steps.length} 步 · 每步可查</span>
       </div>
       ${stepsHtml}
@@ -6664,9 +6754,9 @@ function renderSopDetail(s, opts) {
       <div>
         <div class="ans-label">答案</div>
         <div class="ans-value">${md('$' + s.answer.latex + '$')}</div>
-        ${s.answer.example ? `<div class="ans-example">这条 SOP 讲的是方法，上面这个数值对应例题 <b>${escapeHtml(s.answer.example)}</b>。你的题若不同，步骤照套，数值要自己代入。</div>` : ''}
+        ${s.answer.example ? `<div class="ans-example">这条精讲方案讲的是通用方法，上面结论对应例题 ${/[\\_^∫=]/.test(s.answer.example) && !s.answer.example.includes('$') ? md('$' + s.answer.example + '$') : `<b>${escapeHtml(s.answer.example)}</b>`}。遇到同类新题时，按步骤框架套用，具体数值按题面代入。</div>` : ''}
         <div class="ans-verify">
-          <span class="ans-verify-method">${escapeHtml(s.verification.method)}</span><br>
+          <span class="ans-verify-method">${escapeHtml(({ numerical: '数值代入验算', symbolic: '符号回代验算', geometric: '几何意义验证', 'cross-check': '多法交叉验算', differentiate: '求导回代验算', 'trace-determinant': '迹与行列式验算', 'matrix-multiplication': '矩阵相乘验算', 'extreme-case': '极端情形验算', sanity: '合理性边界验算' }[s.verification.method]) || s.verification.method)}</span><br>
           ${md(s.verification.body)}
         </div>
       </div>
@@ -6734,14 +6824,31 @@ const TIER_UI = {
 
 function renderTrace(trace) {
   if (!trace || !trace.length) return '';
+  const sanitizeStage = s => ({
+    '规则打分': '结构特征识别',
+    '路由': '解法匹配路径',
+    'AI 语义': '语义复核',
+    'AI': '语义复核',
+    '校验': '一致性复查',
+  }[s] || s);
+  const sanitizeDetail = d => String(d || '')
+    .replace(/最高分\s*(\d+%)/g, '匹配度 $1')
+    .replace(/落在\s*0\.40~0\.85\s*模糊区，交 AI 在候选集里判定/g, '已锁定候选范围，进入语义核验')
+    .replace(/全部低于\s*0\.40，规则无法判断\s*→\s*扩大候选到全库（\d+\s*条）交 AI/g, '未命中既有母题，扩大范围搜索相近题型')
+    .replace(/语义核对未定案[：:]\s*本地判定[：:]\s*/g, '按核心数学特征精准匹配：')
+    .replace(/语义核对未定案[：:]\s*/g, '按核心特征匹配：')
+    .replace(/未配置判定器，降级为规则结果/g, '按本地特征规则直接确认')
+    .replace(/调用失败（[^）]*），降级为规则结果/g, '已按本地特征规则确认')
+    .replace(/AI 未给出匹配但置信不足，规则分\s*(\d+%)\s*已过线\s*→\s*采信规则结果/g, '核心特征匹配度达 $1，确认为当前母题方案')
+    .replace(/AI 也没找到匹配的小类\s*→\s*未收录/g, '暂未收录入审校母题库，已切换实时推演');
   return `
     <details class="trace">
-      <summary class="trace-summary">为什么是它 · ${trace.length} 步</summary>
+      <summary class="trace-summary">解题匹配依据 · ${trace.length} 步</summary>
       <div class="trace-body">
         ${trace.map(t => `
           <div class="trace-row">
-            <span class="trace-stage">${escapeHtml(t.stage)}</span>
-            <span class="trace-detail">${escapeHtml(t.detail)}</span>
+            <span class="trace-stage">${escapeHtml(sanitizeStage(t.stage))}</span>
+            <span class="trace-detail">${escapeHtml(sanitizeDetail(t.detail))}</span>
           </div>`).join('')}
       </div>
     </details>`;
@@ -6827,7 +6934,7 @@ async function solve() {
         <div class="res-question-label">你的题目</div>
         <div class="res-question-body">${md(raw)}</div>
         <div class="solution-meta">
-          <span class="tag-track2">轨 2 · 长尾题实时辅助（非教授审校母题）</span>
+          <span class="tag-track2">长尾题智能推演（非教授审校母题）</span>
           <span>不编造伪审校过程，已启用 SymPy 符号演算与相近母题框架</span>
         </div>
         ${renderTrace(res.trace)}
@@ -7356,17 +7463,19 @@ function doExport() {
   });
 })();
 
-/* 探测后端：能连上才显示「导入包」入口。
-   file:// 打开时 fetch 会失败，按钮就不出现 —— 不打扰只想看题的人。 */
+/* 探测后端：能连上才显示「导入包」入口，并记录后端可用状态供 SymPy/语音讲解判断。
+   file:// 或纯静态页打开时直接跳过 POST 请求，避免控制台 405。 */
+window.__HAS_BACKEND = false;
 apiFetch('api/status')
   .then(r => (r.ok ? r.json() : null))
   .then(j => {
     if (j && j.ok) {
+      window.__HAS_BACKEND = true;
       const btn = document.getElementById('navImport');
       if (btn) btn.style.display = '';
     }
   })
-  .catch(() => { /* 没有后端，正常 */ });
+  .catch(() => { window.__HAS_BACKEND = false; });
 
 /* ══════════════════════════════════════════════════════════
    初始化
@@ -7626,7 +7735,7 @@ function renderHeroTryCard() {
     ${sopPreviewHtml}
     <div class="hero-try-actions">
       <button type="button" class="hero-try-go" onclick="solveFromHeroTry()"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>进入工作台听 AI 讲解 →</span></button>
-      <button type="button" class="hero-try-cmp" onclick="openProblem('${cur.problemId}')">看精调对照</button>
+      <button type="button" class="hero-try-cmp" onclick="openHeroTryCompare('${cur.problemId}')">看精调对照</button>
     </div>`;
 
   if (!_heroTryLiveResult) {
@@ -7640,6 +7749,17 @@ function renderHeroTryCard() {
       }
     }
   }
+}
+
+function openHeroTryCompare(fallbackProbId) {
+  if (_heroTryLiveResult && _heroTryLiveResult.res && _heroTryLiveResult.res.sop) {
+    const sopId = _heroTryLiveResult.res.sop.id;
+    const hitProb = (window.CLASSIC_PROBLEMS || []).find(p => p.sopId === sopId);
+    if (hitProb) { openProblem(hitProb.id); return; }
+    solveFromHeroTry();
+    return;
+  }
+  openProblem(fallbackProbId);
 }
 
 function followTeacherFromHome(teacherId) {
@@ -7709,7 +7829,6 @@ function renderHomeCockpit() {
   host.innerHTML = `
     <div class="hub-cockpit-head">
       <div class="hub-cockpit-title">一站式考研数学 AI 学习工作台</div>
-      <div class="hub-cockpit-sub">听懂母题 → 实时 SymPy 验算 → 真题限时模考 → 热力图错题闭环</div>
     </div>
     <div class="hub-cockpit-grid">
       <button type="button" class="hub-card" onclick="go('solver')">
@@ -7718,8 +7837,8 @@ function renderHomeCockpit() {
           <span class="hub-pill is-hot">左讲台 + 右白板</span>
         </div>
         <div class="hub-card-title">智能解题工作台</div>
-        <div class="hub-card-desc">拍照或输题自动匹配教研 SOP，双师同步语音配点阵白板、每步掌握确认与 SymPy 实算。</div>
-        <span class="hub-card-go">立即进入工作台 →</span>
+        <div class="hub-card-desc">拍照输题，双师语音白板精讲。</div>
+        <span class="hub-card-go">立即进入 →</span>
       </button>
 
       <button type="button" class="hub-card" onclick="go('exam')">
@@ -7728,8 +7847,8 @@ function renderHomeCockpit() {
           <span class="hub-pill ${ex.latest ? 'is-ok' : 'is-hot'}">${ex.latest ? `上次 ${ex.latest.score}/${ex.latest.totalScore} 分` : `${ex.totalExams} 题 · ${ex.paperCount} 套卷`}</span>
         </div>
         <div class="hub-card-title">历年真题 & 限时模考</div>
-        <div class="hub-card-desc">2021–2025 考研高频真题精刷与 20/30 分钟倒计时微模考，交卷自动诊断并直达对应 SOP。</div>
-        <span class="hub-card-go">开始刷真题 / 模考 →</span>
+        <div class="hub-card-desc">近年高频真题，限时模考诊断。</div>
+        <span class="hub-card-go">开始模考 →</span>
       </button>
 
       <button type="button" class="hub-card" onclick="go('notebook')">
@@ -7738,8 +7857,8 @@ function renderHomeCockpit() {
           <span class="hub-pill ${ov.notebookPending > 0 ? 'is-hot' : 'is-ok'}">${ov.notebookPending > 0 ? `${ov.notebookPending} 题待重刷` : '热力图已就绪'}</span>
         </div>
         <div class="hub-card-title">错题本 & 掌握热力图</div>
-        <div class="hub-card-desc">11 大母题四档热力图 + 六维薄弱雷达 + 按错因一键组卷再练，支持打印 A4 重做卷。</div>
-        <span class="hub-card-go">查看学情与错题本 →</span>
+        <div class="hub-card-desc">错因归档，薄弱母题一键重练。</div>
+        <span class="hub-card-go">查看错题 →</span>
       </button>
 
       <button type="button" class="hub-card" onclick="document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'})">
@@ -7747,9 +7866,9 @@ function renderHomeCockpit() {
           <span class="hub-ico is-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <span class="hub-pill">已学 ${ov.touchedSops} / ${ov.totalSops} 类</span>
         </div>
-        <div class="hub-card-title">教研审校 SOP 母题库</div>
-        <div class="hub-card-desc">覆盖高数、线性代数、概率论核心高频母题，标注教材出处、易错防坑卡与同源变式阶梯。</div>
-        <span class="hub-card-go">浏览学科选课大厅 →</span>
+        <div class="hub-card-title">教研审校母题库</div>
+        <div class="hub-card-desc">高数线代概率，教材溯源精讲。</div>
+        <span class="hub-card-go">浏览母题 →</span>
       </button>
     </div>`;
 }

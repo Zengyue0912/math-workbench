@@ -1576,6 +1576,9 @@
 
     let res;
     try {
+      if (window.__HAS_BACKEND === false || (typeof location !== 'undefined' && location.hostname.endsWith('github.io'))) {
+        if (await tryStaticFallback()) return;
+      }
       res = await apiFetch('api/explain/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

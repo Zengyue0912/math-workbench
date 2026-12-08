@@ -1,0 +1,28 @@
+{
+  "id": "p-t265",
+  "sopId": "calc-t265",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "变上限积分求导",
+  "question": "已知连续函数 f(x) 满足 f(x) = 1 + \\int_0^x e^{x-t} f(t)\\,dt，求 f(x)",
+  "answer": "f(x) = \\frac{1}{2}e^{2x} + \\frac{1}{2}",
+  "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T265 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-07",
+  "bareGaps": [
+    "把被积函数中的外变量 x 当成常量直接套变上限求导公式，漏掉 e^x 乘积求导项",
+    "遇到 f(xt) 缩放核时未声明 x≠0 就除零，或跨奇异点未分 C_+、C_- 讨论"
+  ],
+  "bare": null
+}

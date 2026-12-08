@@ -1,0 +1,28 @@
+{
+  "id": "p-t264",
+  "sopId": "calc-t264",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "变上限积分求导",
+  "question": "已知 f(x) + 2\\int_0^x f(t)\\,dt = e^x，求 f(x)",
+  "answer": "f(x) = \\frac{2}{3}e^{-2x} + \\frac{1}{3}e^x",
+  "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T264 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-07",
+  "bareGaps": [
+    "只给出 f(x) 连续，未说明为何可直接两边求导（连续反推可导环节缺失）",
+    "求导化为微分方程后漏掉由基点 x=0 确定的初值 f(0)=1"
+  ],
+  "bare": null
+}

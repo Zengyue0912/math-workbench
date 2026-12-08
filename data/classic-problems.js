@@ -5,8 +5,8 @@
  *   数据源：data/problems/*.json
  *   重建：node scripts/build-sops.mjs
  *
- * 生成时间：2026-12-02T12:34:20.172Z
- * 条目数：9
+ * 生成时间：2026-12-07T15:47:11.886Z
+ * 条目数：19
  *
  * 署名说明：姓名为演示用示例数据，接入真实教研团队时替换即可。
  */
@@ -222,6 +222,298 @@ const CLASSIC_PROBLEMS = [
       "结构完整，但没有验算（没代几个 n 值确认真的收敛到 2）",
       "没说清「为什么必须先猜极限再证」，学生容易直接解方程就算完",
       "没有易错点（上界取错会导致单调性证不出来）"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t261",
+    "sopId": "calc-t261",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "变上限积分求导",
+    "question": "求 F(x) = \\int_0^x (x-t)e^t\\,dt 的极值",
+    "answer": "x=0\\text{ 为极小值点，极小值 }F(0)=0",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T261 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "直接套变上限求导公式而忘记先拆出被积函数里的外变量 x",
+      "偶次重根驻点未检验左右导数是否变号就误判为极值点",
+      "多个分离单调区间使用并集符号 ∪ 连接"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t262",
+    "sopId": "calc-t262",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "变上限积分求导",
+    "question": "求 y = \\int_0^x (t^2 - 2t)\\,dt 的凹凸区间与拐点",
+    "answer": "\\text{上凸 }(-\\infty,1)\\text{，下凹 }(1,+\\infty)\\text{，拐点 }\\left(1,-\\frac{2}{3}\\right)",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T262 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "拐点只写了横坐标 x=1，遗漏纵坐标 y(1)=-2/3",
+      "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点",
+      "凹凸符号说明与同济教材定义混淆且未写出区间分隔"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t263",
+    "sopId": "calc-t263",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "变上限积分求导",
+    "question": "对 x\\ge 0，已知 \\int_0^{x^2} f(t)\\,dt = x^3 + x^4，求 f(x)",
+    "answer": "f(x) = \\frac{3}{2}\\sqrt{x} + 2x \\quad (x\\ge 0)",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T263 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "直接两边对 x 求导得到 f(x^2)·2x 后，忘记替换变量还原 f(x)",
+      "忽略上下限相等时的基点相容性检验，以及定义域边界 x≥0"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t264",
+    "sopId": "calc-t264",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "变上限积分求导",
+    "question": "已知 f(x) + 2\\int_0^x f(t)\\,dt = e^x，求 f(x)",
+    "answer": "f(x) = \\frac{2}{3}e^{-2x} + \\frac{1}{3}e^x",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T264 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "只给出 f(x) 连续，未说明为何可直接两边求导（连续反推可导环节缺失）",
+      "求导化为微分方程后漏掉由基点 x=0 确定的初值 f(0)=1"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t265",
+    "sopId": "calc-t265",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "变上限积分求导",
+    "question": "已知连续函数 f(x) 满足 f(x) = 1 + \\int_0^x e^{x-t} f(t)\\,dt，求 f(x)",
+    "answer": "f(x) = \\frac{1}{2}e^{2x} + \\frac{1}{2}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T265 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "把被积函数中的外变量 x 当成常量直接套变上限求导公式，漏掉 e^x 乘积求导项",
+      "遇到 f(xt) 缩放核时未声明 x≠0 就除零，或跨奇异点未分 C_+、C_- 讨论"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t266",
+    "sopId": "calc-t266",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "变上限积分求导",
+    "question": "已知 f(x) + \\int_0^x dt \\int_0^t f(u)\\,du = 1 + x，求 f(x)",
+    "answer": "f(x) = \\cos x + \\sin x",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T266 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "直接一次求导漏掉外层 dt 剥离，或直接套用公式误认为结果是一阶导",
+      "两次求导得到二阶方程 f''+f=0 后，漏求初值 f'(0)=1 导致通解常数无法确定"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t267",
+    "sopId": "calc-t267",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "牛顿-莱布尼茨公式",
+    "question": "比较定积分 I_1 = \\int_0^1 x^2\\,dx 与 I_2 = \\int_0^1 x^3\\,dx 的大小",
+    "answer": "I_1 > I_2",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的概念与性质 · T267 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "只在区间端点处比较被积函数值而未确认整个积分区间内的大小关系",
+      "积分上下限大小关系搞反（当 a>b 时保号性/比较性质方向反转）"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t268",
+    "sopId": "calc-t268",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "牛顿-莱布尼茨公式",
+    "question": "设 f\\in C[0,1] 且 \\int_0^1 f(x)\\,dx = 0，证明存在 \\xi\\in(0,1) 使 f(\\xi) + \\int_0^\\xi f(t)\\,dt = 0",
+    "answer": "\\text{令 }H(x)=e^{x-1}\\int_0^x f(t)\\,dt\\text{，由罗尔定理得证}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的概念与性质 · T268 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "仅用积分中值定理得到区间 [0,1] 内的闭区间点，无法保证 ξ∈(0,1) 开区间",
+      "构造辅助函数时凑错积分因子（e^x 与 e^{-x} 符号搞反）"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t269",
+    "sopId": "calc-t269",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "反常积分",
+    "question": "计算无穷区间反常积分 \\int_0^{+\\infty} \\frac{dx}{1+x^2}",
+    "answer": "\\frac{\\pi}{2}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第4节 反常积分 · T269 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "未写出极限过程 lim_{b→+∞} 就直接把 +∞ 当普通数字代入牛顿-莱布尼茨公式",
+      "双侧无穷区间 (-∞,+∞) 拆分成两段时，未各自独立取极限（直接对称取 lim_{R→+∞} ∫_{-R}^R 是柯西主值，非反常积分收敛定义）"
+    ],
+    "bare": null
+  },
+
+  {
+    "id": "p-t270",
+    "sopId": "calc-t270",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "反常积分",
+    "question": "计算有限端点瑕积分 \\int_0^1 \\frac{dx}{\\sqrt{x(1-x)}}",
+    "answer": "\\pi",
+    "source": "同济《高等数学》第八版 上册 · 第5章第4节 反常积分 · T270 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-07",
+    "bareGaps": [
+      "遗漏积分区间端点或内部存在的无界间断点（瑕点），直接套正常牛顿-莱布尼茨公式",
+      "双端点同时为瑕点时未拆分讨论，或换元时忽视区间端点趋近方向"
     ],
     "bare": null
   },

@@ -1,0 +1,28 @@
+{
+  "id": "p-t266",
+  "sopId": "calc-t266",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "变上限积分求导",
+  "question": "已知 f(x) + \\int_0^x dt \\int_0^t f(u)\\,du = 1 + x，求 f(x)",
+  "answer": "f(x) = \\cos x + \\sin x",
+  "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T266 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-07",
+  "bareGaps": [
+    "直接一次求导漏掉外层 dt 剥离，或直接套用公式误认为结果是一阶导",
+    "两次求导得到二阶方程 f''+f=0 后，漏求初值 f'(0)=1 导致通解常数无法确定"
+  ],
+  "bare": null
+}

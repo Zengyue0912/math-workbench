@@ -1,0 +1,28 @@
+{
+  "id": "p-t263",
+  "sopId": "calc-t263",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "变上限积分求导",
+  "question": "对 x\\ge 0，已知 \\int_0^{x^2} f(t)\\,dt = x^3 + x^4，求 f(x)",
+  "answer": "f(x) = \\frac{3}{2}\\sqrt{x} + 2x \\quad (x\\ge 0)",
+  "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T263 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-07",
+  "bareGaps": [
+    "直接两边对 x 求导得到 f(x^2)·2x 后，忘记替换变量还原 f(x)",
+    "忽略上下限相等时的基点相容性检验，以及定义域边界 x≥0"
+  ],
+  "bare": null
+}
