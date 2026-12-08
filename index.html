@@ -5593,7 +5593,7 @@
         <span aria-hidden="true">⌕</span><span class="nav-search-txt">快搜</span><span class="nav-search-kbd">Ctrl K</span>
       </button>
       <button class="nav-teacher-pill" id="navTeacherPill" onclick="go('solver')" title="查看已订阅老师并去解题"></button>
-      <button class="nav-import" id="navImport" style="display:none" onclick="openImport()">导入包</button>
+      <button class="nav-import" id="navImport" onclick="openImport()">导入包</button>
       <button class="nav-cta" id="navLoginBtn" onclick="openLoginModal()">登录</button>
     </div>
   </div>
@@ -5938,8 +5938,8 @@
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js"></script>
-<script src="js/sop-library.js"></script>
-<script src="data/classic-problems.js"></script>
+<script src="js/sop-library.js?v=20261208"></script>
+<script src="data/classic-problems.js?v=20261208"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
@@ -7386,18 +7386,159 @@ function onImportFile(input) {
   document.getElementById('impResult').style.display = 'none';
 }
 
+/* ── 浏览器端纯前端 ZIP 解压（支持 Store=0 与 Deflate=8），让 GitHub Pages 纯静态环境也能直接导入 .zip 测试 ── */
+const LOCAL_IMPORT_KEY = 'jtyx_local_import_v1';
+
+async function parseZipInBrowser(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  const view = new DataView(arrayBuffer);
+  // 倒序找 End of Central Directory (0x06054b50)
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('不是有效的 .zip 压缩包');
+  const cdSize = view.getUint32(eocd + 12, true);
+  const cdOffset = view.getUint32(eocd + 16, true);
+  const files = new Map();
+  let ptr = cdOffset;
+  const dec = new TextDecoder('utf-8');
+  while (ptr < cdOffset + cdSize) {
+    if (view.getUint32(ptr, true) !== 0x02014b50) break;
+    const method = view.getUint16(ptr + 10, true);
+    const compSize = view.getUint32(ptr + 20, true);
+    const nameLen = view.getUint16(ptr + 28, true);
+    const extraLen = view.getUint16(ptr + 30, true);
+    const commentLen = view.getUint16(ptr + 32, true);
+    const lfhOffset = view.getUint32(ptr + 42, true);
+    const name = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+    ptr += 46 + nameLen + extraLen + commentLen;
+    if (name.endsWith('/')) continue;
+    const lNameLen = view.getUint16(lfhOffset + 26, true);
+    const lExtraLen = view.getUint16(lfhOffset + 28, true);
+    const dataStart = lfhOffset + 30 + lNameLen + lExtraLen;
+    const rawSlice = bytes.subarray(dataStart, dataStart + compSize);
+    let outBytes;
+    if (method === 0) {
+      outBytes = rawSlice;
+    } else if (method === 8) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持原生 ZIP 解压，请使用最新版 Chrome / Edge');
+      const ds = new DecompressionStream('deflate-raw');
+      const w = ds.writable.getWriter();
+      w.write(rawSlice);
+      w.close();
+      outBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    } else {
+      throw new Error('暂不支持的 ZIP 压缩方式：' + method);
+    }
+    files.set(name.replace(/\\/g, '/'), dec.decode(outBytes));
+  }
+  return files;
+}
+
+function mergeLocalImports(sopsList, probsList) {
+  if (Array.isArray(sopsList) && Array.isArray(window.SOP_LIBRARY)) {
+    for (const s of sopsList) {
+      const idx = window.SOP_LIBRARY.findIndex(x => x.id === s.id);
+      if (idx >= 0) window.SOP_LIBRARY[idx] = s;
+      else window.SOP_LIBRARY.push(s);
+    }
+  }
+  if (Array.isArray(probsList) && Array.isArray(window.CLASSIC_PROBLEMS)) {
+    for (const p of probsList) {
+      const idx = window.CLASSIC_PROBLEMS.findIndex(x => x.id === p.id);
+      if (idx >= 0) window.CLASSIC_PROBLEMS[idx] = p;
+      else window.CLASSIC_PROBLEMS.push(p);
+    }
+  }
+}
+
+(function hydrateLocalImports() {
+  try {
+    const raw = localStorage.getItem(LOCAL_IMPORT_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    mergeLocalImports(saved.sops, saved.problems);
+  } catch {}
+})();
+
+function clearLocalImports() {
+  try { localStorage.removeItem(LOCAL_IMPORT_KEY); } catch {}
+  location.reload();
+}
+
+async function doImportLocalBrowser(buf, policy) {
+  const files = await parseZipInBrowser(buf);
+  const newSops = [];
+  const newProbs = [];
+  const skipped = [];
+  const existSopIds = new Set((window.SOP_LIBRARY || []).map(x => x.id));
+  const existProbIds = new Set((window.CLASSIC_PROBLEMS || []).map(x => x.id));
+
+  for (const [name, text] of files.entries()) {
+    const mSop = name.match(/(?:^|\/)sops\/([^/]+\.json)$/i);
+    const mProb = name.match(/(?:^|\/)problems\/([^/]+\.json)$/i);
+    if (!mSop && !mProb) continue;
+    const obj = JSON.parse(text);
+    if (mSop) {
+      if (!obj.id || !obj.subject || !Array.isArray(obj.steps)) throw new Error(`${name} 缺少必要字段（id / subject / steps）`);
+      if (existSopIds.has(obj.id)) {
+        if (policy === 'error') throw new Error(`SOP「${obj.id}」已存在，请先勾选「覆盖已有」或「跳过已有」`);
+        if (policy === 'skip') { skipped.push(obj.id); continue; }
+      }
+      newSops.push(obj);
+    } else if (mProb) {
+      if (!obj.id || !obj.sopId || !obj.question) throw new Error(`${name} 缺少必要字段（id / sopId / question）`);
+      if (existProbIds.has(obj.id)) {
+        if (policy === 'error') throw new Error(`题目「${obj.id}」已存在，请先勾选「覆盖已有」或「跳过已有」`);
+        if (policy === 'skip') { skipped.push(obj.id); continue; }
+      }
+      newProbs.push(obj);
+    }
+  }
+  if (!newSops.length && !newProbs.length && !skipped.length) {
+    throw new Error('包里没有找到 sops/*.json 或 problems/*.json，请检查目录结构');
+  }
+
+  let saved = { sops: [], problems: [] };
+  try { saved = JSON.parse(localStorage.getItem(LOCAL_IMPORT_KEY) || '{"sops":[],"problems":[]}'); } catch {}
+  for (const s of newSops) {
+    const i = saved.sops.findIndex(x => x.id === s.id);
+    if (i >= 0) saved.sops[i] = s; else saved.sops.push(s);
+  }
+  for (const p of newProbs) {
+    const i = saved.problems.findIndex(x => x.id === p.id);
+    if (i >= 0) saved.problems[i] = p; else saved.problems.push(p);
+  }
+  localStorage.setItem(LOCAL_IMPORT_KEY, JSON.stringify(saved));
+  mergeLocalImports(newSops, newProbs);
+
+  showImpResult('ok', `
+    <b>浏览器本地导入成功</b>：SOP ${newSops.length} 条，经典题 ${newProbs.length} 道。
+    ${skipped.length ? `<br>跳过 ${skipped.length} 条（已存在）。` : ''}
+    <br><br>当前为静态托管模式，已存入浏览器本地缓存，刷新不丢失。
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-solid" onclick="location.reload()">刷新页面立即生效</button>
+      <button class="btn-ghost" onclick="clearLocalImports()">清除本地导入</button>
+    </div>`);
+}
+
 async function doImport() {
   if (!impFilePromise) return;
 
   const btn = document.getElementById('impSubmit');
   btn.disabled = true;
   btn.textContent = '导入中…';
-  showImpResult('ok', '正在上传并校验…');
+  showImpResult('ok', '正在解析并校验…');
 
   const policy = (document.querySelector('input[name=conflict]:checked') || {}).value || 'error';
 
   try {
     const buf = await impFilePromise;
+    if (!window.__HAS_BACKEND || (typeof location !== 'undefined' && location.hostname.endsWith('github.io'))) {
+      await doImportLocalBrowser(buf, policy);
+      return;
+    }
     const res = await apiFetch('api/import?onConflict=' + policy, {
       method: 'POST',
       headers: { 'Content-Type': 'application/zip' },
@@ -7424,10 +7565,7 @@ async function doImport() {
           ? `<div style="margin-top:6px">仅显示前 ${(j.errors || []).length} 条，共 ${j.totalErrors} 条。</div>` : ''}`);
     }
   } catch (e) {
-    const w = e.kind ? whyNoApi() : null;
-    showImpResult('bad', w
-      ? `<b>${escapeHtml(w.title)}</b><br>${w.body}`
-      : '请求失败：' + escapeHtml(e.message) + '<br>请确认服务在运行（node server.js）');
+    showImpResult('bad', '<b>导入失败</b>：' + escapeHtml(e.message || '未知错误'));
   } finally {
     btn.disabled = false;
     btn.textContent = '开始导入';
