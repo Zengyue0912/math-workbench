@@ -3795,51 +3795,59 @@
     font-size: 14.5px; color: #3A3A3C;
   }
 
-  /* 差异对比摘要卡 */
+  /* 差异对比摘要卡 —— 对称胶囊双列对比表 */
   #view-compare .cmp-summary {
     margin-top: 28px;
     background: #FFFFFF;
-    border: none;
+    border: 1px solid rgba(22, 43, 84, 0.08);
     border-radius: 24px;
-    padding: 30px 32px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 28px 30px;
+    box-shadow: 0 8px 26px rgba(15, 30, 61, 0.05);
   }
   #view-compare .cmp-summary-title {
-    font-size: 19px; font-weight: 600; color: #1D1D1F;
-    letter-spacing: -0.015em; margin-bottom: 20px;
+    font-size: 19px; font-weight: 800; color: #0F1E3D;
+    letter-spacing: -0.015em; margin-bottom: 16px;
   }
   .cmp-stat-head {
-    display: grid; grid-template-columns: 136px 1fr 1.15fr; gap: 16px;
-    padding: 0 14px 12px; font-size: 13px; font-weight: 600;
-    color: #86868B; border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    display: grid; grid-template-columns: 116px minmax(0, 0.92fr) minmax(0, 1.18fr); gap: 16px;
+    padding: 11px 16px; font-size: 13px; font-weight: 700;
+    color: #475569; background: #F4F7FC; border-radius: 12px;
+    border-bottom: none; margin-bottom: 6px;
     align-items: center;
   }
   .cmp-stat-head-good {
-    color: #0071E3;
+    color: #162B54;
     display: inline-flex; align-items: center; gap: 7px;
   }
   #view-compare .cmp-stat {
-    display: grid; grid-template-columns: 136px 1fr 1.15fr; gap: 16px;
-    padding: 15px 14px; border-top: 1px solid rgba(0, 0, 0, 0.05);
-    font-size: 14.5px; line-height: 1.65; align-items: start;
+    display: grid; grid-template-columns: 116px minmax(0, 0.92fr) minmax(0, 1.18fr); gap: 16px;
+    padding: 10px 16px; border-top: 1px solid rgba(22, 43, 84, 0.05);
+    font-size: 14px; line-height: 1.6; align-items: stretch;
   }
   #view-compare .cmp-stat:first-of-type { border-top: none; }
-  #view-compare .cmp-stat-k { color: #1D1D1F; font-size: 14px; font-weight: 600; }
+  #view-compare .cmp-stat-k {
+    color: #0F1E3D; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center;
+  }
   #view-compare .cmp-stat-bad {
-    color: #86868B;
+    color: #64748B;
     display: flex; align-items: baseline; gap: 8px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 10px 14px; border-radius: 12px;
   }
   #view-compare .cmp-stat-bad::before {
-    content: '—'; color: #C7C7CC; font-weight: 600; flex-shrink: 0;
+    content: '✕'; color: #DC2626; font-size: 12px; font-weight: 800; flex-shrink: 0;
   }
   #view-compare .cmp-stat-good {
-    color: #1D1D1F; font-weight: 500;
+    color: #0F1E3D; font-weight: 600;
     display: flex; align-items: baseline; gap: 8px;
-    background: rgba(0, 113, 227, 0.045);
-    padding: 8px 14px; border-radius: 12px; margin: -8px 0;
+    background: #EFF6FF;
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    padding: 10px 14px; border-radius: 12px; margin: 0;
   }
   #view-compare .cmp-stat-good::before {
-    content: '✓'; color: #0071E3; font-weight: 700; flex-shrink: 0;
+    content: '✓'; color: #059669; font-weight: 800; flex-shrink: 0;
   }
 
   @media (max-width: 900px) {
