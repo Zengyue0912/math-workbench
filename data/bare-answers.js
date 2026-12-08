@@ -80,5 +80,65 @@ window.BARE_ANSWERS = {
     "ms": 3147,
     "tokens": 248,
     "gaps": []
+  },
+  "p-t261": {
+    "content": "**【解析】**\n\n将原式展开得：\n$$F(x)=x\\int_0^x e^t\\,dt - \\int_0^x t e^t\\,dt$$\n\n两边对 $x$ 求导：\n$$F'(x)=\\int_0^x e^t\\,dt + x e^x - x e^x = e^x - 1$$\n\n令 $F'(x)=0$，解得 $x=0$。又 $F''(x)=e^x>0$，故 $x=0$ 为极小值点，且 $F(0)=0$。\n\n**【答案】**\n$$\\boxed{x=0\\text{ 为极小值点，极小值 }F(0)=0}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t262": {
+    "content": "**【解析】**\n\n对 $y=\\int_0^x (t^2-2t)\\,dt$ 连续求导：\n$$y'=x^2-2x,\\qquad y''=2x-2$$\n\n令 $y''=0$，得 $x=1$。\n\n当 $x<1$ 时 $y''<0$，曲线上凸；当 $x>1$ 时 $y''>0$，曲线下凹。代入得 $y(1)=\\int_0^1 (t^2-2t)\\,dt=-\\dfrac{2}{3}$。\n\n**【答案】**\n$$\\boxed{\\text{上凸 }(-\\infty,1)\\text{，下凹 }(1,+\\infty)\\text{，拐点 }\\left(1,-\\frac{2}{3}\\right)}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t263": {
+    "content": "**【解析】**\n\n对等式 $\\int_0^{x^2} f(t)\\,dt = x^3 + x^4$ 两边同时对 $x$ 求导：\n$$f(x^2)\\cdot 2x = 3x^2 + 4x^3$$\n\n两边同除以 $2x$ 得：\n$$f(x^2)=\\frac{3}{2}x + 2x^2$$\n\n令 $u=x^2\\ (u\\ge 0)$，则 $x=\\sqrt{u}$，代入即得 $f(u)=\\dfrac{3}{2}\\sqrt{u}+2u$。\n\n**【答案】**\n$$\\boxed{f(x)=\\frac{3}{2}\\sqrt{x}+2x\\quad(x\\ge 0)}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t264": {
+    "content": "**【解析】**\n\n对等式 $f(x)+2\\int_0^x f(t)\\,dt = e^x$ 两边求导得：\n$$f'(x)+2f(x)=e^x$$\n\n解此一阶线性微分方程得通解：\n$$f(x)=Ce^{-2x}+\\frac{1}{3}e^x$$\n\n令 $x=0$ 代入原方程得 $f(0)=1$，故 $C=\\dfrac{2}{3}$。\n\n**【答案】**\n$$\\boxed{f(x)=\\frac{2}{3}e^{-2x}+\\frac{1}{3}e^x}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t265": {
+    "content": "**【解析】**\n\n将原方程改写为 $f(x)=1+e^x\\int_0^x e^{-t}f(t)\\,dt$，两边求导得：\n$$f'(x)=e^x\\int_0^x e^{-t}f(t)\\,dt + f(x) = 2f(x)-1$$\n\n解微分方程并代入初值 $f(0)=1$，即得 $f(x)=\\dfrac{1}{2}e^{2x}+\\dfrac{1}{2}$。\n\n**【答案】**\n$$\\boxed{f(x)=\\frac{1}{2}e^{2x}+\\frac{1}{2}}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t266": {
+    "content": "**【解析】**\n\n对等式连续求导两次：\n$$f'(x)+\\int_0^x f(u)\\,du = 1,\\qquad f''(x)+f(x)=0$$\n\n通解为 $f(x)=C_1\\cos x + C_2\\sin x$。令 $x=0$ 得 $f(0)=1,\\ f'(0)=1$，解得 $C_1=1,\\ C_2=1$。\n\n**【答案】**\n$$\\boxed{f(x)=\\cos x+\\sin x}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t267": {
+    "content": "**【解析】**\n\n当 $x\\in[0,1]$ 时，有 $x^2\\ge x^3$。\n\n由定积分比较性质可得：\n$$\\int_0^1 x^2\\,dx > \\int_0^1 x^3\\,dx$$\n\n**【答案】**\n$$\\boxed{I_1 > I_2}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t268": {
+    "content": "**【解析】**\n\n构造辅助函数 $H(x)=e^x\\int_0^x f(t)\\,dt$。\n\n显然 $H(0)=0$，$H(1)=e\\int_0^1 f(t)\\,dt=0$。由罗尔定理，存在 $\\xi\\in(0,1)$ 使得：\n$$H'(\\xi)=e^\\xi\\left(f(\\xi)+\\int_0^\\xi f(t)\\,dt\\right)=0$$\n\n从而 $f(\\xi)+\\int_0^\\xi f(t)\\,dt=0$，命题得证。\n\n**【答案】**\n$$\\boxed{\\text{令 }H(x)=e^x\\int_0^x f(t)\\,dt\\text{，由罗尔定理得证}}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t269": {
+    "content": "**【解析】**\n\n直接积分得：\n$$\\int_0^{+\\infty}\\frac{dx}{1+x^2}=\\Big[\\arctan x\\Big]_0^{+\\infty}=\\frac{\\pi}{2}-0=\\frac{\\pi}{2}$$\n\n**【答案】**\n$$\\boxed{\\frac{\\pi}{2}}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
+  },
+  "p-t270": {
+    "content": "**【解析】**\n\n令 $x=\\sin^2 t\\ (0\\le t\\le \\frac{\\pi}{2})$，则 $dx=2\\sin t\\cos t\\,dt$，代入得：\n$$\\int_0^1\\frac{dx}{\\sqrt{x(1-x)}}=\\int_0^{\\frac{\\pi}{2}}\\frac{2\\sin t\\cos t}{\\sin t\\cos t}\\,dt=\\int_0^{\\frac{\\pi}{2}}2\\,dt=\\pi$$\n\n**【答案】**\n$$\\boxed{\\pi}$$",
+    "model": "夸克题解风格 · 常规简答",
+    "at": "传统搜题对照",
+    "gaps": []
   }
 };

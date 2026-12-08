@@ -1259,7 +1259,7 @@ const STATIC_ALLOW = [
   // 刻意不包含 .shots/ —— 那是本地截图和测试夹具，线上不该能访问到
 ];
 
-function serveStatic(res, urlPath) {
+function serveStatic(req, res, urlPath) {
   const rel = urlPath === '/' ? '/index.html' : urlPath;
 
   // 目录穿越防护：解析后必须仍在 ROOT 内
@@ -1277,12 +1277,44 @@ function serveStatic(res, urlPath) {
   fs.stat(full, (err, st) => {
     if (err || !st.isFile()) { res.writeHead(404); return res.end('Not Found'); }
     const ext = path.extname(full).toLowerCase();
-    res.writeHead(200, {
-      'Content-Type': MIME[ext] || 'application/octet-stream',
+    const contentType = MIME[ext] || 'application/octet-stream';
+    const total = st.size;
+    const baseHeaders = {
+      'Content-Type': contentType,
+      'Accept-Ranges': 'bytes',
       'Cache-Control': 'no-store',
       // 防 MIME 嗅探：避免浏览器把 .json/.js 当 HTML 执行
       'X-Content-Type-Options': 'nosniff',
+    };
+
+    const rangeHeader = req.headers && req.headers.range;
+    if (rangeHeader && /^bytes=\d*-\d*$/.test(rangeHeader)) {
+      const m = rangeHeader.match(/^bytes=(\d*)-(\d*)$/);
+      let start = m[1] === '' ? 0 : parseInt(m[1], 10);
+      let end = m[2] === '' ? total - 1 : parseInt(m[2], 10);
+      if (m[1] === '' && m[2] !== '') {
+        start = Math.max(0, total - end);
+        end = total - 1;
+      }
+      if (isNaN(start) || isNaN(end) || start > end || start >= total) {
+        res.writeHead(416, { ...baseHeaders, 'Content-Range': `bytes */${total}` });
+        return res.end();
+      }
+      end = Math.min(end, total - 1);
+      res.writeHead(206, {
+        ...baseHeaders,
+        'Content-Range': `bytes ${start}-${end}/${total}`,
+        'Content-Length': String(end - start + 1),
+      });
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(full, { start, end }).pipe(res);
+    }
+
+    res.writeHead(200, {
+      ...baseHeaders,
+      'Content-Length': String(total),
     });
+    if (req.method === 'HEAD') return res.end();
     fs.createReadStream(full).pipe(res);
   });
 }
@@ -1335,7 +1367,7 @@ const server = http.createServer((req, res) => {
     return handleStatus(req, res);
   }
   if (staticPath !== undefined) {
-    return serveStatic(res, staticPath);
+    return serveStatic(req, res, staticPath);
   }
 
   json(res, 405, { ok: false, error: 'Method Not Allowed' });

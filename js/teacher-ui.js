@@ -319,8 +319,12 @@
       stopExplainSpeech();
       return;
     }
-    const rawText = explainTextCache[barId];
+    let rawText = explainTextCache[barId];
     const t = getTeacher(teacherId);
+    const sop = window.__lastSolved && window.__lastSolved.sop;
+    if (!rawText && sop && Array.isArray(sop.steps)) {
+      rawText = sop.steps.map((st, i) => `第${i + 1}步，${st.title}。${st.why || st.body || ''}`).join('\n');
+    }
     if (!rawText || !t) return;
 
     stopTeacherGreeting();
@@ -330,7 +334,6 @@
     explainSpeechBarId = barId;
 
     // 优先播放预生成的真人级神经语音 MP3（assets/audio/explain/{teacherId}__{sopId}.mp3）
-    const sop = window.__lastSolved && window.__lastSolved.sop;
     const sopId = sop?.id || '';
     const mapped = window.EXPLAIN_AUDIO_MAP && window.EXPLAIN_AUDIO_MAP[`${teacherId}__${sopId}`];
     const audioUrl = mapped || (sopId ? `assets/audio/explain/${teacherId}__${sopId}.mp3` : '');
@@ -339,39 +342,43 @@
       const a = new Audio(audioUrl);
       a.playbackRate = explainPlaybackRate;
       explainAudioEl = a;
+      let fallbackTriggered = false;
+      const triggerTtsFallback = () => {
+        if (fallbackTriggered || mySession !== explainSpeechSession) return;
+        fallbackTriggered = true;
+        a.onerror = null;
+        a.onended = null;
+        a.ontimeupdate = null;
+        if (explainAudioEl === a) explainAudioEl = null;
+        speakExplainText(barId, t, rawText, mySession, startAtStepIdx);
+      };
       a.onloadedmetadata = () => {
         if (mySession !== explainSpeechSession) return;
-        if (typeof startAtStepIdx === 'number' && sop && Number.isFinite(a.duration)) {
+        if (typeof startAtStepIdx === 'number' && sop && Number.isFinite(a.duration) && a.duration > 0) {
           const { steps } = computeStepRanges(sop, a.duration);
-          if (steps[startAtStepIdx]) a.currentTime = Math.max(0, steps[startAtStepIdx].start + 0.05);
+          if (steps[startAtStepIdx]) {
+            a.currentTime = Math.max(0, steps[startAtStepIdx].start + 0.05);
+            syncBoardToTime(barId, a.currentTime, a.duration);
+          }
         }
       };
       a.ontimeupdate = () => {
         if (mySession !== explainSpeechSession) return;
-        const dur = a.duration ? ` / ${fmtSec(a.duration)}` : '';
+        const hasDur = Number.isFinite(a.duration) && a.duration > 0;
+        const dur = hasDur ? ` / ${fmtSec(a.duration)}` : '';
         updateVoiceBarUI(barId, !a.paused, `正在语音讲解 · ${fmtSec(a.currentTime)}${dur}`);
-        syncBoardToTime(barId, a.currentTime, a.duration);
+        if (hasDur) syncBoardToTime(barId, a.currentTime, a.duration);
       };
       a.onended = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
-      a.onerror = () => {
-        if (mySession === explainSpeechSession) {
-          explainAudioEl = null;
-          speakExplainText(barId, t, rawText, mySession);
-        }
-      };
-      a.play().catch(() => {
-        if (mySession === explainSpeechSession) {
-          explainAudioEl = null;
-          speakExplainText(barId, t, rawText, mySession);
-        }
-      });
+      a.onerror = triggerTtsFallback;
+      a.play().catch(triggerTtsFallback);
       return;
     }
 
-    speakExplainText(barId, t, rawText, mySession);
+    speakExplainText(barId, t, rawText, mySession, startAtStepIdx);
   }
 
-  function speakExplainText(barId, t, rawText, mySession) {
+  function speakExplainText(barId, t, rawText, mySession, startAtStepIdx) {
     if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       updateVoiceBarUI(barId, false, '当前浏览器不支持语音朗读');
       explainSpeechBarId = null;
@@ -384,28 +391,38 @@
     const chosenVoice = pickNaturalVoice(t);
     const baseRate = (t.voice && t.voice.rate) || 1.0;
     const basePitch = (t.voice && t.voice.pitch) || 1.0;
+    const sop = window.__lastSolved && window.__lastSolved.sop;
     try { window.speechSynthesis.cancel(); } catch (_) {}
 
     let idx = 0;
+    if (typeof startAtStepIdx === 'number' && sop && sop.steps && sop.steps.length) {
+      idx = Math.min(segments.length - 1, Math.floor((startAtStepIdx / sop.steps.length) * segments.length));
+    }
+
     function nextSeg() {
       if (mySession !== explainSpeechSession) return;
       if (idx >= segments.length) {
         stopExplainSpeech();
         return;
       }
-      const seg = segments[idx++];
-      updateVoiceBarUI(barId, true, `正在语音讲解 · 第 ${idx} / ${segments.length} 句`);
+      const curIdx = idx++;
+      const seg = segments[curIdx];
+      updateVoiceBarUI(barId, true, `正在语音讲解 · 第 ${curIdx + 1} / ${segments.length} 句`);
+      syncBoardToTime(barId, curIdx + 0.5, segments.length);
       const u = new SpeechSynthesisUtterance(seg);
       u.lang = 'zh-CN';
       if (chosenVoice) u.voice = chosenVoice;
       const isQ = /[？?]$/.test(seg);
-      u.rate = Math.min(1.35, Math.max(0.8, baseRate));
+      u.rate = Math.min(1.5, Math.max(0.75, baseRate * explainPlaybackRate));
       u.pitch = Math.min(1.4, Math.max(0.75, basePitch + (isQ ? 0.06 : 0)));
-      u.onend = () => { if (mySession === explainSpeechSession) setTimeout(nextSeg, 110); };
-      u.onerror = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
+      u.onend = () => { if (mySession === explainSpeechSession) setTimeout(nextSeg, 80); };
+      u.onerror = ev => {
+        if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+        if (mySession === explainSpeechSession) stopExplainSpeech();
+      };
       try { window.speechSynthesis.speak(u); } catch (_) { stopExplainSpeech(); }
     }
-    nextSeg();
+    setTimeout(nextSeg, 40);
   }
 
   function renderVoiceBar(barId, t, withTimeline) {
@@ -669,6 +686,7 @@
     if (ev) ev.stopPropagation();
     const t = getTeacher(id);
     if (!t) return;
+    if (typeof window.syncTutorTeacher === 'function') window.syncTutorTeacher(id);
     triggerMascotPop(el, t);
     // 有真实配音 MP3 时直接播放真声并展示对应台词；无 MP3 时轮播口头禅
     if (t.greetingAudio) {
@@ -875,6 +893,7 @@
     if (teacherRow) renderTeacherRow(teacherRow.hostId, teacherRow.subjectName);
     renderSolverTeacher();
     if (typeof window.renderNavTeacherPill === 'function') window.renderNavTeacherPill();
+    if (id && typeof window.syncTutorTeacher === 'function') window.syncTutorTeacher(id);
 
     if (explanation) {
       if (!explanation.body.isConnected) {

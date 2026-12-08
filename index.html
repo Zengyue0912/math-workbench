@@ -3725,8 +3725,12 @@
   }
   #view-compare .cmp-col.sop .sop-scope {
     position: relative;
-    max-height: 112px;
+    max-height: 54px;
     overflow: hidden;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
     transition: max-height .25s ease;
   }
   #view-compare .cmp-col.sop .sop-scope.is-expanded {
@@ -3736,19 +3740,82 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin: 8px 26px 4px;
-    padding: 4px 11px;
+    margin: 6px 26px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
     border: 1px solid rgba(22, 43, 84, 0.14);
     background: #F8FAFC;
     color: #162B54;
-    font-size: 12px;
+    font-size: 11.8px;
     font-weight: 700;
     cursor: pointer;
   }
   #view-compare .cmp-col.sop .sop-scope-toggle:hover {
     background: #EEF2FF;
   }
+  /* 右栏：SOP 独有优势胶囊条 + 超长教研细则默认折叠 + 差异高亮徽章 */
+  .cmp-sop-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px 26px 4px;
+  }
+  .cmp-sop-hl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.8px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid rgba(5, 150, 105, 0.2);
+  }
+  .cmp-sop-hl-pill.is-blue {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border-color: rgba(37, 99, 235, 0.18);
+  }
+  #view-compare .cmp-col.sop .step-diff-tag {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #FFF2E6;
+    color: #C2410C;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  #view-compare .cmp-col.sop .step-body.is-clamped {
+    max-height: 82px;
+    overflow: hidden;
+    position: relative;
+  }
+  #view-compare .cmp-col.sop .step-body.is-clamped::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 28px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 95%);
+    pointer-events: none;
+  }
+  #view-compare .cmp-col.sop .step-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 0 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.14);
+    background: #F8FAFC;
+    color: #162B54;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #view-compare .cmp-col.sop .step-more-btn:hover { background: #EEF2FF; }
   @media (max-width: 900px) {
     #view-compare .cmp-col.bare { position: static; max-height: none; overflow: visible; }
   }
@@ -5767,6 +5834,631 @@
   }
   .pitfalls li:last-child { margin-bottom: 0 !important; }
   .pitfalls li::before { flex-shrink: 0; margin-top: 2px; }
+
+  /* ══════════════════════════════════════════════════════════
+     学科详情页（#view-subject）Master-Detail 双栏知识大纲工作台
+     专为 12 大类 × 405 小类大规模考点体系设计
+     ══════════════════════════════════════════════════════════ */
+  #view-subject .subj-body { padding: 26px 0 72px; background: #F5F7FB; }
+  .subj-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.08);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(15, 30, 61, 0.04);
+  }
+  .subj-search-box {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #F4F7FC;
+    border: 1px solid rgba(22, 43, 84, 0.1);
+    border-radius: 11px;
+    padding: 8px 13px;
+    transition: border-color .15s, background .15s;
+  }
+  .subj-search-box:focus-within {
+    background: #FFFFFF;
+    border-color: #162B54;
+  }
+  .subj-search-inp {
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13.8px;
+    color: #0F1E3D;
+  }
+  .subj-search-clear {
+    border: none;
+    background: #E2E8F0;
+    color: #475569;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .subj-filter-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: #F1F5F9;
+    padding: 4px;
+    border-radius: 11px;
+  }
+  .subj-ftab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .subj-ftab.on {
+    background: #FFFFFF;
+    color: #0F1E3D;
+    box-shadow: 0 2px 6px rgba(15, 30, 61, 0.08);
+  }
+
+  .subj-split {
+    display: grid;
+    grid-template-columns: 278px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .subj-sidebar {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.08);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 6px 20px rgba(15, 30, 61, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .subj-side-head {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #64748B;
+    padding: 6px 10px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #F1F5F9;
+    margin-bottom: 4px;
+  }
+  .subj-cat-btn {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 12px;
+    padding: 10px 11px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: background .15s, border-color .15s;
+  }
+  .subj-cat-btn:hover { background: #F4F7FC; }
+  .subj-cat-btn.active {
+    background: #0F1E3D;
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(15, 30, 61, 0.16);
+  }
+  .subj-cat-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subj-cat-num {
+    font-size: 11px;
+    font-weight: 800;
+    color: #94A3B8;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .subj-cat-btn.active .subj-cat-num { color: #FDBA74; }
+  .subj-cat-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F1E3D;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .subj-cat-btn.active .subj-cat-name { color: #FFFFFF; }
+  .subj-cat-cnt {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748B;
+    background: #F1F5F9;
+    padding: 1px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .subj-cat-cnt.has-hit { background: #ECFDF5; color: #047857; }
+  .subj-cat-btn.active .subj-cat-cnt { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+  .subj-cat-bar {
+    height: 3px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+  }
+  .subj-cat-btn.active .subj-cat-bar { background: rgba(255, 255, 255, 0.18); }
+  .subj-cat-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #10B981;
+  }
+  .subj-cat-btn.active .subj-cat-fill { background: #FF6B00; }
+
+  .subj-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .subj-main-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.08);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 6px 20px rgba(15, 30, 61, 0.04);
+  }
+  .subj-main-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .subj-main-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: #FF6B00;
+    margin-bottom: 3px;
+  }
+  .subj-main-title {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: #0F1E3D;
+    margin: 0;
+  }
+  .subj-main-stat {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #475569;
+    background: #F4F7FC;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* 小类双列紧凑卡片矩阵 */
+  .sub-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sub-tile {
+    text-align: left;
+    border: 1.5px solid #E2E8F0;
+    background: #FAFCFF;
+    border-radius: 13px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+  }
+  .sub-tile:hover { border-color: #93C5FD; background: #FFFFFF; }
+  .sub-tile.is-off {
+    background: #F8FAFC;
+    border-color: #EDF2F7;
+    cursor: default;
+    opacity: 0.72;
+  }
+  .sub-tile.is-selected {
+    border-color: #162B54;
+    background: #EEF4FF;
+    box-shadow: 0 4px 14px rgba(22, 43, 84, 0.1);
+  }
+  .sub-tile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .sub-tile-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F1E3D;
+    line-height: 1.35;
+  }
+  .sub-tile.is-off .sub-tile-name { color: #64748B; font-weight: 600; }
+  .sub-tile-cat {
+    font-size: 11.5px;
+    color: #64748B;
+  }
+  .sub-tile-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sub-tile-badge.is-on { background: #ECFDF5; color: #047857; }
+  .sub-tile-badge.is-sop { background: #EFF6FF; color: #1D4ED8; }
+  .sub-tile-badge.is-off { background: #F1F5F9; color: #94A3B8; }
+
+  /* 选中后的小类经典题抽屉（去重审校人，清爽单行） */
+  .sub-detail-panel {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(22, 43, 84, 0.14);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 10px 28px rgba(15, 30, 61, 0.06);
+  }
+  .sub-detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .sub-detail-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0F1E3D;
+    margin: 0 0 4px;
+  }
+  .sub-detail-credit {
+    font-size: 12.2px;
+    color: #64748B;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sub-detail-credit b { color: #047857; font-weight: 700; }
+  .sub-detail-sop-btn {
+    border: 1px solid rgba(22, 43, 84, 0.16);
+    background: #F8FAFC;
+    color: #162B54;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .sub-detail-sop-btn:hover { background: #EEF2FF; }
+
+  .sub-clean-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sub-clean-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 13px;
+    background: #F8FAFC;
+    border: 1px solid #EDF2F7;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .sub-clean-row:hover {
+    background: #FFFFFF;
+    border-color: rgba(255, 107, 0, 0.42);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(15, 30, 61, 0.05);
+  }
+  .sub-clean-idx {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #EEF2FF;
+    color: #162B54;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sub-clean-body { min-width: 0; }
+  .sub-clean-q {
+    font-size: 14.5px;
+    color: #0F1E3D;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+  .sub-clean-src {
+    font-size: 11.8px;
+    color: #64748B;
+    margin-top: 3px;
+  }
+  .sub-clean-acts {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .sub-clean-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 43, 84, 0.15);
+    background: #FFFFFF;
+    color: #162B54;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sub-clean-btn:hover { background: #162B54; color: #FFFFFF; border-color: #162B54; }
+  .sub-clean-btn.is-orange {
+    background: #FFF2E6;
+    border-color: rgba(255, 107, 0, 0.3);
+    color: #C2410C;
+  }
+  .sub-clean-btn.is-orange:hover { background: #FF6B00; color: #FFFFFF; border-color: #FF6B00; }
+
+  @media (max-width: 900px) {
+    .subj-split { grid-template-columns: 1fr; }
+    .subj-sidebar {
+      position: static;
+      max-height: none;
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 8px;
+    }
+    .subj-side-head { display: none; }
+    .subj-cat-btn { min-width: 175px; flex-shrink: 0; }
+    .sub-card-grid { grid-template-columns: 1fr; }
+    .sub-clean-row { grid-template-columns: 26px minmax(0, 1fr); }
+    .sub-clean-acts { grid-column: 1 / -1; justify-content: flex-end; }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     全站常驻 AI 名师互动陪练浮窗与对话抽屉（ai-tutor-chat.js）
+     ══════════════════════════════════════════════════════════ */
+  .tutor-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 9px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(22, 43, 84, 0.14);
+    background: linear-gradient(135deg, #0F1E3D 0%, #162B54 100%);
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(15, 30, 61, 0.28);
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .tutor-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(15, 30, 61, 0.35);
+  }
+  .tutor-fab.is-open { opacity: 0; pointer-events: none; transform: scale(0.9); }
+  .tutor-fab-ava {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 2px solid #FF6B00;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tutor-fab-ava svg, .tutor-head-ava svg, .tmsg-ava svg { width: 100%; height: 100%; display: block; }
+  .tutor-head-ava, .tmsg-ava { display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+  .tutor-fab-txt { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
+  .tutor-fab-txt b { font-size: 13.5px; font-weight: 800; }
+  .tutor-fab-txt small { font-size: 11px; color: rgba(255, 255, 255, 0.78); }
+  .tutor-fab-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  }
+
+  .tutor-drawer {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 98;
+    width: min(400px, calc(100vw - 24px));
+    height: min(580px, calc(100vh - 90px));
+    background: #FFFFFF;
+    border: 1px solid rgba(22, 43, 84, 0.14);
+    border-radius: 22px;
+    box-shadow: 0 22px 56px rgba(15, 30, 61, 0.24);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(18px) scale(0.97);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .tutor-drawer.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  .tutor-head {
+    background: linear-gradient(135deg, #0F1E3D 0%, #162B54 100%);
+    color: #FFFFFF;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tutor-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tutor-head-ava {
+    width: 36px; height: 36px; border-radius: 999px;
+    background: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.8);
+    object-fit: cover; flex-shrink: 0;
+  }
+  .tutor-head-name { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .tutor-head-tag {
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255, 107, 0, 0.22); color: #FDBA74;
+  }
+  .tutor-head-sub { font-size: 11px; color: rgba(255, 255, 255, 0.74); margin-top: 1px; }
+  .tutor-head-right { display: flex; align-items: center; gap: 8px; }
+  .tutor-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 2px;
+    border-radius: 999px;
+  }
+  .tutor-sw-btn {
+    border: none; background: transparent; color: rgba(255, 255, 255, 0.8);
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  }
+  .tutor-sw-btn.on { background: #FFFFFF; color: #0F1E3D; }
+  .tutor-close {
+    width: 28px; height: 28px; border-radius: 999px;
+    border: none; background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF; font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .tutor-ctx-bar {
+    padding: 7px 14px;
+    background: #F4F7FC;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 11.8px;
+    color: #475569;
+  }
+  .tutor-ctx-bar b { color: #0F1E3D; }
+  .tutor-msgs {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #FAFBFD;
+  }
+  .tmsg { display: flex; gap: 8px; align-items: flex-start; }
+  .tmsg.is-user { justify-content: flex-end; }
+  .tmsg-ava {
+    width: 28px; height: 28px; border-radius: 999px; object-fit: cover;
+    background: #FFFFFF; border: 1px solid #E2E8F0; flex-shrink: 0; margin-top: 2px;
+  }
+  .tmsg-main { max-width: 84%; min-width: 0; }
+  .tmsg-name { font-size: 11px; font-weight: 700; color: #64748B; margin-bottom: 3px; }
+  .tmsg-bubble {
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13.2px;
+    line-height: 1.65;
+    color: #0F1E3D;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    overflow-wrap: anywhere;
+  }
+  .tmsg.is-user .tmsg-bubble {
+    max-width: 82%;
+    background: #162B54;
+    border-color: #162B54;
+    color: #FFFFFF;
+  }
+  .tquiz { margin-top: 10px; padding-top: 9px; border-top: 1px dashed #CBD5E1; }
+  .tquiz-q { font-weight: 700; margin-bottom: 8px; font-size: 13px; }
+  .tquiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tquiz-opt {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 9px; border-radius: 9px;
+    border: 1px solid #CBD5E1; background: #F8FAFC;
+    font-size: 12.5px; cursor: pointer; text-align: left;
+  }
+  .tquiz-opt:hover:not(:disabled) { border-color: #FF6B00; background: #FFF7ED; }
+  .tquiz-opt.is-right { border-color: #059669; background: #ECFDF5; color: #065F46; }
+  .tquiz-opt.is-wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+  .tutor-quick {
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border-top: 1px solid #EDF2F7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tutor-qbtn {
+    border: 1px solid rgba(22, 43, 84, 0.14);
+    background: #F4F7FC;
+    color: #162B54;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tutor-qbtn:hover { background: #FFF2E6; border-color: rgba(255, 107, 0, 0.38); color: #C2410C; }
+  .tutor-input-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+  }
+  .tutor-input {
+    flex: 1;
+    border: 1px solid #CBD5E1;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    outline: none;
+  }
+  .tutor-input:focus { border-color: #162B54; }
+  .tutor-send {
+    border: none;
+    border-radius: 999px;
+    padding: 0 16px;
+    background: #FF6B00;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tutor-send:hover { filter: brightness(1.05); }
 </style>
 </head>
 <body>
@@ -6002,10 +6694,6 @@
   </div>
   <div class="subj-body">
     <div class="wrap">
-      <div class="legend">
-        <span class="legend-item"><span class="dot dot-on"></span>已有 SOP，可直接调用</span>
-        <span class="legend-item"><span class="dot dot-off"></span>待收录</span>
-      </div>
       <div id="catList"></div>
     </div>
   </div>
@@ -6155,6 +6843,7 @@
 <script src="data/real-exams.js"></script>
 <script src="js/study-hub.js"></script>
 <script src="js/exam-hub.js"></script>
+<script src="js/ai-tutor-chat.js"></script>
 <script src="js/sop-semantic.js"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
 <script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
@@ -6586,64 +7275,254 @@ function openSubject(key) {
 
   renderTeacherRow('teacherRow', s.name);
 
-  document.getElementById('catList').innerHTML = s.categories.map((c, i) => {
-    const rows = c.subs.map(sub => {
-      const probs = problemsOfSub(sub);
-      const sops = sopsOfSub(sub);
-      const has = probs.length > 0 || sops.length > 0;
-      const status = probs.length
-        ? `<span class="sub-status st-on">${probs.length} 道精调经典题</span>`
-        : (sops.length
-            ? `<span class="sub-status st-on">${sops.length} 条 SOP</span>`
-            : `<span class="sub-status st-off">待收录</span>`);
-      const click = probs.length
-        ? `onclick="openProblem('${probs[0].id}')"`
-        : (sops.length ? `onclick="openSop('${sops[0].id}')"` : '');
-      const arrow = has ? `<span class="sub-row-arrow">→</span>` : '';
+  // 初始化双栏目录状态：默认选中第一个包含已精调小类的大类及其首个精调小类
+  const firstHitCatIdx = Math.max(0, s.categories.findIndex(c => c.subs.some(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0)));
+  window.__subjUiState = {
+    key: s.key,
+    activeCatIdx: firstHitCatIdx,
+    activeSubName: null,
+    onlyReady: false,
+    query: '',
+  };
+  const firstCat = s.categories[firstHitCatIdx];
+  if (firstCat) {
+    const firstReadySub = firstCat.subs.find(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0);
+    window.__subjUiState.activeSubName = firstReadySub || null;
+  }
 
-      const probCards = probs.length ? `
-        <div class="sub-prob-list">
-          ${probs.map(p => `
-            <div class="sub-prob-card" onclick="openProblem('${p.id}')">
-              <div class="sub-prob-top">
-                <div class="sub-prob-q">${md('$' + p.question + '$')}</div>
-                <span class="sub-prob-cta">查看精调对照 →</span>
-              </div>
-              <div class="sub-prob-credits">
-                ${p.student ? `<span class="sub-credit-grad">由 ${escapeHtml(p.student.school)} · ${escapeHtml(p.student.name)}（${escapeHtml(p.student.role)}）精调${p.rounds ? ' · ' + p.rounds + ' 轮' : ''}</span>` : ''}
-                ${p.student && p.mentor ? `<span class="sub-credit-dot">·</span>` : ''}
-                ${p.mentor ? `<span class="sub-credit-mentor">✓ ${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.name)}${escapeHtml(p.mentor.title)}审校</span>` : ''}
-                ${(p.student || p.mentor) && p.source ? `<span class="sub-credit-dot">·</span>` : ''}
-                ${p.source ? `<span class="sub-credit-src">${escapeHtml(p.source)}</span>` : ''}
-              </div>
-            </div>`).join('')}
-        </div>` : '';
+  renderSubjectExplorer();
+  go('subject');
+}
 
-      return `<div class="sub-item">
-                <div class="sub-row ${has ? '' : 'off'}" ${click}>
-                  <span class="sub-row-name">${escapeHtml(sub)}</span>
-                  ${status}${arrow}
-                </div>
-                ${probCards}
-              </div>`;
-    }).join('');
+function renderSubjectExplorer() {
+  const host = document.getElementById('catList');
+  const st = window.__subjUiState;
+  if (!host || !st) return;
+  const s = SUBJECTS.find(x => x.key === st.key);
+  if (!s) return;
 
+  const totalSubCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
+  const readySubCount = s.categories.reduce((n, c) => n + c.subs.filter(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0).length, 0);
+  const q = String(st.query || '').trim().toLowerCase();
+
+  // 左栏 12 大类目录
+  const sidebarHtml = s.categories.map((c, i) => {
     const hitCount = c.subs.filter(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0).length;
-
+    const pct = c.subs.length ? Math.round((hitCount / c.subs.length) * 100) : 0;
+    const isAct = !q && i === st.activeCatIdx;
     return `
-      <div class="cat-group ${hitCount > 0 ? 'open' : ''}">
-        <div class="cat-row" onclick="toggleCat(this)">
-          <span class="cat-idx">${String(i + 1).padStart(2, '0')}</span>
-          <span class="cat-name">${escapeHtml(c.name)}</span>
-          <span class="cat-progress">${hitCount}/${c.subs.length} 小类已精调</span>
-          <span class="cat-caret">▶</span>
+      <button type="button" class="subj-cat-btn ${isAct ? 'active' : ''}" onclick="selectSubjectCat(${i})">
+        <div class="subj-cat-top">
+          <span class="subj-cat-num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="subj-cat-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
+          <span class="subj-cat-cnt ${hitCount > 0 ? 'has-hit' : ''}">${hitCount}/${c.subs.length}</span>
         </div>
-        <div class="sub-list">${rows}</div>
-      </div>`;
+        <div class="subj-cat-bar"><div class="subj-cat-fill" style="width:${pct}%"></div></div>
+      </button>`;
   }).join('');
 
-  go('subject');
-  fitFormulasSoon(document.getElementById('catList'));
+  // 右栏小类列表（搜索模式跨全大类；常规模式展示当前选中大类）
+  let displaySubs = [];
+  let mainKicker = '';
+  let mainTitle = '';
+  let mainStat = '';
+
+  if (q) {
+    s.categories.forEach((c, ci) => {
+      c.subs.forEach(sub => {
+        const probs = problemsOfSub(sub);
+        const sops = sopsOfSub(sub);
+        const ready = probs.length > 0 || sops.length > 0;
+        if (st.onlyReady && !ready) return;
+        const blob = [
+          c.name, sub,
+          ...probs.map(p => (p.question || '') + ' ' + (p.source || '')),
+          ...sops.map(sp => (sp.subcategory || '') + ' ' + (sp.scope || '')),
+        ].join(' ').toLowerCase();
+        if (blob.includes(q)) {
+          displaySubs.push({ sub, catName: c.name, catIdx: ci, probs, sops, ready });
+        }
+      });
+    });
+    mainKicker = '跨大类实时检索';
+    mainTitle = `包含「${st.query}」的考点小类`;
+    mainStat = `命中 ${displaySubs.length} 个小类`;
+  } else {
+    const curCat = s.categories[st.activeCatIdx] || s.categories[0];
+    if (curCat) {
+      const catHit = curCat.subs.filter(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0).length;
+      curCat.subs.forEach(sub => {
+        const probs = problemsOfSub(sub);
+        const sops = sopsOfSub(sub);
+        const ready = probs.length > 0 || sops.length > 0;
+        if (st.onlyReady && !ready) return;
+        displaySubs.push({ sub, catName: curCat.name, catIdx: st.activeCatIdx, probs, sops, ready });
+      });
+      mainKicker = `第 ${String(st.activeCatIdx + 1).padStart(2, '0')} 大类 · 考点矩阵`;
+      mainTitle = curCat.name;
+      mainStat = `已精调 ${catHit} / ${curCat.subs.length} 小类`;
+    }
+  }
+
+  let selectedEntry = displaySubs.find(d => d.sub === st.activeSubName && d.ready) || null;
+  if (!selectedEntry) {
+    selectedEntry = displaySubs.find(d => d.ready) || null;
+    st.activeSubName = selectedEntry ? selectedEntry.sub : null;
+  }
+
+  const subTilesHtml = displaySubs.length ? `
+    <div class="sub-card-grid">
+      ${displaySubs.map(d => {
+        const isSel = selectedEntry && d.sub === selectedEntry.sub;
+        const badgeHtml = d.probs.length
+          ? `<span class="sub-tile-badge is-on">${d.probs.length} 道精调</span>`
+          : (d.sops.length
+              ? `<span class="sub-tile-badge is-sop">${d.sops.length} 条 SOP</span>`
+              : `<span class="sub-tile-badge is-off">待收录</span>`);
+        const safeSub = encodeURIComponent(d.sub);
+        return `
+          <button type="button" class="sub-tile ${d.ready ? '' : 'is-off'} ${isSel ? 'is-selected' : ''}"
+                  ${d.ready ? `onclick="selectSubjectSub(decodeURIComponent('${safeSub}'))"` : 'disabled'}>
+            <span class="sub-tile-main">
+              <span class="sub-tile-name">${escapeHtml(d.sub)}</span>
+              ${q ? `<span class="sub-tile-cat">${String(d.catIdx + 1).padStart(2, '0')} · ${escapeHtml(d.catName)}</span>` : ''}
+            </span>
+            ${badgeHtml}
+          </button>`;
+      }).join('')}
+    </div>` : `
+    <div style="padding:26px 12px;text-align:center;color:#64748B;font-size:13.5px;">
+      ${st.onlyReady ? '当前筛选下暂无已精调小类，可切换「全部小类」查看完整目录。' : '未找到匹配的考点小类，换个关键词试试。'}
+    </div>`;
+
+  let detailHtml = '';
+  if (selectedEntry) {
+    const probs = selectedEntry.probs;
+    const sops = selectedEntry.sops;
+    const firstProb = probs[0];
+    const creditParts = [];
+    if (firstProb && firstProb.student) {
+      creditParts.push(`精调：${escapeHtml(firstProb.student.school)} · ${escapeHtml(firstProb.student.name)}`);
+    }
+    if (firstProb && firstProb.mentor) {
+      creditParts.push(`<b>✓ ${escapeHtml(firstProb.mentor.school)} ${escapeHtml(firstProb.mentor.name)}${escapeHtml(firstProb.mentor.title)}审校</b>`);
+    }
+    const sopId = (firstProb && firstProb.sopId) || (sops[0] && sops[0].id) || '';
+
+    detailHtml = `
+      <section class="sub-detail-panel" id="subDetailPanel">
+        <div class="sub-detail-head">
+          <div>
+            <h3 class="sub-detail-title">${escapeHtml(selectedEntry.sub)} · ${probs.length ? `精调经典题（${probs.length} 道）` : '母题 SOP 方案'}</h3>
+            ${creditParts.length ? `<div class="sub-detail-credit">${creditParts.map(x => `<span>${x}</span>`).join('<span>·</span>')}</div>` : ''}
+          </div>
+          ${sopId ? `<button type="button" class="sub-detail-sop-btn" onclick="openSop('${escapeHtml(sopId)}')">查看完整 SOP 档案 →</button>` : ''}
+        </div>
+        ${probs.length ? `
+          <div class="sub-clean-list">
+            ${probs.map((p, idx) => `
+              <div class="sub-clean-row" onclick="openProblem('${escapeHtml(p.id)}')">
+                <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
+                <div class="sub-clean-body">
+                  <div class="sub-clean-q">${md('$' + p.question + '$')}</div>
+                  ${p.source ? `<div class="sub-clean-src">${escapeHtml(p.source)}</div>` : ''}
+                </div>
+                <div class="sub-clean-acts">
+                  <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">听讲解</button>
+                  <button type="button" class="sub-clean-btn" onclick="event.stopPropagation(); openProblem('${escapeHtml(p.id)}')">精调对照 →</button>
+                </div>
+              </div>`).join('')}
+          </div>` : (sops.length ? `
+          <div class="sub-clean-list">
+            ${sops.map((sp, idx) => `
+              <div class="sub-clean-row" onclick="openSop('${escapeHtml(sp.id)}')">
+                <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
+                <div class="sub-clean-body">
+                  <div class="sub-clean-q">${escapeHtml(sp.subcategory)} · ${sp.steps.length} 步标准思维链</div>
+                  <div class="sub-clean-src">${escapeHtml((sp.provenance && sp.provenance.source) || '')}</div>
+                </div>
+                <div class="sub-clean-acts">
+                  <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromSop('${escapeHtml(sp.id)}')">去工作台练 →</button>
+                  <button type="button" class="sub-clean-btn" onclick="event.stopPropagation(); openSop('${escapeHtml(sp.id)}')">看 SOP →</button>
+                </div>
+              </div>`).join('')}
+          </div>` : '')}
+      </section>`;
+  }
+
+  host.innerHTML = `
+    <div class="subj-toolbar">
+      <div class="subj-search-box">
+        <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="subj-search-inp" id="subjSearchInp"
+               value="${escapeHtml(st.query)}"
+               placeholder="快速检索小类编号、考点名或题干（如：T261、变上限、泰勒、罗尔）…"
+               oninput="setSubjectSearch(this.value)" />
+        ${st.query ? `<button type="button" class="subj-search-clear" aria-label="清空搜索" onclick="setSubjectSearch('')">×</button>` : ''}
+      </div>
+      <div class="subj-filter-tabs" role="tablist" aria-label="筛选小类状态">
+        <button type="button" class="subj-ftab ${!st.onlyReady ? 'on' : ''}" onclick="setSubjectOnlyReady(false)">全部小类 (${totalSubCount})</button>
+        <button type="button" class="subj-ftab ${st.onlyReady ? 'on' : ''}" onclick="setSubjectOnlyReady(true)">仅看已精调 (${readySubCount})</button>
+      </div>
+    </div>
+
+    <div class="subj-split">
+      <aside class="subj-sidebar" aria-label="学科知识大类目录">
+        <div class="subj-side-head">
+          <span>知识大类目录（${s.categories.length}）</span>
+          <span>已精调</span>
+        </div>
+        ${sidebarHtml}
+      </aside>
+      <div class="subj-main">
+        <section class="subj-main-card">
+          <div class="subj-main-head">
+            <div>
+              <div class="subj-main-kicker">${escapeHtml(mainKicker)}</div>
+              <h2 class="subj-main-title">${escapeHtml(mainTitle)}</h2>
+            </div>
+            <span class="subj-main-stat">${escapeHtml(mainStat)}</span>
+          </div>
+          ${subTilesHtml}
+        </section>
+        ${detailHtml}
+      </div>
+    </div>`;
+
+  fitFormulasSoon(host);
+}
+
+function selectSubjectCat(idx) {
+  if (!window.__subjUiState) return;
+  window.__subjUiState.activeCatIdx = idx;
+  window.__subjUiState.query = '';
+  window.__subjUiState.activeSubName = null;
+  renderSubjectExplorer();
+}
+
+function selectSubjectSub(subName) {
+  if (!window.__subjUiState) return;
+  window.__subjUiState.activeSubName = subName;
+  renderSubjectExplorer();
+  const panel = document.getElementById('subDetailPanel');
+  if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function setSubjectOnlyReady(flag) {
+  if (!window.__subjUiState) return;
+  window.__subjUiState.onlyReady = !!flag;
+  renderSubjectExplorer();
+}
+
+function setSubjectSearch(val) {
+  if (!window.__subjUiState) return;
+  window.__subjUiState.query = val;
+  renderSubjectExplorer();
+  const inp = document.getElementById('subjSearchInp');
+  if (inp) {
+    inp.focus();
+    inp.setSelectionRange(inp.value.length, inp.value.length);
+  }
 }
 
 function toggleCat(row) {
@@ -6674,6 +7553,8 @@ function solveFromSop(sopId) {
 function openSop(id) {
   const s = SOP_LIBRARY.find(x => x.id === id);
   if (!s) return;
+  window.__activeSopCtx = { sop: s, question: s.subcategory };
+  if (typeof window.syncTutorContext === 'function') window.syncTutorContext();
 
   const activeView = document.querySelector('.view.active')?.id || '';
   const fromSolver = activeView === 'view-solver';
@@ -6790,6 +7671,10 @@ function openProblem(problemId) {
   if (!p) return;
 
   const sop = SOP_LIBRARY.find(x => x.id === p.sopId);
+  if (sop) {
+    window.__activeSopCtx = { sop, question: p.question || p.subcategory };
+    if (typeof window.syncTutorContext === 'function') window.syncTutorContext();
+  }
   const bare = (window.BARE_ANSWERS || {})[p.id] || null;
   const subjKey = (SUBJECTS.find(x => x.name === p.subject) || {}).key || 'calculus';
 
@@ -6827,25 +7712,19 @@ function openProblem(problemId) {
     </div>
     ${sibHtml}`;
 
-  /* ── 模拟普通大模型裸答（当新导入题暂未录真机裸答时，自动构造结构化对照） ── */
+  /* ── 常规搜题简答兜底（当后续新增题尚未录入专属对照时，生成干净无截断的简答） ── */
   function buildSimulatedBare(prob, sopObj) {
-    const steps = (sopObj && Array.isArray(sopObj.steps)) ? sopObj.steps : [];
-    const pickSteps = steps.slice(0, 3);
-    const lines = [];
-    lines.push(`针对这道「${prob.subcategory || '高等数学'}」题，可直接按常规步骤求解：`);
-    pickSteps.forEach((st, idx) => {
-      const cleanBody = String(st.body || '').replace(/\s+/g, ' ').trim();
-      const shortBody = cleanBody.length > 110 ? cleanBody.slice(0, 108) + '……' : cleanBody;
-      lines.push(`**第 ${idx + 1} 步**：${shortBody || st.title}`);
-    });
-    if (prob.answer) {
-      lines.push(`整理化简，最终可得：\n\n$$${prob.answer}$$`);
-    } else if (sopObj && sopObj.answer && sopObj.answer.latex) {
-      lines.push(`整理化简，最终可得：\n\n$$${sopObj.answer.latex}$$`);
+    const ans = prob.answer || (sopObj && sopObj.answer && sopObj.answer.latex) || '';
+    const lines = [
+      '**【解析】**',
+      `由题意，按「${prob.subcategory || '常规方法'}」直接化简计算即可得出结论。`,
+    ];
+    if (ans) {
+      lines.push(`**【答案】**\n\n$$\\boxed{${ans}}$$`);
     }
     return {
-      model: '通用大模型（模拟对照）',
-      at: '直接问答',
+      model: '夸克题解风格 · 常规简答',
+      at: '传统搜题对照',
       isSimulated: true,
       content: lines.join('\n\n'),
     };
@@ -6934,7 +7813,7 @@ function openProblem(problemId) {
     <div class="cmp-col bare">
       <div class="cmp-col-head">
         <span class="cmp-col-title">没有 SOP 的 AI</span>
-        <span class="cmp-col-sub">${escapeHtml(effectiveBare.model)} · ${escapeHtml(effectiveBare.at)}${effectiveBare.isSimulated ? '' : ' · 直接问答'}</span>
+        <span class="cmp-col-sub">${escapeHtml(effectiveBare.model)} · ${escapeHtml(effectiveBare.at)}</span>
       </div>
       <div class="bare-body">${md(effectiveBare.content)}</div>
       ${effectiveBare.isSimulated ? `<div class="bare-sim-note">说明：以上为基于普通大模型直接问答特征构造的模拟对照，直观呈现「无 SOP 约束」与右侧「教研精调 SOP」在严谨度与教学深度上的差距。</div>` : ''}
@@ -6946,13 +7825,24 @@ function openProblem(problemId) {
       </div>
     </div>`;
 
-  /* ── 右栏：SOP ── */
+  /* ── 右栏：SOP（顶部增值徽章 + 精简聚焦推导 + 细则按需展开） ── */
+  const sopWhyCnt = sop ? sop.steps.filter(s => s.why).length : 0;
+  const sopPitCnt = sop ? (sop.pitfalls || []).length : 0;
+  const sopHighlightsHtml = sop ? `
+    <div class="cmp-sop-highlights">
+      <span class="cmp-sop-hl-pill">✓ ${sop.steps.length} 步标准思维链</span>
+      ${sopWhyCnt ? `<span class="cmp-sop-hl-pill is-blue">✓ ${sopWhyCnt} 步讲清「为什么」</span>` : ''}
+      ${sopPitCnt ? `<span class="cmp-sop-hl-pill">✓ ${sopPitCnt} 条考场防坑</span>` : ''}
+      ${sop.verification && sop.verification.body ? `<span class="cmp-sop-hl-pill is-blue">✓ 独立反向验算</span>` : ''}
+    </div>` : '';
+
   const sopBlock = sop ? `
     <div class="cmp-col sop">
       <div class="cmp-col-head">
         <span class="cmp-col-title"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span>
         <span class="cmp-col-sub">v${sop.version} · ${sop.steps.length} 步 · 已审校</span>
       </div>
+      ${sopHighlightsHtml}
       ${renderSopDetail(sop)}
     </div>` : `
     <div class="cmp-col sop">
@@ -7007,9 +7897,9 @@ function openProblem(problemId) {
     </div>`;
 
   go('compare');
-  // 右侧适用范围超过 120px 时自动挂载展开/收起按钮，避免把思维链顶出首屏
+  // 1. 右侧适用范围超过 60px 时默认收成紧凑一行条，点击可展开全部
   const cmpScope = document.querySelector('#cmpBodyInner .cmp-col.sop .sop-scope');
-  if (cmpScope && cmpScope.scrollHeight > 124) {
+  if (cmpScope && cmpScope.scrollHeight > 60) {
     const tgl = document.createElement('button');
     tgl.type = 'button';
     tgl.className = 'sop-scope-toggle';
@@ -7020,6 +7910,30 @@ function openProblem(problemId) {
     };
     cmpScope.insertAdjacentElement('afterend', tgl);
   }
+  // 2. 右侧超长教研细则步骤默认精炼收起，并给“左栏缺失”的关键步打上高亮差异徽章
+  document.querySelectorAll('#cmpBodyInner .cmp-col.sop .step').forEach(stepEl => {
+    const titleEl = stepEl.querySelector('.step-title');
+    const bodyEl = stepEl.querySelector('.step-body');
+    const tText = titleEl ? titleEl.textContent : '';
+    if (titleEl && /审题|定型|判断|前提|条件|验证|验算|检验|核验|溯源|图谱/.test(tText)) {
+      const tag = document.createElement('span');
+      tag.className = 'step-diff-tag';
+      tag.textContent = 'SOP 独有 · 左栏缺失';
+      titleEl.appendChild(tag);
+    }
+    if (bodyEl && bodyEl.textContent.trim().length > 150) {
+      bodyEl.classList.add('is-clamped');
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'step-more-btn';
+      moreBtn.textContent = '展开本步教研细则 ▾';
+      moreBtn.onclick = function () {
+        const clamped = bodyEl.classList.toggle('is-clamped');
+        moreBtn.textContent = clamped ? '展开本步教研细则 ▾' : '收起细则 ▴';
+      };
+      bodyEl.insertAdjacentElement('afterend', moreBtn);
+    }
+  });
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
 }
 
