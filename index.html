@@ -3500,8 +3500,8 @@
     background: #F5F5F7;
   }
   #view-compare .cmp-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    gap: 24px; align-items: stretch;
+    display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+    gap: 24px; align-items: start;
   }
   #view-compare .cmp-col {
     border: none;
@@ -3527,42 +3527,102 @@
     font-size: 12px; color: #86868B; margin-left: auto;
   }
 
-  /* 左栏：没有 SOP 的 AI —— 低饱和浅灰，与右栏等高对齐 */
+  /* 左栏：没有 SOP 的 AI —— 低饱和浅灰，桌面端吸顶跟随滚动，绝无大片空白 */
   #view-compare .cmp-col.bare {
     background: #EFEFF4;
     border: 1px solid rgba(22, 43, 84, 0.08);
     box-shadow: none;
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
   }
   #view-compare .cmp-col.bare .cmp-col-head {
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.55);
     border-bottom-color: rgba(0, 0, 0, 0.07);
+    flex-shrink: 0;
   }
   #view-compare .cmp-col.bare .cmp-col-title { color: #515154; }
   #view-compare .bare-body {
-    padding: 22px 26px;
-    font-size: 15px; line-height: 1.85; color: #3A3A3C;
+    padding: 20px 24px 16px;
+    font-size: 14.8px; line-height: 1.82; color: #3A3A3C;
   }
   #view-compare .bare-sim-note {
-    margin: 0 22px 14px;
+    margin: 0 20px 14px;
     padding: 9px 14px;
     border-radius: 12px;
     background: rgba(22, 43, 84, 0.05);
     color: #475569;
-    font-size: 12.5px;
+    font-size: 12.2px;
     line-height: 1.55;
   }
-  #view-compare .bare-step-audit {
-    margin: 4px 22px 18px;
-    padding: 16px 18px;
+  /* 左栏：教研质量四维打分条 */
+  #view-compare .bare-score-card {
+    margin: 0 20px 14px;
+    padding: 15px 18px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(22, 43, 84, 0.07);
+  }
+  #view-compare .bare-score-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  #view-compare .bare-score-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #FEE2E2;
+    color: #B91C1C;
+  }
+  #view-compare .bare-score-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #view-compare .bare-score-row {
+    display: grid;
+    grid-template-columns: 92px 1fr 44px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.2px;
+    color: #475569;
+  }
+  #view-compare .bare-score-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+  }
+  #view-compare .bare-score-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #94A3B8;
+  }
+  #view-compare .bare-score-fill.is-low { background: #EF4444; }
+  #view-compare .bare-score-val {
+    text-align: right;
+    font-weight: 700;
+    color: #64748B;
+  }
+  #view-compare .bare-step-audit {
+    margin: 0 20px 14px;
+    padding: 15px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.82);
     border: 1px solid rgba(22, 43, 84, 0.07);
   }
   #view-compare .bare-audit-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     font-size: 12.5px;
     font-weight: 700;
     color: #334155;
@@ -3575,17 +3635,17 @@
   #view-compare .bare-audit-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
   #view-compare .bare-audit-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 8px 11px;
+    padding: 7px 10px;
     border-radius: 10px;
     background: #F8FAFC;
-    font-size: 13px;
+    font-size: 12.8px;
     color: #334155;
   }
   #view-compare .bare-audit-step {
@@ -3619,23 +3679,50 @@
   #view-compare .bare-audit-tag.is-weak { background: #FEF3C7; color: #B45309; }
   #view-compare .bare-audit-tag.is-bare { background: #E2E8F0; color: #475569; }
   #view-compare .bare-gaps {
-    margin: auto 22px 22px;
-    padding: 16px 20px;
+    margin: 0 20px 20px;
+    padding: 15px 18px;
     border-top: none;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     border: 1px solid rgba(185, 28, 28, 0.14);
   }
   #view-compare .bare-gaps-title {
     font-size: 13px; font-weight: 700; color: #B91C1C;
-    letter-spacing: 0; text-transform: none; margin-bottom: 10px;
+    letter-spacing: 0; text-transform: none; margin-bottom: 9px;
   }
   #view-compare .bare-gaps li {
-    font-size: 13.8px; line-height: 1.7; color: #3A3A3C;
-    padding-left: 18px; margin-bottom: 6px;
+    font-size: 13.5px; line-height: 1.68; color: #3A3A3C;
+    padding-left: 16px; margin-bottom: 5px;
   }
 
-  /* 右栏：超长适用范围折叠收口，避免把思维链顶出首屏 */
+  /* 右栏：答案与出处区强制单栏纵向流，彻底杜绝右侧“出处/修订记录”被裁切 */
+  #view-compare .cmp-col.sop .res-answer {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  #view-compare .cmp-col.sop .res-answer > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #view-compare .cmp-col.sop .ans-value {
+    font-size: 17px !important;
+    line-height: 1.7 !important;
+    overflow-x: auto;
+  }
+  #view-compare .cmp-col.sop .prov {
+    padding-top: 14px;
+    border-top: 1px solid rgba(22, 43, 84, 0.08);
+    width: 100%;
+  }
+  #view-compare .cmp-col.sop .prov-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 10px;
+  }
+  #view-compare .cmp-col.sop .prov-row span:last-child {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
   #view-compare .cmp-col.sop .sop-scope {
     position: relative;
     max-height: 112px;
@@ -3661,6 +3748,9 @@
   }
   #view-compare .cmp-col.sop .sop-scope-toggle:hover {
     background: #EEF2FF;
+  }
+  @media (max-width: 900px) {
+    #view-compare .cmp-col.bare { position: static; max-height: none; overflow: visible; }
   }
 
   /* 右栏：名校教研精调 SOP —— 纯白浮起，视觉主角 */
@@ -6801,7 +6891,37 @@ function openProblem(problemId) {
     '未标注同济教材章节、定理出处与教研审校链路，无法回溯核对。',
   ];
 
-  /* ── 左栏：裸 AI（与右栏等高对齐 + 逐项核查对照） ── */
+  const bareScoreHtml = `
+    <div class="bare-score-card">
+      <div class="bare-score-head">
+        <span>裸 AI 回答教研质量评估</span>
+        <span class="bare-score-badge">仅作参考 · 易丢过程分</span>
+      </div>
+      <div class="bare-score-rows">
+        <div class="bare-score-row">
+          <span>前置条件核验</span>
+          <div class="bare-score-track"><div class="bare-score-fill is-low" style="width:18%"></div></div>
+          <span class="bare-score-val">弱</span>
+        </div>
+        <div class="bare-score-row">
+          <span>方法迁移讲解</span>
+          <div class="bare-score-track"><div class="bare-score-fill" style="width:32%"></div></div>
+          <span class="bare-score-val">偏低</span>
+        </div>
+        <div class="bare-score-row">
+          <span>考场防坑覆盖</span>
+          <div class="bare-score-track"><div class="bare-score-fill is-low" style="width:5%"></div></div>
+          <span class="bare-score-val">0 条</span>
+        </div>
+        <div class="bare-score-row">
+          <span>教材定理溯源</span>
+          <div class="bare-score-track"><div class="bare-score-fill is-low" style="width:5%"></div></div>
+          <span class="bare-score-val">无</span>
+        </div>
+      </div>
+    </div>`;
+
+  /* ── 左栏：裸 AI（吸顶跟随 + 四维评估 + 逐项核查 + 缺口清单，零空白） ── */
   const bareBlock = `
     <div class="cmp-col bare">
       <div class="cmp-col-head">
@@ -6809,7 +6929,8 @@ function openProblem(problemId) {
         <span class="cmp-col-sub">${escapeHtml(effectiveBare.model)} · ${escapeHtml(effectiveBare.at)}${effectiveBare.isSimulated ? '' : ' · 直接问答'}</span>
       </div>
       <div class="bare-body">${md(effectiveBare.content)}</div>
-      ${effectiveBare.isSimulated ? `<div class="bare-sim-note">说明：以上为基于普通大模型直接问答特征构造的模拟对照，用于直观展示「无 SOP 约束」与右侧「教研精调 SOP」在步骤严谨度与教学深度上的差距。</div>` : ''}
+      ${effectiveBare.isSimulated ? `<div class="bare-sim-note">说明：以上为基于普通大模型直接问答特征构造的模拟对照，直观呈现「无 SOP 约束」与右侧「教研精调 SOP」在严谨度与教学深度上的差距。</div>` : ''}
+      ${bareScoreHtml}
       ${buildBareStepAuditHtml(sop)}
       <div class="bare-gaps">
         <div class="bare-gaps-title">对照这道题，它没做到的事</div>
