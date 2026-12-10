@@ -7553,7 +7553,7 @@ function solveFromSop(sopId) {
   const input = document.getElementById('problemInput');
   if (input) input.value = queryText;
   go('solver');
-  setTimeout(() => { solve(); }, 60);
+  setTimeout(() => { solve({ forcedSopId: s.id }); }, 60);
 }
 
 function openSop(id) {
@@ -7669,7 +7669,7 @@ function solveFromProblem(problemId) {
   const input = document.getElementById('problemInput');
   if (input) input.value = queryText;
   go('solver');
-  setTimeout(() => { solve(); }, 60);
+  setTimeout(() => { solve({ forcedSopId: p.sopId }); }, 60);
 }
 
 function openProblem(problemId) {
@@ -8097,10 +8097,11 @@ function renderTrace(trace) {
     </details>`;
 }
 
-async function solve() {
+async function solve(opts) {
   const input = document.getElementById('problemInput');
   const raw = input.value.trim();
   const shell = document.getElementById('resultShell');
+  const forcedSopId = opts && typeof opts === 'object' ? opts.forcedSopId : null;
 
   if (!raw) {
     shell.style.display = 'block';
@@ -8115,7 +8116,17 @@ async function solve() {
 
   let res;
   try {
-    res = await SOPResolve.resolve(raw, SOP_LIBRARY, { judge: AI_JUDGE });
+    const forcedSop = forcedSopId ? SOP_LIBRARY.find(x => x.id === forcedSopId) : null;
+    if (forcedSop) {
+      res = {
+        sop: forcedSop,
+        tier: 'rule-strong',
+        score: 1,
+        trace: [{ stage: '直达母题', detail: `已按教研档案直接锁定「${forcedSop.subcategory}」`, status: 'hit' }],
+      };
+    } else {
+      res = await SOPResolve.resolve(raw, SOP_LIBRARY, { judge: AI_JUDGE });
+    }
   } catch (e) {
     if (btn) { btn.disabled = false; btn.textContent = btnText; }
     shell.style.display = 'block';
@@ -8215,7 +8226,7 @@ async function solve() {
           </p>
           ${nearestHtml}
           <div style="margin-top:14px;">
-            <button class="btn-ghost" style="width:100%;" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},80)">查看全部 11 类已审校母题体系 →</button>
+            <button class="btn-ghost" style="width:100%;" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},80)">查看全部 ${SOP_LIBRARY.length} 类已审校母题体系 →</button>
           </div>
         </div>
       </div>`;
