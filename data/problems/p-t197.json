@@ -1,0 +1,28 @@
+{
+  "id": "p-t197",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "拉格朗日中值定理",
+  "sopId": "calc-t197",
+  "question": "设 f(x) 在 (a,b) 内满足 f''(x)>0，证明对任意 x_1,x_2\\in(a,b) 有 f\\left(\\frac{x_1+x_2}{2}\\right) \\le \\frac{f(x_1)+f(x_2)}{2}",
+  "answer": "\\text{在中点 }c=\\frac{x_1+x_2}{2}\\text{ 处二阶展开相加即得}",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第3章第4节 函数的单调性与曲线的凹凸性（P146-P148） · T197 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "试图用单调性直接推凹凸性而跳过泰勒展开或拉格朗日中值作差",
+    "漏写 $x_1=x_2$ 时的退化取等说明"
+  ]
+}

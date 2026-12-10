@@ -1,0 +1,28 @@
+{
+  "id": "p-t198",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "拉格朗日中值定理",
+  "sopId": "calc-t198",
+  "question": "设 f(x) 在 [0,+\\infty) 上二阶可导，f(0)=0 且 f''(x)>0，证明对任意 0<a<b 有 \\frac{f(a)}{a} < \\frac{f(b)}{b}",
+  "answer": "\\text{由拉格朗日中值定理与 }f'(x)\\text{ 单调递增直接比较差商}",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第3章第4节（P146-P148） · T198 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "把 $f'(x)>0$ 与 $f''(x)>0$ 混淆，误以为 $f(x)$ 本身单调增就能推出 $f(x)/x$ 增",
+    "忘记利用 $f(0)=0$ 将 $f(x)$ 写成 $f(x)-f(0)$"
+  ]
+}

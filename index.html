@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="精题研习 · 考研数学 AI 精讲工作台：高校审校母题 SOP + 双师语音分步精讲。">
-<title>精题研习 · 每一道题，都讲得明白</title>
+<title>考研数学 AI 精讲</title>
 
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script defer src="vendor/katex/katex.min.js"></script>
@@ -3725,12 +3725,12 @@
   }
   #view-compare .cmp-col.sop .sop-scope {
     position: relative;
-    max-height: 54px;
+    max-height: 76px;
     overflow: hidden;
     padding-top: 10px !important;
     padding-bottom: 10px !important;
     font-size: 13px !important;
-    line-height: 1.55 !important;
+    line-height: 1.6 !important;
     transition: max-height .25s ease;
   }
   #view-compare .cmp-col.sop .sop-scope.is-expanded {
@@ -5601,7 +5601,7 @@
   .ex-opt.is-picked .ex-opt-key { background: #162B54; border-color: #162B54; color: #FFFFFF; }
   .ex-opt.is-right .ex-opt-key { background: #059669; border-color: #059669; color: #FFFFFF; }
   .ex-opt.is-wrong .ex-opt-key { background: #DC2626; border-color: #DC2626; color: #FFFFFF; }
-  .ex-opt-body { font-size: 14px; color: #0F1E3D; overflow-x: auto; }
+  .ex-opt-body { font-size: 14px; color: #0F1E3D; overflow-x: auto; overflow-y: hidden; line-height: 1.5; }
   .ex-fb {
     border-radius: 14px;
     padding: 12px 14px;
@@ -6482,11 +6482,10 @@
         </svg>
       </span>
       <span class="logo-text-wrap">
-        <span>精题研习</span>
-        <span class="logo-sub-pill">考研数学 AI 精讲</span>
+        <span>考研数学 AI 精讲</span>
       </span>
     </button>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#subjectMap" id="nav-home" class="nav-tab active" onclick="go('home');setTimeout(function(){document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'});},40);return false;">学科广场</a>
       <a href="#solver" id="nav-solver" class="nav-tab" onclick="go('solver');return false;">拍照解题</a>
       <a href="#exam" id="nav-exam" class="nav-tab" onclick="go('exam');return false;">真题模考</a>
@@ -6506,16 +6505,16 @@
      ══════════════════════════════════════════════════════════ -->
 <div class="view active" id="view-home">
 
-  <!-- 段 1：猿辅导活力教育风首屏（左介绍 + 右即时试听体验卡） -->
+  <!-- 段 1：首屏（左介绍 + 右即时试听体验卡） -->
   <section class="band-hero">
     <div class="wrap">
       <div class="hero-split">
         <div>
           <div class="plaza-badge">高校教研审校 · 考研数学精讲</div>
-          <h1 class="plaza-title">吃透一道母题，<br>搞定一类<span class="plaza-title-accent">考研题</span></h1>
+          <h1 class="plaza-title">紧扣教材定理，<br>精讲考研<span class="plaza-title-accent">高频母题</span></h1>
           <div class="hero-metrics" style="margin-top:20px;">
-            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span><span id="heroMetricSopCount">21 套审校母题方案</span></span>
-            <span class="hero-metric-item"><span class="hero-metric-dot"></span>22 节双师语音白板</span>
+            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span><span id="heroMetricSopCount">31 套审校母题方案</span></span>
+            <span class="hero-metric-item"><span class="hero-metric-dot"></span>62 节双师语音白板</span>
             <span class="hero-metric-item"><span class="hero-metric-dot green"></span>SymPy 确定性符号验算</span>
             <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>历年真题限时微模考</span>
           </div>
@@ -6530,12 +6529,12 @@
     </div>
   </section>
 
-  <!-- 段 1.5：商业级学习驾驶舱（四大核心模块直达入口 + 实时学情状态） -->
+  <!-- 段 1.5：商业级学习驾驶舱（四大核心模块直达入口） -->
   <section class="hub-cockpit-band" aria-label="学习工作台导航驾驶舱">
     <div class="wrap" id="homeCockpitHost"></div>
   </section>
 
-  <!-- 段 2：Apple Pro 纯黑展区（无光晕 · 泰勒公式主角 · 纯文字壁垒 · 双师声场） -->
+  <!-- 段 2：深色公式展区 -->
   <section class="band-dark" id="showcaseDark">
     <div class="wrap">
       <h2 class="dark-title" style="margin-bottom:28px;">核心公式推演与双师课堂</h2>
@@ -6563,8 +6562,8 @@
     <section class="plaza-section">
       <div class="wrap">
         <div class="plaza-sec-head">
-          <h2 class="plaza-sec-title">考研核心学科 · 选课大厅</h2>
-          <span class="plaza-sec-hint">点击学科进入完整知识树，或直接点击下方热门母题试听精讲</span>
+          <h2 class="plaza-sec-title ac-h2">三门学科</h2>
+          <span class="plaza-sec-hint">进入学科查看完整知识体系，或直接打开一道母题的对照</span>
         </div>
         <div class="cards" id="subjectCards"></div>
       </div>
@@ -6577,7 +6576,7 @@
             <b>学科拓展路线图</b>
             <span>化学 · 物理 · 语文 · 英语正在教研精调中（当前专注考研数学垂直精讲）</span>
           </div>
-          <button type="button" class="soon-collapse-btn" id="soonToggleBtn" onclick="toggleSoonSubjects()">展开拓展学科 ▾</button>
+          <button type="button" class="soon-collapse-btn" id="soonToggleBtn" onclick="toggleSoonSubjects()">展开拓展学科</button>
         </div>
         <div class="soon-drawer" id="soonDrawer">
           <div class="cards-soon" id="comingSoonCards"></div>
@@ -6945,7 +6944,14 @@ function renderPlainTexInline(text) {
   return out.replace(/\n/g, '<br>');
 }
 
-/* 找出某个小类对应的全部 SOP */
+/* 找出某个小类对应的全部经典题与 SOP */
+function problemsOfSub(subName) {
+  const norm = String(subName || '').replace(/】$/, '');
+  return (window.CLASSIC_PROBLEMS || []).filter(p =>
+    String(p.subcategory || '').replace(/】$/, '') === norm
+  );
+}
+
 function sopsOfSub(subName) {
   return SOP_LIBRARY.filter(s =>
     s.subcategory.replace(/】$/, '') === subName.replace(/】$/, '')
@@ -7821,7 +7827,7 @@ function openProblem(problemId) {
       ${buildBareStepAuditHtml(sop)}
       <div class="bare-gaps">
         <div class="bare-gaps-title">对照这道题，它没做到的事</div>
-        <ul>${autoGaps.map(g => `<li>${escapeHtml(g)}</li>`).join('')}</ul>
+        <ul>${autoGaps.map(g => `<li>${md(g)}</li>`).join('')}</ul>
       </div>
     </div>`;
 
@@ -7897,9 +7903,9 @@ function openProblem(problemId) {
     </div>`;
 
   go('compare');
-  // 1. 右侧适用范围超过 60px 时默认收成紧凑一行条，点击可展开全部
+  // 1. 右侧适用范围超过 88px（超过约 3 行）时才收起并挂展开按钮，短文本直接清爽完整显示
   const cmpScope = document.querySelector('#cmpBodyInner .cmp-col.sop .sop-scope');
-  if (cmpScope && cmpScope.scrollHeight > 60) {
+  if (cmpScope && cmpScope.scrollHeight > 88) {
     const tgl = document.createElement('button');
     tgl.type = 'button';
     tgl.className = 'sop-scope-toggle';
@@ -9212,7 +9218,6 @@ function renderHomeCockpit() {
           <span class="hub-pill is-hot">左讲台 + 右白板</span>
         </div>
         <div class="hub-card-title">智能解题工作台</div>
-        <div class="hub-card-desc">拍照输题，双师语音白板精讲。</div>
         <span class="hub-card-go">立即进入 →</span>
       </button>
 
@@ -9222,7 +9227,6 @@ function renderHomeCockpit() {
           <span class="hub-pill ${ex.latest ? 'is-ok' : 'is-hot'}">${ex.latest ? `上次 ${ex.latest.score}/${ex.latest.totalScore} 分` : `${ex.totalExams} 题 · ${ex.paperCount} 套卷`}</span>
         </div>
         <div class="hub-card-title">历年真题 & 限时模考</div>
-        <div class="hub-card-desc">近年高频真题，限时模考诊断。</div>
         <span class="hub-card-go">开始模考 →</span>
       </button>
 
@@ -9232,7 +9236,6 @@ function renderHomeCockpit() {
           <span class="hub-pill ${ov.notebookPending > 0 ? 'is-hot' : 'is-ok'}">${ov.notebookPending > 0 ? `${ov.notebookPending} 题待重刷` : '热力图已就绪'}</span>
         </div>
         <div class="hub-card-title">错题本 & 掌握热力图</div>
-        <div class="hub-card-desc">错因归档，薄弱母题一键重练。</div>
         <span class="hub-card-go">查看错题 →</span>
       </button>
 
@@ -9242,7 +9245,6 @@ function renderHomeCockpit() {
           <span class="hub-pill">已学 ${ov.touchedSops} / ${ov.totalSops} 类</span>
         </div>
         <div class="hub-card-title">教研审校母题库</div>
-        <div class="hub-card-desc">高数线代概率，教材溯源精讲。</div>
         <span class="hub-card-go">浏览母题 →</span>
       </button>
     </div>`;

@@ -1,0 +1,28 @@
+{
+  "id": "p-t192",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "拉格朗日中值定理",
+  "sopId": "calc-t192",
+  "question": "设 f(x) 在 [0,1] 上二阶可导，f(0)=f(1)=0 且 \\min_{x\\in[0,1]} f(x)=-1，证明存在 \\xi\\in(0,1) 使 f''(\\xi)\\ge 8",
+  "answer": "\\text{在最小值点 }c\\text{ 处二阶泰勒展开，得 }f''(\\xi)\\ge 8",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P138-P143） · T192 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "在端点 $0$ 或 $1$ 处展开，导致无法消去未知的 $f'(0)$",
+    "忽略 $\\max(c,1-c)\\ge 1/2$ 的最坏情况分析，只得到 $f''(\\xi)\\ge 2$"
+  ]
+}

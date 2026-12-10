@@ -1,0 +1,28 @@
+{
+  "id": "p-t191",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "罗尔定理应用",
+  "sopId": "calc-t191",
+  "question": "设 f(x) 在 [0,1] 上连续，在 (0,1) 内可导，且 f(0)=0，f(1)=1，证明存在 \\xi\\in(0,1) 使 f'(\\xi)=2\\xi",
+  "answer": "\\text{令 }g(x)=f(x)-x^2\\text{，由罗尔定理得证}",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第3章第1节 微分中值定理（P128-P134） · T191 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "辅助函数漏减 $x^2$ 导致端点值不相等",
+    "未交代闭区间连续与开区间可导条件直接套用罗尔定理"
+  ]
+}

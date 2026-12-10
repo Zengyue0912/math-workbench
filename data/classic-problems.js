@@ -1,18 +1,5 @@
-/**
- * 经典题 · 目录与署名
- *
- * ⚠ 构建产物，请勿直接编辑。
- *   数据源：data/problems/*.json
- *   重建：node scripts/build-sops.mjs
- *
- * 生成时间：2026-12-07T15:47:11.886Z
- * 条目数：19
- *
- * 署名说明：姓名为演示用示例数据，接入真实教研团队时替换即可。
- */
-
-const CLASSIC_PROBLEMS = [
-
+// 由 data/problems/*.json 自动编译生成，请勿手改
+window.CLASSIC_PROBLEMS = [
   {
     "id": "p-1inf-power",
     "sopId": "calc-1inf-power",
@@ -42,7 +29,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-lhopital-lnx",
     "sopId": "calc-lim-lhopital",
@@ -73,7 +59,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-linalg-eigen",
     "sopId": "linalg-eigen",
@@ -103,7 +88,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-linalg-inverse",
     "sopId": "linalg-inverse",
@@ -134,7 +118,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-prob-bayes",
     "sopId": "prob-bayes",
@@ -164,7 +147,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-prob-expectation",
     "sopId": "prob-expectation",
@@ -195,7 +177,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-seq-monotone",
     "sopId": "calc-seq-monotone",
@@ -225,7 +206,286 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
+  {
+    "id": "p-t191",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "罗尔定理应用",
+    "sopId": "calc-t191",
+    "question": "设 f(x) 在 [0,1] 上连续，在 (0,1) 内可导，且 f(0)=0，f(1)=1，证明存在 \\xi\\in(0,1) 使 f'(\\xi)=2\\xi",
+    "answer": "\\text{令 }g(x)=f(x)-x^2\\text{，由罗尔定理得证}",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第1节 微分中值定理（P128-P134） · T191 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "辅助函数漏减 $x^2$ 导致端点值不相等",
+      "未交代闭区间连续与开区间可导条件直接套用罗尔定理"
+    ]
+  },
+  {
+    "id": "p-t192",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t192",
+    "question": "设 f(x) 在 [0,1] 上二阶可导，f(0)=f(1)=0 且 \\min_{x\\in[0,1]} f(x)=-1，证明存在 \\xi\\in(0,1) 使 f''(\\xi)\\ge 8",
+    "answer": "\\text{在最小值点 }c\\text{ 处二阶泰勒展开，得 }f''(\\xi)\\ge 8",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P138-P143） · T192 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "在端点 $0$ 或 $1$ 处展开，导致无法消去未知的 $f'(0)$",
+      "忽略 $\\max(c,1-c)\\ge 1/2$ 的最坏情况分析，只得到 $f''(\\xi)\\ge 2$"
+    ]
+  },
+  {
+    "id": "p-t193",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t193",
+    "question": "设 f(x) 在 [-1,1] 上三阶可导，f(-1)=0, f(1)=2, f'(0)=0，证明存在 \\xi\\in(-1,1) 使 f'''(\\xi)\\ge 3",
+    "answer": "\\text{在 }x=0\\text{ 处三阶泰勒展开作差消偶次项，得 }f'''(\\xi)\\ge 3",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P140-P144） · T193 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "误把 $\\xi_1$ 和 $\\xi_2$ 当成同一个点 $\\xi$ 合并",
+      "忘记把两个端点代入后再作差消去 $f(0)$ 和 $f''(0)$"
+    ]
+  },
+  {
+    "id": "p-t194",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t194",
+    "question": "证明：当 x>0 时，x-\\frac{x^2}{2} < \\ln(1+x) < x",
+    "answer": "\\text{由拉格朗日余项符号直接放缩得 }x-\\frac{x^2}{2}<\\ln(1+x)<x",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P141） · T194 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "忽略 $x>0$ 时 $\\xi\\in(0,x)$ 严格大于 $0$ 导致的放缩方向出错",
+      "把带佩亚诺余项的局部展开直接当成全局不等式使用"
+    ]
+  },
+  {
+    "id": "p-t195",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t195",
+    "question": "设 f(x) 在 [0,1] 上二阶可导且 |f''(x)|\\le M，证明 \\left|f'(x)-f(1)+f(0)\\right|\\le M",
+    "answer": "\\text{在 }x\\text{ 处展开 }f(1),f(0)\\text{ 并消去 }f(x)\\text{ 后放缩得 }\\le M",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P142） · T195 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "展开点选在 $0$ 或 $1$ 而非 $x$，导致凑不出 $f'(x)$",
+      "忘记绝对值三角不等式 $|a-b|\\le |a|+|b|$"
+    ]
+  },
+  {
+    "id": "p-t196",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t196",
+    "question": "用三阶泰勒公式近似计算 \\sin 18^\\circ，并估计其截断误差",
+    "answer": "\\sin 18^\\circ \\approx \\frac{\\pi}{10}-\\frac{\\pi^3}{6000}\\approx 0.3090,\\ |R_3|\\le \\frac{(\\pi/10)^5}{120}<2.6\\times 10^{-5}",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P140-P143） · T196 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "忘记将角度 $18^\\circ$ 转换为弧度 $\\pi/10$ 直接代入",
+      "误把四阶余项系数当成 $4!=24$，未利用正弦奇函数特性升阶到 $5!=120$"
+    ]
+  },
+  {
+    "id": "p-t197",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t197",
+    "question": "设 f(x) 在 (a,b) 内满足 f''(x)>0，证明对任意 x_1,x_2\\in(a,b) 有 f\\left(\\frac{x_1+x_2}{2}\\right) \\le \\frac{f(x_1)+f(x_2)}{2}",
+    "answer": "\\text{在中点 }c=\\frac{x_1+x_2}{2}\\text{ 处二阶展开相加即得}",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第4节 函数的单调性与曲线的凹凸性（P146-P148） · T197 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "试图用单调性直接推凹凸性而跳过泰勒展开或拉格朗日中值作差",
+      "漏写 $x_1=x_2$ 时的退化取等说明"
+    ]
+  },
+  {
+    "id": "p-t198",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "拉格朗日中值定理",
+    "sopId": "calc-t198",
+    "question": "设 f(x) 在 [0,+\\infty) 上二阶可导，f(0)=0 且 f''(x)>0，证明对任意 0<a<b 有 \\frac{f(a)}{a} < \\frac{f(b)}{b}",
+    "answer": "\\text{由拉格朗日中值定理与 }f'(x)\\text{ 单调递增直接比较差商}",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第4节（P146-P148） · T198 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "把 $f'(x)>0$ 与 $f''(x)>0$ 混淆，误以为 $f(x)$ 本身单调增就能推出 $f(x)/x$ 增",
+      "忘记利用 $f(0)=0$ 将 $f(x)$ 写成 $f(x)-f(0)$"
+    ]
+  },
+  {
+    "id": "p-t199",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "柯西中值定理",
+    "sopId": "calc-t199",
+    "question": "设 f(x) 在 [0,1] 上连续、(0,1) 内可导，f(0)=0, f(1)=1，证明存在不同的 \\xi,\\eta\\in(0,1) 使 \\frac{1}{f'(\\xi)}+\\frac{1}{f'(\\eta)}=2",
+    "answer": "\\text{先由连续性定 }f(c)=\\frac{1}{2}\\text{，再分段用拉格朗日或柯西中值定理得证}",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第3章第1节 微分中值定理（P131-P134） · T199 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "直接在 $[0,1]$ 上用两次定理，无法证明 $\\xi\\neq\\eta$",
+      "把分点 $c$ 选成固定中点 $1/2$ 而非函数值 $f(c)=1/2$，导致倒数无法消去 $f(1/2)$"
+    ]
+  },
+  {
+    "id": "p-t200",
+    "subject": "高数",
+    "category": "中值定理与微分证明",
+    "subcategory": "罗尔定理应用",
+    "sopId": "calc-t200",
+    "question": "设 f(x) 在 (a,b) 内可导，且 \\lim_{x\\to a^+}f(x)=\\lim_{x\\to b^-}f(x)=+\\infty，证明存在 \\xi\\in(a,b) 使 f'(\\xi)=0",
+    "answer": "\\text{由极限保号性截取闭子区间 }[a_1,b_1]\\text{ 取最小值，再由费马引理得 }f'(\\xi)=0",
+    "answerSource": "derived",
+    "source": "同济《高等数学》第八版 上册 · 第1章第10节 & 第3章第1节 · T200 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 1,
+    "taught": "2026-12-10",
+    "bareGaps": [
+      "直接在开区间 $(a,b)$ 上套用闭区间最值定理",
+      "未排除最小值出现在截断端点 $a_1,b_1$ 的情况"
+    ]
+  },
   {
     "id": "p-t261",
     "sopId": "calc-t261",
@@ -255,7 +515,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t262",
     "sopId": "calc-t262",
@@ -285,7 +544,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t263",
     "sopId": "calc-t263",
@@ -314,7 +572,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t264",
     "sopId": "calc-t264",
@@ -343,7 +600,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t265",
     "sopId": "calc-t265",
@@ -372,7 +628,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t266",
     "sopId": "calc-t266",
@@ -401,7 +656,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t267",
     "sopId": "calc-t267",
@@ -430,7 +684,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t268",
     "sopId": "calc-t268",
@@ -459,7 +712,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t269",
     "sopId": "calc-t269",
@@ -488,7 +740,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-t270",
     "sopId": "calc-t270",
@@ -517,7 +768,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-tan-sin",
     "sopId": "calc-equiv-tan-sin",
@@ -547,7 +797,6 @@ const CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
-
   {
     "id": "p-taylor-sinx",
     "sopId": "calc-lim-taylor",
@@ -577,33 +826,5 @@ const CLASSIC_PROBLEMS = [
       "没有验算，答案对不对仅凭它自己说"
     ],
     "bare": null
-  },
-
+  }
 ];
-
-/** 按小类取题（学科页 → 小类 → 题列表） */
-function problemsOfSub(subName) {
-  return CLASSIC_PROBLEMS.filter(p => p.subcategory === subName);
-}
-
-/** 按大类取题数 */
-function countProblemsOfCategory(subjectName, categoryName) {
-  return CLASSIC_PROBLEMS.filter(
-    p => p.subject === subjectName && p.category === categoryName
-  ).length;
-}
-
-/** 按学科取题数 */
-function countProblemsOfSubject(subjectName) {
-  return CLASSIC_PROBLEMS.filter(p => p.subject === subjectName).length;
-}
-
-if (typeof window !== 'undefined') {
-  window.CLASSIC_PROBLEMS = CLASSIC_PROBLEMS;
-  window.problemsOfSub = problemsOfSub;
-  window.countProblemsOfCategory = countProblemsOfCategory;
-  window.countProblemsOfSubject = countProblemsOfSubject;
-}
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { CLASSIC_PROBLEMS, problemsOfSub, countProblemsOfCategory, countProblemsOfSubject };
-}

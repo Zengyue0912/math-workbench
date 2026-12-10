@@ -300,8 +300,7 @@
       <section class="nb-heatmap-card" aria-label="11大母题掌握热力图">
         <div class="nb-hm-head">
           <div>
-            <div class="nb-hm-title">11 大考研母题掌握热力图</div>
-            <div class="nb-hm-sub">综合听讲确认步数、变式 / 真题正确率与待重刷错题实时着色，点击任意方格直达精讲</div>
+            <div class="nb-hm-title">${items.length} 类考研母题掌握热力图</div>
           </div>
           <div class="nb-hm-legend">
             <span><i class="lv0"></i>未开始</span>
@@ -533,8 +532,7 @@
         <div class="nb-hero">
           <div class="nb-hero-left">
             <span class="nb-kicker">学情沉淀 · 错因归集 · 闭环再练</span>
-            <h1 class="nb-h1">我的考研数学错题本</h1>
-            <p class="nb-sub">错题自动按母题 SOP 与踩坑原因归类，结合热力图定位薄弱点，支持一键组卷再练与导出 A4 重做卷。</p>
+            <h1 class="nb-h1" style="margin-bottom:16px;">我的考研数学错题本</h1>
             <div class="nb-stat-pills">
               <div class="nb-stat-pill"><b>${all.length}</b><span>累计收录</span></div>
               <div class="nb-stat-pill is-warn"><b>${pendingCount}</b><span>待重刷</span></div>

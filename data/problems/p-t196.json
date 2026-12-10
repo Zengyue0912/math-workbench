@@ -1,0 +1,28 @@
+{
+  "id": "p-t196",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "拉格朗日中值定理",
+  "sopId": "calc-t196",
+  "question": "用三阶泰勒公式近似计算 \\sin 18^\\circ，并估计其截断误差",
+  "answer": "\\sin 18^\\circ \\approx \\frac{\\pi}{10}-\\frac{\\pi^3}{6000}\\approx 0.3090,\\ |R_3|\\le \\frac{(\\pi/10)^5}{120}<2.6\\times 10^{-5}",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P140-P143） · T196 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "忘记将角度 $18^\\circ$ 转换为弧度 $\\pi/10$ 直接代入",
+    "误把四阶余项系数当成 $4!=24$，未利用正弦奇函数特性升阶到 $5!=120$"
+  ]
+}

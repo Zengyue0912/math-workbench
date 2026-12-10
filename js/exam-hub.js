@@ -107,8 +107,7 @@
         <div class="ex-hero">
           <div class="ex-hero-main">
             <span class="ex-kicker">真题实战 · 教研 SOP 联动</span>
-            <h1 class="ex-h1">考研数学历年真题与限时微模考</h1>
-            <p class="ex-sub">精选 2021–2025 考研数一/数二/数三高频母题真题。支持限时模考自动判分，每道错题一键直达对应 SOP 双师讲解与防坑卡。</p>
+            <h1 class="ex-h1" style="margin-bottom:18px;">考研数学历年真题与限时微模考</h1>
             <div class="ex-kpi-row">
               <div class="ex-kpi"><b>${list.length} 道</b><span>高频真题精选</span></div>
               <div class="ex-kpi"><b>${papers.length} 套</b><span>标准微模考卷</span></div>
@@ -124,7 +123,6 @@
                   ${idx === 0 ? '<span class="ex-paper-hot">推荐摸底</span>' : ''}
                 </div>
                 <div class="ex-paper-title">${esc(p.title)}</div>
-                <div class="ex-paper-desc">${esc(p.desc)}</div>
                 <button type="button" class="ex-paper-start" onclick="startMockExam('${esc(p.id)}')">
                   ${ICO.play}<span>开始限时模考 →</span>
                 </button>
@@ -148,7 +146,6 @@
         <div class="ex-sec-head">
           <div>
             <h2 class="ex-sec-title">历年高频真题 · 单题精刷</h2>
-            <span class="ex-sec-hint">点击选项即时诊断错因，支持一键进入对应母题 SOP 听双师语音精讲</span>
           </div>
           <div class="ex-filters">
             <div class="ex-filter-group">

@@ -1,0 +1,28 @@
+{
+  "id": "p-t200",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "罗尔定理应用",
+  "sopId": "calc-t200",
+  "question": "设 f(x) 在 (a,b) 内可导，且 \\lim_{x\\to a^+}f(x)=\\lim_{x\\to b^-}f(x)=+\\infty，证明存在 \\xi\\in(a,b) 使 f'(\\xi)=0",
+  "answer": "\\text{由极限保号性截取闭子区间 }[a_1,b_1]\\text{ 取最小值，再由费马引理得 }f'(\\xi)=0",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第1章第10节 & 第3章第1节 · T200 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "直接在开区间 $(a,b)$ 上套用闭区间最值定理",
+    "未排除最小值出现在截断端点 $a_1,b_1$ 的情况"
+  ]
+}

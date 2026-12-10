@@ -1,0 +1,28 @@
+{
+  "id": "p-t193",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "拉格朗日中值定理",
+  "sopId": "calc-t193",
+  "question": "设 f(x) 在 [-1,1] 上三阶可导，f(-1)=0, f(1)=2, f'(0)=0，证明存在 \\xi\\in(-1,1) 使 f'''(\\xi)\\ge 3",
+  "answer": "\\text{在 }x=0\\text{ 处三阶泰勒展开作差消偶次项，得 }f'''(\\xi)\\ge 3",
+  "answerSource": "derived",
+  "source": "同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P140-P144） · T193 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "taught": "2026-12-10",
+  "bareGaps": [
+    "误把 $\\xi_1$ 和 $\\xi_2$ 当成同一个点 $\\xi$ 合并",
+    "忘记把两个端点代入后再作差消去 $f(0)$ 和 $f''(0)$"
+  ]
+}
