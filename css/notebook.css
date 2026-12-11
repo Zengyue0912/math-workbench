@@ -1088,3 +1088,46 @@ body .nb-kicker { color: var(--chalk-yellow) !important; }
    3. 圆角只有 6px（卡片）/ 999px（药丸按钮），不再有 18px
    4. KaTeX 公式、点击、搜索、筛选、听讲解，全部照常
    ─────────────────────────────────────────────── */
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-11 对照/模考/错题本统一追加段
+   主按钮亮橙 #FF6B00 / #FF7A18 / #FF5500 → 红笔 #D23A2A。
+   类名均在 index.html 内联样式里核实（btn-solve=开始精讲、
+   ex-paper-start=开始限时模考、nb-btn-primary=错题本主按钮等），
+   只改按钮底色/边框/悬停，不改文案、位置与点击逻辑。
+   js/math-visual.js 里 SVG 折线的 #FF6B00 是图表数据线，留着不动。
+   ══════════════════════════════════════════════════════════════ */
+body .btn-yuan-primary,
+body .hero-try-go,
+body .btn-solve,
+body .ex-paper-start,
+body .ex-mock-submit,
+body .tutor-send,
+body .nb-btn-primary,
+body .lt-gen-btn,
+body .nb-weak-go,
+body .vd-fb-btn.is-primary {
+  background: #D23A2A !important;
+  background-image: none !important;
+  border-color: #D23A2A !important;
+  color: #FFFFFF !important;
+}
+body .btn-yuan-primary:hover,
+body .hero-try-go:hover,
+body .btn-solve:hover,
+body .nb-btn-primary:hover,
+body .lt-gen-btn:hover {
+  background: #D23A2A !important;
+  background-image: none !important;
+  border-color: #D23A2A !important;
+}
+body .btn-yuan-primary:hover,
+body .btn-solve:hover {
+  box-shadow: 0 12px 26px rgba(210, 58, 42, 0.30) !important;
+}
+body .nb-save-btn:hover,
+body .nb-save-btn.is-saved {
+  background: #D23A2A !important;
+  border-color: #D23A2A !important;
+  color: #FFFFFF !important;
+}
