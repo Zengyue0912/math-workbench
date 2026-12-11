@@ -6460,17 +6460,9 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
+<link rel="stylesheet" href="css/notebook.css?v=20261210">
 </head>
 <body>
-
-<!-- 三层学术背景：单色普鲁士蓝光束 → 14px 长虹玻璃竖纹 → 清晰动态推演数学公式 -->
-<div class="bg-stage" aria-hidden="true">
-  <div class="bg-beam bg-beam-1"></div>
-  <div class="bg-beam bg-beam-2"></div>
-  <div class="bg-fluted"></div>
-  <div class="bg-grain"></div>
-  <div class="bg-formulas" id="bgFormulas"></div>
-</div>
 
 <nav class="nav">
   <div class="wrap">
@@ -6505,81 +6497,188 @@
      ══════════════════════════════════════════════════════════ -->
 <div class="view active" id="view-home">
 
-  <!-- 段 1：首屏（左介绍 + 右即时试听体验卡） -->
-  <section class="band-hero">
-    <div class="wrap">
-      <div class="hero-split">
-        <div>
-          <div class="plaza-badge">高校教研审校 · 考研数学精讲</div>
-          <h1 class="plaza-title">紧扣教材定理，<br>精讲考研<span class="plaza-title-accent">高频母题</span></h1>
-          <div class="hero-metrics" style="margin-top:20px;">
-            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span><span id="heroMetricSopCount">31 套审校母题方案</span></span>
-            <span class="hero-metric-item"><span class="hero-metric-dot"></span>62 节双师语音白板</span>
-            <span class="hero-metric-item"><span class="hero-metric-dot green"></span>SymPy 确定性符号验算</span>
-            <span class="hero-metric-item"><span class="hero-metric-dot orange"></span>历年真题限时微模考</span>
+  <!-- 首屏：方格演算纸。左：标题与要点；右：可试跑的索引卡（#heroTryCard 由 renderHeroTryCard 渲染） -->
+  <section class="band-hero lab-hero" id="labHero" data-inview>
+    <canvas class="lab-hero-plot" id="labHeroPlot" aria-hidden="true"></canvas>
+    <div class="lab-hero-coord" id="labHeroCoord" aria-hidden="true"></div>
+    <div class="lab-holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img class="lab-deco lab-deco-coffee" src="assets/notebook/coffee-ring.webp" alt="" aria-hidden="true" width="440" height="387" decoding="async">
+    <img class="lab-deco lab-deco-pencil" src="assets/notebook/pencil.webp" alt="" aria-hidden="true" width="760" height="440" decoding="async">
+    <div class="lab-wrap">
+      <div class="lab-hero-grid">
+        <div class="lab-hero-copy">
+          <div class="lab-sheet-meta" aria-label="演算纸页眉">
+            <span>No.<b id="labSheetNo">031</b></span>
+            <span>考研数学 · 精讲演算纸</span>
+            <span>DATE<b id="labSheetDate"></b></span>
           </div>
-          <div class="plaza-cta-row">
-            <button class="btn-yuan-primary" onclick="go('solver')">立即拍照 / 输题求解 →</button>
-            <button class="btn-yuan-secondary" onclick="go('exam')">进入真题微模考</button>
+          <h1 class="lab-hero-title">紧扣<span class="lab-pen">教材定理<svg class="lab-pen-svg" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 38 3, 72 13, 108 7 S 170 4, 197 9"/></svg></span>，<br>精讲考研<mark class="lab-hl">高频母题</mark></h1>
+          <p class="lab-hero-lead">每道题拆成 3–5 步，每一步先回答<em>“凭什么”</em>，标出易错点，必做验算，挂上教材出处与审校人。</p>
+          <ul class="lab-checklist" aria-label="平台能力">
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span id="heroMetricSopCount">31 套审校母题方案</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>62 节双师语音白板</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>SymPy 确定性符号验算</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>历年真题限时微模考</span></li>
+          </ul>
+          <div class="lab-cta-row">
+            <button type="button" class="lab-btn-ink" onclick="go('solver')">立即拍照 / 输题求解 →</button>
+            <button type="button" class="lab-btn-line" onclick="go('exam')">进入真题微模考</button>
           </div>
+          <p class="lab-margin-note">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M38 36 C 22 38, 8 30, 8 8 M2 15 L8 7 L14 15"/></svg>
+            没收录的题就说没收录，<br>绝不硬编一个“看起来对”的过程。
+          </p>
         </div>
 
-        <div class="hero-try-card" id="heroTryCard"></div>
+        <div class="lab-card-slot">
+          <img class="lab-clip" src="assets/notebook/paperclip.webp" alt="" aria-hidden="true" width="99" height="300" decoding="async">
+          <div class="hero-try-card lab-index-card" id="heroTryCard"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 段 1.5：商业级学习驾驶舱（四大核心模块直达入口） -->
-  <section class="hub-cockpit-band" aria-label="学习工作台导航驾驶舱">
-    <div class="wrap" id="homeCockpitHost"></div>
+  <!-- §1 学习工作台：活页夹分隔页（#homeCockpitHost 由 renderHomeCockpit 渲染） -->
+  <section class="hub-cockpit-band lab-band" aria-label="学习工作台导航">
+    <div class="lab-wrap">
+      <header class="lab-sec-head lab-reveal">
+        <span class="lab-sec-no" aria-hidden="true">§1</span>
+        <div class="lab-sec-titles">
+          <div class="lab-sec-kicker">Workbench</div>
+          <h2 class="lab-sec-title">一站式考研数学 AI 学习工作台</h2>
+        </div>
+      </header>
+      <div id="homeCockpitHost"></div>
+    </div>
   </section>
 
-  <!-- 段 2：深色公式展区 -->
-  <section class="band-dark" id="showcaseDark">
-    <div class="wrap">
-      <h2 class="dark-title" style="margin-bottom:28px;">核心公式推演与双师课堂</h2>
+  <!-- §2 极限显微镜：SOP 最后一步「数值验算」的可交互版本 -->
+  <section class="lab-band lab-scope-band" id="labScope" data-inview>
+    <div class="lab-wrap">
+      <header class="lab-sec-head lab-reveal">
+        <span class="lab-sec-no" aria-hidden="true">§2</span>
+        <div class="lab-sec-titles">
+          <div class="lab-sec-kicker">Limit Microscope</div>
+          <h2 class="lab-sec-title">极限显微镜：把 <i style="font-family:var(--font-tex-it)">x</i> 推到<mark class="lab-hl">极限点</mark>跟前</h2>
+          <p class="lab-sec-sub">拖动图上的红点或下方滑块，镜头跟着放大；滚轮读数一位一位停在极限值上，就是每套 SOP 最后那一步“数值验算”。</p>
+        </div>
+      </header>
+      <div class="lab-scope lab-reveal">
+        <div class="lab-scope-tabs" id="labScopeTabs" role="tablist" aria-label="选择极限题"></div>
+        <div class="lab-scope-stage" id="labScopeStage">
+          <canvas id="labScopeCanvas" role="img" aria-label="函数图像：红点沿曲线逼近极限点，右上放大镜显示局部"></canvas>
+          <span class="lab-scope-hint" aria-hidden="true">← 按住图像左右拖动 →</span>
+        </div>
+        <aside class="lab-scope-panel">
+          <div class="lab-scope-formula" id="labScopeFormula"></div>
+          <div>
+            <div class="lab-scope-label" id="labScopeXLabel">自变量 x</div>
+            <div class="lab-scope-x" id="labScopeX"></div>
+          </div>
+          <div>
+            <div class="lab-scope-label">函数值读数</div>
+            <div class="lab-odo" id="labScopeOdo" aria-hidden="true"></div>
+          </div>
+          <div>
+            <input class="lab-scope-range" id="labScopeRange" type="range" min="0" max="1000" value="0" aria-label="逼近程度（越往右越接近极限点）">
+            <div class="lab-scope-range-labels"><span>远</span><span>近 → 极限点</span></div>
+          </div>
+          <div class="lab-scope-row">
+            <div class="lab-scope-side" id="labScopeSide" role="group" aria-label="逼近方向">
+              <button type="button" data-side="-1" aria-pressed="false">左侧逼近</button>
+              <button type="button" data-side="1" class="active" aria-pressed="true">右侧逼近</button>
+            </div>
+            <span class="lab-scope-zoom" id="labScopeZoom"></span>
+          </div>
+          <div class="lab-scope-verdict" id="labScopeVerdict" aria-live="polite">
+            误差 <b id="labScopeErr">—</b><br><span id="labScopeNote"></span>
+            <span class="lab-scope-stamp" aria-hidden="true">吻合</span>
+          </div>
+          <div class="lab-scope-cta"><button type="button" class="lab-btn-ink" id="labScopeGo">看这道题的完整 SOP 精讲 →</button></div>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-      <!-- 核心主角：无边框全宽经典泰勒展开动态黑板 -->
-      <div class="taylor-board">
-        <div class="taylor-top">
-          <span class="taylor-label" id="taylorLabel">经典公式 · 完整 n 阶带佩亚诺余项泰勒展开</span>
-          <div class="taylor-tabs" id="taylorTabs"></div>
+  <!-- §3 黑板：泰勒公式推演（#taylorStage 等由 initDynamicMathBg 渲染）+ 便利贴 -->
+  <section class="band-dark lab-board-band" id="showcaseDark">
+    <div class="lab-wrap">
+      <header class="lab-sec-head lab-reveal">
+        <span class="lab-sec-no" aria-hidden="true">§3</span>
+        <div class="lab-sec-titles">
+          <div class="lab-sec-kicker">Chalkboard</div>
+          <h2 class="lab-sec-title">核心公式推演与双师课堂</h2>
         </div>
-        <div class="taylor-stage" id="taylorStage"></div>
-        <div class="taylor-note" id="taylorNote"></div>
-        <div class="taylor-foot-cta">
-          <button type="button" class="taylor-practice-btn" onclick="solveFromProblem('p-taylor-sinx')">在解题页试练泰勒展开求极限 →</button>
+        <p class="lab-sec-aside">一个公式，一条曲线。<br>阶数每加一次，就贴得更远一点。</p>
+      </header>
+
+      <div class="lab-board lab-reveal">
+        <div class="taylor-board">
+          <div class="taylor-top">
+            <span class="taylor-label" id="taylorLabel">经典公式 · 完整 n 阶带佩亚诺余项泰勒展开</span>
+            <div class="taylor-tabs" id="taylorTabs"></div>
+          </div>
+          <div class="lab-board-split">
+            <div class="taylor-stage" id="taylorStage"></div>
+            <div class="lab-taylor-canvas-wrap">
+              <canvas id="labTaylorCanvas" role="img" aria-label="粉笔图：函数与它的泰勒多项式逼近"></canvas>
+              <div class="lab-taylor-legend" id="labTaylorLegend" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="taylor-note" id="taylorNote"></div>
+          <div class="taylor-foot-cta">
+            <button type="button" class="taylor-practice-btn" onclick="solveFromProblem('p-taylor-sinx')">在解题页试练泰勒展开求极限 →</button>
+          </div>
         </div>
+        <div class="lab-board-tray" aria-hidden="true"><img src="assets/notebook/chalk-eraser.webp" alt="" width="640" height="286" decoding="async"></div>
       </div>
 
-      <!-- 4 列纯文字教学壁垒 + 双师声场大卡 -->
       <div id="plazaMascotsHost"></div>
     </div>
   </section>
 
-  <!-- 段 3：猿辅导活力教育风 · 考研选课大厅 -->
-  <div class="band-subjects" id="subjectMap">
-    <section class="plaza-section">
-      <div class="wrap">
-        <div class="plaza-sec-head">
-          <h2 class="plaza-sec-title ac-h2">三门学科</h2>
-          <span class="plaza-sec-hint">进入学科查看完整知识体系，或直接打开一道母题的对照</span>
+  <!-- §4 两位 AI 老师：挂绳工作证（#labTutorsHost 由 renderPlazaMascots 渲染） -->
+  <section class="lab-band lab-tutor-band" aria-label="两位 AI 老师">
+    <div class="lab-wrap">
+      <header class="lab-sec-head lab-reveal">
+        <span class="lab-sec-no" aria-hidden="true">§4</span>
+        <div class="lab-sec-titles">
+          <div class="lab-sec-kicker">Two Tutors · One SOP</div>
+          <h2 class="lab-sec-title">考研名师课堂 · 两位 AI 老师任选</h2>
+          <p class="lab-sec-sub">同一套标准思维链，两种教学节奏。点头像试听语音，选一位更合你胃口的讲法。</p>
         </div>
-        <div class="cards" id="subjectCards"></div>
+      </header>
+      <div id="labTutorsHost"></div>
+    </div>
+  </section>
+
+  <!-- §5 三门学科：实验记录卡（#subjectCards 由 renderSubjectCards 渲染） -->
+  <div class="band-subjects lab-band" id="subjectMap">
+    <section class="plaza-section">
+      <div class="lab-wrap">
+        <header class="lab-sec-head lab-reveal">
+          <span class="lab-sec-no" aria-hidden="true">§5</span>
+          <div class="lab-sec-titles">
+            <div class="lab-sec-kicker">Three Instruments</div>
+            <h2 class="lab-sec-title ac-h2">三门学科</h2>
+            <p class="lab-sec-sub">每张卡的封面都是一台在跑的小仪器。进入学科查看完整知识体系，或直接打开一道母题的对照。</p>
+          </div>
+        </header>
+        <div class="lab-subjects" id="subjectCards"></div>
       </div>
     </section>
 
     <section class="plaza-section">
-      <div class="wrap">
-        <div class="soon-collapse-bar">
-          <div class="soon-collapse-info">
+      <div class="lab-wrap">
+        <div class="lab-soon-bar">
+          <div>
             <b>学科拓展路线图</b>
             <span>化学 · 物理 · 语文 · 英语正在教研精调中（当前专注考研数学垂直精讲）</span>
           </div>
-          <button type="button" class="soon-collapse-btn" id="soonToggleBtn" onclick="toggleSoonSubjects()">展开拓展学科</button>
+          <button type="button" id="soonToggleBtn" onclick="toggleSoonSubjects()" aria-expanded="false" aria-controls="soonDrawer">展开拓展学科 ▾</button>
         </div>
         <div class="soon-drawer" id="soonDrawer">
-          <div class="cards-soon" id="comingSoonCards"></div>
+          <div class="lab-soon-grid" id="comingSoonCards"></div>
         </div>
       </div>
     </section>
@@ -6796,6 +6895,7 @@
 <footer class="footer">
   <div class="wrap">
     <span>精题研习 · 让每一道经典题都讲得明白</span>
+    <span class="lab-page-no" aria-hidden="true">— 1 —</span>
     <div class="footer-right">
       <a href="#" onclick="openFooterDoc('mentors');return false;">教授名录</a>
       <a href="#" onclick="openFooterDoc('revisions');return false;">修订记录</a>
@@ -7010,93 +7110,61 @@ window.renderNavTeacherPill = renderNavTeacherPill;
 
 function renderSubjectCards() {
   const box = document.getElementById('subjectCards');
+  // 每张学科卡的封面是一台小仪器：高数=黎曼和，线代=矩阵变换与特征向量，概率=高尔顿板（js/notebook-lab.js）
   box.innerHTML = SUBJECTS.map(s => {
     const subCount = s.categories.reduce((n, c) => n + c.subs.length, 0);
     const probList = (window.CLASSIC_PROBLEMS || []).filter(p => p.subject === s.name);
     const probCount = probList.length;
     const hotHtml = probList.length ? `
-      <div class="card-hot-list">
-        <div class="card-hot-label"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>热门母题直达</span></div>
+      <div class="lab-subj-hot">
+        <div class="lab-subj-hot-label">热门母题直达</div>
         ${probList.slice(0, 2).map(p => `
-          <button type="button" class="card-hot-item" onclick="openProblem('${p.id}')">
+          <button type="button" onclick="openProblem('${p.id}')">
             <span>${escapeHtml(p.subcategory)}</span>
-            <span class="card-hot-arrow">精调对照 →</span>
+            <span>精调对照 →</span>
           </button>`).join('')}
       </div>` : '';
     return `
-      <article class="card subj-${escapeHtml(s.key)}">
-        <div class="card-cover ${s.coverClass}" data-tex="${escapeHtml(s.coverTex)}"></div>
-        <div class="card-body">
-          <h3 class="card-name"><span class="card-name-dot" aria-hidden="true"></span>${s.name}</h3>
-          <p class="card-desc">${s.desc}</p>
-          <div class="card-stats">
-            <div class="stat">
-              <span class="stat-num">${s.categories.length}</span>
-              <span class="stat-label">大类题型</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">${subCount}</span>
-              <span class="stat-label">细分小类</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">${probCount}</span>
-              <span class="stat-label">母题精讲</span>
-            </div>
+      <article class="lab-subj subj-${escapeHtml(s.key)} lab-reveal">
+        <div class="lab-subj-inst">
+          <canvas data-lab="${escapeHtml(s.key)}" role="img" aria-label="${escapeHtml(s.name)}演示动画"></canvas>
+          <span class="lab-subj-tex" data-tex="${escapeHtml(s.coverTex)}"></span>
+          <span class="lab-subj-readout" aria-hidden="true"></span>
+        </div>
+        <div class="lab-subj-body">
+          <h3 class="lab-subj-name"><i aria-hidden="true"></i>${s.name}</h3>
+          <p class="lab-subj-desc">${s.desc}</p>
+          <div class="lab-subj-stats">
+            <div class="lab-subj-stat"><b>${s.categories.length}</b><span>大类题型</span></div>
+            <div class="lab-subj-stat"><b>${subCount}</b><span>细分小类</span></div>
+            <div class="lab-subj-stat"><b>${probCount}</b><span>母题精讲</span></div>
           </div>
           ${hotHtml}
-          <button class="btn-learn" onclick="openSubject('${s.key}')">进入${escapeHtml(s.name)}体系 →</button>
+          <button type="button" class="lab-btn-ink lab-subj-go" onclick="openSubject('${s.key}')">进入${escapeHtml(s.name)}体系 →</button>
         </div>
       </article>`;
   }).join('');
 
   const soonBox = document.getElementById('comingSoonCards');
   if (soonBox && Array.isArray(window.COMING_SOON_SUBJECTS)) {
-    soonBox.innerHTML = window.COMING_SOON_SUBJECTS.map(s => {
-      const coverAttr = s.coverTex ? `data-tex="${escapeHtml(s.coverTex)}"` : '';
-      const coverInner = s.coverText ? `<span class="cover-text-art">${escapeHtml(s.coverText)}</span>` : '';
-      return `
-        <article class="card is-soon subj-${escapeHtml(s.key)}">
-          <div class="card-cover ${s.coverClass}" ${coverAttr}>
-            ${coverInner}
+    soonBox.innerHTML = window.COMING_SOON_SUBJECTS.map(s => `
+        <article class="lab-soon subj-${escapeHtml(s.key)}">
+          <div class="lab-soon-cover" ${s.coverTex ? `data-tex="${escapeHtml(s.coverTex)}"` : ''}>
+            ${s.coverText ? `<span class="cover-text-art">${escapeHtml(s.coverText)}</span>` : ''}
           </div>
-          <div class="card-body">
-            <h3 class="card-name"><span class="card-name-dot" aria-hidden="true"></span>${escapeHtml(s.name)}</h3>
-            <p class="card-desc">${escapeHtml(s.desc)}</p>
-            <div class="soon-foot-label">即将上线</div>
-          </div>
-        </article>`;
-    }).join('');
+          <h3>${escapeHtml(s.name)}</h3>
+          <p>${escapeHtml(s.desc)}</p>
+        </article>`).join('');
   }
 
-  // 渲染封面公式（含已上线与即将上线）
-  const renderCoverTex = el => {
+  document.querySelectorAll('#subjectCards [data-tex], #comingSoonCards [data-tex]').forEach(el => {
     const tex = el.getAttribute('data-tex');
     if (!tex) return;
-    const tags = [...el.querySelectorAll('.card-live-tag, .card-soon-tag, .card-flagship-tag')];
-    const holder = document.createElement('span');
-    if (typeof katex === 'undefined') { holder.textContent = tex; }
-    else {
-      try { katex.render(tex, holder, { throwOnError: false, displayMode: true }); }
-      catch (e) { holder.textContent = tex; }
-    }
-    el.innerHTML = '';
-    el.appendChild(holder);
-    tags.forEach(t => el.appendChild(t));
-  };
-  document.querySelectorAll('#subjectCards .card-cover[data-tex], #comingSoonCards .card-cover[data-tex]').forEach(renderCoverTex);
-
-  // KaTeX 字体加载完成后再量宽度，否则量到的是 fallback 字体的宽度
-  const relayout = () => document.querySelectorAll('#subjectCards .card-cover[data-tex], #comingSoonCards .card-cover[data-tex]').forEach(el => {
-    const k = el.querySelector('.katex');
-    if (!k) return;
-    k.style.fontSize = '';
-    fitCover(el);
+    if (typeof katex === 'undefined') { el.textContent = tex; return; }
+    try { katex.render(tex, el, { throwOnError: false, displayMode: false }); }
+    catch (e) { el.textContent = tex; }
   });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(relayout);
-  }
-  setTimeout(relayout, 300);
-  setTimeout(relayout, 1200);
+  if (window.NotebookLab) window.NotebookLab.mountSubjectLabs();
 }
 
 function fitCover(el) {
@@ -8928,6 +8996,7 @@ function initDynamicMathBg() {
   function showFrame(idx, animate) {
     activeIdx = idx;
     const f = FRAMES[idx];
+    window.dispatchEvent(new CustomEvent('lab:taylor-frame', { detail: { index: idx } }));
     tabsEl.querySelectorAll('.taylor-tab').forEach((btn, i) => {
       btn.classList.toggle('active', i === idx);
     });
@@ -9009,14 +9078,7 @@ function toggleSoonSubjects() {
   if (!drawer || !btn) return;
   const open = drawer.classList.toggle('open');
   btn.textContent = open ? '收起拓展学科 ▴' : '展开拓展学科 ▾';
-  if (open) {
-    setTimeout(() => {
-      document.querySelectorAll('#comingSoonCards .card-cover[data-tex]').forEach(el => {
-        const k = el.querySelector('.katex');
-        if (k) { k.style.fontSize = ''; fitCover(el); }
-      });
-    }, 30);
-  }
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 
 function selectHeroTry(idx) {
@@ -9029,7 +9091,7 @@ async function runHeroTryQuick() {
   const inp = document.getElementById('heroTryInput');
   const raw = (inp && inp.value.trim()) || '';
   if (!raw) { if (inp) inp.focus(); return; }
-  const btn = document.querySelector('.hero-try-run');
+  const btn = document.querySelector('#heroTryCard .lab-try-run');
   if (btn) { btn.disabled = true; btn.textContent = '拆解中…'; }
   try {
     const res = await SOPResolve.resolve(raw, SOP_LIBRARY, { judge: AI_JUDGE });
@@ -9039,7 +9101,7 @@ async function runHeroTryQuick() {
     _heroTryLiveResult = { query: raw, error: e.message };
     renderHeroTryCard();
   } finally {
-    const b = document.querySelector('.hero-try-run');
+    const b = document.querySelector('#heroTryCard .lab-try-run');
     if (b) { b.disabled = false; b.textContent = '试跑 SOP'; }
   }
 }
@@ -9063,71 +9125,58 @@ function renderHeroTryCard() {
   const defaultSop = (window.SOP_LIBRARY || []).find(s =>
     s.id === ((window.CLASSIC_PROBLEMS || []).find(p => p.id === cur.problemId) || {}).sopId
   );
+  const stepsHtml = (head, right, steps) => `
+    <div class="lab-try-steps">
+      <div class="lab-try-steps-head"><span>${head}</span><b>${right}</b></div>
+      <ol>
+        ${steps.map((st, idx) => `<li><span class="lab-try-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></li>`).join('')}
+      </ol>
+    </div>`;
 
   let sopPreviewHtml = '';
   if (_heroTryLiveResult && _heroTryLiveResult.res) {
     const r = _heroTryLiveResult.res;
     if (r.sop) {
-      sopPreviewHtml = `
-        <div class="hero-try-sop-box">
-          <div class="hero-try-sop-head">
-            <span class="hero-try-sop-badge">✓ 原位命中 SOP：${escapeHtml(r.sop.subject)} · ${escapeHtml(r.sop.subcategory)}</span>
-            <span class="hero-try-sop-score">置信 ${Math.round((r.score || 0) * 100)}%</span>
-          </div>
-          <div class="hero-try-sop-steps">
-            ${r.sop.steps.map((st, idx) => `
-              <div class="hero-try-sop-step"><span class="hero-try-sop-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></div>
-            `).join('')}
-          </div>
-        </div>`;
+      sopPreviewHtml = stepsHtml(
+        `命中 SOP · ${escapeHtml(r.sop.subject)} · ${escapeHtml(r.sop.subcategory)}`,
+        `置信 ${Math.round((r.score || 0) * 100)}%`,
+        r.sop.steps);
     } else {
       sopPreviewHtml = `
-        <div class="hero-try-sop-box" style="background:#FFF7ED;border-color:rgba(255,107,0,0.2);">
-          <div class="hero-try-sop-head">
-            <span class="hero-try-sop-badge" style="color:#C2410C;">! 防胡编边界拦截：该题暂未收录</span>
-            <span class="hero-try-sop-score" style="color:#C2410C;">拒绝凭空编造</span>
-          </div>
-          <div class="hero-try-sop-step">仅讲解经过教授审校的母题，可点击右下角进入完整工作台查看相近推荐。</div>
+        <div class="lab-try-miss" role="status">
+          <b>这道题暂未收录，不硬编。</b>
+          只讲经过教授审校的母题；进入完整工作台可以看相近推荐。
         </div>`;
     }
+  } else if (_heroTryLiveResult && _heroTryLiveResult.error) {
+    sopPreviewHtml = `<div class="lab-try-miss" role="status"><b>拆解失败</b>${escapeHtml(_heroTryLiveResult.error)}</div>`;
   } else if (defaultSop) {
-    sopPreviewHtml = `
-      <div class="hero-try-sop-box">
-        <div class="hero-try-sop-head">
-          <span class="hero-try-sop-badge">SOP 思维链拆解预览 · 共 ${defaultSop.steps.length} 步</span>
-          <span class="hero-try-sop-score">已审校 v${defaultSop.version}</span>
-        </div>
-        <div class="hero-try-sop-steps">
-          ${defaultSop.steps.map((st, idx) => `
-            <div class="hero-try-sop-step"><span class="hero-try-sop-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></div>
-          `).join('')}
-        </div>
-      </div>`;
+    sopPreviewHtml = stepsHtml(`SOP 思维链 · 共 ${defaultSop.steps.length} 步`, `已审校 v${defaultSop.version}`, defaultSop.steps);
   }
 
   host.innerHTML = `
-    <div class="hero-try-head">
-      <span class="hero-try-title"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF6B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>高频必刷真题 · 即时 SOP 拆解</span></span>
-      <span class="hero-try-live">免跳转试跑</span>
+    <div class="lab-try-head">
+      <span class="lab-try-title">TRY&nbsp;A&nbsp;SOP<b>高频必刷真题 · 即时拆解</b></span>
+      <span class="lab-try-live">免跳转</span>
     </div>
-    <div class="hero-try-input-row">
-      <input class="hero-try-input" id="heroTryInput" type="text"
+    <div class="lab-try-input-row">
+      <input class="lab-try-input" id="heroTryInput" type="text"
              name="hero_try_problem" autocomplete="off" spellcheck="false" aria-label="在首页试跑 SOP"
              value="${_heroTryLiveResult ? escapeHtml(_heroTryLiveResult.query) : ''}"
-             placeholder="输入数学题试跑 SOP，如 lim(x→0)(1+2x)^(1/x)…"
+             placeholder="写一道题，如 lim(x→0)(1+2x)^(1/x)…"
              onkeydown="if(event.key==='Enter')runHeroTryQuick()">
-      <button type="button" class="hero-try-run" onclick="runHeroTryQuick()">试跑 SOP</button>
+      <button type="button" class="lab-try-run" onclick="runHeroTryQuick()">试跑 SOP</button>
     </div>
-    <div class="hero-try-tabs">
+    <div class="lab-try-tabs" role="group" aria-label="示例题">
       ${HERO_TRY_SAMPLES.map((item, i) => `
-        <button type="button" class="hero-try-tab ${i === _heroTryIdx && !_heroTryLiveResult ? 'active' : ''}" onclick="selectHeroTry(${i})">${escapeHtml(item.label)}</button>
+        <button type="button" class="lab-try-tab ${i === _heroTryIdx && !_heroTryLiveResult ? 'active' : ''}" aria-pressed="${i === _heroTryIdx && !_heroTryLiveResult}" onclick="selectHeroTry(${i})">${escapeHtml(item.label)}</button>
       `).join('')}
     </div>
-    ${_heroTryLiveResult ? '' : `<div class="hero-try-formula" id="heroTryFormula"></div>`}
-    ${sopPreviewHtml}
-    <div class="hero-try-actions">
-      <button type="button" class="hero-try-go" onclick="solveFromHeroTry()"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span>进入工作台听 AI 讲解 →</span></button>
-      <button type="button" class="hero-try-cmp" onclick="openHeroTryCompare('${cur.problemId}')">看精调对照</button>
+    ${_heroTryLiveResult ? '' : `<div class="lab-try-formula" id="heroTryFormula"></div>`}
+    <div aria-live="polite">${sopPreviewHtml}</div>
+    <div class="lab-try-actions">
+      <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">进入工作台听 AI 讲解 →</button>
+      <button type="button" class="lab-btn-line" onclick="openHeroTryCompare('${cur.problemId}')">看精调对照</button>
     </div>`;
 
   if (!_heroTryLiveResult) {
@@ -9169,43 +9218,58 @@ function renderPlazaMascots() {
     { num: '03', title: '多路线优劣对比', desc: '讲透为什么用泰勒不用洛必达，让你做一道题通一类题。' },
     { num: '04', title: '高频陷阱防错卡', desc: '提前标出考场最易丢分的边界与漏乘点，没收录直接说没收录。' },
   ];
+  // 黑板下方：四张便利贴
   host.innerHTML = `
-    <div class="dark-pillars">
+    <div class="lab-stickies">
       ${pillars.map(p => `
-        <div class="dark-pillar">
-          <span class="dark-pillar-num">${p.num}</span>
-          <div class="dark-pillar-title">${p.title}</div>
-          <div class="dark-pillar-desc">${p.desc}</div>
-        </div>`).join('')}
-    </div>
-    <div class="dark-tutors-head">
-      <div class="dark-tutors-title">考研名师课堂 · 两位 AI 老师任选</div>
-      <div class="dark-tutors-sub">同一套标准思维链，两种教学节奏——试听语音，选择更适合你的讲法</div>
-    </div>
-    <div class="dark-tutors">
-      ${TEACHERS.map(t => `
-        <div class="dark-tutor-card" style="--tc-accent:${t.accent}">
-          <div class="dark-tutor-row">
-            <span class="dark-tutor-ava" style="cursor:pointer" onclick="pokeTeacherMascot(event, '${t.id}', this.querySelector('.mascot-wrap'))">
-              <span class="mascot-wrap" data-mascot-id="${t.id}">${renderMascotSvg(t)}</span>
-            </span>
-            <div class="dark-tutor-meta">
-              <div class="dark-tutor-top">
-                <span class="dark-tutor-name">${escapeHtml(t.name)}</span>
-                <span class="dark-tutor-style">${escapeHtml(t.school)}</span>
-              </div>
-              <div class="dark-tutor-quote">“${escapeHtml(t.greeting)}”</div>
-            </div>
-          </div>
-          <div class="dark-tutor-tags">
-            ${(t.tags || []).map(tag => `<span class="dark-tutor-tag">${escapeHtml(tag)}</span>`).join('')}
-          </div>
-          <div class="dark-tutor-foot">
-            <button type="button" class="dark-tutor-play" onclick="pokeTeacherMascot(event, '${t.id}', this.closest('.dark-tutor-card').querySelector('.mascot-wrap'))">▶ 试听老师语音</button>
-            <button type="button" class="dark-tutor-follow" onclick="followTeacherFromHome('${t.id}')">${t.id === 'kira' ? '跟她学并去解题 →' : '跟他学并去解题 →'}</button>
-          </div>
+        <div class="lab-sticky lab-reveal">
+          <span class="lab-tape" aria-hidden="true"></span>
+          <div class="lab-sticky-num">${p.num}</div>
+          <div class="lab-sticky-title">${p.title}</div>
+          <div class="lab-sticky-desc">${p.desc}</div>
         </div>`).join('')}
     </div>`;
+
+  // §4：两位老师的挂绳工作证
+  const tutorHost = document.getElementById('labTutorsHost');
+  if (!tutorHost) return;
+  tutorHost.innerHTML = `
+    <div class="lab-tutors">
+      ${TEACHERS.map((t, i) => `
+        <div class="lab-badge-hang lab-reveal" style="--tc-accent:${t.accent}">
+          <span class="lab-badge-strap" aria-hidden="true"></span>
+          <span class="lab-badge-clip" aria-hidden="true"></span>
+          <article class="lab-badge">
+            <div class="lab-badge-head">
+              <span class="lab-badge-org">JINGTI · AI TUTOR</span>
+              <span class="lab-badge-no">No.${String(i + 1).padStart(3, '0')}</span>
+            </div>
+            <div class="lab-badge-body">
+              <button type="button" class="lab-badge-photo" aria-label="试听 ${escapeHtml(t.name)} 的语音" onclick="pokeTeacherMascot(event, '${t.id}', this.querySelector('.mascot-wrap'))">
+                <span class="mascot-wrap" data-mascot-id="${t.id}">${renderMascotSvg(t)}</span>
+              </button>
+              <div>
+                <div class="lab-badge-name">${escapeHtml(t.name)}</div>
+                <span class="lab-badge-role">${escapeHtml(t.school)}</span>
+                <div class="lab-badge-quote">“${escapeHtml(t.greeting)}”</div>
+              </div>
+            </div>
+            <div class="lab-badge-tags">
+              ${(t.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}
+            </div>
+            <div class="lab-badge-foot">
+              <button type="button" class="lab-btn-line" onclick="pokeTeacherMascot(event, '${t.id}', this.closest('.lab-badge').querySelector('.mascot-wrap'))">▶ 试听老师语音</button>
+              <button type="button" class="lab-btn-ink" onclick="followTeacherFromHome('${t.id}')">${t.id === 'kira' ? '跟她学并去解题 →' : '跟他学并去解题 →'}</button>
+            </div>
+            <div class="lab-barcode" aria-hidden="true"></div>
+          </article>
+        </div>`).join('')}
+    </div>`;
+  if (window.NotebookLab) {
+    window.NotebookLab.initBadges(tutorHost);
+    window.NotebookLab.watchReveal(host);
+    window.NotebookLab.watchReveal(tutorHost);
+  }
 }
 
 function renderHomeCockpit() {
@@ -9217,47 +9281,40 @@ function renderHomeCockpit() {
   const ex = typeof getExamSummary === 'function'
     ? getExamSummary()
     : { totalExams: 10, paperCount: 2, latest: null };
-
+  const ico = d => `<span class="lab-binder-ico" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+  const cards = [
+    {
+      tab: 'A · SOLVE', title: '智能解题工作台', go: '立即进入 →', on: "go('solver')",
+      stamp: '左讲台 + 右白板', ok: false,
+      icon: '<rect x="4" y="10" width="32" height="22" rx="3"/><circle cx="20" cy="21" r="6"/><path d="M14 10l3-4h6l3 4"/>'
+    },
+    {
+      tab: 'B · EXAM', title: '历年真题 & 限时模考', go: '开始模考 →', on: "go('exam')",
+      stamp: ex.latest ? `上次 ${ex.latest.score}/${ex.latest.totalScore} 分` : `${ex.totalExams} 题 · ${ex.paperCount} 套卷`, ok: !!ex.latest,
+      icon: '<circle cx="20" cy="21" r="14"/><path d="M20 12v9l6 4"/><path d="M16 4h8"/>'
+    },
+    {
+      tab: 'C · NOTES', title: '错题本 & 掌握热力图', go: '查看错题 →', on: "go('notebook')",
+      stamp: ov.notebookPending > 0 ? `${ov.notebookPending} 题待重刷` : '热力图已就绪', ok: !(ov.notebookPending > 0),
+      icon: '<rect x="5" y="5" width="12" height="12"/><rect x="23" y="5" width="12" height="12"/><rect x="5" y="23" width="12" height="12"/><path d="M24 29l4 4 8-9"/>'
+    },
+    {
+      tab: 'D · LIBRARY', title: '教研审校母题库', go: '浏览母题 →', on: "document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'})",
+      stamp: `已学 ${ov.touchedSops} / ${ov.totalSops} 类`, ok: true,
+      icon: '<path d="M8 33V7a3 3 0 0 1 3-3h21v26H11a3 3 0 0 0-3 3zm0 0a3 3 0 0 0 3 3h21"/><path d="M15 12h10M15 18h7"/>'
+    }
+  ];
   host.innerHTML = `
-    <div class="hub-cockpit-head">
-      <div class="hub-cockpit-title">一站式考研数学 AI 学习工作台</div>
-    </div>
-    <div class="hub-cockpit-grid">
-      <button type="button" class="hub-card" onclick="go('solver')">
-        <div class="hub-card-top">
-          <span class="hub-ico is-orange" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-          <span class="hub-pill is-hot">左讲台 + 右白板</span>
-        </div>
-        <div class="hub-card-title">智能解题工作台</div>
-        <span class="hub-card-go">立即进入 →</span>
-      </button>
-
-      <button type="button" class="hub-card" onclick="go('exam')">
-        <div class="hub-card-top">
-          <span class="hub-ico is-navy" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
-          <span class="hub-pill ${ex.latest ? 'is-ok' : 'is-hot'}">${ex.latest ? `上次 ${ex.latest.score}/${ex.latest.totalScore} 分` : `${ex.totalExams} 题 · ${ex.paperCount} 套卷`}</span>
-        </div>
-        <div class="hub-card-title">历年真题 & 限时模考</div>
-        <span class="hub-card-go">开始模考 →</span>
-      </button>
-
-      <button type="button" class="hub-card" onclick="go('notebook')">
-        <div class="hub-card-top">
-          <span class="hub-ico is-emerald" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
-          <span class="hub-pill ${ov.notebookPending > 0 ? 'is-hot' : 'is-ok'}">${ov.notebookPending > 0 ? `${ov.notebookPending} 题待重刷` : '热力图已就绪'}</span>
-        </div>
-        <div class="hub-card-title">错题本 & 掌握热力图</div>
-        <span class="hub-card-go">查看错题 →</span>
-      </button>
-
-      <button type="button" class="hub-card" onclick="document.getElementById('subjectMap')?.scrollIntoView({behavior:'smooth'})">
-        <div class="hub-card-top">
-          <span class="hub-ico is-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-          <span class="hub-pill">已学 ${ov.touchedSops} / ${ov.totalSops} 类</span>
-        </div>
-        <div class="hub-card-title">教研审校母题库</div>
-        <span class="hub-card-go">浏览母题 →</span>
-      </button>
+    <div class="lab-binder">
+      ${cards.map(c => `
+        <button type="button" class="lab-binder-card" data-tab="${c.tab}" onclick="${c.on}">
+          <div class="lab-binder-top">
+            ${ico(c.icon)}
+            <span class="lab-binder-stamp ${c.ok ? 'is-ok' : ''}">${c.stamp}</span>
+          </div>
+          <div class="lab-binder-title">${c.title}</div>
+          <span class="lab-binder-go">${c.go}</span>
+        </button>`).join('')}
     </div>`;
 }
 
@@ -9301,6 +9358,7 @@ window.addEventListener('load', function () {
   });
 });
 </script>
+<script src="js/notebook-lab.js?v=20261210"></script>
 
 </body>
 </html>
