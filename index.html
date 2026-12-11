@@ -337,6 +337,14 @@
   .step-title {
     font-size: 14.5px; font-weight: 600; color: var(--text);
     margin-bottom: 8px; line-height: 1.5;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .step-key-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA;
+    white-space: nowrap; flex-shrink: 0;
   }
   .step-body {
     font-size: 14.5px; color: var(--text-2); line-height: 1.85;
@@ -7499,7 +7507,6 @@ function renderSubjectExplorer() {
                 <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
                 <div class="sub-clean-body">
                   <div class="sub-clean-q">${md('$' + p.question + '$')}</div>
-                  ${p.source ? `<div class="sub-clean-src">${escapeHtml(p.source)}</div>` : ''}
                 </div>
                 <div class="sub-clean-acts">
                   <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">听讲解</button>
@@ -7513,7 +7520,6 @@ function renderSubjectExplorer() {
                 <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
                 <div class="sub-clean-body">
                   <div class="sub-clean-q">${escapeHtml(sp.subcategory)} · ${sp.steps.length} 步标准思维链</div>
-                  <div class="sub-clean-src">${escapeHtml((sp.provenance && sp.provenance.source) || '')}</div>
                 </div>
                 <div class="sub-clean-acts">
                   <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromSop('${escapeHtml(sp.id)}')">去工作台练 →</button>
@@ -8011,6 +8017,20 @@ function openProblem(problemId) {
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
 }
 
+function isKeySopStep(st) {
+  if (!st) return false;
+  if (st.key === true) return true;
+  if (st.key === false) return false;
+  const t = String(st.title || '');
+  return /构造辅助|剥离|识别.*常数|作差比较|拆分.*无穷|换元|积分还原|泰勒展开|分离变量|配凑/.test(t);
+}
+function renderStepKeyBadge(st) {
+  if (!isKeySopStep(st)) return '';
+  const label = escapeHtml(st.keyLabel || '★ 关键一步');
+  return `<span class="step-key-badge">${label}</span>`;
+}
+window.renderStepKeyBadge = renderStepKeyBadge;
+
 /* 渲染完整 SOP 详情（学科页和首页结果共用） */
 function renderSopDetail(s, opts) {
   opts = opts || {};
@@ -8020,7 +8040,7 @@ function renderSopDetail(s, opts) {
     <div class="step ${i === s.steps.length - 1 ? 'is-verify' : ''}">
       <div class="step-num">${i + 1}</div>
       <div class="step-content">
-        <div class="step-title">${escapeHtml(st.title)}</div>
+        <div class="step-title"><span>${escapeHtml(st.title)}</span>${renderStepKeyBadge(st)}</div>
         <div class="step-body">${md(st.body)}</div>
         ${st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${md(st.why)}</div>` : ''}
       </div>

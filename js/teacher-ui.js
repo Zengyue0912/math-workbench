@@ -1149,7 +1149,7 @@
             <div class="wb-step-card ${isOk ? 'is-understood' : ''}" data-step-idx="${i}" onclick="seekExplainToStep(${i})">
               <div class="wb-step-top">
                 <span class="wb-step-num">${i + 1}</span>
-                <span class="wb-step-title">${escapeHtml(st.title)}</span>
+                <span class="wb-step-title">${escapeHtml(st.title)}${typeof window.renderStepKeyBadge === 'function' ? ' ' + window.renderStepKeyBadge(st) : ''}</span>
                 <div class="wb-step-btns">
                   <button type="button" class="wb-step-ok ${isOk ? 'on' : ''}"
                           onclick="event.stopPropagation(); toggleStepUnderstood('${escapeHtml(s.id)}', ${i}, this)">
@@ -1464,7 +1464,7 @@
                 <div class="te-src-step-card">
                   <div class="te-src-step-head">
                     <span class="te-src-num">${i + 1}</span>
-                    <span class="te-src-step-title">${escapeHtml(st.title)}</span>
+                    <span class="te-src-step-title">${escapeHtml(st.title)}${typeof window.renderStepKeyBadge === 'function' ? ' ' + window.renderStepKeyBadge(st) : ''}</span>
                   </div>
                   ${st.why ? `<div class="te-src-step-why"><b>为什么：</b>${md(st.why)}</div>` : ''}
                   ${st.body ? `
