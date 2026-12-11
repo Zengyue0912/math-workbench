@@ -9,8 +9,8 @@
   const HISTORY_KEY = 'jtyx_exam_history_v1';
 
   let examMode = 'browse'; // 'browse' | 'mock' | 'report'
-  let filterSubj = '全部';
-  let filterDiff = '全部';
+  let filterSubj = '全部学科';
+  let filterDiff = '全部难度';
   const drillAnswers = {}; // 单题精刷已作答记录 { [examId]: optIdx }
 
   // 模考运行状态
@@ -95,8 +95,8 @@
     const papers = getPaperList();
     const history = readHistory();
     const filtered = list.filter(item => {
-      if (filterSubj !== '全部' && item.subject !== filterSubj) return false;
-      if (filterDiff !== '全部' && item.difficulty !== filterDiff) return false;
+      if (filterSubj !== '全部学科' && item.subject !== filterSubj) return false;
+      if (filterDiff !== '全部难度' && item.difficulty !== filterDiff) return false;
       return true;
     });
 
@@ -149,11 +149,11 @@
           </div>
           <div class="ex-filters">
             <div class="ex-filter-group">
-              ${['全部', '高数', '线性代数', '概率论'].map(s => `
+              ${['全部学科', '高数', '线性代数', '概率论'].map(s => `
                 <button type="button" class="nb-chip ${filterSubj === s ? 'on' : ''}" onclick="setExamFilter('subject', '${s}')">${s}</button>`).join('')}
             </div>
             <div class="ex-filter-group">
-              ${['全部', '基础', '中档', '压轴'].map(d => `
+              ${['全部难度', '基础', '中档', '压轴'].map(d => `
                 <button type="button" class="nb-chip ${filterDiff === d ? 'on' : ''}" onclick="setExamFilter('diff', '${d}')">${d}</button>`).join('')}
             </div>
           </div>
