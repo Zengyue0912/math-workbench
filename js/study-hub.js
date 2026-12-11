@@ -300,7 +300,7 @@
       <section class="nb-heatmap-card" aria-label="11大母题掌握热力图">
         <div class="nb-hm-head">
           <div>
-            <div class="nb-hm-title">${items.length} 类考研母题掌握热力图</div>
+            <div class="nb-hm-title">${items.length} 条 SOP 掌握热力图</div>
           </div>
           <div class="nb-hm-legend">
             <span><i class="lv0"></i>未开始</span>
@@ -314,7 +314,7 @@
             <button type="button" class="nb-hm-cell is-${it.level}" onclick="solveFromSop('${esc(it.sop.id)}')"
                     title="${esc(it.sop.subject)} · ${esc(it.sop.subcategory)}（${esc(it.label)}）">
               <span class="nb-hm-subj">${esc(it.sop.subject)}</span>
-              <span class="nb-hm-name">${esc(it.sop.subcategory)}</span>
+              <span class="nb-hm-name">${esc(it.sop.id.replace(/^.*-t/i, 'T'))} · ${esc(it.sop.subcategory)}</span>
               <span class="nb-hm-meta">${it.level === 'lv0' ? '点击首学' : `${it.score}分 · ${it.label}`}${it.pendingErr ? ` · ${it.pendingErr}错` : ''}</span>
             </button>`).join('')}
         </div>
