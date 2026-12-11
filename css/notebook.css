@@ -1131,3 +1131,58 @@ body .nb-save-btn.is-saved {
   border-color: #D23A2A !important;
   color: #FFFFFF !important;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-11 P0+P1 全站统一追加段 · 第一批：根变量+头图+底色+hover 补漏
+   核实依据：index.html :root L14–36、内联 <style> L13–6470，
+   notebook.css 在 L6471 之后加载，同特异度后者胜。
+   1. :root 重定义：var(--bg) 21 处全是浅色卡片/弹窗/输入框的 background，
+      无一处作 color 用在深色底上，故 --bg 可安全改为 #FFFDF8。
+   2. 三头图收进黑板组；头图内无藏青字（sop-title 白、meta 白/浅灰、
+      ex-h1 白、ex-sub 白 80%、mock-topbar 全白字），无需另补内层颜色。
+   3. .band-dark：实测首页 §3 现为 lab-board-band 结构（墨字标题 +
+      黑板卡），旧 .dark-* 类已无任何 HTML/JS 引用；故用浅纸 #F4F0E6，
+      不用全幅黑板渐变（会吞掉墨字标题）；与 L562 的 background:none
+      同特异度，本段在后故胜出。
+   4. #view-solver：L82–87 已 transparent，本批跳过。
+   5. hover 补漏：.ex-paper-start 与 .tutor-send 另有内联 filter 悬停，
+      一并用 filter:none 清掉。
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #FFFDF8;
+  --bg-soft: #F4F0E6;
+  --bg-tint: #ECE6D6;
+  --border: rgba(23, 25, 30, 0.14);
+  --text: #17191E;
+  --blue: #2447C9;
+  --blue-soft: #EEF4FF;
+}
+
+/* 三个内页头图统一收进黑板组 */
+body #view-sop .sop-head,
+body .ex-report-hero,
+body .ex-mock-topbar {
+  background: radial-gradient(circle at 50% 0%, #24322C, #1C2823) !important;
+  color: #F3F0E7 !important;
+  border: 1px solid #17191E !important;
+  border-radius: 6px !important;
+}
+
+/* 首页底色：学科广场透出演算纸；深色段改为浅纸（见段首说明 3） */
+body .band-subjects { background: transparent !important; }
+body .band-dark { background: #F4F0E6 !important; }
+
+/* hover 补漏：统一收红笔（#view-solver 已透明，见段首说明 4） */
+body .ex-paper-start:hover,
+body .ex-mock-submit:hover,
+body .tutor-send:hover,
+body .nb-weak-go:hover,
+body .vd-fb-btn.is-primary:hover,
+body .sub-clean-btn.is-orange:hover {
+  background: #D23A2A !important;
+  background-image: none !important;
+  border-color: #D23A2A !important;
+  color: #FFFFFF !important;
+  filter: none !important;
+}
