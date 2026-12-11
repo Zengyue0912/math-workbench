@@ -1571,3 +1571,428 @@ body .nb-empty-ico svg * {
   color: #FFFFFF !important;
   filter: none !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   2026-12-11 P0+P1 全站统一追加段 · 第三批：层级扫尾
+   只追加覆盖，不动原有行。实查 index.html（9384 行）：
+   - 藏青文字 #0F1E3D / #162B54 / #0F172A：91 处 color 声明 → #17191E（白字深底除外）
+   - #0071E3：74 处 → #2447C9；:root --apple-blue / --apple-blue-hover 与 .card --c1 一并收敛
+   - 纯白 #FFFFFF 作底色：98 处 → 主卡改 #FFFDF8；弹窗留 10px 圆角；@media print 不动
+   - 大圆角 16/18/20/24/26px：主卡 → 6px；弹窗类 → 10px；药丸 999px 不动
+   覆盖不到的见段末注释（var(--tc-accent) 回退值、行内 style、装饰光束、@media print）。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── A. 热力图断行配合（js/study-hub.js 第三批：.nb-hm-code 新行）── */
+body .nb-hm-name { word-break: keep-all !important; overflow-wrap: normal !important; }
+body .nb-hm-code { display: block !important; font-size: 10.5px !important; letter-spacing: .04em !important; opacity: .75 !important; }
+
+/* ── B. 藏青文字 → 墨色 #17191E（index.html 91 处 color 声明，逐个覆盖；白字深底不在此列）── */
+body #view-compare .cmp-col.sop .sop-scope-toggle,
+body #view-compare .cmp-col.sop .step-more-btn,
+body #view-compare .cmp-stat-good,
+body #view-compare .cmp-stat-k,
+body #view-compare .cmp-summary-title,
+body .cmp-stat-head-good,
+body .ex-link-sop,
+body .ex-act-ghost,
+body .ex-q,
+body .ex-year,
+body .ex-mock-qbody,
+body .ex-sheet-title,
+body .ex-hist-label,
+body .ex-mock-qnum,
+body .ex-opt-body,
+body .ex-opt-key,
+body .ex-paper-badge,
+body .ex-paper-card,
+body .ex-paper-title,
+body .ex-rep-score-card,
+body .ex-sec-title,
+body .greet-name,
+body .hero-try-formula,
+body .hero-try-formula .katex,
+body .hub-card-go,
+body .hub-card-title,
+body .hub-cockpit-title,
+body .lt-title,
+body .lt-nearest-name,
+body .mv-slider-label,
+body .mv-title,
+body .mv-metric b,
+body .nav-search-btn:hover,
+body .nav-tab:hover,
+body .nb-item-q,
+body .nb-tag-sop,
+body .nb-empty-title,
+body .nb-radar-title,
+body .nb-hm-title,
+body .plaza-mascot-name,
+body .plaza-sec-title,
+body .plaza-title,
+body .proof-item-top,
+body .proof-tutors-hint b,
+body .qs-title,
+body .qs-input,
+body .sample-tab.active,
+body .solution-head .res-question-body .katex,
+body .solution-head,
+body .solution-head .trace-stage,
+body .step-title,
+body .sub-clean-btn,
+body .sub-clean-idx,
+body .sub-detail-sop-btn,
+body .sub-detail-title,
+body .sub-prob-q,
+body .sub-tile-name,
+body .subj-cat-name,
+body .subj-ftab.on,
+body .subj-kpi-num,
+body .subj-main-title,
+body .subj-search-inp,
+body .sympy-check-val,
+body .te-followup-input,
+body .te-voice-speed,
+body .tmsg-bubble,
+body .tutor-ctx-bar b,
+body .tutor-qbtn,
+body .tutor-sw-btn.on,
+body .vd-title,
+body .vd-fb-btn,
+body .vd-fb-btn.is-locate,
+body .vd-q,
+body .vd-level,
+body .vd-opt-key,
+body .wb-board-title,
+body .wb-confirm-label,
+body .wb-step-title,
+body .wb-step-why b {
+  color: #17191E !important;
+}
+/* .nav-tab:hover 的浅蓝底一并改纸底 */
+body .nav-tab:hover { background: #FFFDF8 !important; }
+
+/* ── C1. 藏青实底按钮 / 徽标 / 面板 → 墨底（白字保留）── */
+body .ex-act-primary,
+body .ex-act-primary:hover,
+body .ex-mock-topbar,
+body .ex-sheet-cell.is-done,
+body .ex-sheet-legend i.is-done,
+body .ex-opt.is-picked .ex-opt-key,
+body .nb-act-primary,
+body .nb-chip.on,
+body .te-followup-send,
+body .tmsg.is-user .tmsg-bubble,
+body .wb-step-num,
+body .wb-answer-strip,
+body .jtyx-toast,
+body .btn-learn:hover,
+body .nb-hero-left {
+  background: #17191E !important;
+  background-image: none !important;
+  border-color: #17191E !important;
+}
+
+/* ── C2. 藏青渐变大面板 → 墨底（白字保留；.ex-hero / .tutor-fab 已在前批覆盖）── */
+body #view-compare .cmp-head,
+body #view-sop .sop-head,
+body .ex-report-hero,
+body .tutor-head {
+  background: #17191E !important;
+  background-image: none !important;
+}
+/* 进度条：藏青→橙渐变 → 墨→红笔渐变，药丸形保留 */
+body .ex-rep-fill {
+  background: linear-gradient(90deg, #17191E, #D23A2A) !important;
+}
+
+/* ── C3. 藏青边 → 墨边 ── */
+body .sub-tile.is-selected,
+body .subj-search-box:focus-within,
+body .tutor-input:focus {
+  border-color: #17191E !important;
+}
+
+/* ── D1. 蓝变量收敛（--apple-blue-hover #0077ED 一并收；--blue-soft #EFF4FF 浅蓝底改纸色）── */
+:root {
+  --apple-blue: #2447C9 !important;
+  --apple-blue-hover: #2447C9 !important;
+  --blue-soft: #F4F0E6 !important;
+}
+/* .card --c1：只收敛写 #0071E3 的两科，其余五科品牌色原样保留 */
+body .card.subj-calculus { --c1: #2447C9 !important; }
+body .card.subj-chemistry { --c2: #2447C9 !important; }
+/* 无学科类的裸 .card（如 is-soon）默认 --c1 仍是 #0071E3，用 :not 排除七个学科类后收敛 */
+body .card:not(.subj-calculus):not(.subj-linalg):not(.subj-prob):not(.subj-chemistry):not(.subj-physics):not(.subj-chinese):not(.subj-english) { --c1: #2447C9 !important; }
+
+/* ── D2. #0071E3 文字 → 笔蓝 #2447C9 ── */
+body .bg-formula-meta,
+body .btn-yuan-secondary,
+body .hero-try-sop-badge,
+body .nav-teacher-pill,
+body .ocr-confirm-title,
+body .qr-popover-url,
+body .dual-back-btn,
+body .sub-credit-grad,
+body .te-src-open-btn,
+body .te-src-step-more > summary,
+body .te-src-step-why b,
+body .te-src-verify b,
+body .te-stuck-ans-title,
+body .te-stuck-btn,
+body .sub-prob-cta,
+body #view-compare .cmp-col.sop .step-why-label,
+body #view-sop .step-why-label,
+body #view-solver .chip:hover,
+body .te-dual-btn,
+body .te-voice-btn {
+  color: #2447C9 !important;
+}
+
+/* ── D3. #0071E3 实底按钮 / 圆点 → 笔蓝底（白字保留）── */
+body .hero-try-go,
+body .hero-try-sop-num,
+body .login-submit,
+body .ocr-confirm-go,
+body .solver-input-row .btn-solve,
+body .te-stuck-btn:hover,
+body .te-stuck-btn.active,
+body .te-voice-btn:hover:not(:disabled),
+body .te-switch button.on,
+body .te-dual-btn:hover,
+body .hero-metric-dot,
+body .cmp-sop-dot,
+body .sub-credit-grad::before,
+body .te-voice-wave i,
+body .btn-glass-primary {
+  background: #2447C9 !important;
+  background-image: none !important;
+  border-color: #2447C9 !important;
+}
+
+/* ── D4. #0071E3 边 / 焦点 / 光标 → 笔蓝 ── */
+body .btn-yuan-secondary:hover,
+body .hero-try-input:focus,
+body .login-input:focus,
+body .ocr-confirm-input:focus,
+body .solver-input-row:focus-within {
+  border-color: #2447C9 !important;
+}
+/* .solver-tutor-card:hover 边改笔蓝；.on 态保持前批红笔边，不动 */
+body #view-solver .solver-tutor-card:hover {
+  border-color: #2447C9 !important;
+}
+/* #view-solver .chip:hover 边/字笔蓝，底改纸色 */
+body #view-solver .chip:hover {
+  border-color: #2447C9 !important;
+  background: #FFFDF8 !important;
+}
+body .sample-tab.active { border-bottom-color: #2447C9 !important; }
+body input, body textarea { caret-color: #2447C9 !important; }
+body :where(button, a, input, summary, [tabindex]):focus-visible { outline: 2px solid #2447C9 !important; }
+
+/* ── D5. rgba(0,113,227) 蓝 tint → rgba(36,71,201) 笔蓝 tint ── */
+body #view-compare .cmp-col.sop .step-why,
+body #view-sop .step-why { background: rgba(36, 71, 201, 0.06) !important; }
+body .btn-yuan-secondary { border-color: rgba(36, 71, 201, 0.25) !important; }
+body .btn-yuan-secondary:hover { background: rgba(36, 71, 201, 0.04) !important; }
+body .btn-glass-primary { box-shadow: 0 4px 14px rgba(36, 71, 201, 0.28) !important; }
+body .btn-glass-secondary { border-color: rgba(36, 71, 201, 0.38) !important; }
+body .btn-learn:hover { box-shadow: 0 8px 18px rgba(36, 71, 201, 0.24) !important; }
+body .card.is-flagship { border-color: rgba(36, 71, 201, 0.24) !important; box-shadow: 0 18px 46px -20px rgba(36, 71, 201, 0.18) !important; }
+body .hero-try-sop-box { border-color: rgba(36, 71, 201, 0.12) !important; }
+body .logo-mark { box-shadow: 0 2px 6px rgba(36, 71, 201, 0.22) !important; }
+body .ocr-confirm-box { border-color: rgba(36, 71, 201, 0.16) !important; }
+body .solver-box.dragover { box-shadow: 0 0 0 3px rgba(36, 71, 201, 0.28), 0 12px 32px rgba(36, 71, 201, 0.10) !important; }
+body .solver-input-row:focus-within { box-shadow: 0 0 0 4px rgba(36, 71, 201, 0.10) !important; }
+body .te-dual-btn { background: rgba(36, 71, 201, 0.09) !important; }
+body .te-src-verify { background: rgba(36, 71, 201, 0.06) !important; }
+body .te-stuck-answer { background: #FFFDF8 !important; border-color: rgba(36, 71, 201, 0.16) !important; }
+body .te-stuck-btn { border-color: rgba(36, 71, 201, 0.22) !important; }
+body .te-voice-btn { background: rgba(36, 71, 201, 0.10) !important; }
+body .bg-formula-item { border-left-color: rgba(36, 71, 201, 0.72) !important; }
+body ::selection { background: rgba(36, 71, 201, 0.16) !important; }
+body button, body a, body summary, body input, body label { -webkit-tap-highlight-color: rgba(36, 71, 201, 0.12) !important; }
+
+/* ── D6. 含 #0071E3 的渐变 → 笔蓝渐变 ── */
+body .logo-mark { background: linear-gradient(145deg, #1D1D1F 0%, #2447C9 100%) !important; }
+body .plaza-title-accent { background: linear-gradient(100deg, #1D1D1F 0%, #2447C9 68%, #2447C9 100%) !important; }
+body .hero-try-card::before { background: linear-gradient(90deg, #D23A2A 0%, #2447C9 100%) !important; }
+
+/* ── E. .ex-kicker：橙底橙边 → 荧光黄底墨边（黄底上原浅字不可读，文字一并改墨色）── */
+body .ex-kicker {
+  background: rgba(255, 228, 92, 0.4) !important;
+  border-color: #17191E !important;
+  color: #17191E !important;
+}
+
+/* ── F. .nb-redrill-card：橙边＋橙渐变 → 墨边＋纸底＋6px ── */
+body .nb-redrill-card {
+  border-color: #17191E !important;
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border-radius: 6px !important;
+}
+
+/* ── G. 纯白 #FFFFFF 作底色的主卡 → #FFFDF8（@media print 不动；输入框/小按钮/聊天气泡不在此列）── */
+body #sopBodyInner,
+body #view-solver .res-card,
+body #view-subject .teacher-card.on,
+body #view-subject .teacher-row-actions,
+body .card,
+body .card.is-soon,
+body .dark-pillar,
+body .ex-history-bar,
+body .ex-mock-main,
+body .ex-mock-sheet,
+body .ex-rep-item,
+body .hero-metric-item,
+body .hero-try-card,
+body .hub-card,
+body .login-modal,
+body .lt-card,
+body .mv-stage,
+body .mv-metric,
+body .mv-card,
+body .nb-item,
+body .solver-tutor-card,
+body .solver-tutor-card.on,
+body .soon-collapse-bar,
+body .sub-detail-panel,
+body .subj-main-card,
+body .subj-sidebar,
+body .subj-toolbar,
+body .teacher-card,
+body .te-card,
+body .te-src,
+body .te-src-step-formula,
+body .tutor-drawer,
+body .vd-card,
+body .vd-opt,
+body .wb-board,
+body .wb-confirm-bar,
+body .sympy-checks,
+body .sympy-exact,
+body .sympy-expr-preview,
+body .samples-plain,
+body .solution-head,
+body .sub-prob-card,
+body .cat-group,
+body .modal,
+body .tutor-sw-btn.on,
+body .te-voice-speed,
+body .vd-fb-btn,
+body .qs-modal,
+body .qr-popover {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+}
+/* #view-subject .sub-prob-card 是带 ID 的后定义（底 #F5F5F7），需同级 ID 选择器才压得住 */
+body #view-subject .sub-prob-card {
+  background: #FFFDF8 !important;
+  border-radius: 6px !important;
+}
+/* .mv-card 的浅蓝底 #F7FAFF 与蓝边一并改纸底墨边 */
+body .mv-card { border-color: rgba(23, 25, 30, 0.14) !important; }
+
+/* ── H1. 大圆角主卡 → 6px（.ex-hero / .solver-box / .nb-heatmap-card / .cmp-summary / .nb-radar-card 前批已是 6px）── */
+body #sopBodyInner,
+body #view-compare .bare-gaps,
+body #view-compare .bare-score-card,
+body #view-compare .bare-step-audit,
+body #view-compare .cmp-col,
+body #view-compare .cmp-meta,
+body #view-solver .res-card,
+body #view-subject .sub-prob-card,
+body #view-subject .teacher-row-actions,
+body .card,
+body .dark-pillar,
+body .dark-tutor-card,
+body .ex-rep-item,
+body .ex-history-bar,
+body .ex-mock-main,
+body .ex-mock-sheet,
+body .ex-mock-topbar,
+body .ex-paper-card,
+body .ex-rep-score-card,
+body .ex-report-hero,
+body .hero-try-card,
+body .hero-try-formula,
+body .hub-card,
+body .lt-card,
+body .mv-card,
+body .mv-stage,
+body .nb-item,
+body .nb-hero-left,
+body .plaza-proof-bar,
+body .proof-item,
+body .solution-head,
+body .solver-input-row,
+body .solver-tutor-card,
+body .soon-collapse-bar,
+body .sop-meta-grid,
+body .sub-detail-panel,
+body .subj-kpi,
+body .subj-main-card,
+body .subj-sidebar,
+body .subj-toolbar,
+body .sympy-card,
+body .taylor-board,
+body .te-card,
+body .te-src-pit,
+body .te-src-step-card,
+body .te-src-verify,
+body .te-stuck,
+body .vd-item,
+body .solver-glass-panel,
+body .samples-plain,
+body .lab-badge,
+body .cat-group,
+body .teacher-card {
+  border-radius: 6px !important;
+}
+
+/* ── H2. 弹窗类留 10px ── */
+body .login-modal,
+body .modal,
+body .qr-popover,
+body .qs-modal,
+body .greet-toast,
+body .ocr-confirm-box,
+body .login-profile-card {
+  border-radius: 10px !important;
+}
+
+/* ── I. .lab-scope 外框 #FFFEFA 残留 → #FFFDF8 ── */
+body .lab-scope { background: #FFFDF8 !important; }
+body .lab-scope-tab.active { background: #FFFDF8 !important; }
+body .lab-scope-tab.active::after { background: #FFFDF8 !important; }
+body .lab-scope-stage { background-color: #FFFDF8 !important; }
+
+/* ── J. 窄屏：学科页选中态荧光笔渐变在窄屏会变成横向色带，改透明底＋墨下划线 ── */
+@media (max-width: 900px) {
+  #view-subject .subj-cat-btn.active {
+    background: transparent !important;
+    border-bottom: 2px solid #17191E !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ── K. 零散收尾 ── */
+body .chip:hover { background: #FFFDF8 !important; }
+
+/* ── 第三批覆盖不到的项（原因，非遗漏）──
+   1. var(--tc-accent, #0071E3) 回退值（.dark-tutor-card / .dark-tutor-style / .dark-tutor-follow /
+      #view-subject .teacher-card.on 边与阴影）：回退值只在 --tc-accent 未设置时生效；JS 渲染的老师卡
+      会以内联 style="--tc-accent:…" 设置教师品牌色（琥珀 / 紫罗兰），样式表无法区分“已设置 / 未设置”
+      两种情况，改回退值会误伤品牌色；须改 index.html / JS 渲染逻辑，不在本批范围。
+   2. var(--tc-accent, #2563EB) 与 var(--blue)（#2563EB）系列（.teacher-card.on / .teacher-sig /
+      .te-switch button.on 基础态 / .chip:hover）：回退值是 #2563EB 不是 #0071E3，不在本批收敛口径内。
+   3. .dark-tutor-card 渐变里的 #FFFFFF 42% 渐变 stop：与教师品牌色 tint 绑在一起，改底会丢 tint，留待以后。
+   4. 行内 style="border-radius:20px"（JS 拼 .res-card 时写死）：!important 覆盖已处理，见 H1 的 #view-solver .res-card。
+   5. 装饰性光束 .band-hero / .bg-beam-1 的 rgba(0,113,227) 径向渐变：纯装饰背景光，不改结构色，留待以后。
+   6. @media print 块内的 background: #FFFFFF：打印样式，按任务要求不动。
+   7. .ex-year pill 底 #EEF2FF、.vd-level pill 底 #E2E8F0、.hero-try-formula 底 #F7F9FC：浅灰蓝 tint，非 #0071E3 本体，留待以后。
+   8. index.html L1957 注释里的“#0071E3 药丸按钮”文字与 L4836 注释“深海蓝 #0F1E3D + 活力橙”：注释文本，不渲染，不改。
+   9. .lab-badge-clip 的 border-radius: 6px 6px 10px 10px：挂钩夹片造型，不是卡片圆角，不动。
+   10. .chip / .tag / .judge-badge / .teacher-badge 的 20px 圆角：小 pill 徽章，药丸形保留，不动。
+   ── 第四批结构（L4834–4837 商业大厂精修层、重复样式块、solver 拱顶）这次不动，留待以后。── */
