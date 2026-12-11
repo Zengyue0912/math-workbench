@@ -904,3 +904,187 @@ body .nb-kicker { color: var(--chalk-yellow) !important; }
   .lab-reveal { opacity: 1; transform: none; }
   .lab-badge-hang:hover .lab-badge { animation: none; }
 }
+
+/* 2026-12-11 学科页统一追加段 */
+/* ══════════════════════════════════════════════════════════════
+   精题研习 · 学科页全站统一覆盖层 subject-unify.css
+   用途：把 #view-subject（及 SOP / 对照 / 真题 / 错题本）
+   从冷灰蓝 + 藏青 Apple 风，统一回「演算纸 × 黑板」主系统。
+   只改样式，不动逻辑、数据、元素 id 与 onclick。
+   放置：放到仓库 css/subject-unify.css，
+   在 index.html 的 <head> 里，notebook.css 之后加一行：
+   <link rel="stylesheet" href="css/subject-unify.css">
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 0. 主系统色板（与 notebook.css :root 对齐） ── */
+#view-subject,
+#view-sop,
+#view-compare,
+#view-exam,
+#view-notebook {
+  --paper: #F4F0E6;
+  --paper-deep: #ECE6D6;
+  --card: #FFFDF8;
+  --ink: #17191E;
+  --ink-2: #464A53;
+  --ink-3: #7A7D84;
+  --ink-line: rgba(23, 25, 30, 0.14);
+  --hl: #FFE45C;
+  --pen-red: #D23A2A;
+  --pen-blue: #2447C9;
+  --linalg: #138A5E;
+}
+
+/* ── 1. L0 纸面：去掉冷灰蓝底，露出演算纸方格 ── */
+#view-subject .subj-body,
+#view-sop .sop-body,
+#view-compare .cmp-body {
+  background: transparent !important;
+}
+#view-subject .subj-head {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.14) !important;
+}
+
+/* ── 2. 桥接头 KPI：纸卡，不再用玻璃 / 冷灰 ── */
+#view-subject .subj-kpi {
+  background: #FFFDF8 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 0 rgba(60, 40, 10, 0.05), 0 18px 34px -16px rgba(60, 40, 10, 0.28) !important;
+}
+#view-subject .subj-kpi-num { color: #17191E !important; }
+#view-subject .subj-kpi-sub { color: #2447C9 !important; }
+
+/* ── 3. L1 工具条：收进纸面，不再单独浮白卡 ── */
+#view-subject .subj-toolbar {
+  background: #FFFDF8 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 0 rgba(60, 40, 10, 0.05), 0 18px 34px -16px rgba(60, 40, 10, 0.28) !important;
+}
+#view-subject .subj-search-box {
+  background: #ECE6D6 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+}
+#view-subject .subj-search-box:focus-within {
+  background: #FFFDF8 !important;
+  border-color: #17191E !important;
+}
+#view-subject .subj-search-inp { color: #17191E !important; }
+#view-subject .subj-filter-tabs { background: #ECE6D6 !important; border-radius: 6px !important; }
+#view-subject .subj-ftab { color: #464A53 !important; }
+#view-subject .subj-ftab.on {
+  background: #FFFDF8 !important;
+  color: #17191E !important;
+  box-shadow: 0 2px 6px rgba(60, 40, 10, 0.12) !important;
+}
+
+/* ── 4. L1 侧栏：退后一级，无白卡、无阴影 ── */
+#view-subject .subj-sidebar {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 2px !important;
+}
+#view-subject .subj-side-head {
+  color: #7A7D84 !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.14) !important;
+}
+#view-subject .subj-cat-btn { border-radius: 4px !important; }
+#view-subject .subj-cat-btn:hover { background: rgba(23, 25, 30, 0.05) !important; }
+/* 选中态：藏青整块 → 荧光笔划线，目录不再抢题的风头 */
+#view-subject .subj-cat-btn.active {
+  background: linear-gradient(transparent 55%, #FFE45C 55%, #FFE45C 90%, transparent 90%) !important;
+  color: #17191E !important;
+  box-shadow: none !important;
+}
+#view-subject .subj-cat-btn.active .subj-cat-name { color: #17191E !important; }
+#view-subject .subj-cat-btn.active .subj-cat-num { color: #D23A2A !important; }
+#view-subject .subj-cat-btn.active .subj-cat-cnt {
+  background: rgba(23, 25, 30, 0.08) !important;
+  color: #17191E !important;
+}
+#view-subject .subj-cat-name { color: #17191E !important; }
+#view-subject .subj-cat-cnt { background: #ECE6D6 !important; color: #464A53 !important; }
+#view-subject .subj-cat-cnt.has-hit { background: #ECFDF5 !important; color: #047857 !important; }
+#view-subject .subj-cat-bar { background: rgba(23, 25, 30, 0.14) !important; }
+#view-subject .subj-cat-btn.active .subj-cat-bar { background: rgba(23, 25, 30, 0.14) !important; }
+#view-subject .subj-cat-fill { background: #D23A2A !important; }
+#view-subject .subj-cat-btn.active .subj-cat-fill { background: #D23A2A !important; }
+
+/* ── 5. L2 主卡：白卡只留给题，圆角 18px → 6px ── */
+#view-subject .subj-main-card,
+#view-subject .sub-detail-panel {
+  background: #FFFDF8 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 0 rgba(60, 40, 10, 0.05), 0 18px 34px -16px rgba(60, 40, 10, 0.28) !important;
+}
+#view-subject .subj-main-head,
+#view-subject .sub-detail-head { border-bottom: 1px solid rgba(23, 25, 30, 0.1) !important; }
+#view-subject .subj-main-kicker { color: #D23A2A !important; }
+#view-subject .subj-main-title,
+#view-subject .sub-detail-title { color: #17191E !important; }
+#view-subject .subj-main-stat {
+  background: #ECE6D6 !important;
+  color: #464A53 !important;
+}
+
+/* ── 6. 考点小卡：选中用墨色边，不用藏青底 ── */
+#view-subject .sub-tile {
+  background: #FFFDF8 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+}
+#view-subject .sub-tile:hover { border-color: #2447C9 !important; background: #FFFDF8 !important; }
+#view-subject .sub-tile.is-selected {
+  border-color: #17191E !important;
+  background: #FFFDF8 !important;
+  box-shadow: 0 4px 14px rgba(60, 40, 10, 0.14) !important;
+}
+#view-subject .sub-tile.is-off { background: #ECE6D6 !important; border-color: rgba(23, 25, 30, 0.1) !important; }
+#view-subject .sub-tile-name { color: #17191E !important; }
+#view-subject .sub-tile-badge.is-on { background: #ECFDF5 !important; color: #047857 !important; }
+#view-subject .sub-tile-badge.is-sop { background: #EEF4FF !important; color: #2447C9 !important; }
+
+/* ── 7. 题行：纸面行 + 红笔强调，唯一亮色 ── */
+#view-subject .sub-clean-row {
+  background: #F4F0E6 !important;
+  border: 1px solid rgba(23, 25, 30, 0.1) !important;
+  border-radius: 6px !important;
+}
+#view-subject .sub-clean-row:hover {
+  background: #FFFDF8 !important;
+  border-color: rgba(210, 58, 42, 0.42) !important;
+}
+#view-subject .sub-clean-q { color: #17191E !important; }
+#view-subject .sub-clean-idx { background: #EEF4FF !important; color: #2447C9 !important; }
+#view-subject .sub-clean-btn {
+  background: #FFFDF8 !important;
+  color: #17191E !important;
+  border: 1px solid rgba(23, 25, 30, 0.15) !important;
+}
+#view-subject .sub-clean-btn:hover { background: #17191E !important; color: #FFFDF8 !important; border-color: #17191E !important; }
+#view-subject .sub-clean-btn.is-orange { background: #FFF2E6 !important; color: #D23A2A !important; border-color: rgba(210, 58, 42, 0.35) !important; }
+#view-subject .sub-detail-sop-btn { background: #ECE6D6 !important; color: #17191E !important; }
+#view-subject .sub-detail-sop-btn:hover { background: #EEF4FF !important; }
+
+/* ── 8. 其他内页扫尾：SOP / 对照 / 真题 / 错题本同理 ── */
+#view-sop .sub-prob-card,
+#view-compare .cmp-body .sub-prob-card {
+  background: #FFFDF8 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+}
+#view-sop .sub-prob-card:hover,
+#view-compare .cmp-body .sub-prob-card:hover { border-color: rgba(36, 71, 201, 0.38) !important; }
+
+/* ── 9. 验收清单（改完在浏览器里核对） ──
+   1. 全站搜不到 #F5F7FB / #0F1E3D / #FF6B00 / 纯白 #FFFFFF 作底色
+   2. 学科页第一眼先看到右边的题，其次才是左侧目录
+   3. 圆角只有 6px（卡片）/ 999px（药丸按钮），不再有 18px
+   4. KaTeX 公式、点击、搜索、筛选、听讲解，全部照常
+   ─────────────────────────────────────────────── */
