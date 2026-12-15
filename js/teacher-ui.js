@@ -1579,17 +1579,30 @@
     };
 
     // 静态托管（如 GitHub Pages）无法响应 POST /api/explain/stream，自动回退读取预生成的精讲 JSON
-    const tryStaticFallback = async () => {
+        const tryStaticFallback = async () => {
       try {
         const staticUrl = `data/explanations/${encodeURIComponent(t.id)}__${encodeURIComponent(ctx.sop.id)}.json`;
         const sr = await fetch(staticUrl, { signal });
-        if (!sr.ok) return false;
-        const sj = await sr.json();
-        if (sj && typeof sj.text === 'string' && sj.text.trim()) {
-          finalizeExplain(sj.text);
-          return true;
+        if (sr.ok) {
+          const sj = await sr.json();
+          if (sj && typeof sj.text === 'string' && sj.text.trim()) {
+            finalizeExplain(sj.text);
+            return true;
+          }
         }
       } catch (_) {}
+      // 兜底：新导入的 SOP 尚未预生成静态讲稿时，直接用精简步骤即时生成老师讲台内容
+      if (ctx.sop && Array.isArray(ctx.sop.steps) && ctx.sop.steps.length) {
+        const lines = [`我们一起把这道题按步骤拆开来看：\n`];
+        ctx.sop.steps.forEach((st, idx) => {
+          lines.push(`**第 ${idx + 1} 步：${st.title}**\n\n${st.body}\n\n为什么这样做？${st.why}`);
+        });
+        if (ctx.sop.answer && ctx.sop.answer.latex) {
+          lines.push(`**最终结论**：$${ctx.sop.answer.latex}$`);
+        }
+        finalizeExplain(lines.join('\n\n'));
+        return true;
+      }
       return false;
     };
 
