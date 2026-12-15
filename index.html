@@ -7673,7 +7673,7 @@ function openSop(id) {
       </div>
       <div class="sop-meta-cell">
         <b>${reviewer ? escapeHtml(reviewer.name) + (reviewer.role && reviewer.role !== '审校' ? ' · ' + escapeHtml(reviewer.role) : ' · 审校') : '教研团队审校'}</b>
-        ${reviewer ? `${escapeHtml(reviewer.dept)} · ${escapeHtml(reviewer.date)}` : ''}
+        ${reviewer ? [reviewer.dept || reviewer.school, reviewer.date].filter(Boolean).map(escapeHtml).join(' · ') : ''}
       </div>
     </div>`;
 
@@ -8093,7 +8093,7 @@ function renderSopDetail(s, opts) {
       </div>
       <div class="ans-meta">
         <div class="ans-meta-row"><span class="ans-meta-k">出处</span><span class="ans-meta-v">${escapeHtml(s.provenance.source)}</span></div>
-        ${s.provenance.reviewers.map(r => `<div class="ans-meta-row"><span class="ans-meta-k">${r.role}</span><span class="ans-meta-v">${r.name} · ${r.dept}</span></div>`).join('')}
+        ${s.provenance.reviewers.map(r => `<div class="ans-meta-row"><span class="ans-meta-k">${escapeHtml(r.role || '审校')}</span><span class="ans-meta-v">${[r.name, r.dept || r.school].filter(Boolean).map(escapeHtml).join(' · ')}</span></div>`).join('')}
         <div class="rev-box" id="revBox">
           <button class="rev-toggle" onclick="document.getElementById('revBox').classList.toggle('open')">
             <span>修订记录（${s.provenance.revisions.length} 版）</span>
@@ -8102,8 +8102,8 @@ function renderSopDetail(s, opts) {
           <div class="rev-body">
             ${s.provenance.revisions.map(r => `
               <div class="rev-row">
-                <span class="rev-v">v${r.v}</span>
-                <span class="rev-note"><b>${r.author}</b>：${escapeHtml(r.note)}</span>
+                <span class="rev-v">${(r.v ?? r.version) != null ? 'v' + (r.v ?? r.version) : ''}</span>
+                <span class="rev-note">${(r.author || r.by) ? `<b>${escapeHtml(r.author || r.by)}</b>：` : ''}${escapeHtml(r.note || '')}</span>
               </div>`).join('')}
           </div>
         </div>
