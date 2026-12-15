@@ -7755,7 +7755,7 @@ function openProblem(problemId) {
     window.__activeSopCtx = { sop, question: p.question || p.subcategory };
     if (typeof window.syncTutorContext === 'function') window.syncTutorContext();
   }
-  const bare = (window.BARE_ANSWERS || {})[p.id] || null;
+  const bare = (window.BARE_ANSWERS || {})[p.id] || (p.bare && p.bare.content ? p.bare : null);
   const subjKey = (SUBJECTS.find(x => x.name === p.subject) || {}).key || 'calculus';
 
   const siblings = problemsOfSub(p.subcategory);
