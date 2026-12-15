@@ -1212,12 +1212,6 @@ body .nb-empty {
   border-radius: 6px !important;
   box-shadow: 2px 3px 0 rgba(23, 25, 30, 0.12) !important;
 }
-/* 左栏取消内部滚动条（桌面端 sticky + max-height + overflow-y:auto 是滚动条来源） */
-body #view-compare .cmp-col.bare {
-  overflow-y: visible !important;
-  max-height: none !important;
-  position: static !important;
-}
 
 /* ── B. 主按钮残留 ── */
 body #view-compare .cmp-solve-cta {
