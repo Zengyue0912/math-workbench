@@ -1963,3 +1963,324 @@ body .chip:hover { background: #FFFDF8 !important; }
    9. .lab-badge-clip 的 border-radius: 6px 6px 10px 10px：挂钩夹片造型，不是卡片圆角，不动。
    10. .chip / .tag / .judge-badge / .teacher-badge 的 20px 圆角：小 pill 徽章，药丸形保留，不动。
    ── 第四批结构（L4834–4837 商业大厂精修层、重复样式块、solver 拱顶）这次不动，留待以后。── */
+
+/* ══════════════════════════════════════════════════════════════════════
+   2026-12-15 A演算纸极致版 SOP详情+对照页
+   只追加覆盖，不动原有行。范围严格限定 #view-sop 与 #view-compare：
+   - SOP 详情页：黑底头收成纸面头，标题墨色宋体＋荧光黄划线，
+     蓝按钮改笔红，信息框拆成三张纸卡，步骤时间线＋墨色编号圆。
+   - 对照页：左栏退成次级纸面（内部滚动条/吸顶原样保留，不碰其滚动定位），右栏主卡加重硬阴影拉开主次，
+     标签统一纸面墨边，步骤/为什么/适用范围与详情页同一套。
+   双师徽章（Milo 焦橙 / Clara 亮紫）不在本段范围，一字未动。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── SOP 详情页：纸面头 ── */
+body #view-sop { background: transparent !important; }
+body #view-sop .sop-head {
+  background: transparent !important;
+  background-image: none !important;
+  color: #17191E !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 34px 0 28px !important;
+}
+body #view-sop .sop-back-btn { color: #2447C9 !important; font-weight: 700 !important; }
+body #view-sop .sop-back-btn:hover { color: #D23A2A !important; text-decoration: underline !important; }
+body #view-sop .sop-crumb { color: #7A7D84 !important; }
+body #view-sop .sop-crumb button { color: #464A53 !important; }
+body #view-sop .sop-crumb button:hover { color: #2447C9 !important; text-decoration: underline !important; }
+body #view-sop .sop-crumb span { color: #7A7D84 !important; }
+body #view-sop .sop-kicker {
+  color: #D23A2A !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+}
+body #view-sop .sop-title {
+  display: inline-block !important;
+  font-family: var(--font-serif-cn) !important;
+  font-weight: 900 !important;
+  color: #17191E !important;
+  letter-spacing: 0 !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 62%, #FFE45C 62%) !important;
+}
+body #view-sop .cmp-solve-cta {
+  background: #D23A2A !important;
+  background-image: none !important;
+  border: 1px solid #D23A2A !important;
+  border-radius: 6px !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 2px 3px 0 rgba(23, 25, 30, 0.22) !important;
+}
+body #view-sop .cmp-solve-cta:hover {
+  background: #D23A2A !important;
+  background-image: none !important;
+  border-color: #D23A2A !important;
+  color: #FFFFFF !important;
+}
+
+/* 信息框拆成三张纸卡 */
+body #view-sop .sop-meta-grid {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 12px !important;
+}
+body #view-sop .sop-meta-cell {
+  background: #FFFDF8 !important;
+  border: 1px solid #17191E !important;
+  border-radius: 6px !important;
+  box-shadow: 2px 3px 0 rgba(23, 25, 30, 0.14) !important;
+  padding: 14px 16px !important;
+  color: #7A7D84 !important;
+}
+body #view-sop .sop-meta-cell b {
+  color: #17191E !important;
+  font-family: var(--font-serif-cn) !important;
+  font-weight: 800 !important;
+}
+
+/* ── 两页共用：步骤卡 / 时间线 / 为什么 / 适用范围 ── */
+body #sopBodyInner {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid #17191E !important;
+  border-radius: 6px !important;
+  box-shadow: 4px 5px 0 rgba(23, 25, 30, 0.16) !important;
+}
+body #view-sop .sop-scope,
+body #view-compare .cmp-col.sop .sop-scope {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border-left: 3px solid #D23A2A !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.14) !important;
+  color: #17191E !important;
+}
+body #view-sop .sop-scope-label,
+body #view-compare .cmp-col.sop .sop-scope-label { color: #D23A2A !important; font-weight: 800 !important; }
+body #view-sop .sop-scope-body,
+body #view-compare .cmp-col.sop .sop-scope-body { color: #464A53 !important; }
+body #view-sop .chain-head-title,
+body #view-compare .cmp-col.sop .chain-head-title { color: #17191E !important; font-weight: 800 !important; }
+body #view-sop .chain-count,
+body #view-compare .cmp-col.sop .chain-count { color: #7A7D84 !important; }
+
+body #view-sop .step,
+body #view-compare .cmp-col.sop .step {
+  position: relative !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.14) !important;
+}
+body #view-sop .step:last-child,
+body #view-compare .cmp-col.sop .step:last-child { border-bottom: none !important; }
+/* 时间线竖线：从编号圆下方连到下一步，末步不画 */
+body #view-sop .step:not(:last-child)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 11px !important;
+  top: 46px !important;
+  bottom: -6px !important;
+  width: 2px !important;
+  background: rgba(23, 25, 30, 0.18) !important;
+}
+body #view-compare .cmp-col.sop .step:not(:last-child)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 37px !important;
+  top: 46px !important;
+  bottom: -6px !important;
+  width: 2px !important;
+  background: rgba(23, 25, 30, 0.18) !important;
+}
+body #view-sop .step-num,
+body #view-compare .cmp-col.sop .step-num {
+  position: relative !important;
+  z-index: 1 !important;
+  background: #17191E !important;
+  background-image: none !important;
+  border: 1px solid #17191E !important;
+  color: #FFFDF8 !important;
+  font-weight: 800 !important;
+}
+body #view-sop .step.is-verify .step-num,
+body #view-compare .cmp-col.sop .step.is-verify .step-num {
+  background: #D23A2A !important;
+  border-color: #D23A2A !important;
+  color: #FFFFFF !important;
+}
+body #view-sop .step-title,
+body #view-compare .cmp-col.sop .step-title {
+  color: #17191E !important;
+  font-weight: 800 !important;
+}
+body #view-sop .step-body,
+body #view-compare .cmp-col.sop .step-body { color: #464A53 !important; }
+body #view-sop .step-key-badge,
+body #view-compare .cmp-col.sop .step-key-badge,
+body #view-compare .cmp-col.sop .step-diff-tag {
+  background: rgba(210, 58, 42, 0.08) !important;
+  background-image: none !important;
+  border: 1px solid rgba(210, 58, 42, 0.45) !important;
+  color: #D23A2A !important;
+  font-weight: 800 !important;
+}
+body #view-sop .step-why,
+body #view-compare .cmp-col.sop .step-why {
+  background: #F4F0E6 !important;
+  background-image: none !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-left: 3px solid #FFE45C !important;
+  border-radius: 6px !important;
+  color: #17191E !important;
+}
+body #view-sop .step-why-label,
+body #view-compare .cmp-col.sop .step-why-label {
+  color: #2447C9 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+body #view-sop .res-answer,
+body #view-compare .cmp-col.sop .res-answer {
+  background: #F4F0E6 !important;
+  background-image: none !important;
+  border-top: 1px solid rgba(23, 25, 30, 0.14) !important;
+}
+body #view-sop .ans-label,
+body #view-compare .cmp-col.sop .ans-label { color: #7A7D84 !important; }
+body #view-sop .ans-value,
+body #view-compare .cmp-col.sop .ans-value { color: #17191E !important; }
+body #view-sop .pitfall-title,
+body #view-compare .cmp-col.sop .pitfall-title { color: #D23A2A !important; font-weight: 800 !important; }
+body #view-sop .pitfall-list li,
+body #view-compare .cmp-col.sop .pitfall-list li {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  color: #464A53 !important;
+}
+
+/* ── 对照页：左栏次级（滚动条/吸顶不动）+ 右栏主卡加重 ── */
+body #view-compare .cmp-col.bare {
+  background: #ECE6D6 !important;
+  background-image: none !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+body #view-compare .cmp-col.bare .cmp-col-head {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.14) !important;
+}
+body #view-compare .cmp-col.bare .cmp-col-title { color: #17191E !important; font-weight: 800 !important; }
+body #view-compare .cmp-col.bare .cmp-col-sub { color: #7A7D84 !important; }
+body #view-compare .bare-body { color: #464A53 !important; }
+body #view-compare .bare-sim-note {
+  background: #F4F0E6 !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  color: #464A53 !important;
+}
+body #view-compare .bare-score-card,
+body #view-compare .bare-step-audit,
+body #view-compare .bare-gaps {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+body #view-compare .bare-score-head,
+body #view-compare .bare-audit-head { color: #17191E !important; }
+body #view-compare .bare-score-badge {
+  background: rgba(210, 58, 42, 0.08) !important;
+  color: #D23A2A !important;
+}
+body #view-compare .bare-score-row { color: #464A53 !important; }
+body #view-compare .bare-score-track { background: #ECE6D6 !important; }
+body #view-compare .bare-score-fill { background: #7A7D84 !important; }
+body #view-compare .bare-score-fill.is-low { background: #D23A2A !important; }
+body #view-compare .bare-score-val { color: #7A7D84 !important; }
+body #view-compare .bare-audit-sub { color: #7A7D84 !important; }
+body #view-compare .bare-audit-row {
+  background: #F4F0E6 !important;
+  border-radius: 6px !important;
+  color: #464A53 !important;
+}
+body #view-compare .bare-audit-num {
+  background: #ECE6D6 !important;
+  color: #464A53 !important;
+}
+body #view-compare .bare-audit-tag.is-miss {
+  background: rgba(210, 58, 42, 0.08) !important;
+  color: #D23A2A !important;
+}
+body #view-compare .bare-audit-tag.is-weak {
+  background: #ECE6D6 !important;
+  color: #464A53 !important;
+}
+body #view-compare .bare-audit-tag.is-bare {
+  background: #ECE6D6 !important;
+  color: #7A7D84 !important;
+}
+body #view-compare .bare-gaps-title { color: #D23A2A !important; }
+body #view-compare .bare-gaps li { color: #464A53 !important; }
+
+body #view-compare .cmp-col.sop {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid #17191E !important;
+  border-radius: 6px !important;
+  box-shadow: 4px 5px 0 rgba(23, 25, 30, 0.18) !important;
+}
+body #view-compare .cmp-col.sop .cmp-col-head {
+  background: #F4F0E6 !important;
+  background-image: none !important;
+  border-bottom: 1px solid #17191E !important;
+}
+body #view-compare .cmp-col.sop .cmp-col-title {
+  font-family: var(--font-serif-cn) !important;
+  font-weight: 900 !important;
+  color: #17191E !important;
+}
+body #view-compare .cmp-col.sop .cmp-col-sub { color: #7A7D84 !important; }
+body #view-compare .cmp-sop-dot { background: #D23A2A !important; }
+body #view-compare .cmp-sop-hl-pill,
+body #view-compare .cmp-sop-hl-pill.is-blue {
+  display: inline-block !important;
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid rgba(23, 25, 30, 0.28) !important;
+  color: #17191E !important;
+  font-weight: 700 !important;
+}
+body #view-compare .cmp-sop-hl-pill::first-letter { color: #2447C9 !important; font-weight: 900 !important; }
+body #view-compare .cmp-col.sop .sop-scope-toggle,
+body #view-compare .cmp-col.sop .step-more-btn {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid rgba(23, 25, 30, 0.28) !important;
+  color: #17191E !important;
+}
+body #view-compare .cmp-col.sop .sop-scope-toggle:hover,
+body #view-compare .cmp-col.sop .step-more-btn:hover {
+  background: rgba(255, 228, 92, 0.45) !important;
+  color: #17191E !important;
+}
+body #view-compare .cmp-summary {
+  background: #FFFDF8 !important;
+  background-image: none !important;
+  border: 1px solid #17191E !important;
+  border-radius: 6px !important;
+  box-shadow: 4px 5px 0 rgba(23, 25, 30, 0.16) !important;
+}
+body #view-compare .cmp-summary-title {
+  font-family: var(--font-serif-cn) !important;
+  font-weight: 900 !important;
+  color: #17191E !important;
+}
