@@ -2284,3 +2284,49 @@ body #view-compare .cmp-summary-title {
   font-weight: 900 !important;
   color: #17191E !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   2026-12-15 订阅卡已订阅外边框
+   学科页双师订阅卡：已订阅态 .teacher-card.on（js/teacher-ui.js 渲染，
+   行内 --tc-accent 为 Milo #B45309 / Clara #7C3AED）。
+   此前追加段把两卡统一成 1px 浅墨边，盖掉了原有 .on 边框，两卡看不出区别；
+   本段只恢复已订阅态的外边框层级，不动徽章卡与对照页滑轮。
+   防抖：已订阅边框 1px→2px 的同时 padding 各减 1px（20px 22px → 19px 21px），
+   内容盒尺寸不变；右上角药丸 top/right 各减 1px 抵消边框增厚。
+   ══════════════════════════════════════════════════════════════════════ */
+body #view-subject .teacher-card {
+  box-sizing: border-box !important;
+}
+body #view-subject .teacher-card:not(.on) {
+  border: 1px solid rgba(23, 25, 30, 0.14) !important;
+  box-shadow: none !important;
+}
+body #view-subject .teacher-card:not(.on):hover {
+  border-color: color-mix(in srgb, var(--tc-accent) 55%, transparent) !important;
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--tc-accent) 14%, transparent) !important;
+}
+body #view-subject .teacher-card.on {
+  border: 2px solid var(--tc-accent) !important;
+  padding: 19px 21px !important;
+  background: #FFFDF8 !important;
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--tc-accent) 18%, transparent) !important;
+}
+body #view-subject .teacher-card.on .teacher-avatar {
+  box-shadow: 0 0 0 3px #FFFDF8, 0 0 0 6px color-mix(in srgb, var(--tc-accent) 55%, transparent) !important;
+}
+body #view-subject .teacher-card:not(.on) .teacher-badge {
+  background: #FFFDF8 !important;
+  color: var(--tc-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--tc-accent) 45%, transparent) !important;
+}
+body #view-subject .teacher-card.on .teacher-badge {
+  background: var(--tc-accent) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--tc-accent) !important;
+  top: 11px !important;
+  right: 11px !important;
+}
+body #view-subject .teacher-card:focus-visible {
+  outline: 2px solid var(--tc-accent) !important;
+  outline-offset: 2px !important;
+}
