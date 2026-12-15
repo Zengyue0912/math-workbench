@@ -1372,32 +1372,6 @@ body .lab-odo .lab-odo-cell.is-hot .lab-odo-strip span {
 body .lab-scope-stage {
   background: #FFFDF8 !important;
 }
-/* 双师工作证：头带与挂绳改墨色（原用 --tc-accent 行内变量） */
-body .lab-badge-head,
-body .lab-badge-strap {
-  background: #17191E !important;
-}
-/* 双师角色色：TEACHERS 顺序 Milo 在前、Clara 在后（js/teachers.js） */
-body .lab-tutors .lab-badge-hang:nth-child(1) .lab-badge-role {
-  color: #D23A2A !important;
-  border-color: #D23A2A !important;
-}
-body .lab-tutors .lab-badge-hang:nth-child(2) .lab-badge-role {
-  color: #2447C9 !important;
-  border-color: #2447C9 !important;
-}
-body .lab-tutors .lab-badge-hang:nth-child(1) .lab-badge-foot .lab-btn-ink {
-  box-shadow: 3px 3px 0 #D23A2A !important;
-}
-body .lab-tutors .lab-badge-hang:nth-child(1) .lab-badge-foot .lab-btn-ink:hover {
-  box-shadow: 5px 5px 0 #D23A2A !important;
-}
-body .lab-tutors .lab-badge-hang:nth-child(2) .lab-badge-foot .lab-btn-ink {
-  box-shadow: 3px 3px 0 #2447C9 !important;
-}
-body .lab-tutors .lab-badge-hang:nth-child(2) .lab-badge-foot .lab-btn-ink:hover {
-  box-shadow: 5px 5px 0 #2447C9 !important;
-}
 /* 学科封面 --sc：线代 / 概率改笔蓝（高数已是笔蓝，不动） */
 body .lab-subj.subj-linalg {
   --sc: #2447C9 !important;
@@ -1945,7 +1919,6 @@ body .te-stuck,
 body .vd-item,
 body .solver-glass-panel,
 body .samples-plain,
-body .lab-badge,
 body .cat-group,
 body .teacher-card {
   border-radius: 6px !important;
