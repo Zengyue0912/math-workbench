@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "根号a平方减x平方型积分",
-  "question": "计算符合「根号a平方减x平方型积分」结构的不定积分 $\\int f(x)\\,dx$",
-  "answer": "F(x) + C",
-  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "question": "求不定积分 $\\int \\sqrt{a^2-x^2}\\,dx$（$a>0$）",
+  "answer": "\\dfrac{x}{2}\\sqrt{a^2-x^2}+\\dfrac{a^2}{2}\\arcsin\\dfrac{x}{a}+C",
+  "source": "同济高数精调题库 · 根号a平方减x平方型积分",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "根号a平方减x平方型积分 · 典型母题",
+  "taught": "2026-12-17"
 }

@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "定积分几何与物理应用",
   "subcategory": "显式y关于x的曲线弧长",
-  "question": "利用「显式y关于x的曲线弧长」建立定积分表达式并求几何量",
-  "answer": "\\text{建立微元 } dV \\text{（或 } ds\\text{），在对应区间积分求得结果}",
-  "source": "同济《高等数学》第八版 上册 · 第6章 定积分的应用",
+  "question": "求曲线 $y=\\ln(\\cos x)$ 在 $x\\in\\left[0,\\dfrac{\\pi}{4}\\right]$ 上的弧长",
+  "answer": "\\ln(\\sqrt{2}+1)",
+  "source": "同济高数精调题库 · 显式y关于x的曲线弧长",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "显式y关于x的曲线弧长 · 典型母题",
+  "taught": "2026-12-17"
 }

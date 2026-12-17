@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "同心圆环积分",
-  "question": "计算符合「同心圆环积分」结构的二重积分 $\\iint_D f(x,y)\\,d\\sigma$",
-  "answer": "\\text{按区域特征定坐标系并化为累次积分求解}",
-  "source": "同济《高等数学》第八版 下册 · 第10章 重积分",
+  "question": "计算二重积分 $\\iint\\limits_D \\dfrac{1}{x^2+y^2}\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid 1\\le x^2+y^2\\le e^2\\}$",
+  "answer": "2\\pi",
+  "source": "同济高数精调题库 · 同心圆环积分",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "同心圆环积分 · 典型母题",
+  "taught": "2026-12-17"
 }

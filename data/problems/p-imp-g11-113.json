@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "重积分的估值与大小排序",
-  "question": "计算符合「重积分的估值与大小排序」结构的二重积分 $\\iint_D f(x,y)\\,d\\sigma$",
-  "answer": "\\text{按区域特征定坐标系并化为累次积分求解}",
-  "source": "同济《高等数学》第八版 下册 · 第10章 重积分",
+  "question": "比较 $I_1=\\iint\\limits_D (x+y)\\,d\\sigma$ 与 $I_2=\\iint\\limits_D (x+y)^2\\,d\\sigma$ 的大小，其中 $D=\\{(x,y)\\mid 0\\le x\\le \\frac{1}{2},\\,0\\le y\\le \\frac{1}{2}\\}$",
+  "answer": "I_1 > I_2",
+  "source": "同济高数精调题库 · 重积分的估值与大小排序",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "重积分的估值与大小排序 · 典型母题",
+  "taught": "2026-12-17"
 }

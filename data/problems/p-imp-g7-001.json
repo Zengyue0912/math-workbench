@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "sin与cos混合有理式的半角代换",
-  "question": "计算符合「sin与cos混合有理式的半角代换」结构的不定积分 $\\int f(x)\\,dx$",
-  "answer": "F(x) + C",
-  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "question": "求不定积分 $\\int \\dfrac{1}{1+\\sin x+\\cos x}\\,dx$",
+  "answer": "\\ln|1+\\tan\\frac{x}{2}|+C",
+  "source": "同济高数精调题库 · sin与cos混合有理式的半角代换",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "sin与cos混合有理式的半角代换 · 典型母题",
+  "taught": "2026-12-17"
 }

@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "函数极限与局部展开",
   "subcategory": "0比0型的洛必达计算",
-  "question": "CP-95 求极限先分类：确定型 vs 待定型；待定型再分商型/积差型/幂指型。",
-  "answer": "\\text{按主部阶数提取并化简，求得最终极限值}",
-  "source": "同济《高等数学》第八版 上册 · 第1章 函数与极限",
+  "question": "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{x-\\ln(1+x)}{x^2}$",
+  "answer": "\\dfrac{1}{2}",
+  "source": "同济高数精调题库 · 0比0型的洛必达计算",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "0比0型的洛必达计算 · 典型母题",
+  "taught": "2026-12-17"
 }

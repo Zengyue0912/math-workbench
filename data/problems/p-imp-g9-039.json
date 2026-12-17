@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "定积分几何与物理应用",
   "subcategory": "参数曲线弧长",
-  "question": "利用「参数曲线弧长」建立定积分表达式并求几何量",
-  "answer": "\\text{建立微元 } dV \\text{（或 } ds\\text{），在对应区间积分求得结果}",
-  "source": "同济《高等数学》第八版 上册 · 第6章 定积分的应用",
+  "question": "求摆线 $x=a(t-\\sin t),\\,y=a(1-\\cos t)$（$a>0,\\,0\\le t\\le 2\\pi$）一拱的弧长",
+  "answer": "8a",
+  "source": "同济高数精调题库 · 参数曲线弧长",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "参数曲线弧长 · 典型母题",
+  "taught": "2026-12-17"
 }

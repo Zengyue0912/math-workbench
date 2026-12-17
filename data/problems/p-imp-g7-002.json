@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "只对sin呈特定对称的三角有理式",
-  "question": "计算符合「只对sin呈特定对称的三角有理式」结构的不定积分 $\\int f(x)\\,dx$",
-  "answer": "F(x) + C",
-  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "question": "求不定积分 $\\int \\dfrac{\\sin^3 x}{1+\\cos^2 x}\\,dx$",
+  "answer": "\\cos x-2\\arctan(\\cos x)+C",
+  "source": "同济高数精调题库 · 只对sin呈特定对称的三角有理式",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "只对sin呈特定对称的三角有理式 · 典型母题",
+  "taught": "2026-12-17"
 }

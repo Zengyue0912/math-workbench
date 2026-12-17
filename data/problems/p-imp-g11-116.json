@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "参数决定区域是否为空的积分",
-  "question": "计算符合「参数决定区域是否为空的积分」结构的二重积分 $\\iint_D f(x,y)\\,d\\sigma$",
-  "answer": "\\text{按区域特征定坐标系并化为累次积分求解}",
-  "source": "同济《高等数学》第八版 下册 · 第10章 重积分",
+  "question": "设 $D_a=\\{(x,y)\\mid x^2+y^2\\le 1,\\,x+y\\ge a\\}$，确定使 $D_a$ 非空（面积大于 $0$）的参数 $a$ 的范围",
+  "answer": "a<\\sqrt{2}",
+  "source": "同济高数精调题库 · 参数决定区域是否为空的积分",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "参数决定区域是否为空的积分 · 典型母题",
+  "taught": "2026-12-17"
 }

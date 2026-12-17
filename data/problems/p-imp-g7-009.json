@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "有理假分式积分",
-  "question": "计算符合「有理假分式积分」结构的不定积分 $\\int f(x)\\,dx$",
-  "answer": "F(x) + C",
-  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "question": "求不定积分 $\\int \\dfrac{x^3}{x^2+1}\\,dx$",
+  "answer": "\\dfrac{1}{2}x^2-\\dfrac{1}{2}\\ln(x^2+1)+C",
+  "source": "同济高数精调题库 · 有理假分式积分",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "有理假分式积分 · 典型母题",
+  "taught": "2026-12-17"
 }

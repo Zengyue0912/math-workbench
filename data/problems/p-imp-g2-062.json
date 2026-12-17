@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "函数极限与局部展开",
   "subcategory": "底数线性趋1的幂极限",
-  "question": "B06**（p.40）有理整函数与有理分式函数当 $x\\to x_0$ 时，只要代入后分母不为零，可直接代入求极限。〔C-1.5-06〕",
-  "answer": "\\text{按主部阶数提取并化简，求得最终极限值}",
-  "source": "同济《高等数学》第八版 上册 · 第1章 函数与极限（同济《高等数学》第八版·上册（印刷页码）",
+  "question": "求极限 $\\lim\\limits_{x\\to\\infty}\\left(1+\\dfrac{3}{x}\\right)^{2x}$",
+  "answer": "e^6",
+  "source": "同济高数精调题库 · 底数线性趋1的幂极限",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "底数线性趋1的幂极限 · 典型母题",
+  "taught": "2026-12-17"
 }

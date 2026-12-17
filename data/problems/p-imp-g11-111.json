@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "直角与极坐标累次式互化",
-  "question": "计算符合「直角与极坐标累次式互化」结构的二重积分 $\\iint_D f(x,y)\\,d\\sigma$",
-  "answer": "\\text{按区域特征定坐标系并化为累次积分求解}",
-  "source": "同济《高等数学》第八版 下册 · 第10章 重积分",
+  "question": "将直角坐标累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}}f(x^2+y^2)\\,dy$ 化为极坐标累次积分",
+  "answer": "\\int_0^{\\frac{\\pi}{2}}d\\theta\\int_0^1 f(r^2)\\,r\\,dr",
+  "source": "同济高数精调题库 · 直角与极坐标累次式互化",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "直角与极坐标累次式互化 · 典型母题",
+  "taught": "2026-12-17"
 }

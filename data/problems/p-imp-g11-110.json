@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "直线与圆共同围域",
-  "question": "计算符合「直线与圆共同围域」结构的二重积分 $\\iint_D f(x,y)\\,d\\sigma$",
-  "answer": "\\text{按区域特征定坐标系并化为累次积分求解}",
-  "source": "同济《高等数学》第八版 下册 · 第10章 重积分",
+  "question": "计算二重积分 $\\iint\\limits_D x\\,d\\sigma$，其中 $D$ 由圆 $x^2+y^2=2x$ 与直线 $y=x$ 在第一象限围成（$y\\le x$ 部分）",
+  "answer": "\\dfrac{\\pi}{4}+\\dfrac{2}{3}",
+  "source": "同济高数精调题库 · 直线与圆共同围域",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "直线与圆共同围域 · 典型母题",
+  "taught": "2026-12-17"
 }

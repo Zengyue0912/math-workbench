@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "含重一次因子有理积分",
-  "question": "计算符合「含重一次因子有理积分」结构的不定积分 $\\int f(x)\\,dx$",
-  "answer": "F(x) + C",
-  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "question": "求不定积分 $\\int \\dfrac{2x+1}{(x-1)^2}\\,dx$",
+  "answer": "2\\ln|x-1|-\\dfrac{3}{x-1}+C",
+  "source": "同济高数精调题库 · 含重一次因子有理积分",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "含重一次因子有理积分 · 典型母题",
+  "taught": "2026-12-17"
 }

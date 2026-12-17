@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "高次多项式乘指数的反复分部",
-  "question": "计算符合「高次多项式乘指数的反复分部」结构的不定积分 $\\int f(x)\\,dx$",
-  "answer": "F(x) + C",
-  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "question": "求不定积分 $\\int x^2 e^x\\,dx$",
+  "answer": "(x^2-2x+2)e^x+C",
+  "source": "同济高数精调题库 · 高次多项式乘指数的反复分部",
   "mentor": {
     "name": "李文渊",
     "title": "教授",
@@ -20,5 +20,7 @@
   },
   "rounds": 1,
   "finalized": "2026-12-17",
-  "finalizedAt": "2026-12-17"
+  "finalizedAt": "2026-12-17",
+  "title": "高次多项式乘指数的反复分部 · 典型母题",
+  "taught": "2026-12-17"
 }
