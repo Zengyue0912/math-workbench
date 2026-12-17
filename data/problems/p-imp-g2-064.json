@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g2-064",
+  "sopId": "calc-imp-g2-064",
+  "subject": "高数",
+  "category": "函数极限与局部展开",
+  "subcategory": "变指数含对数因子的幂极限",
+  "question": "3. 不在同一步里“边算边判”——求极限与判类型必须分两步。",
+  "answer": "\\text{按主部阶数提取并化简，求得最终极限值}",
+  "source": "同济《高等数学》第八版 上册 · 第1章 函数与极限",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}

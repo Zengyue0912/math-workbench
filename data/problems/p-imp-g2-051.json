@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g2-051",
+  "sopId": "calc-imp-g2-051",
+  "subject": "高数",
+  "category": "函数极限与局部展开",
+  "subcategory": "三角基本极限",
+  "question": "F02-01 定位：高职学生**不要求证明**，只要求会用公式求极限。",
+  "answer": "\\text{按主部阶数提取并化简，求得最终极限值}",
+  "source": "同济《高等数学》第八版 上册 · 第1章 函数与极限",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}

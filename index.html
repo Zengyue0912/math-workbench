@@ -6066,23 +6066,34 @@
     border-radius: 999px;
   }
 
-  /* 小类双列紧凑卡片矩阵 */
+  /* 小类三列紧凑卡片矩阵（海量小类支持独立滚动，不挤走下方经典题详情） */
   .sub-card-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+    max-height: 368px;
+    overflow-y: auto;
+    padding: 2px 6px 6px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(22, 43, 84, 0.25) transparent;
+  }
+  .sub-card-grid::-webkit-scrollbar { width: 6px; }
+  .sub-card-grid::-webkit-scrollbar-thumb { background: rgba(22, 43, 84, 0.22); border-radius: 999px; }
+  @media (max-width: 1120px) {
+    .sub-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .sub-tile {
     text-align: left;
     border: 1.5px solid #E2E8F0;
     background: #FAFCFF;
-    border-radius: 13px;
-    padding: 12px 14px;
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-height: 60px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     transition: border-color .15s, background .15s, box-shadow .15s;
   }
   .sub-tile:hover { border-color: #93C5FD; background: #FFFFFF; }
@@ -6104,10 +6115,14 @@
     min-width: 0;
   }
   .sub-tile-name {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #0F1E3D;
     line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .sub-tile.is-off .sub-tile-name { color: #64748B; font-weight: 600; }
   .sub-tile-cat {
@@ -6205,12 +6220,16 @@
     align-items: center;
     justify-content: center;
   }
-  .sub-clean-body { min-width: 0; }
+  .sub-clean-body { min-width: 0; overflow: hidden; }
   .sub-clean-q {
     font-size: 14.5px;
     color: #0F1E3D;
     line-height: 1.65;
+    max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .sub-clean-src {
     font-size: 11.8px;
@@ -6522,8 +6541,8 @@
           </div>
           <h1 class="lab-hero-title">紧扣<span class="lab-pen">教材定理<svg class="lab-pen-svg" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 38 3, 72 13, 108 7 S 170 4, 197 9"/></svg></span>，<br>精讲考研<mark class="lab-hl">高频母题</mark></h1>
           <ul class="lab-checklist" aria-label="平台能力">
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span id="heroMetricSopCount">31 套审校母题方案</span></li>
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>62 节双师语音白板</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span id="heroMetricSopCount">169 套审校母题方案</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>338 节双师精讲白板</span></li>
             <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>SymPy 确定性符号验算</span></li>
             <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>历年真题限时微模考</span></li>
           </ul>
@@ -7498,7 +7517,7 @@ function renderSubjectExplorer() {
               <div class="sub-clean-row" onclick="openProblem('${escapeHtml(p.id)}')">
                 <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
                 <div class="sub-clean-body">
-                  <div class="sub-clean-q">${md('$' + p.question + '$')}</div>
+                  <div class="sub-clean-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
                 </div>
                 <div class="sub-clean-acts">
                   <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">听讲解</button>
@@ -7775,7 +7794,7 @@ function openProblem(problemId) {
       <button class="cmp-solve-cta" onclick="solveFromProblem('${p.id}')">听 AI 老师讲这题 →</button>
     </div>
     <div class="cmp-kicker">经典题精调对照 · 裸 AI vs 名校教研 SOP</div>
-    <div class="cmp-q">${md('$' + p.question + '$')}</div>
+    <div class="cmp-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
     <div class="cmp-meta">
       <div class="cmp-meta-item"><b>${escapeHtml(p.mentor.name)} · ${escapeHtml(p.mentor.title)}</b>${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.dept)}</div>
       <div class="cmp-meta-item"><b>${escapeHtml(p.student.name)} · ${escapeHtml(p.student.role)}</b>${escapeHtml(p.student.school)}</div>
@@ -8088,11 +8107,11 @@ function renderSopDetail(s, opts) {
         ${s.provenance.reviewers.map(r => `<div class="ans-meta-row"><span class="ans-meta-k">${escapeHtml(r.role || '审校')}</span><span class="ans-meta-v">${[r.name, r.dept || r.school].filter(Boolean).map(escapeHtml).join(' · ')}</span></div>`).join('')}
         <div class="rev-box" id="revBox">
           <button class="rev-toggle" onclick="document.getElementById('revBox').classList.toggle('open')">
-            <span>修订记录（${s.provenance.revisions.length} 版）</span>
+            <span>修订记录（${(s.provenance.revisions || []).length} 版）</span>
             <span class="rev-caret">▼</span>
           </button>
           <div class="rev-body">
-            ${s.provenance.revisions.map(r => `
+            ${(s.provenance.revisions || []).map(r => `
               <div class="rev-row">
                 <span class="rev-v">${(r.v ?? r.version) != null ? 'v' + (r.v ?? r.version) : ''}</span>
                 <span class="rev-note">${(r.author || r.by) ? `<b>${escapeHtml(r.author || r.by)}</b>：` : ''}${escapeHtml(r.note || '')}</span>

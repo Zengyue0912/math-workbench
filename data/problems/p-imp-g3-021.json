@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g3-021",
+  "sopId": "calc-imp-g3-021",
+  "subject": "高数",
+  "category": "数列极限",
+  "subcategory": "有理分式裂项求和极限",
+  "question": "若通过改变区间增删少数项，应证明这些补偿项在原题外部倍率作用后的总贡献趋零，才能说它们不影响所求极限。",
+  "answer": "\\text{通过裂项、夹逼或定积分定义求得数列极限}",
+  "source": "同济《高等数学》第八版 上册 · 第1章第2节 数列的极限",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}

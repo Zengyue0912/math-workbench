@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g9-042",
+  "sopId": "calc-imp-g9-042",
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "显式x关于y的曲线弧长",
+  "question": "利用「显式x关于y的曲线弧长」建立定积分表达式并求几何量",
+  "answer": "\\text{建立微元 } dV \\text{（或 } ds\\text{），在对应区间积分求得结果}",
+  "source": "同济《高等数学》第八版 上册 · 第6章 定积分的应用",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}

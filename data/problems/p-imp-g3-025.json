@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g3-025",
+  "sopId": "calc-imp-g3-025",
+  "subject": "高数",
+  "category": "数列极限",
+  "subcategory": "错位相减型加权有限和极限",
+  "question": "求符合「错位相减型加权有限和极限」结构的数列极限 $\\lim_{n\\to\\infty} a_n$",
+  "answer": "\\text{通过裂项、夹逼或定积分定义求得数列极限}",
+  "source": "同济《高等数学》第八版 上册 · 第1章第2节 数列的极限",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}

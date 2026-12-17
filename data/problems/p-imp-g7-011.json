@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g7-011",
+  "sopId": "calc-imp-g7-011",
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "一次分子配二次分母积分",
+  "question": "计算符合「一次分子配二次分母积分」结构的不定积分 $\\int f(x)\\,dx$",
+  "answer": "F(x) + C",
+  "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}

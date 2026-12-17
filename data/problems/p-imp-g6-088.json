@@ -1,0 +1,24 @@
+{
+  "id": "p-imp-g6-088",
+  "sopId": "calc-imp-g6-088",
+  "subject": "高数",
+  "category": "中值定理与微分证明",
+  "subcategory": "反证证导数取值",
+  "question": "利用「反证证导数取值」证明区间内存在满足条件的中间点 $\\xi$",
+  "answer": "\\text{构造辅助函数并核验连续可导条件，由中值定理得证}",
+  "source": "同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 1,
+  "finalized": "2026-12-17",
+  "finalizedAt": "2026-12-17"
+}
