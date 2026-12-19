@@ -6539,16 +6539,16 @@
             <span>考研数学 · 精讲演算纸</span>
             <span>DATE<b id="labSheetDate"></b></span>
           </div>
-          <h1 class="lab-hero-title">紧扣<span class="lab-pen">教材定理<svg class="lab-pen-svg" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 38 3, 72 13, 108 7 S 170 4, 197 9"/></svg></span>，<br>精讲考研<mark class="lab-hl">高频母题</mark></h1>
+          <h1 class="lab-hero-title">紧扣<span class="lab-pen">教材定理<svg class="lab-pen-svg" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 38 3, 72 13, 108 7 S 170 4, 197 9"/></svg></span>，<br>拆透每一步<mark class="lab-hl">得分点</mark></h1>
           <ul class="lab-checklist" aria-label="平台能力">
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span id="heroMetricSopCount">169 套审校母题方案</span></li>
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>338 节双师精讲白板</span></li>
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>SymPy 确定性符号验算</span></li>
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>历年真题限时微模考</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span id="heroMetricSopCount">169 套精调解题 SOP</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>双师白板分步精讲</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>SymPy 自动验算答案</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>历年真题限时模考</span></li>
           </ul>
           <div class="lab-cta-row">
-            <button type="button" class="lab-btn-ink" onclick="go('solver')">立即拍照 / 输题求解 →</button>
-            <button type="button" class="lab-btn-line" onclick="go('exam')">进入真题微模考</button>
+            <button type="button" class="lab-btn-ink" onclick="go('solver')">开始拍照解题 →</button>
+            <button type="button" class="lab-btn-line" onclick="go('exam')">真题限时模考</button>
           </div>
         </div>
 
@@ -6566,7 +6566,6 @@
       <header class="lab-sec-head lab-reveal">
         <span class="lab-sec-no" aria-hidden="true">§1</span>
         <div class="lab-sec-titles">
-          <div class="lab-sec-kicker">Workbench</div>
           <h2 class="lab-sec-title">一站式考研数学 AI 学习工作台</h2>
         </div>
       </header>
@@ -6580,7 +6579,6 @@
       <header class="lab-sec-head lab-reveal">
         <span class="lab-sec-no" aria-hidden="true">§2</span>
         <div class="lab-sec-titles">
-          <div class="lab-sec-kicker">Limit Microscope</div>
           <h2 class="lab-sec-title">极限显微镜：把 <i style="font-family:var(--font-tex-it)">x</i> 推到<mark class="lab-hl">极限点</mark>跟前</h2>
         </div>
       </header>
@@ -6627,7 +6625,6 @@
       <header class="lab-sec-head lab-reveal">
         <span class="lab-sec-no" aria-hidden="true">§3</span>
         <div class="lab-sec-titles">
-          <div class="lab-sec-kicker">Chalkboard</div>
           <h2 class="lab-sec-title">核心公式推演与双师课堂</h2>
         </div>
         <p class="lab-sec-aside">一个公式，一条曲线。<br>阶数每加一次，就贴得更远一点。</p>
@@ -6664,7 +6661,6 @@
       <header class="lab-sec-head lab-reveal">
         <span class="lab-sec-no" aria-hidden="true">§4</span>
         <div class="lab-sec-titles">
-          <div class="lab-sec-kicker">Two Tutors · One SOP</div>
           <h2 class="lab-sec-title">考研名师课堂 · 两位 AI 老师任选</h2>
         </div>
       </header>
@@ -6679,7 +6675,6 @@
         <header class="lab-sec-head lab-reveal">
           <span class="lab-sec-no" aria-hidden="true">§5</span>
           <div class="lab-sec-titles">
-            <div class="lab-sec-kicker">Three Instruments</div>
             <h2 class="lab-sec-title ac-h2">三门学科</h2>
           </div>
         </header>
@@ -9073,31 +9068,31 @@ function initDynamicMathBg() {
 
 const HERO_TRY_SAMPLES = [
   {
-    label: '泰勒展开求极限',
-    problemId: 'p-taylor-sinx',
-    subject: '高数 · 经典必刷',
-    source: '同济《高等数学》第八版 上册',
-    tex: '\\lim_{x\\to 0}\\frac{\\sin x - x}{x^{3}}',
-    miloHint: '一步步确认展开阶数与余项',
-    claraHint: '先定阶，再套结论 30 秒速解'
+    label: '罗尔定理应用',
+    problemId: 'p-t191',
+    subject: '高数 · 中值定理',
+    source: '同济《高等数学》第八版 上册 第3章',
+    tex: 'f(0)=f(1) \\implies f\'(\\xi)=0',
+    miloHint: '先构造辅助函数，再逐条核验条件',
+    claraHint: '移项凑原函数，三步锁定中间点'
   },
   {
-    label: '1^∞ 型极限',
-    problemId: 'p-1inf-power',
-    subject: '高数 · 高频考点',
-    source: '同济《高等数学》第八版 习题 1-6',
-    tex: '\\lim_{x\\to 0}(1+2x)^{\\frac{1}{x}}',
-    miloHint: '拆解底数与指数结构防跳步',
-    claraHint: '直接归约到 e^lim(u·v) 模板'
+    label: '圆域二重积分',
+    problemId: 'p-imp-g11-108',
+    subject: '高数 · 二重积分',
+    source: '同济《高等数学》第八版 下册 第10章',
+    tex: '\\iint\\limits_{x^2+y^2\\le 4}\\sqrt{x^2+y^2}\\,d\\sigma',
+    miloHint: '画圆域定上下限，补齐面积元 r',
+    claraHint: '极坐标降维，直接拆成两步定积分'
   },
   {
-    label: '特征值与特征向量',
-    problemId: 'p-linalg-eigen',
-    subject: '线性代数 · 压轴母题',
-    source: '同济《线性代数》第六版 习题 5-2',
-    tex: '|\\lambda E - A| = 0 \\implies (\\lambda_i E - A)\\xi = 0',
-    miloHint: '写全通解 kξ 与重根验证',
-    claraHint: '特征多项式 + 迹与行列式双验算'
+    label: '变上限积分极值',
+    problemId: 'p-t261',
+    subject: '高数 · 变上限积分',
+    source: '同济《高等数学》第八版 上册 第5章',
+    tex: 'F(x)=\\int_0^x (x-t)e^t\\,dt',
+    miloHint: '先剥离外变量 x，再求导判变号',
+    claraHint: '拆项提 x 一步化简，驻点直出极值'
   }
 ];
 let _heroTryIdx = 0;
@@ -9187,8 +9182,7 @@ function renderHeroTryCard() {
 
   host.innerHTML = `
     <div class="lab-try-head">
-      <span class="lab-try-title">TRY&nbsp;A&nbsp;SOP<b>高频必刷真题 · 即时拆解</b></span>
-      <span class="lab-try-live">免跳转</span>
+      <span class="lab-try-title" style="padding-left:28px;"><b>高数核心题型 · 即时拆解</b></span>
     </div>
     <div class="lab-try-input-row">
       <input class="lab-try-input" id="heroTryInput" type="text"
