@@ -1,0 +1,39 @@
+{
+  "id": "p-ode-second-const",
+  "sopId": "calc-ode-second-const",
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "二阶常系数线性方程",
+  "question": "求二阶常系数线性微分方程 y''-3y'+2y=e^x 的通解",
+  "answer": "y=C_1 e^x + C_2 e^{2x} - x e^x",
+  "source": "同济《高等数学》第八版 · 第7章第7-8节 常系数线性微分方程（P330-P346） · 二阶常系数线性方程校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "二阶常系数线性方程 · 典型母题",
+  "bareGaps": [
+    "未比对 λ=1 是特征根而误设特解 y*=Ae^x 导致无解",
+    "只求出特解 y*=-xe^x 而忘记加上齐次通解 C_1 e^x + C_2 e^{2x}"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n特征根 $r_1=1, r_2=2$，齐次通解 $Y=C_1 e^x + C_2 e^{2x}$。\n\n设特解 $y^* = A e^x$，代入得 $(A-3A+2A)e^x = e^x$，无解；改设 $y^*=Axe^x$ 解得 $A=-1$。\n\n**【答案】**\n\n$y = C_1 e^x + C_2 e^{2x} - xe^x$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "未比对 λ=1 是特征根而误设特解 y*=Ae^x 导致无解",
+      "只求出特解 y*=-xe^x 而忘记加上齐次通解 C_1 e^x + C_2 e^{2x}"
+    ]
+  }
+}

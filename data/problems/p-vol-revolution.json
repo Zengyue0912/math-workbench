@@ -1,0 +1,39 @@
+{
+  "id": "p-vol-revolution",
+  "sopId": "calc-vol-revolution",
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "旋转体体积",
+  "question": "求由曲线 y=x^2 与直线 y=x 所围图形绕 x 轴旋转一周所得旋转体的体积",
+  "answer": "\\frac{2\\pi}{15}",
+  "source": "同济《高等数学》第八版 · 第6章第2节 旋转体的体积（P280-P283） · 旋转体体积校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "旋转体体积 · 典型母题",
+  "bareGaps": [
+    "把圆环面积 π(R²-r²) 误写成 π(R-r)²（直接算成 π/30 错答案）",
+    "旋转体体积公式漏乘常数 π"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n交点为 $x=0, 1$，由旋转体体积公式：\n\n$$V = \\pi\\int_0^1 (x - x^2)^2\\,dx = \\pi\\left[\\frac{x^3}{3}-\\frac{x^4}{2}+\\frac{x^5}{5}\\right]_0^1 = \\frac{\\pi}{30}$$\n\n**【答案】**\n\n$\\frac{\\pi}{30}$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "把圆环面积 π(R²-r²) 误写成 π(R-r)²（直接算成 π/30 错答案）",
+      "旋转体体积公式漏乘常数 π"
+    ]
+  }
+}

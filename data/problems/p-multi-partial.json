@@ -1,0 +1,39 @@
+{
+  "id": "p-multi-partial",
+  "sopId": "calc-multi-partial",
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "偏导数计算",
+  "question": "设 z=x^y\\ (x>0)，求偏导数 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}",
+  "answer": "\\frac{\\partial z}{\\partial x}=yx^{y-1},\\ \\frac{\\partial z}{\\partial y}=x^y\\ln x",
+  "source": "同济《高等数学》第八版 · 第9章第2节 偏导数（P65-P71） · 偏导数计算校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "偏导数计算 · 典型母题",
+  "bareGaps": [
+    "求 ∂z/∂y 时误套幂函数法则写成 y x^{y-1}",
+    "混淆偏导数与一元幂指函数全导数"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n将 $y$ 看作常数得 $\\frac{\\partial z}{\\partial x} = yx^{y-1}$；将 $x$ 看作常数得 $\\frac{\\partial z}{\\partial y} = x^y\\ln x$。\n\n**【答案】**\n\n$z_x=yx^{y-1},\\ z_y=x^y\\ln x$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "求 ∂z/∂y 时误套幂函数法则写成 y x^{y-1}",
+      "混淆偏导数与一元幂指函数全导数"
+    ]
+  }
+}

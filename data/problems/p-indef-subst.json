@@ -1,0 +1,39 @@
+{
+  "id": "p-indef-subst",
+  "sopId": "calc-indef-subst",
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "换元积分法",
+  "question": "计算不定积分 \\int \\frac{dx}{x\\sqrt{1+\\ln x}}",
+  "answer": "2\\sqrt{1+\\ln x}+C",
+  "source": "同济《高等数学》第八版 · 第4章第2节 换元积分法（P189-P203） · 换元积分法校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "换元积分法 · 典型母题",
+  "bareGaps": [
+    "换元算出 2√u + C 后忘记回代原变量 x",
+    "不定积分结果漏写任意常数 +C 或系数 2 错算成 1/2"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n令 $u=1+\\ln x$，则 $du=\\frac{dx}{x}$，所以原积分等于：\n\n$$\\int u^{-1/2}du = 2\\sqrt{u} = 2\\sqrt{1+\\ln x}$$\n\n**【答案】**\n\n$2\\sqrt{1+\\ln x}$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "换元算出 2√u + C 后忘记回代原变量 x",
+      "不定积分结果漏写任意常数 +C 或系数 2 错算成 1/2"
+    ]
+  }
+}

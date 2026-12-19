@@ -1,0 +1,106 @@
+{
+  "id": "calc-indef-subst",
+  "version": 2,
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "换元积分法",
+  "difficulty": 2,
+  "scope": "换元积分法。教材主节：第4章第2节 换元积分法（P189-P203）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "换元积分法",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "第一类换元",
+          "凑微分",
+          "不定积分换元"
+        ]
+      },
+      {
+        "t": "凑微分",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "1+ln x",
+          "d(ln x)"
+        ]
+      },
+      {
+        "t": "不定积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "换元积分法|凑微分|\\\\sqrt\\{1\\+\\\\ln",
+    "exclude": [
+      "定积分",
+      "反常"
+    ],
+    "named": [
+      "换元积分法",
+      "不定积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第4章第2节 换元积分法（P189-P203）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别“函数与自身导数成对出现”凑微分信号",
+      "body": "被积函数中同时出现 $\\ln x$ 与 $\\frac{1}{x}$，而 $(\\ln x)' = \\frac{1}{x}$，正好凑出微分：\n$$\\frac{dx}{x} = d(\\ln x) = d(1 + \\ln x)$$",
+      "why": "第一类换元（凑微分）的核心就是找“某个整体 $u(x)$”和它的导数 $u'(x)dx$。"
+    },
+    {
+      "title": "整体换元化为基本幂函数积分",
+      "body": "令 $u = 1 + \\ln x$（$u > 0$），则 $du = \\frac{dx}{x}$，原积分化为：\n$$\\int \\frac{du}{\\sqrt{u}} = \\int u^{-\\frac{1}{2}}\\,du = 2u^{\\frac{1}{2}} + C = 2\\sqrt{u} + C$$",
+      "why": "套用幂函数积分公式 $\\int u^\\alpha du = \\frac{u^{\\alpha+1}}{\\alpha+1}+C$，注意 $\\frac{1}{1/2}=2$ 别算成 $\\frac{1}{2}$。"
+    },
+    {
+      "title": "回代原变量 $x$ 并保留任意常数 $+C$",
+      "body": "把 $u = 1 + \\ln x$ 代回，得：\n$$\\int \\frac{dx}{x\\sqrt{1+\\ln x}} = 2\\sqrt{1+\\ln x} + C$$",
+      "why": "不定积分换元后**必须回代原变量 $x$**，且最后必须加上任意常数 $+C$。"
+    },
+    {
+      "title": "求导还原百分百验算",
+      "body": "对结果求导：$\\left(2\\sqrt{1+\\ln x}+C\\right)' = 2\\cdot\\frac{1}{2\\sqrt{1+\\ln x}}\\cdot\\frac{1}{x} = \\frac{1}{x\\sqrt{1+\\ln x}}$，与被积函数一字不差。",
+      "why": "易错提醒：不定积分忘记回代 $u$ 或漏写 $+C$ 都会直接扣分。"
+    }
+  ],
+  "answer": {
+    "latex": "2\\sqrt{1+\\ln x}+C",
+    "text": "2 倍根号下 1 加 ln x，加常数 C",
+    "example": "计算不定积分 \\int \\frac{dx}{x\\sqrt{1+\\ln x}}"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "对结果求导：$\\left(2\\sqrt{1+\\ln x}+C\\right)' = 2\\cdot\\frac{1}{2\\sqrt{1+\\ln x}}\\cdot\\frac{1}{x} = \\frac{1}{x\\sqrt{1+\\ln x}}$，与被积函数一字不差。"
+  },
+  "pitfalls": [
+    "换元算出 2√u + C 后忘记回代原变量 x",
+    "不定积分结果漏写任意常数 +C 或系数 2 错算成 1/2"
+  ]
+}

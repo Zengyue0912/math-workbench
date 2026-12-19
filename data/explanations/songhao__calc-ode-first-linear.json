@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-ode-first-linear",
+  "text": "同学们好，我们一起来看看这道「一阶线性微分方程」的经典母题：\n\n$$求微分方程 y'+\\frac{1}{x}y=\\frac{\\sin x}{x}\\ (x>0) 满足初值条件 y(\\pi)=1 的特解$$\n\n\n第 1 步，化标准型并读出 $P(x)$ 与 $Q(x)$。\n\n方程已是标准一阶线性形式 $y' + P(x)y = Q(x)$，其中：\n$$P(x) = \\frac{1}{x}, \\quad Q(x) = \\frac{\\sin x}{x} \\quad (x>0)$$\n\n这里为什么要这样做呢？若 $y'$ 前面有系数（如 $xy'+y=\\sin x$），必须先两边同除化为 $y'$ 系数为 $1$ 的标准型！\n\n第 2 步，用通解公式（或直接凑积的导数）求通解。\n\n积分因子 $\\mu(x) = e^{\\int \\frac{1}{x}dx} = x$（$x>0$），方程两边同乘 $x$ 恰为：\n$$(xy)' = \\sin x \\implies xy = \\int \\sin x\\,dx = -\\cos x + C$$\n故通解为：\n$$y = \\frac{C - \\cos x}{x}$$\n\n这里为什么要这样做呢？也可直接套一阶线性通解公式 $y = e^{-\\int Pdx}\\left(\\int Q e^{\\int Pdx}dx + C\\right)$，注意常数 $C$ 必须在括号内乘以 $e^{-\\int Pdx}$！\n\n第 3 步，代入初值条件 $y(\\pi)=1$ 定出常数 $C$。\n\n将 $x=\\pi,\\ y=1$ 代入通解：\n$$1 = \\frac{C - \\cos\\pi}{\\pi} = \\frac{C + 1}{\\pi} \\implies C = \\pi - 1$$\n于是特解为 $y = \\frac{\\pi - 1 - \\cos x}{x}$。\n\n这里为什么要这样做呢？注意 $\\cos\\pi = -1$，减负一变加一，符号最容易出错。\n\n第 4 步，回代原方程与初值双重验算。\n\n验算方程：$y' = \\frac{x\\sin x - (\\pi-1-\\cos x)}{x^2}$，故 $y' + \\frac{y}{x} = \\frac{\\sin x}{x}$；验算初值：$y(\\pi) = \\frac{\\pi-1-(-1)}{\\pi} = 1$，完全吻合！\n\n这里为什么要这样做呢？易错提醒：切勿把 $+C$ 写在括号外面（误写成 $-\\frac{\\cos x}{x}+C$）！\n\n所以这道题最终的结论就是：\n\n$$\\boxed{y=\\frac{\\pi - 1 - \\cos x}{x}}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:30:47.000Z",
+  "generator": "curated"
+}

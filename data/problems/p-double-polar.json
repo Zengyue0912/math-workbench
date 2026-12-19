@@ -1,0 +1,39 @@
+{
+  "id": "p-double-polar",
+  "sopId": "calc-double-polar",
+  "subject": "高数",
+  "category": "二重积分",
+  "subcategory": "极坐标计算",
+  "question": "计算二重积分 \\iint_D e^{-(x^2+y^2)}\\,dxdy，其中 D=\\{(x,y)\\mid x^2+y^2\\le R^2\\}",
+  "answer": "\\pi(1-e^{-R^2})",
+  "source": "同济《高等数学》第八版 · 第10章第2节 利用极坐标计算二重积分（P148-P153） · 极坐标计算校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "极坐标计算 · 典型母题",
+  "bareGaps": [
+    "极坐标变换时漏乘雅可比面积微元因子 r",
+    "凑微分 -1/2 d(e^{-r^2}) 时丢失负号导致算成 π(e^{-R^2}-1)<0"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n化为极坐标：\n\n$$\\int_0^{2\\pi} d\\theta \\int_0^R e^{-r^2} r\\,dr = 2\\pi\\left[-\\frac{1}{2}e^{-r^2}\\right]_0^R = \\pi(1-e^{-R^2})$$\n\n**【答案】**\n\n$\\pi(1-e^{-R^2})$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "极坐标变换时漏乘雅可比面积微元因子 r",
+      "凑微分 -1/2 d(e^{-r^2}) 时丢失负号导致算成 π(e^{-R^2}-1)<0"
+    ]
+  }
+}

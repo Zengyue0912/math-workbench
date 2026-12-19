@@ -1,0 +1,39 @@
+{
+  "id": "p-equiv-infinitesimal",
+  "sopId": "calc-equiv-infinitesimal",
+  "subject": "高数",
+  "category": "函数极限与局部展开",
+  "subcategory": "等价无穷小替换",
+  "question": "\\lim_{x\\to 0}\\frac{(e^{x^2}-1)\\sin 2x}{\\ln(1+x^3)}",
+  "answer": "2",
+  "source": "同济《高等数学》第八版 · 第1章第7节 无穷小的比较（P50-P53） · 等价无穷小替换校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "等价无穷小替换 · 典型母题",
+  "bareGaps": [
+    "在加减相消项中盲目使用一阶等价无穷小替换",
+    "忘记核对内层变量确实趋于 0（如 x→1 时误用 sin x ~ x）"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n因为 $e^{x^2}-1\\sim x^2$，$\\sin 2x\\sim 2x$，$\\ln(1+x^3)\\sim x^3$，所以：\n\n$$\\lim_{x\\to 0}\\frac{x^2\\cdot 2x}{x^3} = 2$$\n\n**【答案】**\n\n$2$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "在加减相消项中盲目使用一阶等价无穷小替换",
+      "忘记核对内层变量确实趋于 0（如 x→1 时误用 sin x ~ x）"
+    ]
+  }
+}

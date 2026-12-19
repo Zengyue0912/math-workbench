@@ -1,0 +1,106 @@
+{
+  "id": "calc-multi-partial",
+  "version": 2,
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "偏导数计算",
+  "difficulty": 2,
+  "scope": "偏导数计算。教材主节：第9章第2节 偏导数（P65-P71）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "偏导数计算",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "偏导数",
+          "偏导",
+          "∂z/∂x"
+        ]
+      },
+      {
+        "t": "幂指函数",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "x^y",
+          "视另一变量为常数"
+        ]
+      },
+      {
+        "t": "多元函数",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "z=",
+          "偏导"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "偏导数|\\\\partial\\s*z|z=x\\^y",
+    "exclude": [
+      "全微分",
+      "极值"
+    ],
+    "named": [
+      "偏导数计算",
+      "多元函数极限、微分与极值"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第9章第2节 偏导数（P65-P71）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "明确偏导核心原则：求谁把其余变量当常数",
+      "body": "对二元幂指函数 $z=x^y\\ (x>0)$：求对 $x$ 的偏导时把 $y$ 锁死为常数；求对 $y$ 的偏导时把 $x$ 锁死为常数。",
+      "why": "这是偏导数区别于一元幂指函数 $x^x$ 求导的关键：不用整体取对数也能秒出。"
+    },
+    {
+      "title": "把 $y$ 当常数，按幂函数求 $\\frac{\\partial z}{\\partial x}$",
+      "body": "当 $y$ 为常数时，$x^y$ 是关于 $x$ 的**幂函数**，套 $(x^\\alpha)' = \\alpha x^{\\alpha-1}$：\n$$\\frac{\\partial z}{\\partial x} = y x^{y-1}$$",
+      "why": "千万别在这里多乘一个 $\\ln x$！只有底数是常数时才出现 $\\ln$。"
+    },
+    {
+      "title": "把 $x$ 当常数，按指数函数求 $\\frac{\\partial z}{\\partial y}$",
+      "body": "当 $x>0$ 为常数时，$x^y$ 是关于 $y$ 的**指数函数**，套 $(a^y)' = a^y\\ln a$：\n$$\\frac{\\partial z}{\\partial y} = x^y \\ln x$$",
+      "why": "注意题设 $x>0$ 保证了 $\\ln x$ 有意义；千万别把指数函数错套成幂函数法则。"
+    },
+    {
+      "title": "对数恒等式 $z=e^{y\\ln x}$ 交叉验算",
+      "body": "改写为 $z=e^{y\\ln x}$ 再分别求偏导：\n$z_x = e^{y\\ln x}\\cdot\\frac{y}{x} = yx^{y-1}$，$z_y = e^{y\\ln x}\\cdot\\ln x = x^y\\ln x$，两条路径完全一致！",
+      "why": "易错提醒：若是求 $z=x^x$ 的导数则两处都变，等于二者相加 $x^x(1+\\ln x)$，注意与偏导区分。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{\\partial z}{\\partial x}=yx^{y-1},\\ \\frac{\\partial z}{\\partial y}=x^y\\ln x",
+    "text": "z 对 x 的偏导等于 y 乘 x 的 y 减 1 次方，z 对 y 的偏导等于 x 的 y 次方乘 ln x",
+    "example": "设 z=x^y\\ (x>0)，求偏导数 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "改写为 $z=e^{y\\ln x}$ 再分别求偏导：\n$z_x = e^{y\\ln x}\\cdot\\frac{y}{x} = yx^{y-1}$，$z_y = e^{y\\ln x}\\cdot\\ln x = x^y\\ln x$，两条路径完全一致！"
+  },
+  "pitfalls": [
+    "求 ∂z/∂y 时误套幂函数法则写成 y x^{y-1}",
+    "混淆偏导数与一元幂指函数全导数"
+  ]
+}

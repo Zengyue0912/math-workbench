@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-indef-subst",
+  "text": "先认题型——「换元积分法」，直接看母题：\n\n$$计算不定积分 \\int \\frac{dx}{x\\sqrt{1+\\ln x}}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：识别“函数与自身导数成对出现”凑微分信号。\n\n被积函数中同时出现 $\\ln x$ 与 $\\frac{1}{x}$，而 $(\\ln x)' = \\frac{1}{x}$，正好凑出微分：\n$$\\frac{dx}{x} = d(\\ln x) = d(1 + \\ln x)$$\n\n避坑核心：第一类换元（凑微分）的核心就是找“某个整体 $u(x)$”和它的导数 $u'(x)dx$。\n\n第 2 步：整体换元化为基本幂函数积分。\n\n令 $u = 1 + \\ln x$（$u > 0$），则 $du = \\frac{dx}{x}$，原积分化为：\n$$\\int \\frac{du}{\\sqrt{u}} = \\int u^{-\\frac{1}{2}}\\,du = 2u^{\\frac{1}{2}} + C = 2\\sqrt{u} + C$$\n\n避坑核心：套用幂函数积分公式 $\\int u^\\alpha du = \\frac{u^{\\alpha+1}}{\\alpha+1}+C$，注意 $\\frac{1}{1/2}=2$ 别算成 $\\frac{1}{2}$。\n\n第 3 步：回代原变量 $x$ 并保留任意常数 $+C$。\n\n把 $u = 1 + \\ln x$ 代回，得：\n$$\\int \\frac{dx}{x\\sqrt{1+\\ln x}} = 2\\sqrt{1+\\ln x} + C$$\n\n避坑核心：不定积分换元后**必须回代原变量 $x$**，且最后必须加上任意常数 $+C$。\n\n第 4 步：求导还原百分百验算。\n\n对结果求导：$\\left(2\\sqrt{1+\\ln x}+C\\right)' = 2\\cdot\\frac{1}{2\\sqrt{1+\\ln x}}\\cdot\\frac{1}{x} = \\frac{1}{x\\sqrt{1+\\ln x}}$，与被积函数一字不差。\n\n避坑核心：易错提醒：不定积分忘记回代 $u$ 或漏写 $+C$ 都会直接扣分。\n\n秒杀收口，最终答案：\n\n$$\\boxed{2\\sqrt{1+\\ln x}+C}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:30:47.000Z",
+  "generator": "curated"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "p-multi-total-diff",
+  "sopId": "calc-multi-total-diff",
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "全微分",
+  "question": "设 z=e^{xy}\\sin(x+y)，求全微分 dz 及在点 (0,\\frac{\\pi}{2}) 处的全微分",
+  "answer": "dz|_{(0,\\pi/2)}=\\frac{\\pi}{2}dx",
+  "source": "同济《高等数学》第八版 · 第9章第3节 全微分（P72-P77） · 全微分校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "全微分 · 典型母题",
+  "bareGaps": [
+    "未说明偏导连续保证可微就直接套公式",
+    "代入具体点后忘记保留微分符号 dx，把全微分写成了纯数字"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n$z_x = e^{xy}(y\\sin(x+y)+\\cos(x+y))$，$z_y = e^{xy}(x\\sin(x+y)+\\cos(x+y))$。\n\n代入 $(0,\\frac{\\pi}{2})$ 得 $z_x=\\frac{\\pi}{2},\\ z_y=0$，故 $dz = \\frac{\\pi}{2}dx$。\n\n**【答案】**\n\n$\\frac{\\pi}{2}dx$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "未说明偏导连续保证可微就直接套公式",
+      "代入具体点后忘记保留微分符号 dx，把全微分写成了纯数字"
+    ]
+  }
+}

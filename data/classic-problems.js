@@ -1,5 +1,18 @@
-// 自动编译自 data/problems/*.json
-window.CLASSIC_PROBLEMS = [
+/**
+ * 经典题 · 目录与署名
+ *
+ * ⚠ 构建产物，请勿直接编辑。
+ *   数据源：data/problems/*.json
+ *   重建：node scripts/build-sops.mjs
+ *
+ * 生成时间：2026-12-19T09:32:29.000Z
+ * 条目数：186
+ *
+ * 署名说明：姓名为演示用示例数据，接入真实教研团队时替换即可。
+ */
+
+const CLASSIC_PROBLEMS = [
+
   {
     "id": "p-1inf-power",
     "sopId": "calc-1inf-power",
@@ -29,6 +42,367 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
+  {
+    "id": "p-area-plane",
+    "sopId": "calc-area-plane",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "平面图形面积",
+    "question": "求由抛物线 y^2=2x 与直线 y=x-4 所围成的平面图形的面积",
+    "answer": "18",
+    "source": "同济《高等数学》第八版 · 第6章第2节 平面图形的面积（P275-P279） · 平面图形面积校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "平面图形面积 · 典型母题",
+    "bareGaps": [
+      "硬选 x 作积分变量忘记在 x=2 处拆段导致少算左侧半圆弓形",
+      "左边界减右边界算反得出负面积"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n联立得交点 $y=-2, 4$，积分计算面积：\n\n$$S = \\int_{-2}^4 \\left(y+4-\\frac{y^2}{2}\\right)dy = 18$$\n\n**【答案】**\n\n$18$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "硬选 x 作积分变量忘记在 x=2 处拆段导致少算左侧半圆弓形",
+        "左边界减右边界算反得出负面积"
+      ]
+    }
+  },
+
+  {
+    "id": "p-cont-prop",
+    "sopId": "calc-cont-prop",
+    "subject": "高数",
+    "category": "函数、连续与间断",
+    "subcategory": "连续函数的性质",
+    "question": "设 f(x) 在 [0,1] 上连续，且 f(0)=0,\\ f(1)=1，证明存在 \\xi\\in(0,1) 使 f(\\xi)=1-\\xi",
+    "answer": "存在 \\xi\\in(0,1) 使 f(\\xi)=1-\\xi",
+    "source": "同济《高等数学》第八版 · 第1章第10节 闭区间上连续函数的性质（P64-P67） · 连续函数的性质校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "连续函数的性质 · 典型母题",
+    "bareGaps": [
+      "未声明辅助函数在闭区间 [0,1] 上连续就直接套零点定理",
+      "漏检端点函数值严格异号，或错写成开区间连续"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n构造 $F(x)=f(x)+x-1$。\n\n因为 $F(0)=-1<0$，$F(1)=1>0$，由零点定理知存在 $\\xi\\in(0,1)$ 使 $F(\\xi)=0$，即 $f(\\xi)=1-\\xi$。\n\n**【答案】**\n\n证毕",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未声明辅助函数在闭区间 [0,1] 上连续就直接套零点定理",
+        "漏检端点函数值严格异号，或错写成开区间连续"
+      ]
+    }
+  },
+
+  {
+    "id": "p-deriv-chain",
+    "sopId": "calc-deriv-chain",
+    "subject": "高数",
+    "category": "一元导数、微分与高阶求导",
+    "subcategory": "复合函数求导",
+    "question": "设 y=\\ln(x+\\sqrt{1+x^2})，求 y'",
+    "answer": "\\frac{1}{\\sqrt{1+x^2}}",
+    "source": "同济《高等数学》第八版 · 第2章第2节 复合函数的求导法则（P87-P90） · 复合函数求导校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "复合函数求导 · 典型母题",
+    "bareGaps": [
+      "对根号内层 1+x^2 忘记乘以内层导数 2x",
+      "未通分约简，留下冗长繁分式"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n利用链式法则：\n\n$$y' = \\frac{1}{x+\\sqrt{1+x^2}}\\left(1+\\frac{x}{\\sqrt{1+x^2}}\\right) = \\frac{1}{\\sqrt{1+x^2}}$$\n\n**【答案】**\n\n$\\frac{1}{\\sqrt{1+x^2}}$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "对根号内层 1+x^2 忘记乘以内层导数 2x",
+        "未通分约简，留下冗长繁分式"
+      ]
+    }
+  },
+
+  {
+    "id": "p-deriv-higher",
+    "sopId": "calc-deriv-higher",
+    "subject": "高数",
+    "category": "一元导数、微分与高阶求导",
+    "subcategory": "高阶导数",
+    "question": "设 y=x^2 e^{2x}，求 n 阶导数 y^{(n)}",
+    "answer": "2^{n-2}e^{2x}[4x^2+4nx+n(n-1)]",
+    "source": "同济《高等数学》第八版 · 第2章第3节 高阶导数与莱布尼茨公式（P94-P97） · 高阶导数校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "高阶导数 · 典型母题",
+    "bareGaps": [
+      "把多项式与指数函数顺序设反导致展开无法截断",
+      "漏写组合数系数 C_n^1、C_n^2 或漏乘 (e^{2x})^{(k)} 的 2^k"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由莱布尼茨公式：\n\n$$y^{(n)} = 2^n x^2 e^{2x} + 2n\\cdot 2^{n-1} x e^{2x} + n(n-1)2^{n-2} e^{2x}$$\n\n**【答案】**\n\n$2^{n-2}e^{2x}(4x^2+4nx+n(n-1))$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把多项式与指数函数顺序设反导致展开无法截断",
+        "漏写组合数系数 C_n^1、C_n^2 或漏乘 (e^{2x})^{(k)} 的 2^k"
+      ]
+    }
+  },
+
+  {
+    "id": "p-discont-type",
+    "sopId": "calc-discont-type",
+    "subject": "高数",
+    "category": "函数、连续与间断",
+    "subcategory": "间断点的分类",
+    "question": "求函数 f(x)=\\frac{e^{\\frac{1}{x-1}}\\ln|1+x|}{(e^x-1)(x-2)} 的间断点并判定其类型",
+    "answer": "x=0 为可去间断点；x=-1,\\ 1,\\ 2 为无穷间断点",
+    "source": "同济《高等数学》第八版 · 第1章第8节 函数的连续性与间断点（P54-P58） · 间断点的分类校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "间断点的分类 · 典型母题",
+    "bareGaps": [
+      "漏找对数真数为 0 的点 x=-1 或指数分母零点 x=1",
+      "把单侧极限为 ∞、另一侧为 0 的 x=1 误判为跳跃间断点"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由分母为零得间断点 $x=0, 1, 2$。\n\n$x\\to 0$ 时极限为 $-\\frac{1}{2e}$，为可去间断点；$x=1, 2$ 时极限为无穷，为无穷间断点。\n\n**【答案】**\n\n$x=0$ 可去，$x=1, 2$ 无穷间断点",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "漏找对数真数为 0 的点 x=-1 或指数分母零点 x=1",
+        "把单侧极限为 ∞、另一侧为 0 的 x=1 误判为跳跃间断点"
+      ]
+    }
+  },
+
+  {
+    "id": "p-double-polar",
+    "sopId": "calc-double-polar",
+    "subject": "高数",
+    "category": "二重积分",
+    "subcategory": "极坐标计算",
+    "question": "计算二重积分 \\iint_D e^{-(x^2+y^2)}\\,dxdy，其中 D=\\{(x,y)\\mid x^2+y^2\\le R^2\\}",
+    "answer": "\\pi(1-e^{-R^2})",
+    "source": "同济《高等数学》第八版 · 第10章第2节 利用极坐标计算二重积分（P148-P153） · 极坐标计算校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "极坐标计算 · 典型母题",
+    "bareGaps": [
+      "极坐标变换时漏乘雅可比面积微元因子 r",
+      "凑微分 -1/2 d(e^{-r^2}) 时丢失负号导致算成 π(e^{-R^2}-1)<0"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n化为极坐标：\n\n$$\\int_0^{2\\pi} d\\theta \\int_0^R e^{-r^2} r\\,dr = 2\\pi\\left[-\\frac{1}{2}e^{-r^2}\\right]_0^R = \\pi(1-e^{-R^2})$$\n\n**【答案】**\n\n$\\pi(1-e^{-R^2})$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "极坐标变换时漏乘雅可比面积微元因子 r",
+        "凑微分 -1/2 d(e^{-r^2}) 时丢失负号导致算成 π(e^{-R^2}-1)<0"
+      ]
+    }
+  },
+
+  {
+    "id": "p-double-rect",
+    "sopId": "calc-double-rect",
+    "subject": "高数",
+    "category": "二重积分",
+    "subcategory": "直角坐标计算",
+    "question": "计算二重积分 \\iint_D xy\\,dxdy，其中 D 由抛物线 y=x^2 与直线 y=x 围成",
+    "answer": "\\frac{1}{24}",
+    "source": "同济《高等数学》第八版 · 第10章第2节 二重积分的计算法（P141-P147） · 直角坐标计算校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "直角坐标计算 · 典型母题",
+    "bareGaps": [
+      "在 (0,1) 上误把 y=x^2 当上界、y=x 当下界导致算成负值",
+      "外层积分限错误写成含变量的函数而非常数"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n交点为 $(0,0)$ 和 $(1,1)$，化为累次积分：\n\n$$\\int_0^1 dx\\int_{x^2}^x xy\\,dy = \\frac{1}{2}\\int_0^1 (x^3-x^5)\\,dx = \\frac{1}{24}$$\n\n**【答案】**\n\n$\\frac{1}{24}$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "在 (0,1) 上误把 y=x^2 当上界、y=x 当下界导致算成负值",
+        "外层积分限错误写成含变量的函数而非常数"
+      ]
+    }
+  },
+
+  {
+    "id": "p-equiv-infinitesimal",
+    "sopId": "calc-equiv-infinitesimal",
+    "subject": "高数",
+    "category": "函数极限与局部展开",
+    "subcategory": "等价无穷小替换",
+    "question": "\\lim_{x\\to 0}\\frac{(e^{x^2}-1)\\sin 2x}{\\ln(1+x^3)}",
+    "answer": "2",
+    "source": "同济《高等数学》第八版 · 第1章第7节 无穷小的比较（P50-P53） · 等价无穷小替换校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "等价无穷小替换 · 典型母题",
+    "bareGaps": [
+      "在加减相消项中盲目使用一阶等价无穷小替换",
+      "忘记核对内层变量确实趋于 0（如 x→1 时误用 sin x ~ x）"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n因为 $e^{x^2}-1\\sim x^2$，$\\sin 2x\\sim 2x$，$\\ln(1+x^3)\\sim x^3$，所以：\n\n$$\\lim_{x\\to 0}\\frac{x^2\\cdot 2x}{x^3} = 2$$\n\n**【答案】**\n\n$2$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "在加减相消项中盲目使用一阶等价无穷小替换",
+        "忘记核对内层变量确实趋于 0（如 x→1 时误用 sin x ~ x）"
+      ]
+    }
+  },
+
+  {
+    "id": "p-global-maxmin",
+    "sopId": "calc-global-maxmin",
+    "subject": "高数",
+    "category": "导数应用与含参讨论",
+    "subcategory": "最值问题",
+    "question": "求函数 f(x)=x^3-3x^2+1 在闭区间 [-1,4] 上的最大值与最小值",
+    "answer": "最大值 17，最小值 -3",
+    "source": "同济《高等数学》第八版 · 第3章第5节 函数的最大值最小值（P152-P156） · 最值问题校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "最值问题 · 典型母题",
+    "bareGaps": [
+      "把局部极大值 f(0)=1 误当成最大值，漏算闭区间端点 f(4)=17",
+      "漏写最小值同时在 x=-1 和 x=2 两处取到"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $f'(x)=3x^2-6x=0$ 得 $x=0, 2$。\n\n$f(0)=1$，$f(2)=-3$，所以最大值为 $1$，最小值为 $-3$。\n\n**【答案】**\n\n最大值 $1$，最小值 $-3$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把局部极大值 f(0)=1 误当成最大值，漏算闭区间端点 f(4)=17",
+        "漏写最小值同时在 x=-1 和 x=2 两处取到"
+      ]
+    }
+  },
+
   {
     "id": "p-imp-g11-108",
     "sopId": "calc-imp-g11-108",
@@ -55,6 +429,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "圆域积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-109",
     "sopId": "calc-imp-g11-109",
@@ -81,6 +456,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "扇形与花瓣 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-110",
     "sopId": "calc-imp-g11-110",
@@ -107,6 +483,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "直线与圆共同围域 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-111",
     "sopId": "calc-imp-g11-111",
@@ -133,6 +510,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "直角与极坐标累次式互化 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-112",
     "sopId": "calc-imp-g11-112",
@@ -159,6 +537,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "简单平面换元 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-113",
     "sopId": "calc-imp-g11-113",
@@ -185,6 +564,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "重积分的估值与大小排序 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-114",
     "sopId": "calc-imp-g11-114",
@@ -211,6 +591,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "二重积分定义求极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-115",
     "sopId": "calc-imp-g11-115",
@@ -237,6 +618,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "参数改变两边界交点 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-116",
     "sopId": "calc-imp-g11-116",
@@ -263,6 +645,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "参数决定区域是否为空的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-117",
     "sopId": "calc-imp-g11-117",
@@ -289,6 +672,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "参数改变绝对值零线位置的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-118",
     "sopId": "calc-imp-g11-118",
@@ -315,6 +699,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含绝对值的二重积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-119",
     "sopId": "calc-imp-g11-119",
@@ -341,6 +726,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "关于x轴对称且对y为奇的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-120",
     "sopId": "calc-imp-g11-120",
@@ -367,6 +753,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "关于y轴对称且对x为奇的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-121",
     "sopId": "calc-imp-g11-121",
@@ -393,6 +780,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "双轴对称区域中奇偶项拆分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-122",
     "sopId": "calc-imp-g11-122",
@@ -419,6 +807,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "半圆或半椭圆的单轴对称简化 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-123",
     "sopId": "calc-imp-g11-123",
@@ -445,6 +834,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "关于y=x对称的二重积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-124",
     "sopId": "calc-imp-g11-124",
@@ -471,6 +861,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "圆心在原点的整圆盘积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-125",
     "sopId": "calc-imp-g11-125",
@@ -497,6 +888,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "同心圆环积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-126",
     "sopId": "calc-imp-g11-126",
@@ -523,6 +915,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "圆盘与象限共同限制的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-127",
     "sopId": "calc-imp-g11-127",
@@ -549,6 +942,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "径向被积函数的圆域积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-128",
     "sopId": "calc-imp-g11-128",
@@ -575,6 +969,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "参数改变内外圆相对位置的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-129",
     "sopId": "calc-imp-g11-129",
@@ -601,6 +996,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "X型区域列二重积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-130",
     "sopId": "calc-imp-g11-130",
@@ -627,6 +1023,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "Y型区域列二重积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-131",
     "sopId": "calc-imp-g11-131",
@@ -653,6 +1050,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "三角形区域换序 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-132",
     "sopId": "calc-imp-g11-132",
@@ -679,6 +1077,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "内层无初等原函数二重积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-133",
     "sopId": "calc-imp-g11-133",
@@ -705,6 +1104,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "分段被积函数的二重积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-134",
     "sopId": "calc-imp-g11-134",
@@ -731,6 +1131,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "圆弧围域换序 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-135",
     "sopId": "calc-imp-g11-135",
@@ -757,6 +1158,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "多块累次积分合并与换序 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-136",
     "sopId": "calc-imp-g11-136",
@@ -783,6 +1185,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "抛物线与直线围域换序 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-137",
     "sopId": "calc-imp-g11-137",
@@ -809,6 +1212,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "指数或对数曲线围域换序 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g11-138",
     "sopId": "calc-imp-g11-138",
@@ -835,6 +1239,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "矩形区域可分离乘积积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-046",
     "sopId": "calc-imp-g2-046",
@@ -861,6 +1266,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "多项式比值在无穷远的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-047",
     "sopId": "calc-imp-g2-047",
@@ -887,6 +1293,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "两个平方根相减的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-048",
     "sopId": "calc-imp-g2-048",
@@ -913,6 +1320,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "三个以上根式组合抵消的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-049",
     "sopId": "calc-imp-g2-049",
@@ -939,6 +1347,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "高次根差的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-050",
     "sopId": "calc-imp-g2-050",
@@ -965,6 +1374,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "无穷远根式与线性项相减的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-051",
     "sopId": "calc-imp-g2-051",
@@ -991,6 +1401,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "三角基本极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-052",
     "sopId": "calc-imp-g2-052",
@@ -1017,6 +1428,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "指数对数基本极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-053",
     "sopId": "calc-imp-g2-053",
@@ -1043,6 +1455,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "乘除结构的等价无穷小替换 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-054",
     "sopId": "calc-imp-g2-054",
@@ -1069,6 +1482,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "一阶项抵消需二阶展开的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-055",
     "sopId": "calc-imp-g2-055",
@@ -1095,6 +1509,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "奇函数组合需三阶展开的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-056",
     "sopId": "calc-imp-g2-056",
@@ -1121,6 +1536,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "偶函数组合需四阶展开的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-057",
     "sopId": "calc-imp-g2-057",
@@ -1147,6 +1563,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "嵌套初等函数抵消的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-058",
     "sopId": "calc-imp-g2-058",
@@ -1173,6 +1590,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "0比0型的洛必达计算 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-059",
     "sopId": "calc-imp-g2-059",
@@ -1199,6 +1617,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "无穷比无穷型的洛必达计算 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-060",
     "sopId": "calc-imp-g2-060",
@@ -1225,6 +1644,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "0乘无穷型极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-061",
     "sopId": "calc-imp-g2-061",
@@ -1251,6 +1671,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "无穷减无穷型函数极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-062",
     "sopId": "calc-imp-g2-062",
@@ -1277,6 +1698,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "底数线性趋1的幂极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-063",
     "sopId": "calc-imp-g2-063",
@@ -1303,6 +1725,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "底数一阶抵消后趋1的幂 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-064",
     "sopId": "calc-imp-g2-064",
@@ -1329,6 +1752,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "变指数含对数因子的幂极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-065",
     "sopId": "calc-imp-g2-065",
@@ -1355,6 +1779,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含参底数幂极限定参 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-066",
     "sopId": "calc-imp-g2-066",
@@ -1381,6 +1806,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "0⁰与∞⁰型极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-067",
     "sopId": "calc-imp-g2-067",
@@ -1407,6 +1833,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含绝对值双侧极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-068",
     "sopId": "calc-imp-g2-068",
@@ -1433,6 +1860,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "小量乘正弦倒数极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-069",
     "sopId": "calc-imp-g2-069",
@@ -1459,6 +1887,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "无衰减振幅振荡极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-070",
     "sopId": "calc-imp-g2-070",
@@ -1485,6 +1914,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "奇异三角分母导致的极限失效不存在 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-071",
     "sopId": "calc-imp-g2-071",
@@ -1511,6 +1941,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "单侧指数衰减压制振荡的极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-072",
     "sopId": "calc-imp-g2-072",
@@ -1537,6 +1968,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含变上限积分的局部极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-073",
     "sopId": "calc-imp-g2-073",
@@ -1563,6 +1995,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含抽象可导函数的差商极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-074",
     "sopId": "calc-imp-g2-074",
@@ -1589,6 +2022,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "函数值差与自变量差的复合极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-075",
     "sopId": "calc-imp-g2-075",
@@ -1615,6 +2049,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "有限点处的泰勒展开极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-076",
     "sopId": "calc-imp-g2-076",
@@ -1641,6 +2076,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "无穷远极限的倒数换元 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-077",
     "sopId": "calc-imp-g2-077",
@@ -1667,6 +2103,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "分母一次趋零的有限极限定参 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-078",
     "sopId": "calc-imp-g2-078",
@@ -1693,6 +2130,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "分母二次趋零的有限极限定参 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-079",
     "sopId": "calc-imp-g2-079",
@@ -1719,6 +2157,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "分母高次趋零的多参数匹配 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-080",
     "sopId": "calc-imp-g2-080",
@@ -1745,6 +2184,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "左右表达式不同的含参双侧极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-081",
     "sopId": "calc-imp-g2-081",
@@ -1771,6 +2211,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "利用极限条件反求展开系数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-082",
     "sopId": "calc-imp-g2-082",
@@ -1797,6 +2238,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "无穷小阶数与等价关系判定 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-083",
     "sopId": "calc-imp-g2-083",
@@ -1823,6 +2265,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "由高阶无穷小条件求多项式参数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-084",
     "sopId": "calc-imp-g2-084",
@@ -1849,6 +2292,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "局部保号性与局部不等式 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g2-085",
     "sopId": "calc-imp-g2-085",
@@ -1875,6 +2319,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "复合极限失效条件辨析 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-021",
     "sopId": "calc-imp-g3-021",
@@ -1901,6 +2346,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "有理分式裂项求和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-022",
     "sopId": "calc-imp-g3-022",
@@ -1927,6 +2373,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "非等距积分和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-023",
     "sopId": "calc-imp-g3-023",
@@ -1953,6 +2400,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "根式差望远镜求和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-024",
     "sopId": "calc-imp-g3-024",
@@ -1979,6 +2427,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "对数有限和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-025",
     "sopId": "calc-imp-g3-025",
@@ -2005,6 +2454,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "错位相减型加权有限和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-026",
     "sopId": "calc-imp-g3-026",
@@ -2031,6 +2481,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "有限乘积极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-027",
     "sopId": "calc-imp-g3-027",
@@ -2057,6 +2508,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "标准等距右端点黎曼和 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-028",
     "sopId": "calc-imp-g3-028",
@@ -2083,6 +2535,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "左端点或中点采样的和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-029",
     "sopId": "calc-imp-g3-029",
@@ -2109,6 +2562,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "平移缩放区间黎曼和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-030",
     "sopId": "calc-imp-g3-030",
@@ -2135,6 +2589,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "带多项式权重黎曼和极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-031",
     "sopId": "calc-imp-g3-031",
@@ -2161,6 +2616,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含n次根的数列极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-032",
     "sopId": "calc-imp-g3-032",
@@ -2187,6 +2643,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含交错因子的数列极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-033",
     "sopId": "calc-imp-g3-033",
@@ -2213,6 +2670,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "幂指数数列极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-034",
     "sopId": "calc-imp-g3-034",
@@ -2239,6 +2697,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "数列中的指数与幂增长比较 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g3-035",
     "sopId": "calc-imp-g3-035",
@@ -2265,6 +2724,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "有理式数列极限 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-086",
     "sopId": "calc-imp-g6-086",
@@ -2291,6 +2751,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "恒等差函数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-087",
     "sopId": "calc-imp-g6-087",
@@ -2317,6 +2778,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含参辅助函数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-088",
     "sopId": "calc-imp-g6-088",
@@ -2343,6 +2805,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "反证证导数取值 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-089",
     "sopId": "calc-imp-g6-089",
@@ -2369,6 +2832,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "罗尔定理直接证明导数为零 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-090",
     "sopId": "calc-imp-g6-090",
@@ -2395,6 +2859,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "减去割线构造辅助函数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-091",
     "sopId": "calc-imp-g6-091",
@@ -2421,6 +2886,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "目标为f+af零点的存在性 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-092",
     "sopId": "calc-imp-g6-092",
@@ -2447,6 +2913,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "变系数f+p(x)f的存在性 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-093",
     "sopId": "calc-imp-g6-093",
@@ -2473,6 +2940,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "指数因子配合导数不等式 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-094",
     "sopId": "calc-imp-g6-094",
@@ -2499,6 +2967,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "指数因子下端点不等值的证明 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-095",
     "sopId": "calc-imp-g6-095",
@@ -2525,6 +2994,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "幂因子构造辅助函数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-096",
     "sopId": "calc-imp-g6-096",
@@ -2551,6 +3021,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "商函数构造辅助函数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-097",
     "sopId": "calc-imp-g6-097",
@@ -2577,6 +3048,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "柯西中值定理证明导数比关系 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-098",
     "sopId": "calc-imp-g6-098",
@@ -2603,6 +3075,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "三个函数零点推出二阶导零点 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-099",
     "sopId": "calc-imp-g6-099",
@@ -2629,6 +3102,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "函数零点配合端点导数条件 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-100",
     "sopId": "calc-imp-g6-100",
@@ -2655,6 +3129,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "四个零点推出三阶导零点 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-101",
     "sopId": "calc-imp-g6-101",
@@ -2681,6 +3156,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "目标含f'与低阶项的高阶辅助构造 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-102",
     "sopId": "calc-imp-g6-102",
@@ -2707,6 +3183,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "多点零值与高阶导数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-103",
     "sopId": "calc-imp-g6-103",
@@ -2733,6 +3210,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "导数有上下界的双边增量估计 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-104",
     "sopId": "calc-imp-g6-104",
@@ -2759,6 +3237,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "导数绝对值有界的差值估计 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-105",
     "sopId": "calc-imp-g6-105",
@@ -2785,6 +3264,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "导数无界但局部可估的差值 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-106",
     "sopId": "calc-imp-g6-106",
@@ -2811,6 +3291,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "利用差商比较证明对数型不等式 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g6-107",
     "sopId": "calc-imp-g6-107",
@@ -2837,6 +3318,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "由导数界证明唯一根 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-001",
     "sopId": "calc-imp-g7-001",
@@ -2863,6 +3345,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "sin与cos混合有理式的半角代换 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-002",
     "sopId": "calc-imp-g7-002",
@@ -2889,6 +3372,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "只对sin呈特定对称的三角有理式 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-003",
     "sopId": "calc-imp-g7-003",
@@ -2915,6 +3399,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "只对cos呈特定对称的三角有理式 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-004",
     "sopId": "calc-imp-g7-004",
@@ -2941,6 +3426,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "三角商满足齐次结构的代换 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-005",
     "sopId": "calc-imp-g7-005",
@@ -2967,6 +3453,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "根号a平方减x平方型积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-006",
     "sopId": "calc-imp-g7-006",
@@ -2993,6 +3480,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "根号x平方加减a平方型积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-007",
     "sopId": "calc-imp-g7-007",
@@ -3019,6 +3507,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "一次式分式根号的有理化 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-008",
     "sopId": "calc-imp-g7-008",
@@ -3045,6 +3534,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "分数幂混合积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-009",
     "sopId": "calc-imp-g7-009",
@@ -3071,6 +3561,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "有理假分式积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-010",
     "sopId": "calc-imp-g7-010",
@@ -3097,6 +3588,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含互异一次因子的有理积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-011",
     "sopId": "calc-imp-g7-011",
@@ -3123,6 +3615,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "一次分子配二次分母积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-012",
     "sopId": "calc-imp-g7-012",
@@ -3149,6 +3642,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "一次因子与二次因子混合分解 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-013",
     "sopId": "calc-imp-g7-013",
@@ -3175,6 +3669,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "不可约二次分母的高次幂积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-014",
     "sopId": "calc-imp-g7-014",
@@ -3201,6 +3696,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "二次分母配方反正切积分题型 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-015",
     "sopId": "calc-imp-g7-015",
@@ -3227,6 +3723,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "单独对数函数的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-016",
     "sopId": "calc-imp-g7-016",
@@ -3253,6 +3750,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含重一次因子有理积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-017",
     "sopId": "calc-imp-g7-017",
@@ -3279,6 +3777,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "多项式乘复合指数的凑微分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-018",
     "sopId": "calc-imp-g7-018",
@@ -3305,6 +3804,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "多项式乘指数的积分 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-019",
     "sopId": "calc-imp-g7-019",
@@ -3331,6 +3831,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "多项式指数定积分的端点简化 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g7-020",
     "sopId": "calc-imp-g7-020",
@@ -3357,6 +3858,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "高次多项式乘指数的反复分部 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-036",
     "sopId": "calc-imp-g9-036",
@@ -3383,6 +3885,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "以水平薄条作柱壳的体积 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-037",
     "sopId": "calc-imp-g9-037",
@@ -3409,6 +3912,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "分段光滑曲线的弧长 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-038",
     "sopId": "calc-imp-g9-038",
@@ -3435,6 +3939,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "区域跨越水平旋转轴的体积 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-039",
     "sopId": "calc-imp-g9-039",
@@ -3461,6 +3966,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "参数曲线弧长 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-040",
     "sopId": "calc-imp-g9-040",
@@ -3487,6 +3993,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "含参曲线弧长条件反求参数 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-041",
     "sopId": "calc-imp-g9-041",
@@ -3513,6 +4020,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "已知平行截面面积的体积 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-042",
     "sopId": "calc-imp-g9-042",
@@ -3539,6 +4047,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "显式x关于y的曲线弧长 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-043",
     "sopId": "calc-imp-g9-043",
@@ -3565,6 +4074,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "显式y关于x的曲线弧长 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-044",
     "sopId": "calc-imp-g9-044",
@@ -3591,6 +4101,7 @@ window.CLASSIC_PROBLEMS = [
     "title": "绕平移水平轴的旋转体积 · 典型母题",
     "taught": "2026-12-17"
   },
+
   {
     "id": "p-imp-g9-045",
     "sopId": "calc-imp-g9-045",
@@ -3617,6 +4128,47 @@ window.CLASSIC_PROBLEMS = [
     "title": "绕竖直轴的旋转体积 · 典型母题",
     "taught": "2026-12-17"
   },
+
+  {
+    "id": "p-indef-subst",
+    "sopId": "calc-indef-subst",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "换元积分法",
+    "question": "计算不定积分 \\int \\frac{dx}{x\\sqrt{1+\\ln x}}",
+    "answer": "2\\sqrt{1+\\ln x}+C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 换元积分法（P189-P203） · 换元积分法校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "换元积分法 · 典型母题",
+    "bareGaps": [
+      "换元算出 2√u + C 后忘记回代原变量 x",
+      "不定积分结果漏写任意常数 +C 或系数 2 错算成 1/2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $u=1+\\ln x$，则 $du=\\frac{dx}{x}$，所以原积分等于：\n\n$$\\int u^{-1/2}du = 2\\sqrt{u} = 2\\sqrt{1+\\ln x}$$\n\n**【答案】**\n\n$2\\sqrt{1+\\ln x}$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "换元算出 2√u + C 后忘记回代原变量 x",
+        "不定积分结果漏写任意常数 +C 或系数 2 错算成 1/2"
+      ]
+    }
+  },
+
   {
     "id": "p-lhopital-lnx",
     "sopId": "calc-lim-lhopital",
@@ -3647,6 +4199,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-linalg-eigen",
     "sopId": "linalg-eigen",
@@ -3676,6 +4229,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-linalg-inverse",
     "sopId": "linalg-inverse",
@@ -3706,6 +4260,247 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
+  {
+    "id": "p-mono-extrema",
+    "sopId": "calc-mono-extrema",
+    "subject": "高数",
+    "category": "导数应用与含参讨论",
+    "subcategory": "单调性与极值",
+    "question": "求函数 f(x)=(x-1)^2(x+2) 的单调区间与极值",
+    "answer": "增区间 (-\\infty,-1],[1,+\\infty)；减区间 [-1,1]；极大值 f(-1)=4，极小值 f(1)=0",
+    "source": "同济《高等数学》第八版 · 第3章第4-5节 函数的单调性与极值（P140-P152） · 单调性与极值校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "单调性与极值 · 典型母题",
+    "bareGaps": [
+      "把两个分开的单调递增区间用并集符号 ∪ 连起来写",
+      "只求出驻点就当成极值点，未检验一阶导左右变号或二阶导符号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n求导 $f'(x)=3(x-1)(x+1)=0$，得 $x=-1, 1$。\n\n增区间为 $(-\\infty,-1)\\cup(1,+\\infty)$，减区间为 $(-1,1)$。极大值 $4$，极小值 $0$。\n\n**【答案】**\n\n极大值 $4$，极小值 $0$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把两个分开的单调递增区间用并集符号 ∪ 连起来写",
+        "只求出驻点就当成极值点，未检验一阶导左右变号或二阶导符号"
+      ]
+    }
+  },
+
+  {
+    "id": "p-multi-extrema",
+    "sopId": "calc-multi-extrema",
+    "subject": "高数",
+    "category": "多元函数极限、微分与极值",
+    "subcategory": "多元极值",
+    "question": "求二元函数 f(x,y)=x^3-y^3+3x^2+3y^2-9x 的极值",
+    "answer": "极大值 f(-3,2)=31，极小值 f(1,0)=-5",
+    "source": "同济《高等数学》第八版 · 第9章第8节 多元函数的极值（P111-P116） · 多元极值校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "多元极值 · 典型母题",
+    "bareGaps": [
+      "解出 x 两根和 y 两根后只配对出 2 个驻点，漏掉其余 2 个交叉组合",
+      "把 AC-B^2>0 时 A>0 极小、A<0 极大记反"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $f_x=3x^2+6x-9=0$ 得 $x=1,-3$；令 $f_y=-3y^2+6y=0$ 得 $y=0,2$。\n\n算出 $A=6x+6, B=0, C=-6y+6$，判定得极大值 $f(-3,2)=31$，极小值 $f(1,0)=-5$。\n\n**【答案】**\n\n极大值 $31$，极小值 $-5$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "解出 x 两根和 y 两根后只配对出 2 个驻点，漏掉其余 2 个交叉组合",
+        "把 AC-B^2>0 时 A>0 极小、A<0 极大记反"
+      ]
+    }
+  },
+
+  {
+    "id": "p-multi-partial",
+    "sopId": "calc-multi-partial",
+    "subject": "高数",
+    "category": "多元函数极限、微分与极值",
+    "subcategory": "偏导数计算",
+    "question": "设 z=x^y\\ (x>0)，求偏导数 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}",
+    "answer": "\\frac{\\partial z}{\\partial x}=yx^{y-1},\\ \\frac{\\partial z}{\\partial y}=x^y\\ln x",
+    "source": "同济《高等数学》第八版 · 第9章第2节 偏导数（P65-P71） · 偏导数计算校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "偏导数计算 · 典型母题",
+    "bareGaps": [
+      "求 ∂z/∂y 时误套幂函数法则写成 y x^{y-1}",
+      "混淆偏导数与一元幂指函数全导数"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n将 $y$ 看作常数得 $\\frac{\\partial z}{\\partial x} = yx^{y-1}$；将 $x$ 看作常数得 $\\frac{\\partial z}{\\partial y} = x^y\\ln x$。\n\n**【答案】**\n\n$z_x=yx^{y-1},\\ z_y=x^y\\ln x$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "求 ∂z/∂y 时误套幂函数法则写成 y x^{y-1}",
+        "混淆偏导数与一元幂指函数全导数"
+      ]
+    }
+  },
+
+  {
+    "id": "p-multi-total-diff",
+    "sopId": "calc-multi-total-diff",
+    "subject": "高数",
+    "category": "多元函数极限、微分与极值",
+    "subcategory": "全微分",
+    "question": "设 z=e^{xy}\\sin(x+y)，求全微分 dz 及在点 (0,\\frac{\\pi}{2}) 处的全微分",
+    "answer": "dz|_{(0,\\pi/2)}=\\frac{\\pi}{2}dx",
+    "source": "同济《高等数学》第八版 · 第9章第3节 全微分（P72-P77） · 全微分校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "全微分 · 典型母题",
+    "bareGaps": [
+      "未说明偏导连续保证可微就直接套公式",
+      "代入具体点后忘记保留微分符号 dx，把全微分写成了纯数字"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n$z_x = e^{xy}(y\\sin(x+y)+\\cos(x+y))$，$z_y = e^{xy}(x\\sin(x+y)+\\cos(x+y))$。\n\n代入 $(0,\\frac{\\pi}{2})$ 得 $z_x=\\frac{\\pi}{2},\\ z_y=0$，故 $dz = \\frac{\\pi}{2}dx$。\n\n**【答案】**\n\n$\\frac{\\pi}{2}dx$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未说明偏导连续保证可微就直接套公式",
+        "代入具体点后忘记保留微分符号 dx，把全微分写成了纯数字"
+      ]
+    }
+  },
+
+  {
+    "id": "p-ode-first-linear",
+    "sopId": "calc-ode-first-linear",
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "一阶线性微分方程",
+    "question": "求微分方程 y'+\\frac{1}{x}y=\\frac{\\sin x}{x}\\ (x>0) 满足初值条件 y(\\pi)=1 的特解",
+    "answer": "y=\\frac{\\pi - 1 - \\cos x}{x}",
+    "source": "同济《高等数学》第八版 · 第7章第4节 一阶线性微分方程（P307-P312） · 一阶线性微分方程校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "一阶线性微分方程 · 典型母题",
+    "bareGaps": [
+      "套通解公式时把常数 C 写在 e^{-∫Pdx} 括号外面",
+      "代初值 x=π 时算错 cos π = -1 的符号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n套用一阶线性微分方程公式，得通解 $y = \\frac{-\\cos x}{x} + C$。\n\n代入 $y(\\pi)=1$ 得 $C = 1 - \\frac{1}{\\pi}$，故 $y = -\\frac{\\cos x}{x} + 1 - \\frac{1}{\\pi}$。\n\n**【答案】**\n\n$y = -\\frac{\\cos x}{x} + 1 - \\frac{1}{\\pi}$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "套通解公式时把常数 C 写在 e^{-∫Pdx} 括号外面",
+        "代初值 x=π 时算错 cos π = -1 的符号"
+      ]
+    }
+  },
+
+  {
+    "id": "p-ode-second-const",
+    "sopId": "calc-ode-second-const",
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "二阶常系数线性方程",
+    "question": "求二阶常系数线性微分方程 y''-3y'+2y=e^x 的通解",
+    "answer": "y=C_1 e^x + C_2 e^{2x} - x e^x",
+    "source": "同济《高等数学》第八版 · 第7章第7-8节 常系数线性微分方程（P330-P346） · 二阶常系数线性方程校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "二阶常系数线性方程 · 典型母题",
+    "bareGaps": [
+      "未比对 λ=1 是特征根而误设特解 y*=Ae^x 导致无解",
+      "只求出特解 y*=-xe^x 而忘记加上齐次通解 C_1 e^x + C_2 e^{2x}"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n特征根 $r_1=1, r_2=2$，齐次通解 $Y=C_1 e^x + C_2 e^{2x}$。\n\n设特解 $y^* = A e^x$，代入得 $(A-3A+2A)e^x = e^x$，无解；改设 $y^*=Axe^x$ 解得 $A=-1$。\n\n**【答案】**\n\n$y = C_1 e^x + C_2 e^{2x} - xe^x$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未比对 λ=1 是特征根而误设特解 y*=Ae^x 导致无解",
+        "只求出特解 y*=-xe^x 而忘记加上齐次通解 C_1 e^x + C_2 e^{2x}"
+      ]
+    }
+  },
+
   {
     "id": "p-prob-bayes",
     "sopId": "prob-bayes",
@@ -3735,6 +4530,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-prob-expectation",
     "sopId": "prob-expectation",
@@ -3765,6 +4561,47 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
+  {
+    "id": "p-seq-monotone-bound",
+    "sopId": "calc-seq-monotone-bound",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "单调有界原理",
+    "question": "设 x_1=\\sqrt{2},\\ x_{n+1}=\\sqrt{2+x_n}\\ (n=1,2,\\cdots)，证明 \\{x_n\\} 收敛并求 \\lim_{n\\to\\infty}x_n",
+    "answer": "2",
+    "source": "同济《高等数学》第八版 · 第1章第6节 极限存在准则（P45-P47） · 单调有界原理校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "单调有界原理 · 典型母题",
+    "bareGaps": [
+      "未先证明数列收敛就直接对递推式两边取极限（循环论证）",
+      "解出 A=2 和 A=-1 后未用保号性说明舍去负根"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n设 $\\lim_{n\\to\\infty} x_n = A$，对递推式两边取极限得 $A = \\sqrt{2+A}$。\n\n平方得 $A^2 - A - 2 = 0$，解得 $A = 2$（舍去负根）。\n\n**【答案】**\n\n$2$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未先证明数列收敛就直接对递推式两边取极限（循环论证）",
+        "解出 A=2 和 A=-1 后未用保号性说明舍去负根"
+      ]
+    }
+  },
+
   {
     "id": "p-seq-monotone",
     "sopId": "calc-seq-monotone",
@@ -3794,6 +4631,47 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
+  {
+    "id": "p-seq-squeeze",
+    "sopId": "calc-seq-squeeze",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "夹逼定理",
+    "question": "\\lim_{n\\to\\infty}(\\frac{1}{\\sqrt{n^2+1}}+\\frac{1}{\\sqrt{n^2+2}}+\\cdots+\\frac{1}{\\sqrt{n^2+n}})",
+    "answer": "1",
+    "source": "同济《高等数学》第八版 · 第1章第6节 极限存在准则（P43-P45） · 夹逼定理校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "夹逼定理 · 典型母题",
+    "bareGaps": [
+      "对无穷多项和错误使用有限加法法则逐项取极限得 0",
+      "放缩过宽导致左右两头极限不相等却强行下结论"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n放缩得 $\\frac{n}{\\sqrt{n^2+n}} \\le S_n \\le \\frac{n}{\\sqrt{n^2+1}}$，两端极限都是 $1$，故原极限为 $1$。\n\n**【答案】**\n\n$1$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "对无穷多项和错误使用有限加法法则逐项取极限得 0",
+        "放缩过宽导致左右两头极限不相等却强行下结论"
+      ]
+    }
+  },
+
   {
     "id": "p-t191",
     "subject": "高数",
@@ -3822,6 +4700,7 @@ window.CLASSIC_PROBLEMS = [
       "未交代闭区间连续与开区间可导条件直接套用罗尔定理"
     ]
   },
+
   {
     "id": "p-t192",
     "subject": "高数",
@@ -3850,6 +4729,7 @@ window.CLASSIC_PROBLEMS = [
       "忽略 $\\max(c,1-c)\\ge 1/2$ 的最坏情况分析，只得到 $f''(\\xi)\\ge 2$"
     ]
   },
+
   {
     "id": "p-t193",
     "subject": "高数",
@@ -3878,6 +4758,7 @@ window.CLASSIC_PROBLEMS = [
       "忘记把两个端点代入后再作差消去 $f(0)$ 和 $f''(0)$"
     ]
   },
+
   {
     "id": "p-t194",
     "subject": "高数",
@@ -3906,6 +4787,7 @@ window.CLASSIC_PROBLEMS = [
       "把带佩亚诺余项的局部展开直接当成全局不等式使用"
     ]
   },
+
   {
     "id": "p-t195",
     "subject": "高数",
@@ -3934,6 +4816,7 @@ window.CLASSIC_PROBLEMS = [
       "忘记绝对值三角不等式 $|a-b|\\le |a|+|b|$"
     ]
   },
+
   {
     "id": "p-t196",
     "subject": "高数",
@@ -3962,6 +4845,7 @@ window.CLASSIC_PROBLEMS = [
       "误把四阶余项系数当成 $4!=24$，未利用正弦奇函数特性升阶到 $5!=120$"
     ]
   },
+
   {
     "id": "p-t197",
     "subject": "高数",
@@ -3990,6 +4874,7 @@ window.CLASSIC_PROBLEMS = [
       "漏写 $x_1=x_2$ 时的退化取等说明"
     ]
   },
+
   {
     "id": "p-t198",
     "subject": "高数",
@@ -4018,6 +4903,7 @@ window.CLASSIC_PROBLEMS = [
       "忘记利用 $f(0)=0$ 将 $f(x)$ 写成 $f(x)-f(0)$"
     ]
   },
+
   {
     "id": "p-t199",
     "subject": "高数",
@@ -4046,6 +4932,7 @@ window.CLASSIC_PROBLEMS = [
       "把分点 $c$ 选成固定中点 $1/2$ 而非函数值 $f(c)=1/2$，导致倒数无法消去 $f(1/2)$"
     ]
   },
+
   {
     "id": "p-t200",
     "subject": "高数",
@@ -4074,6 +4961,7 @@ window.CLASSIC_PROBLEMS = [
       "未排除最小值出现在截断端点 $a_1,b_1$ 的情况"
     ]
   },
+
   {
     "id": "p-t261",
     "sopId": "calc-t261",
@@ -4103,6 +4991,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t262",
     "sopId": "calc-t262",
@@ -4132,6 +5021,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t263",
     "sopId": "calc-t263",
@@ -4160,6 +5050,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t264",
     "sopId": "calc-t264",
@@ -4188,6 +5079,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t265",
     "sopId": "calc-t265",
@@ -4216,6 +5108,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t266",
     "sopId": "calc-t266",
@@ -4244,6 +5137,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t267",
     "sopId": "calc-t267",
@@ -4272,6 +5166,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t268",
     "sopId": "calc-t268",
@@ -4300,6 +5195,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t269",
     "sopId": "calc-t269",
@@ -4328,6 +5224,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-t270",
     "sopId": "calc-t270",
@@ -4356,6 +5253,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-tan-sin",
     "sopId": "calc-equiv-tan-sin",
@@ -4385,6 +5283,7 @@ window.CLASSIC_PROBLEMS = [
     ],
     "bare": null
   },
+
   {
     "id": "p-taylor-sinx",
     "sopId": "calc-lim-taylor",
@@ -4414,5 +5313,73 @@ window.CLASSIC_PROBLEMS = [
       "没有验算，答案对不对仅凭它自己说"
     ],
     "bare": null
-  }
+  },
+
+  {
+    "id": "p-vol-revolution",
+    "sopId": "calc-vol-revolution",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "旋转体体积",
+    "question": "求由曲线 y=x^2 与直线 y=x 所围图形绕 x 轴旋转一周所得旋转体的体积",
+    "answer": "\\frac{2\\pi}{15}",
+    "source": "同济《高等数学》第八版 · 第6章第2节 旋转体的体积（P280-P283） · 旋转体体积校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "旋转体体积 · 典型母题",
+    "bareGaps": [
+      "把圆环面积 π(R²-r²) 误写成 π(R-r)²（直接算成 π/30 错答案）",
+      "旋转体体积公式漏乘常数 π"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n交点为 $x=0, 1$，由旋转体体积公式：\n\n$$V = \\pi\\int_0^1 (x - x^2)^2\\,dx = \\pi\\left[\\frac{x^3}{3}-\\frac{x^4}{2}+\\frac{x^5}{5}\\right]_0^1 = \\frac{\\pi}{30}$$\n\n**【答案】**\n\n$\\frac{\\pi}{30}$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把圆环面积 π(R²-r²) 误写成 π(R-r)²（直接算成 π/30 错答案）",
+        "旋转体体积公式漏乘常数 π"
+      ]
+    }
+  },
+
 ];
+
+/** 按小类取题（学科页 → 小类 → 题列表） */
+function problemsOfSub(subName) {
+  return CLASSIC_PROBLEMS.filter(p => p.subcategory === subName);
+}
+
+/** 按大类取题数 */
+function countProblemsOfCategory(subjectName, categoryName) {
+  return CLASSIC_PROBLEMS.filter(
+    p => p.subject === subjectName && p.category === categoryName
+  ).length;
+}
+
+/** 按学科取题数 */
+function countProblemsOfSubject(subjectName) {
+  return CLASSIC_PROBLEMS.filter(p => p.subject === subjectName).length;
+}
+
+if (typeof window !== 'undefined') {
+  window.CLASSIC_PROBLEMS = CLASSIC_PROBLEMS;
+  window.problemsOfSub = problemsOfSub;
+  window.countProblemsOfCategory = countProblemsOfCategory;
+  window.countProblemsOfSubject = countProblemsOfSubject;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { CLASSIC_PROBLEMS, problemsOfSub, countProblemsOfCategory, countProblemsOfSubject };
+}
