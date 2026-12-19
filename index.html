@@ -6143,6 +6143,22 @@
   .sub-tile-badge.is-on { background: #ECFDF5; color: #047857; }
   .sub-tile-badge.is-sop { background: #EFF6FF; color: #1D4ED8; }
   .sub-tile-badge.is-off { background: #F1F5F9; color: #94A3B8; }
+  .sub-tile-arrow {
+    font-size: 17px;
+    line-height: 1;
+    color: #94A3B8;
+    flex-shrink: 0;
+    padding-left: 4px;
+    transition: transform .15s, color .15s;
+  }
+  .sub-tile:hover .sub-tile-arrow {
+    color: #0071E3;
+    transform: translateX(3px);
+  }
+  .sub-tile.is-selected .sub-tile-arrow {
+    color: #162B54;
+    transform: translateX(2px);
+  }
 
   /* 选中后的小类经典题抽屉（去重审校人，清爽单行） */
   .sub-detail-panel {
@@ -7460,11 +7476,9 @@ function renderSubjectExplorer() {
     <div class="sub-card-grid">
       ${displaySubs.map(d => {
         const isSel = selectedEntry && d.sub === selectedEntry.sub;
-        const badgeHtml = d.probs.length
-          ? `<span class="sub-tile-badge is-on">${d.probs.length} 道精调</span>`
-          : (d.sops.length
-              ? `<span class="sub-tile-badge is-sop">${d.sops.length} 条 SOP</span>`
-              : `<span class="sub-tile-badge is-off">待收录</span>`);
+        const badgeHtml = d.ready
+          ? `<span class="sub-tile-arrow" aria-hidden="true">›</span>`
+          : `<span class="sub-tile-badge is-off">待收录</span>`;
         const safeSub = encodeURIComponent(d.sub);
         return `
           <button type="button" class="sub-tile ${d.ready ? '' : 'is-off'} ${isSel ? 'is-selected' : ''}"
