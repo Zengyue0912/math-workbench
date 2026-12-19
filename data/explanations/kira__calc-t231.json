@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t231",
+  "text": "先认题型——「幂函数乘对数的积分」，直接看母题：\n\n$$计算不定积分 \\int x^2 \\ln x dx$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：按“反对幂指三”选 $u = \\ln x$、$dv = x^2 dx$。\n\n对数函数排在幂函数之前，必须选 $u = \\ln x$（求导变有理式 $\\frac{1}{x}$ 消掉对数！），$dv = x^2 dx = d\\left(\\frac{x^3}{3}\\right)$。\n\n避坑核心：千万别反着把 $\\ln x$ 放进 $dv$，否则越积越复杂！\n\n第 2 步：套分部积分公式并化简剩余积分。\n\n$$\\int x^2\\ln x\\,dx = \\frac{x^3}{3}\\ln x - \\int \\frac{x^3}{3}\\cdot\\frac{1}{x}\\,dx = \\frac{x^3}{3}\\ln x - \\frac{1}{3}\\int x^2\\,dx$$\n\n避坑核心：剩余积分立刻退化为最简单的幂函数 $\\int x^2 dx$。\n\n第 3 步：算出剩余积分并收口。\n\n$$= \\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$$\n\n避坑核心：注意 $\\frac{1}{3}\\cdot\\frac{1}{3}=\\frac{1}{9}$。\n\n第 4 步：求导还原验算。\n\n$\\left(\\frac{x^3}{3}\\ln x - \\frac{x^3}{9}\\right)' = x^2\\ln x + \\frac{x^2}{3} - \\frac{x^2}{3} = x^2\\ln x$，精准还原！\n\n避坑核心：易错提醒：幂乘对数永远选对数作 $u$、幂函数进 $dv$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

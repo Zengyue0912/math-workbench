@@ -1,0 +1,97 @@
+{
+  "id": "calc-t251",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "有限三角和积分",
+  "difficulty": 2,
+  "scope": "T251 有限三角和积分。教材主节：第5章第1/3节 三角正交与有限和（P219/P227）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "有限三角和",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "三角和积分",
+          "三角正交"
+        ]
+      },
+      {
+        "t": "正交",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "狄利克雷核"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "三角和|正交|狄利克雷核",
+    "exclude": [],
+    "named": [
+      "T251 有限三角和积分",
+      "T251",
+      "有限三角和积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第1/3节 三角正交与有限和（P219/P227）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "展开平方为对角项与交叉项",
+      "body": "$$\\left(\\sum_{k=1}^n \\cos kx\\right)^2 = \\sum_{k=1}^n \\cos^2 kx + 2\\sum_{1\\le j<k\\le n} \\cos jx\\cos kx$$",
+      "why": "有限和允许逐项交换积分与求和，展开后即可套用整周期正交性。"
+    },
+    {
+      "title": "用 [0,2π] 正交性消去交叉项",
+      "body": "当 $j\\neq k$ 时 $\\int_0^{2\\pi}\\cos jx\\cos kx\\,dx = 0$；\n对角项 $\\int_0^{2\\pi}\\cos^2 kx\\,dx = \\int_0^{2\\pi}\\frac{1+\\cos 2kx}{2}\\,dx = \\pi$。",
+      "why": "整周期内不同频率三角函数乘积积分为 $0$，只剩同频平方项。"
+    },
+    {
+      "title": "求和并代特例验算",
+      "body": "共有 $n$ 个对角项，故原式 $=\\sum_{k=1}^n \\pi = n\\pi$。\n验算：$n=1$ 时 $\\int_0^{2\\pi}\\cos^2 x\\,dx=\\pi$，吻合。",
+      "why": "易错提醒：若区间是 $[0,\\pi]$，对角项积分为 $\\frac{\\pi}{2}$ 而非 $\\pi$，务必看清区间长度。"
+    }
+  ],
+  "answer": {
+    "latex": "n\\pi",
+    "text": "n 乘派",
+    "example": "设 n\\in\\mathbb{Z}^+，计算 \\int_0^{2\\pi} (\\sum_{k=1}^n \\cos kx)^2 dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "共有 $n$ 个对角项，故原式 $=\\sum_{k=1}^n \\pi = n\\pi$。\n验算：$n=1$ 时 $\\int_0^{2\\pi}\\cos^2 x\\,dx=\\pi$，吻合。"
+  },
+  "pitfalls": [
+    "混淆 [0,2π] 与 [0,π] 上的平方积分值",
+    "两个不同和式相乘时误当成同一和式平方"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "calc-t279",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "极坐标曲线围成面积",
+  "difficulty": 2,
+  "scope": "T279 极坐标曲线围成面积。教材主节：第6章第2节 极坐标面积（P278）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "极坐标曲线围成面积",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T279",
+          "极坐标曲线围"
+        ]
+      },
+      {
+        "t": "定积分几何与物理应用",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "极坐标曲线围",
+    "exclude": [],
+    "named": [
+      "极坐标曲线围成面积",
+      "T279",
+      "T279 极坐标曲线围成面积"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第6章第2节 极坐标面积（P278）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T279 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "套极坐标扇形面积公式并利用对称性",
+      "body": "心形线关于极轴对称，$\\theta\\in[0,\\pi]$ 为上半支，面积微元为 $dS=\\frac{1}{2}r^2 d\\theta$：\n$$S = 2\\cdot\\frac{1}{2}\\int_0^{\\pi} a^2(1+\\cos\\theta)^2\\,d\\theta = a^2\\int_0^{\\pi} (1+2\\cos\\theta+\\cos^2\\theta)\\,d\\theta$$",
+      "why": "极坐标面积公式最容易漏掉前面的系数 $\\frac{1}{2}$！"
+    },
+    {
+      "title": "降幂逐项计算定积分",
+      "body": "在 $[0,\\pi]$ 上 $\\int_0^\\pi\\cos\\theta\\,d\\theta=0$，$\\int_0^\\pi\\cos^2\\theta\\,d\\theta=\\frac{\\pi}{2}$，故：\n$$S = a^2\\left(\\pi + 0 + \\frac{\\pi}{2}\\right) = \\frac{3}{2}\\pi a^2$$",
+      "why": "记住 $\\int_0^\\pi\\cos^2\\theta\\,d\\theta=\\frac{\\pi}{2}$ 极快极准。"
+    },
+    {
+      "title": "外接圆量级验算",
+      "body": "心形线极径最大 $2a$、平均约 $a$，面积 $\\frac{3}{2}\\pi a^2$ 介于 $\\pi a^2$ 与 $4\\pi a^2$ 之间，完全合理。",
+      "why": "易错提醒：极坐标面积永远是 $\\frac{1}{2}\\int r^2 d\\theta$，别漏 $\\frac{1}{2}$ 也别漏平方。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{3}{2}\\pi a^2",
+    "text": "二分之三派 a 平方",
+    "example": "求心形线 r=a(1+\\cos\\theta)\\ (a>0) 所围成图形的面积"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "心形线极径最大 $2a$、平均约 $a$，面积 $\\frac{3}{2}\\pi a^2$ 介于 $\\pi a^2$ 与 $4\\pi a^2$ 之间，完全合理。"
+  },
+  "pitfalls": [
+    "极坐标面积公式漏写系数 1/2",
+    "把 r² 错写成 r"
+  ]
+}

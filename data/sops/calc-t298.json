@@ -1,0 +1,89 @@
+{
+  "id": "calc-t298",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "细杆等简单物体的引力",
+  "difficulty": 3,
+  "scope": "T298 细杆等简单物体的引力。教材主节：第6章第3节 引力（P289-P290）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "细杆等简单物体的引力",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T298",
+          "细杆等简单物"
+        ]
+      },
+      {
+        "t": "定积分几何与物理应用",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "细杆等简单物",
+    "exclude": [],
+    "named": [
+      "细杆等简单物体的引力",
+      "T298",
+      "T298 细杆等简单物体的引力"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第6章第3节 引力（P289-P290）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T298 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "以质点为原点建坐标，写质量微元 $dm$",
+      "body": "设质点在原点 $x=0$，细杆沿 $x$ 轴占区间 $[a, a+l]$，线密度 $\\lambda = \\frac{M}{l}$，在 $[x,x+dx]$ 处质量微元 $dm = \\frac{M}{l}dx$。",
+      "why": "把质点放原点，细杆微元到质点距离直接就是 $x$，极大化简算式！"
+    },
+    {
+      "title": "列引力微元并在 $[a, a+l]$ 上积分",
+      "body": "各微元引力方向均沿 $x$ 轴正向，可直接标量累加：\n$$F = \\int_a^{a+l} \\frac{Gm\\cdot (M/l)}{x^2}\\,dx = \\frac{GMm}{l}\\left[-\\frac{1}{x}\\right]_a^{a+l}$$",
+      "why": "注意只有共线（方向相同）时才可直接标量积分；若质点在细杆中垂线上须先投影取分量！"
+    },
+    {
+      "title": "通分化简并做极限退化验算",
+      "body": "$$F = \\frac{GMm}{l}\\left(\\frac{1}{a} - \\frac{1}{a+l}\\right) = \\frac{GMm}{a(a+l)}$$\n退化验算：当 $l\\to 0$ 时 $F\\to\\frac{GMm}{a^2}$，精准退化为两质点万有引力公式！",
+      "why": "易错提醒：不能把细杆质量直接集中到中点 $a+l/2$ 处去套点电荷公式，那样会算成 $\\frac{GMm}{(a+l/2)^2}$（错！）。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{GMm}{a(a+l)}",
+    "text": "a 乘 a 加 l 分之 G 大 M 小 m",
+    "example": "质量为 M、长为 l 的均匀细杆，在其延长线上距近端 a 处有一质量为 m 的质点，求细杆对质点的引力大小"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$$F = \\frac{GMm}{l}\\left(\\frac{1}{a} - \\frac{1}{a+l}\\right) = \\frac{GMm}{a(a+l)}$$\n退化验算：当 $l\\to 0$ 时 $F\\to\\frac{GMm}{a^2}$，精准退化为两质点万有引力公式！"
+  },
+  "pitfalls": [
+    "误把均匀细杆直接当成集中在质心 a+l/2 处的质点计算引力",
+    "积分上下限写错成 [0, l]"
+  ]
+}

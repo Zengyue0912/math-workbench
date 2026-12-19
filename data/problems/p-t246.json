@@ -1,0 +1,39 @@
+{
+  "id": "p-t246",
+  "sopId": "calc-t246",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "反射代换配合区间拆分",
+  "question": "计算定积分 \\int_0^{\\pi} \\ln(1+\\cos x) dx",
+  "answer": "-\\pi\\ln 2",
+  "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间拆分与反射代换（P243） · T246 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-14",
+  "bareGaps": [
+    "拆分后半区间换元漏写负号或伸缩系数",
+    "遗忘 $\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\frac{\\pi}{2}\\ln 2$ 的负号"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n令 $t=\\pi-x$，相加得 $2I = \\int_0^{\\pi}\\ln(\\sin^2 x)\\,dx = 2\\int_0^{\\pi}\\ln(\\sin x)\\,dx$。\n\n由已知结论 $\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx = -\\frac{\\pi}{2}\\ln 2$，得 $I = -\\pi\\ln 2$。\n\n**【答案】**\n\n$$-\\pi\\ln 2$$",
+    "model": "夸克拍题对照",
+    "at": "2026-12-15",
+    "gaps": [
+      "拆分后半区间换元漏写负号或伸缩系数",
+      "遗忘 $\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\frac{\\pi}{2}\\ln 2$ 的负号"
+    ]
+  },
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "反射代换配合区间拆分 · 典型母题"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "calc-t245",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "反射后符号相反的定积分",
+  "difficulty": 2,
+  "scope": "T245 反射后符号相反的定积分。教材主节：第5章第3节 区间再现反对称（P243）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "符号相反",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "反对称",
+          "ln(tanx)"
+        ]
+      },
+      {
+        "t": "反射",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "I=-I"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "符号相反|反对称|tan x",
+    "exclude": [],
+    "named": [
+      "T245 反射后符号相反的定积分",
+      "T245",
+      "反射后符号相反的定积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现反对称（P243）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先确认收敛性（广义积分防坑）",
+      "body": "在 $x\\to 0^+$ 和 $x\\to \\frac{\\pi}{2}^-$ 时 $|\\ln(\\tan x)|$ 为对数奇性，绝对可积，反常积分收敛。",
+      "why": "用 $I=-I\\Rightarrow I=0$ 必须以积分收敛为前提，发散积分不能移项相减！"
+    },
+    {
+      "title": "作反射代换 t=π/2-x",
+      "body": "令 $t=\\frac{\\pi}{2}-x$，由 $\\tan(\\frac{\\pi}{2}-x)=\\cot x=\\frac{1}{\\tan x}$，得：\n$$I = \\int_0^{\\pi/2} \\ln(\\cot x)\\,dx = -\\int_0^{\\pi/2} \\ln(\\tan x)\\,dx = -I$$",
+      "why": "反射后整个被积函数恰好反号，构成反对称配对。"
+    },
+    {
+      "title": "移项得出 I=0",
+      "body": "由 $I=-I$ 且 $I$ 有限收敛，立刻得 $2I=0\\Rightarrow I=0$。",
+      "why": "易错提醒：切勿在发散积分上套用 $I=-I\\Rightarrow I=0$。"
+    }
+  ],
+  "answer": {
+    "latex": "0",
+    "text": "0",
+    "example": "计算定积分 \\int_0^{\\pi/2} \\ln(\\tan x) dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "由 $I=-I$ 且 $I$ 有限收敛，立刻得 $2I=0\\Rightarrow I=0$。"
+  },
+  "pitfalls": [
+    "未核验反常积分收敛性就直接移项得 0",
+    "倒数取对数漏掉负号"
+  ]
+}

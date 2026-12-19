@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t209",
+  "text": "同学们好，我们一起来看看这道「正弦余弦偶次幂积分」的经典母题：\n\n$$计算不定积分 \\int \\cos^2 x dx$$\n\n\n第 1 步，偶次幂核心技巧：用倍角降幂公式化一次。\n\n正弦/余弦全为偶次幂时凑微分走不通，必须用降幂公式 $\\cos^2 x = \\frac{1+\\cos 2x}{2}$：\n$$\\int \\cos^2 x\\,dx = \\int \\frac{1+\\cos 2x}{2}\\,dx$$\n\n这里为什么要这样做呢？记牢：$\\cos^2 x = \\frac{1+\\cos 2x}{2}$， $\\sin^2 x = \\frac{1-\\cos 2x}{2}$。\n\n第 2 步，线性换元逐项积分。\n\n$$= \\frac{1}{2}x + \\frac{1}{2}\\cdot\\frac{1}{2}\\sin 2x + C = \\frac{x}{2} + \\frac{\\sin 2x}{4} + C$$\n\n这里为什么要这样做呢？注意 $\\int\\cos 2x\\,dx = \\frac{1}{2}\\sin 2x$，再乘外面的 $\\frac{1}{2}$ 得 $\\frac{1}{4}$！\n\n第 3 步，求导还原验算。\n\n$(\\frac{x}{2}+\\frac{\\sin 2x}{4})' = \\frac{1}{2} + \\frac{\\cos 2x}{2} = \\cos^2 x$，完全正确。\n\n这里为什么要这样做呢？易错提醒：$\\frac{\\sin 2x}{4}$ 的分母 $4$ 常被漏除一次 $2$ 误写成 $2$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\frac{x}{2} + \\frac{\\sin 2x}{4} + C}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "calc-t210",
+  "version": 2,
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "正切正割幂型积分",
+  "difficulty": 2,
+  "scope": "T210 正切正割幂型积分。教材主节：第4章第2节 正切正割组合积分（P193）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "正切正割幂型积分",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T210",
+          "正切正割幂型"
+        ]
+      },
+      {
+        "t": "不定积分",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "正切正割幂型",
+    "exclude": [],
+    "named": [
+      "正切正割幂型积分",
+      "T210",
+      "T210 正切正割幂型积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第4章第2节 正切正割组合积分（P193）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T210 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别 $\\sec^2 x\\,dx = d(\\tan x)$ 黄金凑微分结构",
+      "body": "因 $\\sec x$ 为偶次幂 $\\sec^2 x$，正好整体凑成 $d(\\tan x)$：\n$$\\int \\tan^3 x\\sec^2 x\\,dx = \\int \\tan^3 x\\,d(\\tan x)$$",
+      "why": "口诀：$\\sec$ 偶次留 $\\sec^2$ 凑 $d(\\tan x)$；$\\tan$ 奇次留 $\\sec\\tan$ 凑 $d(\\sec x)$！"
+    },
+    {
+      "title": "按幂函数直接积分",
+      "body": "$$= \\frac{1}{4}\\tan^4 x + C$$",
+      "why": "一步到位，无需再拆成 $\\sin/\\cos$。"
+    },
+    {
+      "title": "用第二条路线 $d(\\sec x)$ 交叉验算",
+      "body": "若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！",
+      "why": "易错提醒：两条路线答案相差常数，均正确。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{1}{4}\\tan^4 x + C",
+    "text": "四分之一 tan 四次方 x 加 C",
+    "example": "计算不定积分 \\int \\tan^3 x \\sec^2 x dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！"
+  },
+  "pitfalls": [
+    "未识别 sec²x dx = d(tan x) 而强行化 sin/cos 绕大弯",
+    "漏写 +C"
+  ]
+}

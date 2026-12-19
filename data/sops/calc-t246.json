@@ -1,0 +1,96 @@
+{
+  "id": "calc-t246",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "反射代换配合区间拆分",
+  "difficulty": 3,
+  "scope": "T246 反射代换配合区间拆分。教材主节：第5章第3节 区间拆分与反射代换（P243）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "区间拆分",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "反射代换配合区间拆分"
+        ]
+      },
+      {
+        "t": "倍角",
+        "w": 3,
+        "required": false,
+        "alt": [
+          "ln(1+cosx)"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "区间拆分|1\\+cos",
+    "exclude": [],
+    "named": [
+      "T246 反射代换配合区间拆分",
+      "T246",
+      "反射代换配合区间拆分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间拆分与反射代换（P243）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先用反射代换 t=π-x 配对",
+      "body": "设 $I=\\int_0^{\\pi}\\ln(1+\\cos x)\\,dx$，令 $t=\\pi-x$ 得 $I=\\int_0^{\\pi}\\ln(1-\\cos x)\\,dx$。\n两式相加：\n$$2I = \\int_0^{\\pi}\\ln(\\sin^2 x)\\,dx = 2\\int_0^{\\pi}\\ln(\\sin x)\\,dx$$",
+      "why": "通过反射把 $1+\\cos x$ 与 $1-\\cos x$ 配成平方差 $\\sin^2 x$。"
+    },
+    {
+      "title": "拆分与倍角化归到已知核心积分",
+      "body": "由对称性 $I = 2\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx$；再令 $x=2u$ 拆分 $[0,\\frac{\\pi}{2}]$，利用 $\\sin 2u=2\\sin u\\cos u$ 得：\n$$\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx = -\\frac{\\pi}{2}\\ln 2$$",
+      "why": "把 $[0,\\pi]$ 拆成 $[0,\\frac{\\pi}{2}]+[\\frac{\\pi}{2},\\pi]$ 并在后段反射，能直接复用经典 $\\ln\\sin x$ 积分。"
+    },
+    {
+      "title": "汇总结果并验算符号",
+      "body": "故 $I = 2\\cdot\\left(-\\frac{\\pi}{2}\\ln 2\\right) = -\\pi\\ln 2\\approx -2.178$。",
+      "why": "易错提醒：对数积分拆分换元时，系数 $2$ 和上下限伸缩极易漏写。"
+    }
+  ],
+  "answer": {
+    "latex": "-\\pi\\ln 2",
+    "text": "负派乘ln2",
+    "example": "计算定积分 \\int_0^{\\pi} \\ln(1+\\cos x) dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "故 $I = 2\\cdot\\left(-\\frac{\\pi}{2}\\ln 2\\right) = -\\pi\\ln 2\\approx -2.178$。"
+  },
+  "pitfalls": [
+    "拆分后半区间换元漏写负号或伸缩系数",
+    "遗忘 $\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\frac{\\pi}{2}\\ln 2$ 的负号"
+  ]
+}

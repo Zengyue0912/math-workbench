@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t247",
+  "text": "同学们好，我们一起来看看这道「三角互余代换」的经典母题：\n\n$$计算定积分 \\int_0^{\\pi/2} \\frac{\\sin^3 x}{\\sin^3 x + \\cos^3 x} dx$$\n\n\n第 1 步，识别 [0,π/2] 互余结构并换元。\n\n令 $t=\\frac{\\pi}{2}-x$，则 $\\sin x\\leftrightarrow\\cos x$，上下限互换与 $dt=-dx$ 的负号抵消：\n$$I = \\int_0^{\\pi/2} \\frac{\\cos^3 t}{\\cos^3 t + \\sin^3 t}\\,dt$$\n\n这里为什么要这样做呢？区间为 $[0,\\frac{\\pi}{2}]$ 且被积函数仅含 $\\sin x,\\cos x$ 时，首选互余代换。\n\n第 2 步，相加约分求值。\n\n$$2I = \\int_0^{\\pi/2} \\frac{\\sin^3 x + \\cos^3 x}{\\sin^3 x + \\cos^3 x}\\,dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}$$\n\n这里为什么要这样做呢？只要指数相同且对称结构成立，无论幂次是 $3$ 还是 $\\alpha$，结果恒为 $\\frac{\\pi}{4}$。\n\n第 3 步，特例验算与收口。\n\n取幂次 $0$ 时被积为 $\\frac{1}{2}$，积分亦为 $\\frac{\\pi}{4}$，符合对称预期。\n\n这里为什么要这样做呢？易错提醒：若区间不是 $[0,\\frac{\\pi}{2}]$（例如 $[0,\\pi]$），需先拆分再看是否能用互余代换。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\frac{\\pi}{4}}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "calc-t094",
+  "version": 2,
+  "subject": "高数",
+  "category": "数列极限",
+  "subcategory": "递减且有下界的递推数列",
+  "difficulty": 2,
+  "scope": "T094 递减且有下界的递推数列。教材主节：第1章第6节 单调有界准则（P45）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "递减且有下界的递推数列",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T094",
+          "递减且有下界"
+        ]
+      },
+      {
+        "t": "数列极限",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "递减且有下界",
+    "exclude": [],
+    "named": [
+      "递减且有下界的递推数列",
+      "T094",
+      "T094 递减且有下界的递推数列"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第1章第6节 单调有界准则（P45）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T094 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "用均值不等式证有下界 $\\sqrt{2}$",
+      "body": "显然 $x_n>0$，且对一切 $n\\ge 1$，由均值不等式：\n$$x_{n+1} = \\frac{1}{2}\\left(x_n+\\frac{2}{x_n}\\right) \\ge \\sqrt{2}$$\n又 $x_1=2>\\sqrt{2}$，故对一切 $n\\ge 1$ 有 $x_n\\ge\\sqrt{2}$。",
+      "why": "有下界是递减数列收敛的必备搭档。"
+    },
+    {
+      "title": "作差证单调递减",
+      "body": "$$x_{n+1} - x_n = \\frac{1}{2}\\left(\\frac{2}{x_n}-x_n\\right) = \\frac{2-x_n^2}{2x_n} \\le 0$$\n故 $x_{n+1}\\le x_n$，数列单调递减。",
+      "why": "直接用 $x_n\\ge\\sqrt{2}\\Rightarrow 2-x_n^2\\le 0$ 一步出单调性。"
+    },
+    {
+      "title": "由单调有界准则求极限",
+      "body": "因 $\\{x_n\\}$ 单调递减且有下界 $\\sqrt{2}$，极限 $A\\ge\\sqrt{2}$ 存在。两边取极限 $A=\\frac{1}{2}(A+\\frac{2}{A})\\Rightarrow A^2=2$，舍去负根得 $A=\\sqrt{2}$。",
+      "why": "注意由 $A\\ge\\sqrt{2}>0$ 舍去 $-\\sqrt{2}$。"
+    },
+    {
+      "title": "数值验算",
+      "body": "$2 \\to 1.5 \\to 1.4167 \\to 1.414215 \\to \\sqrt{2}$，牛顿迭代二次收敛极快。",
+      "why": "易错提醒：若首项改成 $x_1=1$，则只有从 $n\\ge 2$ 起才单调递减。"
+    }
+  ],
+  "answer": {
+    "latex": "\\sqrt{2}",
+    "text": "根号 2",
+    "example": "设 x_1=2,\\ x_{n+1}=\\frac{1}{2}(x_n+\\frac{2}{x_n})，证明 \\{x_n\\} 收敛并求极限"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$2 \\to 1.5 \\to 1.4167 \\to 1.414215 \\to \\sqrt{2}$，牛顿迭代二次收敛极快。"
+  },
+  "pitfalls": [
+    "未证下界就直接写单调递减收敛",
+    "忘记舍去负根 -√2"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "p-t249",
+  "sopId": "calc-t249",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "定积分递推关系",
+  "question": "建立 I_n=\\int_0^{\\pi/2} \\sin^n x dx（n\\ge 2）的递推公式并求 I_4",
+  "answer": "I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}",
+  "source": "同济《高等数学》第八版 上册 · 第5章第3节 华里士公式与递推（P247） · T249 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-14",
+  "bareGaps": [
+    "华里士公式奇偶次幂末尾因子 π/2 与 1 混淆",
+    "移项合并系数算错"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接应用华里士（点火）公式，得递推式 $I_n = \\frac{n-1}{n}I_{n-2}$，代入 $n=4$：\n\n$$I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$$\n\n**【答案】**\n\n$$I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}$$",
+    "model": "夸克拍题对照",
+    "at": "2026-12-15",
+    "gaps": [
+      "华里士公式奇偶次幂末尾因子 π/2 与 1 混淆",
+      "移项合并系数算错"
+    ]
+  },
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "定积分递推关系 · 典型母题"
+}

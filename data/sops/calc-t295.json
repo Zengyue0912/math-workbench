@@ -1,0 +1,89 @@
+{
+  "id": "calc-t295",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "反平方中心力的径向功",
+  "difficulty": 2,
+  "scope": "T295 反平方中心力的径向功。教材主节：第6章第3节 变力沿直线做功（P288）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "反平方中心力的径向功",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T295",
+          "反平方中心力"
+        ]
+      },
+      {
+        "t": "定积分几何与物理应用",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "反平方中心力",
+    "exclude": [],
+    "named": [
+      "反平方中心力的径向功",
+      "T295",
+      "T295 反平方中心力的径向功"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第6章第3节 变力沿直线做功（P288）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T295 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "确认力方向与位移方向一致，列反常积分",
+      "body": "斥力沿径向向外，电荷从 $r=a$ 移至 $+\\infty$ 也沿径向向外，同向做正功：\n$$W = \\int_a^{+\\infty} \\frac{k}{r^2}\\,dr$$",
+      "why": "若问的是“外力克服引力做功”，同样是正功；先画受力方向图绝不出错。"
+    },
+    {
+      "title": "按无穷限反常积分计算",
+      "body": "$$W = \\lim_{b\\to+\\infty}\\left[-\\frac{k}{r}\\right]_a^b = \\lim_{b\\to+\\infty}\\left(-\\frac{k}{b} + \\frac{k}{a}\\right) = \\frac{k}{a}$$",
+      "why": "注意原函数 $-\\frac{k}{r}$ 的负号，上限趋于 $0$，减去下限负负得正。"
+    },
+    {
+      "title": "电势能公式交叉验算",
+      "body": "点电荷电势差 $U(a)-U(\\infty) = \\frac{k}{a} - 0 = \\frac{k}{a}$，与微积分结果完全一致！",
+      "why": "易错提醒：$\frac{1}{r^2}$ 原函数是 $-\\frac{1}{r}$，切勿漏掉负号。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{k}{a}",
+    "text": "a 分之 k",
+    "example": "两电荷相距 r 时的斥力 F(r)=\\frac{k}{r^2}\\ (k>0)，求将一电荷从 r=a 移到 r=+\\infty 处斥力所作的功"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "点电荷电势差 $U(a)-U(\\infty) = \\frac{k}{a} - 0 = \\frac{k}{a}$，与微积分结果完全一致！"
+  },
+  "pitfalls": [
+    "1/r² 的原函数漏写负号算成 -k/a",
+    "未按反常积分取极限规范书写"
+  ]
+}

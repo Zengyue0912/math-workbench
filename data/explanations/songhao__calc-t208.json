@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t208",
+  "text": "同学们好，我们一起来看看这道「正弦余弦奇次幂积分」的经典母题：\n\n$$计算不定积分 \\int \\sin^3 x dx$$\n\n\n第 1 步，奇次幂核心技巧：拆出一个 $\\sin x$ 凑进 $d(\\cos x)$。\n\n把 $\\sin^3 x$ 拆成 $\\sin^2 x \\cdot \\sin x$，并利用 $\\sin x\\,dx = -d(\\cos x)$：\n$$\\int \\sin^3 x\\,dx = -\\int (1 - \\cos^2 x)\\,d(\\cos x)$$\n\n这里为什么要这样做呢？谁是奇次幂就拆谁一个进微分，剩下的偶次幂全用 $\\sin^2 x + \\cos^2 x = 1$ 统一换名！\n\n第 2 步，对 $\\cos x$ 按多项式逐项积分。\n\n$$= -\\left(\\cos x - \\frac{1}{3}\\cos^3 x\\right) + C = -\\cos x + \\frac{1}{3}\\cos^3 x + C$$\n\n这里为什么要这样做呢？括号前的负号要分配到每一项，负负得正变成 $+\\frac{1}{3}\\cos^3 x$。\n\n第 3 步，求导还原验算。\n\n$(-\\cos x + \\frac{1}{3}\\cos^3 x)' = \\sin x - \\cos^2 x\\sin x = \\sin x(1-\\cos^2 x) = \\sin^3 x$，严丝合缝！\n\n这里为什么要这样做呢？易错提醒：$\\sin x\\,dx = -d(\\cos x)$ 的负号极易漏掉。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{-\\cos x + \\frac{1}{3}\\cos^3 x + C}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

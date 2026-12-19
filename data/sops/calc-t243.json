@@ -1,0 +1,100 @@
+{
+  "id": "calc-t243",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "被积函数反射后相同的定积分",
+  "difficulty": 2,
+  "scope": "T243 被积函数反射后相同的定积分。教材主节：第5章第3节 区间再现与反射代换（P243）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "反射后相同",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "区间再现",
+          "xf(sinx)"
+        ]
+      },
+      {
+        "t": "反射代换",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "π-x"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "反射后相同|xf\\(sin",
+    "exclude": [
+      "两分式互补",
+      "符号相反"
+    ],
+    "named": [
+      "T243 被积函数反射后相同的定积分",
+      "T243",
+      "被积函数反射后相同的定积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现与反射代换（P243）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别反射不变核并作代换 t=π-x",
+      "body": "注意到 $\\sin(\\pi-x)=\\sin x$ 反射不变，而因子 $x$ 反射后变成 $\\pi-x$。令 $t=\\pi-x$：\n$$I = \\int_0^{\\pi} (\\pi-t)\\sin t\\,dt = \\pi\\int_0^{\\pi}\\sin x\\,dx - I$$",
+      "why": "区间再现的核心是利用 $f(a+b-x)=f(x)$ 消去烦人的线性因子 $x$。"
+    },
+    {
+      "title": "移项解出 I",
+      "body": "$$2I = \\pi\\int_0^{\\pi}\\sin x\\,dx \\implies I = \\frac{\\pi}{2}\\int_0^{\\pi}\\sin x\\,dx = \\frac{\\pi}{2}\\cdot 2 = \\pi$$",
+      "why": "移项后变成 $2I$，记住最后一定要除以 $2$。"
+    },
+    {
+      "title": "分部积分交叉验算",
+      "body": "用分部 $[-x\\cos x]_0^{\\pi} + \\int_0^{\\pi}\\cos x\\,dx = \\pi + 0 = \\pi$，完全一致。",
+      "why": "易错提醒：应用公式 $\\int_0^{\\pi} x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx$ 前必须确认被积核确实满足 $g(\\pi-x)=g(x)$。"
+    }
+  ],
+  "answer": {
+    "latex": "\\pi",
+    "text": "派",
+    "example": "计算定积分 \\int_0^{\\pi} x\\sin x dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "用分部 $[-x\\cos x]_0^{\\pi} + \\int_0^{\\pi}\\cos x\\,dx = \\pi + 0 = \\pi$，完全一致。"
+  },
+  "pitfalls": [
+    "验证反射不变性时忽略 cos(π-x)=-cos x 变号",
+    "两式相加得 2I 后忘记除以 2"
+  ]
+}

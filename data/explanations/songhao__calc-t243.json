@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t243",
+  "text": "同学们好，我们一起来看看这道「被积函数反射后相同的定积分」的经典母题：\n\n$$计算定积分 \\int_0^{\\pi} x\\sin x dx$$\n\n\n第 1 步，识别反射不变核并作代换 t=π-x。\n\n注意到 $\\sin(\\pi-x)=\\sin x$ 反射不变，而因子 $x$ 反射后变成 $\\pi-x$。令 $t=\\pi-x$：\n$$I = \\int_0^{\\pi} (\\pi-t)\\sin t\\,dt = \\pi\\int_0^{\\pi}\\sin x\\,dx - I$$\n\n这里为什么要这样做呢？区间再现的核心是利用 $f(a+b-x)=f(x)$ 消去烦人的线性因子 $x$。\n\n第 2 步，移项解出 I。\n\n$$2I = \\pi\\int_0^{\\pi}\\sin x\\,dx \\implies I = \\frac{\\pi}{2}\\int_0^{\\pi}\\sin x\\,dx = \\frac{\\pi}{2}\\cdot 2 = \\pi$$\n\n这里为什么要这样做呢？移项后变成 $2I$，记住最后一定要除以 $2$。\n\n第 3 步，分部积分交叉验算。\n\n用分部 $[-x\\cos x]_0^{\\pi} + \\int_0^{\\pi}\\cos x\\,dx = \\pi + 0 = \\pi$，完全一致。\n\n这里为什么要这样做呢？易错提醒：应用公式 $\\int_0^{\\pi} x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx$ 前必须确认被积核确实满足 $g(\\pi-x)=g(x)$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\pi}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "calc-t280",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "区域完全在水平旋转轴一侧的圆环体积",
+  "difficulty": 2,
+  "scope": "T280 区域完全在水平旋转轴一侧的圆环体积。教材主节：第6章第2节 旋转体体积（P280）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "区域完全在水平旋转轴一侧的圆环体积",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T280",
+          "区域完全在水"
+        ]
+      },
+      {
+        "t": "定积分几何与物理应用",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "区域完全在水",
+    "exclude": [],
+    "named": [
+      "区域完全在水平旋转轴一侧的圆环体积",
+      "T280",
+      "T280 区域完全在水平旋转轴一侧的圆环体积"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第6章第2节 旋转体体积（P280）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T280 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "求交点并确认区域完全在 $x$ 轴上方",
+      "body": "联立 $\\sqrt{x}=x^2$ 得交点 $(0,0)$ 与 $(1,1)$。在 $[0,1]$ 上 $0 \\le x^2 \\le \\sqrt{x}$，整个区域位于 $x$ 轴一侧，外半径 $R=\\sqrt{x}$，内半径 $r=x^2$。",
+      "why": "确定完全在旋转轴同侧，才能直接套圆环切片公式。"
+    },
+    {
+      "title": "列圆环切片体积公式（平方差！）",
+      "body": "$$V = \\pi\\int_0^1 \\left((\\sqrt{x})^2 - (x^2)^2\\right)dx = \\pi\\int_0^1 (x - x^4)\\,dx$$",
+      "why": "严防错写成 $\\pi\\int(\\sqrt{x}-x^2)^2 dx$！"
+    },
+    {
+      "title": "积分计算并验算",
+      "body": "$$V = \\pi\\left[\\frac{x^2}{2} - \\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{2}-\\frac{1}{5}\\right) = \\frac{3\\pi}{10}$$",
+      "why": "由 $y=\\sqrt{x}$ 旋转体体积 $\\frac{\\pi}{2}$ 减去 $y=x^2$ 旋转体体积 $\\frac{\\pi}{5}$，立得 $\\frac{3\\pi}{10}$。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{3\\pi}{10}",
+    "text": "十分之三派",
+    "example": "求由 y=\\sqrt{x} 与 y=x^2 围成区域绕 x 轴旋转一周所得旋转体的体积"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$$V = \\pi\\left[\\frac{x^2}{2} - \\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{2}-\\frac{1}{5}\\right) = \\frac{3\\pi}{10}$$"
+  },
+  "pitfalls": [
+    "把外半径平方减内半径平方错写成 (R-r)²",
+    "漏乘系数 π"
+  ]
+}

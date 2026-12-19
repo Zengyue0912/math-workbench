@@ -1,0 +1,89 @@
+{
+  "id": "calc-t206",
+  "version": 2,
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "线性换元的基本积分",
+  "difficulty": 1,
+  "scope": "T206 线性换元的基本积分。教材主节：第4章第2节 第一类换元法（P190）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "线性换元的基本积分",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T206",
+          "线性换元的基"
+        ]
+      },
+      {
+        "t": "不定积分",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "线性换元的基",
+    "exclude": [],
+    "named": [
+      "线性换元的基本积分",
+      "T206",
+      "T206 线性换元的基本积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第4章第2节 第一类换元法（P190）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T206 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别线性内层 $ax+b$，提出系数倒数 $\\frac{1}{a}$",
+      "body": "内层为 $3x-1$，微分满足 $dx = \\frac{1}{3}d(3x-1)$。",
+      "why": "通用口诀：线性内层 $ax+b$ 积分，先照抄基本公式再除以 $x$ 的系数 $a$。"
+    },
+    {
+      "title": "套用三角基本积分公式",
+      "body": "$$\\int \\cos(3x-1)\\,dx = \\frac{1}{3}\\int \\cos(3x-1)\\,d(3x-1) = \\frac{1}{3}\\sin(3x-1) + C$$",
+      "why": "注意 $\\int\\cos u\\,du = +\\sin u + C$，别和导数 $(\\cos u)'=-\\sin u$ 搞反符号！"
+    },
+    {
+      "title": "求导还原验算",
+      "body": "$\\left(\\frac{1}{3}\\sin(3x-1)+C\\right)' = \\frac{1}{3}\\cos(3x-1)\\cdot 3 = \\cos(3x-1)$，完全一致。",
+      "why": "易错提醒：最常错两处——漏除系数 $3$ 或多加负号。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{1}{3}\\sin(3x-1)+C",
+    "text": "三分之一倍正弦 3x 减 1 加 C",
+    "example": "计算不定积分 \\int \\cos(3x-1) dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$\\left(\\frac{1}{3}\\sin(3x-1)+C\\right)' = \\frac{1}{3}\\cos(3x-1)\\cdot 3 = \\cos(3x-1)$，完全一致。"
+  },
+  "pitfalls": [
+    "忘记除以线性系数 3",
+    "把 cos 的积分错写成 -sin"
+  ]
+}

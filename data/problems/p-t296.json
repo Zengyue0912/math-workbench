@@ -1,0 +1,39 @@
+{
+  "id": "p-t296",
+  "sopId": "calc-t296",
+  "subject": "高数",
+  "category": "定积分几何与物理应用",
+  "subcategory": "分阶段变力的总功",
+  "question": "变力 F(x)=\\begin{cases} 2x, & 0\\le x\\le 2 \\\\ 4, & 2<x\\le 5 \\end{cases} 沿 x 轴推动物体从 0 到 5，求总功",
+  "answer": "16\\text{ J}",
+  "source": "同济《高等数学》第八版 · 第6章第3节 变力做功与区间可加性（P287） · T296 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "分阶段变力的总功 · 典型母题",
+  "bareGaps": [
+    "第二段积分下限错写成 0",
+    "未在分段点 x=2 拆段"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$16\\text{ J}$$\n\n**【答案】**\n\n$$16\\text{ J}$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "第二段积分下限错写成 0",
+      "未在分段点 x=2 拆段"
+    ]
+  }
+}

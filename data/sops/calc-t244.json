@@ -1,0 +1,97 @@
+{
+  "id": "calc-t244",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "反射后两分式互补的定积分",
+  "difficulty": 2,
+  "scope": "T244 反射后两分式互补的定积分。教材主节：第5章第3节 区间再现与互补配对（P243）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "两分式互补",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "分式互补",
+          "sinx+cosx"
+        ]
+      },
+      {
+        "t": "区间再现",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "反射互补"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "互补|sinx\\+cosx|sin x \\+ cos x",
+    "exclude": [],
+    "named": [
+      "T244 反射后两分式互补的定积分",
+      "T244",
+      "反射后两分式互补的定积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现与互补配对（P243）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "作区间再现反射代换",
+      "body": "令 $t=\\frac{\\pi}{2}-x$，则 $\\sin t=\\cos x$、$\\cos t=\\sin x$，分母不变、分子互换：\n$$I = \\int_0^{\\pi/2} \\frac{\\cos x}{\\sin x + \\cos x}\\,dx$$",
+      "why": "当分子是分母两项之一且反射后两项互换时，必定走“相加凑 1”路线。"
+    },
+    {
+      "title": "原式与反射式相加凑常数 1",
+      "body": "$$2I = \\int_0^{\\pi/2} \\frac{\\sin x + \\cos x}{\\sin x + \\cos x}\\,dx = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}$$",
+      "why": "相加后复杂被积函数直接约分成 $1$，一步化繁为简。"
+    },
+    {
+      "title": "除以 2 得结论并验算",
+      "body": "故 $I = \\frac{\\pi}{4}$。因分母恒正且对称区间上 $\\sin x$ 与 $\\cos x$ 均值相等，结果必为区间长度的一半。",
+      "why": "易错提醒：必须先确认分母在区间内恒不为 $0$（如 $[0,\\pi/2]$ 上 $\\sin x+\\cos x\\ge 1$）。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{\\pi}{4}",
+    "text": "四分之派",
+    "example": "计算定积分 \\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x} dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "故 $I = \\frac{\\pi}{4}$。因分母恒正且对称区间上 $\\sin x$ 与 $\\cos x$ 均值相等，结果必为区间长度的一半。"
+  },
+  "pitfalls": [
+    "相加得 2I 后忘记除以 2",
+    "分母在区间内有零点时盲目相加"
+  ]
+}

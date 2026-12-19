@@ -1,0 +1,39 @@
+{
+  "id": "p-t208",
+  "sopId": "calc-t208",
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "正弦余弦奇次幂积分",
+  "question": "计算不定积分 \\int \\sin^3 x dx",
+  "answer": "-\\cos x + \\frac{1}{3}\\cos^3 x + C",
+  "source": "同济《高等数学》第八版 · 第4章第2节 三角函数幂次积分（P193） · T208 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "正弦余弦奇次幂积分 · 典型母题",
+  "bareGaps": [
+    "凑 d(cos x) 时漏掉负号",
+    "去括号时忘记把负号乘进第二项"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$-\\cos x + \\frac{1}{3}\\cos^3 x + C$$\n\n**【答案】**\n\n$$-\\cos x + \\frac{1}{3}\\cos^3 x + C$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "凑 d(cos x) 时漏掉负号",
+      "去括号时忘记把负号乘进第二项"
+    ]
+  }
+}

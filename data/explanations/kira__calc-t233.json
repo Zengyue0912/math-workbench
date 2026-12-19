@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t233",
+  "text": "先认题型——「多项式乘反三角函数的积分」，直接看母题：\n\n$$计算不定积分 \\int x\\arctan x dx$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：巧妙选原函数 $v = \\frac{x^2+1}{2}$（凑 $+1$ 抵消分母！）。\n\n按“反对幂指三”选 $u=\\arctan x$，$dv=x\\,dx$。这里取 $v = \\frac{x^2+1}{2}$（合法，因为只差常数 $\\frac{1}{2}$！）：\n$$\\int x\\arctan x\\,dx = \\frac{x^2+1}{2}\\arctan x - \\int \\frac{x^2+1}{2}\\cdot\\frac{1}{1+x^2}\\,dx$$\n\n避坑核心：神级技巧：选 $v=\\frac{x^2+1}{2}$ 可以把分母 $1+x^2$ 一刀约掉，省去假分式拆项！\n\n第 2 步：直接积出常数 $\\frac{1}{2}$。\n\n$$= \\frac{1+x^2}{2}\\arctan x - \\frac{1}{2}\\int 1\\,dx = \\frac{1+x^2}{2}\\arctan x - \\frac{x}{2} + C$$\n\n避坑核心：约分后剩余积分只剩 $\\int\\frac{1}{2}dx$，一步出答案。\n\n第 3 步：求导还原验算。\n\n$\\left(\\frac{1+x^2}{2}\\arctan x - \\frac{x}{2}\\right)' = x\\arctan x + \\frac{1+x^2}{2}\\cdot\\frac{1}{1+x^2} - \\frac{1}{2} = x\\arctan x$，完美！\n\n避坑核心：易错提醒：若选常规 $v=\\frac{x^2}{2}$，后续把 $\\frac{x^2}{1+x^2}$ 拆成 $1-\\frac{1}{1+x^2}$ 也会得到完全等价的结果。\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\frac{1+x^2}{2}\\arctan x - \\frac{x}{2} + C}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

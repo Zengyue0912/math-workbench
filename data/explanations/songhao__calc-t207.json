@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t207",
+  "text": "同学们好，我们一起来看看这道「三角恒等变换型积分」的经典母题：\n\n$$计算不定积分 \\int \\tan^2 x dx$$\n\n\n第 1 步，用恒等式 $\\tan^2 x = \\sec^2 x - 1$ 化为基本积分表项。\n\n基本积分表里没有 $\\tan^2 x$，但有 $\\int\\sec^2 x\\,dx = \\tan x + C$！利用 $1+\\tan^2 x=\\sec^2 x$ 改写：\n$$\\int \\tan^2 x\\,dx = \\int (\\sec^2 x - 1)\\,dx$$\n\n这里为什么要这样做呢？遇到 $\\tan^2 x$ 或 $\\cot^2 x$，第一反应就是用平方关系换成 $\\sec^2 x-1$ 或 $\\csc^2 x-1$。\n\n第 2 步，逐项套基本公式积分。\n\n$$\\int \\sec^2 x\\,dx - \\int 1\\,dx = \\tan x - x + C$$\n\n这里为什么要这样做呢？两项都是最基础原函数，零计算量。\n\n第 3 步，求导还原验算。\n\n$(\\tan x - x + C)' = \\sec^2 x - 1 = \\tan^2 x$，完全吻合。\n\n这里为什么要这样做呢？易错提醒：别把 $\\tan^2 x$ 强行拆成 $\\frac{\\sin^2 x}{\\cos^2 x}$ 绕远路。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\tan x - x + C}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

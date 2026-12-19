@@ -1,0 +1,94 @@
+{
+  "id": "calc-t231",
+  "version": 2,
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "幂函数乘对数的积分",
+  "difficulty": 2,
+  "scope": "T231 幂函数乘对数的积分。教材主节：第4章第3节 分部积分法（P204-P206）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "幂函数乘对数的积分",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T231",
+          "幂函数乘对数"
+        ]
+      },
+      {
+        "t": "不定积分",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "幂函数乘对数",
+    "exclude": [],
+    "named": [
+      "幂函数乘对数的积分",
+      "T231",
+      "T231 幂函数乘对数的积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第4章第3节 分部积分法（P204-P206）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T231 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "按“反对幂指三”选 $u = \\ln x$、$dv = x^2 dx$",
+      "body": "对数函数排在幂函数之前，必须选 $u = \\ln x$（求导变有理式 $\\frac{1}{x}$ 消掉对数！），$dv = x^2 dx = d\\left(\\frac{x^3}{3}\\right)$。",
+      "why": "千万别反着把 $\\ln x$ 放进 $dv$，否则越积越复杂！"
+    },
+    {
+      "title": "套分部积分公式并化简剩余积分",
+      "body": "$$\\int x^2\\ln x\\,dx = \\frac{x^3}{3}\\ln x - \\int \\frac{x^3}{3}\\cdot\\frac{1}{x}\\,dx = \\frac{x^3}{3}\\ln x - \\frac{1}{3}\\int x^2\\,dx$$",
+      "why": "剩余积分立刻退化为最简单的幂函数 $\\int x^2 dx$。"
+    },
+    {
+      "title": "算出剩余积分并收口",
+      "body": "$$= \\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$$",
+      "why": "注意 $\\frac{1}{3}\\cdot\\frac{1}{3}=\\frac{1}{9}$。"
+    },
+    {
+      "title": "求导还原验算",
+      "body": "$\\left(\\frac{x^3}{3}\\ln x - \\frac{x^3}{9}\\right)' = x^2\\ln x + \\frac{x^2}{3} - \\frac{x^2}{3} = x^2\\ln x$，精准还原！",
+      "why": "易错提醒：幂乘对数永远选对数作 $u$、幂函数进 $dv$。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C",
+    "text": "三分之一 x 立方 ln x 减九分之一 x 立方加 C",
+    "example": "计算不定积分 \\int x^2 \\ln x dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$\\left(\\frac{x^3}{3}\\ln x - \\frac{x^3}{9}\\right)' = x^2\\ln x + \\frac{x^2}{3} - \\frac{x^2}{3} = x^2\\ln x$，精准还原！"
+  },
+  "pitfalls": [
+    "按习惯把多项式 x² 选作 u 而把 ln x 放进 dv",
+    "最后一项系数 1/9 错算成 1/3"
+  ]
+}

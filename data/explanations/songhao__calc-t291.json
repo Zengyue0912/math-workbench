@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t291",
+  "text": "同学们好，我们一起来看看这道「极坐标曲线弧长」的经典母题：\n\n$$求心形线 r=a(1+\\cos\\theta)\\ (a>0) 的全长$$\n\n\n第 1 步，套极坐标弧长公式 $ds=\\sqrt{r^2+(r')^2}\\,d\\theta$。\n\n$r'= -a\\sin\\theta$，计算根号内表达式：\n$$r^2 + (r')^2 = a^2(1+2\\cos\\theta+\\cos^2\\theta+\\sin^2\\theta) = 2a^2(1+\\cos\\theta) = 4a^2\\cos^2\\frac{\\theta}{2}$$\n\n这里为什么要这样做呢？极坐标弧长一定要记住是 $\\sqrt{r^2+(r')^2}$，不是 $\\sqrt{1+(r')^2}$！\n\n第 2 步，利用对称性折半到 $[0,\\pi]$，确保去根号为正。\n\n在 $\\theta\\in[0,\\pi]$ 上 $\\frac{\\theta}{2}\\in[0,\\frac{\\pi}{2}]$，故 $\\cos\\frac{\\theta}{2}\\ge 0$，无需绝对值：\n$$L = 2\\int_0^{\\pi} 2a\\cos\\frac{\\theta}{2}\\,d\\theta$$\n\n这里为什么要这样做呢？若不折半直接从 $0$ 积到 $2\\pi$，在 $(\\pi,2\\pi)$ 上 $\\cos\\frac{\\theta}{2}<0$，不去绝对值会算成 $0$！\n\n第 3 步，计算定积分并验算。\n\n$$L = 4a\\left[2\\sin\\frac{\\theta}{2}\\right]_0^{\\pi} = 8a$$\n量级验算：心形线跨度约 $2a$，周长 $8a$ 大于同宽圆周长 $2\\pi a\\approx 6.28a$，合理准确！\n\n这里为什么要这样做呢？易错提醒：$\\sqrt{\\cos^2(\\theta/2)} = |\\cos(\\theta/2)|$，折半到 $[0,\\pi]$ 是避开算成 $0$ 的铁律。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{8a}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

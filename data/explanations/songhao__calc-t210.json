@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t210",
+  "text": "同学们好，我们一起来看看这道「正切正割幂型积分」的经典母题：\n\n$$计算不定积分 \\int \\tan^3 x \\sec^2 x dx$$\n\n\n第 1 步，识别 $\\sec^2 x\\,dx = d(\\tan x)$ 黄金凑微分结构。\n\n因 $\\sec x$ 为偶次幂 $\\sec^2 x$，正好整体凑成 $d(\\tan x)$：\n$$\\int \\tan^3 x\\sec^2 x\\,dx = \\int \\tan^3 x\\,d(\\tan x)$$\n\n这里为什么要这样做呢？口诀：$\\sec$ 偶次留 $\\sec^2$ 凑 $d(\\tan x)$；$\\tan$ 奇次留 $\\sec\\tan$ 凑 $d(\\sec x)$！\n\n第 2 步，按幂函数直接积分。\n\n$$= \\frac{1}{4}\\tan^4 x + C$$\n\n这里为什么要这样做呢？一步到位，无需再拆成 $\\sin/\\cos$。\n\n第 3 步，用第二条路线 $d(\\sec x)$ 交叉验算。\n\n若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！\n\n这里为什么要这样做呢？易错提醒：两条路线答案相差常数，均正确。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\frac{1}{4}\\tan^4 x + C}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

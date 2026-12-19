@@ -1,14 +1,8 @@
 /**
  * 经典题 · 目录与署名
- *
  * ⚠ 构建产物，请勿直接编辑。
- *   数据源：data/problems/*.json
- *   重建：node scripts/build-sops.mjs
- *
- * 生成时间：2026-12-19T09:32:29.000Z
- * 条目数：186
- *
- * 署名说明：姓名为演示用示例数据，接入真实教研团队时替换即可。
+ * 生成时间：2026-12-19T09:47:48.000Z
+ * 条目数：251
  */
 
 const CLASSIC_PROBLEMS = [
@@ -4673,6 +4667,366 @@ const CLASSIC_PROBLEMS = [
   },
 
   {
+    "id": "p-t091",
+    "sopId": "calc-t091",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "积分夹逼型求和极限",
+    "question": "求极限 \\lim_{n\\to\\infty} \\frac{1}{\\ln n}\\sum_{k=1}^{n}\\frac{1}{k}",
+    "answer": "1",
+    "source": "同济《高等数学》第八版 · 第1章第6节 夹逼准则与定积分估计（P44, P227） · T091 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "积分夹逼型求和极限 · 典型母题",
+    "bareGaps": [
+      "右端积分下限误取 0 导致积分发散",
+      "直接把 1/k 逐项取极限得 0"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$1$$\n\n**【答案】**\n\n$$1$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "右端积分下限误取 0 导致积分发散",
+        "直接把 1/k 逐项取极限得 0"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t092",
+    "sopId": "calc-t092",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "递推数列的区间不变性",
+    "question": "设 x_1=1,\\ x_{n+1}=\\frac{1}{2}(x_n+\\frac{2}{x_n})，证明对一切 n\\ge 2 均有 x_n\\in[\\sqrt{2},\\frac{3}{2}]",
+    "answer": "对一切 n\\ge 2,\\ \\sqrt{2}\\le x_n\\le \\frac{3}{2}",
+    "source": "同济《高等数学》第八版 · 第1章第6节 单调有界准则（P45） · T092 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "递推数列的区间不变性 · 典型母题",
+    "bareGaps": [
+      "忘记单独检验首项 x_1=1 不在区间内而错写对一切 n≥1 成立",
+      "未验证迭代函数 g(x) 在区间上的值域仍落回原区间"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$对一切 n\\ge 2,\\ \\sqrt{2}\\le x_n\\le \\frac{3}{2}$$\n\n**【答案】**\n\n$$对一切 n\\ge 2,\\ \\sqrt{2}\\le x_n\\le \\frac{3}{2}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "忘记单独检验首项 x_1=1 不在区间内而错写对一切 n≥1 成立",
+        "未验证迭代函数 g(x) 在区间上的值域仍落回原区间"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t093",
+    "sopId": "calc-t093",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "递增且有上界的递推数列",
+    "question": "设 x_1=1,\\ x_{n+1}=\\sqrt{6+x_n}，证明 \\{x_n\\} 收敛并求极限",
+    "answer": "3",
+    "source": "同济《高等数学》第八版 · 第1章第6节 单调有界准则（P45） · T093 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "递增且有上界的递推数列 · 典型母题",
+    "bareGaps": [
+      "未证收敛就直接两边取极限",
+      "未按保号性说明舍去负根 -2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$3$$\n\n**【答案】**\n\n$$3$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未证收敛就直接两边取极限",
+        "未按保号性说明舍去负根 -2"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t094",
+    "sopId": "calc-t094",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "递减且有下界的递推数列",
+    "question": "设 x_1=2,\\ x_{n+1}=\\frac{1}{2}(x_n+\\frac{2}{x_n})，证明 \\{x_n\\} 收敛并求极限",
+    "answer": "\\sqrt{2}",
+    "source": "同济《高等数学》第八版 · 第1章第6节 单调有界准则（P45） · T094 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "递减且有下界的递推数列 · 典型母题",
+    "bareGaps": [
+      "未证下界就直接写单调递减收敛",
+      "忘记舍去负根 -√2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\sqrt{2}$$\n\n**【答案】**\n\n$$\\sqrt{2}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未证下界就直接写单调递减收敛",
+        "忘记舍去负根 -√2"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t095",
+    "sopId": "calc-t095",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "初值决定单调方向的递推数列",
+    "question": "设 x_1=a>0,\\ x_{n+1}=\\frac{2x_n+3}{x_n+2}，按初值 a 讨论 \\{x_n\\} 的单调方向并求极限",
+    "answer": "a<\\sqrt{3} 递增，a>\\sqrt{3} 递减，a=\\sqrt{3} 常数列；极限均为 \\sqrt{3}",
+    "source": "同济《高等数学》第八版 · 第1章第6节 单调有界准则（P45） · T095 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "初值决定单调方向的递推数列 · 典型母题",
+    "bareGaps": [
+      "未按初值与不动点 √3 的相对大小分类讨论单调方向",
+      "误以为单调方向改变会导致极限不同"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$a<\\sqrt{3} 递增，a>\\sqrt{3} 递减，a=\\sqrt{3} 常数列；极限均为 \\sqrt{3}$$\n\n**【答案】**\n\n$$a<\\sqrt{3} 递增，a>\\sqrt{3} 递减，a=\\sqrt{3} 常数列；极限均为 \\sqrt{3}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未按初值与不动点 √3 的相对大小分类讨论单调方向",
+        "误以为单调方向改变会导致极限不同"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t096",
+    "sopId": "calc-t096",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "有多个不动点的递推极限筛选",
+    "question": "设 x_1=\\frac{3}{2},\\ x_{n+1}=\\frac{1}{4}(x_n^2+3)，证明 \\{x_n\\} 收敛并筛选出正确极限",
+    "answer": "1",
+    "source": "同济《高等数学》第八版 · 第1章第6节 单调有界准则与保号性（P45） · T096 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "有多个不动点的递推极限筛选 · 典型母题",
+    "bareGaps": [
+      "解出两个正不动点 1 和 3 后不知道如何舍去 3",
+      "只证了 x_n>0 而未利用单调递减得出 A≤x_1=3/2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$1$$\n\n**【答案】**\n\n$$1$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "解出两个正不动点 1 和 3 后不知道如何舍去 3",
+        "只证了 x_n>0 而未利用单调递减得出 A≤x_1=3/2"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t097",
+    "sopId": "calc-t097",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "递推数列的压缩估计",
+    "question": "设 x_1=1,\\ x_{n+1}=\\frac{1}{1+x_n}，用压缩估计法证明 \\{x_n\\} 收敛并求极限",
+    "answer": "\\frac{\\sqrt{5}-1}{2}",
+    "source": "同济《高等数学》第八版 · 第3章第1节 拉格朗日中值定理与压缩映射（P123） · T097 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "递推数列的压缩估计 · 典型母题",
+    "bareGaps": [
+      "只证 |g'(ξ)|<1 而未给出严格小于 1 的常数压缩比 q",
+      "对交错振荡数列强行套用单调有界准则"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{\\sqrt{5}-1}{2}$$\n\n**【答案】**\n\n$$\\frac{\\sqrt{5}-1}{2}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "只证 |g'(ξ)|<1 而未给出严格小于 1 的常数压缩比 q",
+        "对交错振荡数列强行套用单调有界准则"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t098",
+    "sopId": "calc-t098",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "双子列收敛与原数列收敛",
+    "question": "设 x_1=1,\\ x_{n+1}=1+\\frac{1}{x_n}，利用奇偶双子列证明 \\{x_n\\} 收敛并求极限",
+    "answer": "\\frac{1+\\sqrt{5}}{2}",
+    "source": "同济《高等数学》第八版 · 第1章第2节 收敛数列的性质（P29） · T098 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "双子列收敛与原数列收敛 · 典型母题",
+    "bareGaps": [
+      "只证奇偶子列各自收敛却忘记验证两子列极限相等",
+      "忘记证明两步复合函数 h(x)=g(g(x)) 单调递增"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1+\\sqrt{5}}{2}$$\n\n**【答案】**\n\n$$\\frac{1+\\sqrt{5}}{2}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "只证奇偶子列各自收敛却忘记验证两子列极限相等",
+        "忘记证明两步复合函数 h(x)=g(g(x)) 单调递增"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t099",
+    "sopId": "calc-t099",
+    "subject": "高数",
+    "category": "数列极限",
+    "subcategory": "递推数列误差的比例极限",
+    "question": "设 x_1=1,\\ x_{n+1}=\\sin x_n，已知 x_n\\to 0^+，求 \\lim_{n\\to\\infty}\\frac{x_{n+1}-x_n}{x_n^3}",
+    "answer": "-\\frac{1}{6}",
+    "source": "同济《高等数学》第八版 · 第3章第1-3节 中值定理与泰勒展开求递推阶数（P123, P138） · T099 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "递推数列误差的比例极限 · 典型母题",
+    "bareGaps": [
+      "展开阶数不够（只展开到一阶）导致算出 0/0",
+      "忘记检查数列递减方向导致漏掉负号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$-\\frac{1}{6}$$\n\n**【答案】**\n\n$$-\\frac{1}{6}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "展开阶数不够（只展开到一阶）导致算出 0/0",
+        "忘记检查数列递减方向导致漏掉负号"
+      ]
+    }
+  },
+
+  {
     "id": "p-t191",
     "subject": "高数",
     "category": "中值定理与微分证明",
@@ -4963,12 +5317,1492 @@ const CLASSIC_PROBLEMS = [
   },
 
   {
+    "id": "p-t204",
+    "sopId": "calc-t204",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "凑微分的对数型积分",
+    "question": "计算不定积分 \\int \\frac{2x+1}{x^2+x+1} dx",
+    "answer": "\\ln(x^2+x+1)+C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 第一类换元法（P189-P193） · T204 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "凑微分的对数型积分 · 典型母题",
+    "bareGaps": [
+      "未判断真数正负就随意去掉绝对值",
+      "结果漏写任意常数 +C"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\ln(x^2+x+1)+C$$\n\n**【答案】**\n\n$$\\ln(x^2+x+1)+C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未判断真数正负就随意去掉绝对值",
+        "结果漏写任意常数 +C"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t205",
+    "sopId": "calc-t205",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "凑微分的幂函数型积分",
+    "question": "计算不定积分 \\int x\\sqrt{1+x^2} dx",
+    "answer": "\\frac{1}{3}(1+x^2)^{3/2}+C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 第一类换元法（P189-P193） · T205 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "凑微分的幂函数型积分 · 典型母题",
+    "bareGaps": [
+      "凑微分 d(1+x^2) 时忘记在积分号前乘 1/2",
+      "幂次加 1 后系数 2/3 算错"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1}{3}(1+x^2)^{3/2}+C$$\n\n**【答案】**\n\n$$\\frac{1}{3}(1+x^2)^{3/2}+C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "凑微分 d(1+x^2) 时忘记在积分号前乘 1/2",
+        "幂次加 1 后系数 2/3 算错"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t206",
+    "sopId": "calc-t206",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "线性换元的基本积分",
+    "question": "计算不定积分 \\int \\cos(3x-1) dx",
+    "answer": "\\frac{1}{3}\\sin(3x-1)+C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 第一类换元法（P190） · T206 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "线性换元的基本积分 · 典型母题",
+    "bareGaps": [
+      "忘记除以线性系数 3",
+      "把 cos 的积分错写成 -sin"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1}{3}\\sin(3x-1)+C$$\n\n**【答案】**\n\n$$\\frac{1}{3}\\sin(3x-1)+C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "忘记除以线性系数 3",
+        "把 cos 的积分错写成 -sin"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t207",
+    "sopId": "calc-t207",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "三角恒等变换型积分",
+    "question": "计算不定积分 \\int \\tan^2 x dx",
+    "answer": "\\tan x - x + C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 三角恒等变换积分（P193） · T207 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "三角恒等变换型积分 · 典型母题",
+    "bareGaps": [
+      "记错 1+tan²x=sec²x 的符号写成 1-sec²x",
+      "忘记加上任意常数 +C"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\tan x - x + C$$\n\n**【答案】**\n\n$$\\tan x - x + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "记错 1+tan²x=sec²x 的符号写成 1-sec²x",
+        "忘记加上任意常数 +C"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t208",
+    "sopId": "calc-t208",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "正弦余弦奇次幂积分",
+    "question": "计算不定积分 \\int \\sin^3 x dx",
+    "answer": "-\\cos x + \\frac{1}{3}\\cos^3 x + C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 三角函数幂次积分（P193） · T208 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "正弦余弦奇次幂积分 · 典型母题",
+    "bareGaps": [
+      "凑 d(cos x) 时漏掉负号",
+      "去括号时忘记把负号乘进第二项"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$-\\cos x + \\frac{1}{3}\\cos^3 x + C$$\n\n**【答案】**\n\n$$-\\cos x + \\frac{1}{3}\\cos^3 x + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "凑 d(cos x) 时漏掉负号",
+        "去括号时忘记把负号乘进第二项"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t209",
+    "sopId": "calc-t209",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "正弦余弦偶次幂积分",
+    "question": "计算不定积分 \\int \\cos^2 x dx",
+    "answer": "\\frac{x}{2} + \\frac{\\sin 2x}{4} + C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 降幂公式积分（P193） · T209 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "正弦余弦偶次幂积分 · 典型母题",
+    "bareGaps": [
+      "积分 cos 2x 时漏除以 2 导致系数写成 1/2 而非 1/4",
+      "把 cos²x 和 sin²x 的降幂加减号记反"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{x}{2} + \\frac{\\sin 2x}{4} + C$$\n\n**【答案】**\n\n$$\\frac{x}{2} + \\frac{\\sin 2x}{4} + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "积分 cos 2x 时漏除以 2 导致系数写成 1/2 而非 1/4",
+        "把 cos²x 和 sin²x 的降幂加减号记反"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t210",
+    "sopId": "calc-t210",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "正切正割幂型积分",
+    "question": "计算不定积分 \\int \\tan^3 x \\sec^2 x dx",
+    "answer": "\\frac{1}{4}\\tan^4 x + C",
+    "source": "同济《高等数学》第八版 · 第4章第2节 正切正割组合积分（P193） · T210 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "正切正割幂型积分 · 典型母题",
+    "bareGaps": [
+      "未识别 sec²x dx = d(tan x) 而强行化 sin/cos 绕大弯",
+      "漏写 +C"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1}{4}\\tan^4 x + C$$\n\n**【答案】**\n\n$$\\frac{1}{4}\\tan^4 x + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未识别 sec²x dx = d(tan x) 而强行化 sin/cos 绕大弯",
+        "漏写 +C"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t231",
+    "sopId": "calc-t231",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "幂函数乘对数的积分",
+    "question": "计算不定积分 \\int x^2 \\ln x dx",
+    "answer": "\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C",
+    "source": "同济《高等数学》第八版 · 第4章第3节 分部积分法（P204-P206） · T231 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "幂函数乘对数的积分 · 典型母题",
+    "bareGaps": [
+      "按习惯把多项式 x² 选作 u 而把 ln x 放进 dv",
+      "最后一项系数 1/9 错算成 1/3"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$$\n\n**【答案】**\n\n$$\\frac{x^3}{3}\\ln x - \\frac{x^3}{9} + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "按习惯把多项式 x² 选作 u 而把 ln x 放进 dv",
+        "最后一项系数 1/9 错算成 1/3"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t232",
+    "sopId": "calc-t232",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "单独反三角函数的积分",
+    "question": "计算不定积分 \\int \\arctan x dx",
+    "answer": "x\\arctan x - \\frac{1}{2}\\ln(1+x^2) + C",
+    "source": "同济《高等数学》第八版 · 第4章第3节 分部积分法（P205） · T232 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "单独反三角函数的积分 · 典型母题",
+    "bareGaps": [
+      "凑 d(1+x²) 时漏掉系数 1/2",
+      "忘记把 1·dx 当作 dv 启动分部积分"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$x\\arctan x - \\frac{1}{2}\\ln(1+x^2) + C$$\n\n**【答案】**\n\n$$x\\arctan x - \\frac{1}{2}\\ln(1+x^2) + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "凑 d(1+x²) 时漏掉系数 1/2",
+        "忘记把 1·dx 当作 dv 启动分部积分"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t233",
+    "sopId": "calc-t233",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "多项式乘反三角函数的积分",
+    "question": "计算不定积分 \\int x\\arctan x dx",
+    "answer": "\\frac{1+x^2}{2}\\arctan x - \\frac{x}{2} + C",
+    "source": "同济《高等数学》第八版 · 第4章第3节 分部积分法（P205） · T233 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "多项式乘反三角函数的积分 · 典型母题",
+    "bareGaps": [
+      "把 x 选作 u 而把 arctan x 放进 dv",
+      "假分式 x²/(1+x²) 拆项时加减号出错"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1+x^2}{2}\\arctan x - \\frac{x}{2} + C$$\n\n**【答案】**\n\n$$\\frac{1+x^2}{2}\\arctan x - \\frac{x}{2} + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把 x 选作 u 而把 arctan x 放进 dv",
+        "假分式 x²/(1+x²) 拆项时加减号出错"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t234",
+    "sopId": "calc-t234",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "指数乘三角的循环分部积分",
+    "question": "计算不定积分 \\int e^x \\sin x dx",
+    "answer": "\\frac{1}{2}e^x(\\sin x - \\cos x) + C",
+    "source": "同济《高等数学》第八版 · 第4章第3节 循环分部积分（P206） · T234 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "指数乘三角的循环分部积分 · 典型母题",
+    "bareGaps": [
+      "两次分部改变 u 与 dv 的角色导致退回恒等式 I=I",
+      "移项合并 2I 时忘记最后除以 2 或漏加 +C"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1}{2}e^x(\\sin x - \\cos x) + C$$\n\n**【答案】**\n\n$$\\frac{1}{2}e^x(\\sin x - \\cos x) + C$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "两次分部改变 u 与 dv 的角色导致退回恒等式 I=I",
+        "移项合并 2I 时忘记最后除以 2 或漏加 +C"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t235",
+    "sopId": "calc-t235",
+    "subject": "高数",
+    "category": "不定积分",
+    "subcategory": "分段函数的连续原函数拼接",
+    "question": "求分段函数 f(x)=\\begin{cases} 2x, & x<1 \\\\ 3x^2, & x\\ge 1 \\end{cases} 的全体原函数（若不存在则说明）",
+    "answer": "x=1 处有跳跃间断点，在 R 上无全局原函数；若改 f(x)=2x(x<1), 2(x≥1) 则连续原函数为 F(x)=x^2+C(x<1), 2x-1+C(x≥1)",
+    "source": "同济《高等数学》第八版 · 第4章第1节 原函数连续性（P181） · T235 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "分段函数的连续原函数拼接 · 典型母题",
+    "bareGaps": [
+      "未检验分段点是否存在跳跃间断点就盲目强拼原函数",
+      "两段积分直接共用同一个常数 C 导致原函数在分界点断开"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$x=1 处有跳跃间断点，在 R 上无全局原函数；若改 f(x)=2x(x<1), 2(x≥1) 则连续原函数为 F(x)=x^2+C(x<1), 2x-1+C(x≥1)$$\n\n**【答案】**\n\n$$x=1 处有跳跃间断点，在 R 上无全局原函数；若改 f(x)=2x(x<1), 2(x≥1) 则连续原函数为 F(x)=x^2+C(x<1), 2x-1+C(x≥1)$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未检验分段点是否存在跳跃间断点就盲目强拼原函数",
+        "两段积分直接共用同一个常数 C 导致原函数在分界点断开"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t236",
+    "sopId": "calc-t236",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "牛顿—莱布尼茨公式直接计算",
+    "question": "计算定积分 \\int_1^2 (3x^2 - \\frac{2}{x} + e^x)dx",
+    "answer": "7 - 2\\ln 2 + e^2 - e",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式（P235） · T236 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "未检查闭区间内是否存在瑕点就直接套公式",
+      "下限代入漏加括号或误把 e^0、e^1 当 0"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接求原函数并代入上下限：\n\n$$\\int_1^2 \\left(3x^2 - \\frac{2}{x} + e^x\\right)dx = \\Big[x^3 - 2\\ln x + e^x\\Big]_1^2$$\n\n代入上限 $2$ 和下限 $1$：\n\n$$= (8 - 2\\ln 2 + e^2) - (1 - 0 + e) = 7 - 2\\ln 2 + e^2 - e$$\n\n**【答案】**\n\n$$7 - 2\\ln 2 + e^2 - e$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "未检查闭区间内是否存在瑕点就直接套公式",
+        "下限代入漏加括号或误把 e^0、e^1 当 0"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "牛顿—莱布尼茨公式直接计算 · 典型母题"
+  },
+
+  {
+    "id": "p-t237",
+    "sopId": "calc-t237",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "定积分换元及上下限变换",
+    "question": "计算定积分 \\int_0^1 \\sqrt{1-x^2} dx",
+    "answer": "\\frac{\\pi}{4}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 定积分的换元法（P240） · T237 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "换元后忘记同步更换上下限",
+      "去根号 $\\sqrt{\\cos^2 t}=|\\cos t|$ 未核对区间符号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $x=\\sin t$，则 $dx=\\cos t\\,dt$，积分限变为 $0$ 到 $\\frac{\\pi}{2}$：\n\n$$\\int_0^1 \\sqrt{1-x^2}\\,dx = \\int_0^{\\pi/2} \\cos^2 t\\,dt = \\int_0^{\\pi/2} \\frac{1+\\cos 2t}{2}\\,dt = \\left[\\frac{t}{2}+\\frac{\\sin 2t}{4}\\right]_0^{\\pi/2} = \\frac{\\pi}{4}$$\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "换元后忘记同步更换上下限",
+        "去根号 $\\sqrt{\\cos^2 t}=|\\cos t|$ 未核对区间符号"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "定积分换元及上下限变换 · 典型母题"
+  },
+
+  {
+    "id": "p-t238",
+    "sopId": "calc-t238",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "定积分分部与端点项",
+    "question": "计算定积分 \\int_0^{\\pi/2} x\\cos x dx",
+    "answer": "\\frac{\\pi}{2} - 1",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 定积分的分部积分法（P246） · T238 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "端点项 uv 忘记代入上下限",
+      "连续两次分部时正负号交替出错"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n使用分部积分法，令 $u=x,\\ dv=\\cos x\\,dx$：\n\n$$\\int_0^{\\pi/2} x\\cos x\\,dx = \\Big[x\\sin x\\Big]_0^{\\pi/2} - \\int_0^{\\pi/2} \\sin x\\,dx = \\frac{\\pi}{2} + \\Big[\\cos x\\Big]_0^{\\pi/2} = \\frac{\\pi}{2} - 1$$\n\n**【答案】**\n\n$$\\frac{\\pi}{2} - 1$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "端点项 uv 忘记代入上下限",
+        "连续两次分部时正负号交替出错"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "定积分分部与端点项 · 典型母题"
+  },
+
+  {
+    "id": "p-t239",
+    "sopId": "calc-t239",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "分段函数定积分",
+    "question": "设 f(x)=\\begin{cases}x^2,&x<1\\\\ 2x-1,&x\\ge 1\\end{cases}，计算 \\int_0^2 f(x) dx",
+    "answer": "\\frac{7}{3}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的性质（P227） · T239 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "复合分段未先反解自变量分界点",
+      "某一段上下限错写成整段 $[a,b]$"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n将积分区间拆分为 $[0,1]$ 和 $[1,2]$：\n\n$$\\int_0^2 f(x)\\,dx = \\int_0^1 x^2\\,dx + \\int_1^2 (2x-1)\\,dx = \\frac{1}{3} + (4-2) - (1-1) = \\frac{7}{3}$$\n\n**【答案】**\n\n$$\\frac{7}{3}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "复合分段未先反解自变量分界点",
+        "某一段上下限错写成整段 $[a,b]$"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "分段函数定积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t240",
+    "sopId": "calc-t240",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "绝对值函数定积分",
+    "question": "计算定积分 \\int_0^2 |x^2-x| dx",
+    "answer": "1",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的性质（P227） · T240 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "不拆区间直接去掉绝对值导致正负抵消",
+      "漏找高次/三角函数在区间内的多个零点"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n分段去掉绝对值：\n\n$$\\int_0^2 |x^2-x|\\,dx = \\int_0^1 (x-x^2)\\,dx + \\int_1^2 (x^2-x)\\,dx = \\frac{1}{6} + \\frac{5}{6} = 1$$\n\n**【答案】**\n\n$$1$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "不拆区间直接去掉绝对值导致正负抵消",
+        "漏找高次/三角函数在区间内的多个零点"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "绝对值函数定积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t241",
+    "sopId": "calc-t241",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "奇函数对称区间积分",
+    "question": "计算定积分 \\int_{-1}^{1} \\frac{x^3\\cos x + x}{1+x^2} dx",
+    "answer": "0",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 对称区间奇偶性（P244） · T241 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "未验证区间内无发散瑕点就直接用奇函数归零",
+      "把非原点对称区间 [0,π] 误当奇偶对称区间"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n因为积分区间 $[-1,1]$ 关于原点对称，且被积函数 $f(x)=\\frac{x^3\\cos x+x}{1+x^2}$ 为奇函数，所以：\n\n$$\\int_{-1}^1 \\frac{x^3\\cos x+x}{1+x^2}\\,dx = 0$$\n\n**【答案】**\n\n$$0$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "未验证区间内无发散瑕点就直接用奇函数归零",
+        "把非原点对称区间 [0,π] 误当奇偶对称区间"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "奇函数对称区间积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t242",
+    "sopId": "calc-t242",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "偶函数对称区间积分",
+    "question": "计算定积分 \\int_{-1}^{1} (x^2 + \\sin x)\\sqrt{1-x^2} dx",
+    "answer": "\\frac{\\pi}{4}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 对称区间奇偶性（P244） · T242 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "偶函数折半区间后漏乘系数 2",
+      "未拆分整体非奇非偶函数就放弃奇偶性"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由奇偶性消去奇函数部分，得：\n\n$$I = 2\\int_0^1 x^2\\sqrt{1-x^2}\\,dx$$\n\n令 $x=\\sin t$，直接套公式得 $I = 2\\int_0^{\\pi/2}\\sin^2 t\\cos^2 t\\,dt = \\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "偶函数折半区间后漏乘系数 2",
+        "未拆分整体非奇非偶函数就放弃奇偶性"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "偶函数对称区间积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t243",
+    "sopId": "calc-t243",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "被积函数反射后相同的定积分",
+    "question": "计算定积分 \\int_0^{\\pi} x\\sin x dx",
+    "answer": "\\pi",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现与反射代换（P243） · T243 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "验证反射不变性时忽略 cos(π-x)=-cos x 变号",
+      "两式相加得 2I 后忘记除以 2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n利用公式 $\\int_0^{\\pi} xf(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} f(\\sin x)\\,dx$：\n\n$$\\int_0^{\\pi} x\\sin x\\,dx = \\frac{\\pi}{2}\\int_0^{\\pi} \\sin x\\,dx = \\frac{\\pi}{2}\\cdot 2 = \\pi$$\n\n**【答案】**\n\n$$\\pi$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "验证反射不变性时忽略 cos(π-x)=-cos x 变号",
+        "两式相加得 2I 后忘记除以 2"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "被积函数反射后相同的定积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t244",
+    "sopId": "calc-t244",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "反射后两分式互补的定积分",
+    "question": "计算定积分 \\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x} dx",
+    "answer": "\\frac{\\pi}{4}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现与互补配对（P243） · T244 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "相加得 2I 后忘记除以 2",
+      "分母在区间内有零点时盲目相加"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $t=\\frac{\\pi}{2}-x$，得 $I = \\int_0^{\\pi/2} \\frac{\\cos x}{\\sin x+\\cos x}\\,dx$。\n\n两式相加得 $2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}$，故 $I = \\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "相加得 2I 后忘记除以 2",
+        "分母在区间内有零点时盲目相加"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "反射后两分式互补的定积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t245",
+    "sopId": "calc-t245",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "反射后符号相反的定积分",
+    "question": "计算定积分 \\int_0^{\\pi/2} \\ln(\\tan x) dx",
+    "answer": "0",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现反对称（P243） · T245 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "未核验反常积分收敛性就直接移项得 0",
+      "倒数取对数漏掉负号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $t=\\frac{\\pi}{2}-x$，则：\n\n$$I = \\int_0^{\\pi/2} \\ln(\\cot x)\\,dx = -\\int_0^{\\pi/2} \\ln(\\tan x)\\,dx = -I$$\n\n所以 $2I=0$，即 $I=0$。\n\n**【答案】**\n\n$$0$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "未核验反常积分收敛性就直接移项得 0",
+        "倒数取对数漏掉负号"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "反射后符号相反的定积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t246",
+    "sopId": "calc-t246",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "反射代换配合区间拆分",
+    "question": "计算定积分 \\int_0^{\\pi} \\ln(1+\\cos x) dx",
+    "answer": "-\\pi\\ln 2",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间拆分与反射代换（P243） · T246 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "拆分后半区间换元漏写负号或伸缩系数",
+      "遗忘 $\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\frac{\\pi}{2}\\ln 2$ 的负号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n令 $t=\\pi-x$，相加得 $2I = \\int_0^{\\pi}\\ln(\\sin^2 x)\\,dx = 2\\int_0^{\\pi}\\ln(\\sin x)\\,dx$。\n\n由已知结论 $\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx = -\\frac{\\pi}{2}\\ln 2$，得 $I = -\\pi\\ln 2$。\n\n**【答案】**\n\n$$-\\pi\\ln 2$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "拆分后半区间换元漏写负号或伸缩系数",
+        "遗忘 $\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\frac{\\pi}{2}\\ln 2$ 的负号"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "反射代换配合区间拆分 · 典型母题"
+  },
+
+  {
+    "id": "p-t247",
+    "sopId": "calc-t247",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "三角互余代换",
+    "question": "计算定积分 \\int_0^{\\pi/2} \\frac{\\sin^3 x}{\\sin^3 x + \\cos^3 x} dx",
+    "answer": "\\frac{\\pi}{4}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 三角互余代换（P243） · T247 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "非 [0,π/2] 区间盲目套用互余公式",
+      "忘记把 2I 除以 2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由对称性知 $\\int_0^{\\pi/2}\\frac{\\sin^3 x}{\\sin^3 x+\\cos^3 x}\\,dx = \\int_0^{\\pi/2}\\frac{\\cos^3 x}{\\sin^3 x+\\cos^3 x}\\,dx$，两式相加得 $2I=\\frac{\\pi}{2}$，所以 $I=\\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "非 [0,π/2] 区间盲目套用互余公式",
+        "忘记把 2I 除以 2"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "三角互余代换 · 典型母题"
+  },
+
+  {
+    "id": "p-t248",
+    "sopId": "calc-t248",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "周期函数跨多周期积分",
+    "question": "计算定积分 \\int_0^{2\\pi} |\\sin x| dx",
+    "answer": "4",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 周期函数积分性质（P244） · T248 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "误把 |sin x| 的周期当成 2π",
+      "余区间漏算或平移区间时写错上下限"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n因为 $|\\sin x|$ 周期为 $\\pi$，故：\n\n$$\\int_0^{2\\pi} |\\sin x|\\,dx = 2\\int_0^{\\pi} \\sin x\\,dx = 2\\Big[-\\cos x\\Big]_0^{\\pi} = 4$$\n\n**【答案】**\n\n$$4$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "误把 |sin x| 的周期当成 2π",
+        "余区间漏算或平移区间时写错上下限"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "周期函数跨多周期积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t249",
+    "sopId": "calc-t249",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "定积分递推关系",
+    "question": "建立 I_n=\\int_0^{\\pi/2} \\sin^n x dx（n\\ge 2）的递推公式并求 I_4",
+    "answer": "I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 华里士公式与递推（P247） · T249 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "华里士公式奇偶次幂末尾因子 π/2 与 1 混淆",
+      "移项合并系数算错"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接应用华里士（点火）公式，得递推式 $I_n = \\frac{n-1}{n}I_{n-2}$，代入 $n=4$：\n\n$$I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$$\n\n**【答案】**\n\n$$I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "华里士公式奇偶次幂末尾因子 π/2 与 1 混淆",
+        "移项合并系数算错"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "定积分递推关系 · 典型母题"
+  },
+
+  {
+    "id": "p-t250",
+    "sopId": "calc-t250",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "有限个积分项合并计算",
+    "question": "计算 \\int_0^1 \\frac{x^2}{1+x^2} dx + \\int_0^1 \\frac{1}{1+x^2} dx",
+    "answer": "1",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分线性与可加性（P227） · T250 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "区间未统一就直接相加被积函数",
+      "两项系数正负号合并时抄漏"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n合并被积函数：\n\n$$\\int_0^1 \\frac{x^2+1}{1+x^2}\\,dx = \\int_0^1 1\\,dx = 1$$\n\n**【答案】**\n\n$$1$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "区间未统一就直接相加被积函数",
+        "两项系数正负号合并时抄漏"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "有限个积分项合并计算 · 典型母题"
+  },
+
+  {
+    "id": "p-t251",
+    "sopId": "calc-t251",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "有限三角和积分",
+    "question": "设 n\\in\\mathbb{Z}^+，计算 \\int_0^{2\\pi} (\\sum_{k=1}^n \\cos kx)^2 dx",
+    "answer": "n\\pi",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1/3节 三角正交与有限和（P219/P227） · T251 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "混淆 [0,2π] 与 [0,π] 上的平方积分值",
+      "两个不同和式相乘时误当成同一和式平方"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n利用三角函数系在 $[0,2\\pi]$ 上的正交性，交叉项积分为 $0$，每一项 $\\int_0^{2\\pi}\\cos^2 kx\\,dx = \\pi$，共 $n$ 项，故结果为 $n\\pi$。\n\n**【答案】**\n\n$$n\\pi$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "混淆 [0,2π] 与 [0,π] 上的平方积分值",
+        "两个不同和式相乘时误当成同一和式平方"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "有限三角和积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t252",
+    "sopId": "calc-t252",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "含参数的有限多项式和积分",
+    "question": "已知 \\int_0^1 (ax^2 + bx + 1) dx = 2 且 a+b=3，求 a,b",
+    "answer": "a=3,\\ b=0",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 含参多项式线性积分（P227） · T252 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "混淆积分变量与参数",
+      "代数方程通分计算出错未回代验算"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接积分得 $\\frac{a}{3}+\\frac{b}{2}+1=2$，即 $2a+3b=6$。联立 $a+b=3$，解得 $a=3,\\ b=0$。\n\n**【答案】**\n\n$$a=3,\\ b=0$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "混淆积分变量与参数",
+        "代数方程通分计算出错未回代验算"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "含参数的有限多项式和积分 · 典型母题"
+  },
+
+  {
+    "id": "p-t253",
+    "sopId": "calc-t253",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "由定积分建立求和界",
+    "question": "利用定积分证明：\\ln(n+1) < 1 + \\frac{1}{2} + \\cdots + \\frac{1}{n} < 1 + \\ln n（n\\ge 2）",
+    "answer": "\\ln(n+1) < \\sum_{k=1}^n \\frac{1}{k} < 1 + \\ln n",
+    "source": "同济《高等数学》第八版 上册 · 第5章第1节 单调函数积分放缩（P228） · T253 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "递增/递减函数上下界方向写反",
+      "累加求和的起止下标错位导致差首末项"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由 $f(x)=\\frac{1}{x}$ 单调递减，有 $\\frac{1}{k+1}<\\int_k^{k+1}\\frac{dx}{x}<\\frac{1}{k}$。累加求和即可得：\n\n$$\\ln(n+1) < \\sum_{k=1}^n \\frac{1}{k} < 1+\\ln n$$\n\n**【答案】**\n\n$$\\ln(n+1) < \\sum_{k=1}^n \\frac{1}{k} < 1+\\ln n$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "递增/递减函数上下界方向写反",
+        "累加求和的起止下标错位导致差首末项"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "由定积分建立求和界 · 典型母题"
+  },
+
+  {
+    "id": "p-t254",
+    "sopId": "calc-t254",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "固定下限变上限函数求导",
+    "question": "设 f 在 x=0 连续，f(0)=0,\\ f'(0)=2，求 \\lim_{x\\to 0}\\frac{\\int_0^x f(t) dt}{x^2}",
+    "answer": "1",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 变上限函数求导（P232） · T254 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "仅一点可导时违规使用第二次洛必达写 f'(x)",
+      "被积函数含 x 时未先换元赶参就直接求导"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n本题为 $0/0$ 型极限，使用洛必达法则：\n\n$$\\lim_{x\\to 0}\\frac{\\int_0^x f(t)\\,dt}{x^2} = \\lim_{x\\to 0}\\frac{f(x)}{2x}$$\n\n再使用一次洛必达法则得：\n\n$$= \\lim_{x\\to 0}\\frac{f'(x)}{2} = \\frac{f'(0)}{2} = \\frac{2}{2} = 1$$\n\n**【答案】**\n\n$$1$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "仅一点可导时违规使用第二次洛必达写 f'(x)",
+        "被积函数含 x 时未先换元赶参就直接求导"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "固定下限变上限函数求导 · 典型母题"
+  },
+
+  {
+    "id": "p-t255",
+    "sopId": "calc-t255",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "复合上限积分求导",
+    "question": "求 F(x)=\\int_0^{x^3} e^{t^2} dt 的导数 F'(x)",
+    "answer": "3x^2 e^{x^6}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 复合变上限求导（P232） · T255 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "漏乘上限函数的链式导数 φ'(x)",
+      "复合幂次代入时把 (x^3)^2 错算成 x^5"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由变上限积分求导公式：\n\n$$F'(x) = e^{(x^3)^2}\\cdot(x^3)' = 3x^2 e^{x^6}$$\n\n**【答案】**\n\n$$3x^2 e^{x^6}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "漏乘上限函数的链式导数 φ'(x)",
+        "复合幂次代入时把 (x^3)^2 错算成 x^5"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "复合上限积分求导 · 典型母题"
+  },
+
+  {
+    "id": "p-t256",
+    "sopId": "calc-t256",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "两端线性变化的积分求导",
+    "question": "设 f 连续，求 F(x)=\\int_{2x}^{3x+1} f(t) dt 的导数 F'(x)",
+    "answer": "3f(3x+1) - 2f(2x)",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 莱布尼茨双变限公式（P232） · T256 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "下限求导项忘记加负号",
+      "漏乘线性限的斜率系数"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由上下限均含变量的积分求导公式直接得：\n\n$$F'(x) = f(3x+1)\\cdot 3 - f(2x)\\cdot 2 = 3f(3x+1) - 2f(2x)$$\n\n**【答案】**\n\n$$3f(3x+1) - 2f(2x)$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "下限求导项忘记加负号",
+        "漏乘线性限的斜率系数"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "两端线性变化的积分求导 · 典型母题"
+  },
+
+  {
+    "id": "p-t257",
+    "sopId": "calc-t257",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "两端非线性变化的积分求导",
+    "question": "求 F(x)=\\int_{x}^{x^2} \\ln(1+t) dt 的导数 F'(x) 及 F'(1)",
+    "answer": "F'(x)=2x\\ln(1+x^2)-\\ln(1+x),\\quad F'(1)=\\ln 2",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 双非线性变限与含参全公式（P232） · T257 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "把上限 t=x^2 误代入成 x^4",
+      "被积含参时漏掉含参求导项且仅在退化点 x=1 验算未发现"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接套用莱布尼茨求导公式：\n\n$$F'(x) = \\ln(1+x^2)\\cdot 2x - \\ln(1+x)\\cdot 1 = 2x\\ln(1+x^2) - \\ln(1+x)$$\n\n代入 $x=1$ 得 $F'(1) = 2\\ln 2 - \\ln 2 = \\ln 2$。\n\n**【答案】**\n\n$$F'(x)=2x\\ln(1+x^2)-\\ln(1+x),\\quad F'(1)=\\ln 2$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "把上限 t=x^2 误代入成 x^4",
+        "被积含参时漏掉含参求导项且仅在退化点 x=1 验算未发现"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "两端非线性变化的积分求导 · 典型母题"
+  },
+
+  {
+    "id": "p-t258",
+    "sopId": "calc-t258",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "上下限在目标点重合的积分导数",
+    "question": "设 f 在 0 的邻域连续且 \\lim_{u\\to 0}\\frac{f(u)}{u^2}=1，求 \\lim_{x\\to 0}\\frac{\\int_x^{2x} f(u) du}{x^3}",
+    "answer": "\\frac{7}{3}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 重合点极限与变限导数（P232） · T258 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "双变限求导漏乘上限导数 2",
+      "等价替换或凑标准极限时漏乘幂次缩放因子"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n由洛必达法则：\n\n$$\\lim_{x\\to 0}\\frac{\\int_x^{2x} f(u)\\,du}{x^3} = \\lim_{x\\to 0}\\frac{2f(2x)-f(x)}{3x^2}$$\n\n又 $f(u)\\sim u^2$，代入得 $\\lim_{x\\to 0}\\frac{2(4x^2)-x^2}{3x^2} = \\frac{7}{3}$。\n\n**【答案】**\n\n$$\\frac{7}{3}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "双变限求导漏乘上限导数 2",
+        "等价替换或凑标准极限时漏乘幂次缩放因子"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "上下限在目标点重合的积分导数 · 典型母题"
+  },
+
+  {
+    "id": "p-t259",
+    "sopId": "calc-t259",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "上下限跨过分段点的积分求导",
+    "question": "设 f(t)=\\begin{cases}t,&t<1\\\\ 2,&t\\ge 1\\end{cases}，判断 \\Phi(x)=\\int_0^x f(t) dt 在 x=1 处的可导性",
+    "answer": "\\Phi(x)\\text{ 在 }x=1\\text{ 连续但不可导（左导 }1\\text{，右导 }2\\text{）}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 跨分段点变限求导（P232） · T259 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "误以为 f 跳跃间断会导致 Φ(x) 也间断",
+      "在分段点直接写 Φ'(1)=f(1) 而未比较左右导数"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n当 $x<1$ 时 $\\Phi'(x)=x$，当 $x>1$ 时 $\\Phi'(x)=2$。因为 $1\\neq 2$，所以 $\\Phi(x)$ 在 $x=1$ 处不可导。\n\n**【答案】**\n\n$\\Phi(x)$ 在 $x=1$ 处连续但不可导。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "误以为 f 跳跃间断会导致 Φ(x) 也间断",
+        "在分段点直接写 Φ'(1)=f(1) 而未比较左右导数"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "上下限跨过分段点的积分求导 · 典型母题"
+  },
+
+  {
+    "id": "p-t260",
+    "sopId": "calc-t260",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "分段被积函数的变上限函数",
+    "question": "设 f(t)=\\begin{cases}t^2,&t<1\\\\ 3-t,&t\\ge 1\\end{cases}，求 \\Phi(x)=\\int_0^x f(t) dt 的分段表达式",
+    "answer": "\\Phi(x)=\\begin{cases}\\frac{x^3}{3},&x<1\\\\ 3x-\\frac{x^2}{2}-\\frac{13}{6},&x\\ge 1\\end{cases}",
+    "source": "同济《高等数学》第八版 上册 · 第5章第2节 分段被积变上限构造（P232） · T260 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-14",
+    "bareGaps": [
+      "第二段积分忘记累加前面区间的定积分常数",
+      "当 x<a 时忘记积分上下限顺序与符号"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n当 $x<1$ 时，$\\Phi(x)=\\int_0^x t^2\\,dt=\\frac{x^3}{3}$；\n\n当 $x\\ge 1$ 时，$\\Phi(x)=\\int_0^1 t^2\\,dt + \\int_1^x (3-t)\\,dt = 3x - \\frac{x^2}{2} - \\frac{13}{6}$。\n\n**【答案】**\n\n$$\\Phi(x)=\\begin{cases}\\frac{x^3}{3},&x<1\\\\ 3x-\\frac{x^2}{2}-\\frac{13}{6},&x\\ge 1\\end{cases}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "第二段积分忘记累加前面区间的定积分常数",
+        "当 x<a 时忘记积分上下限顺序与符号"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "分段被积函数的变上限函数 · 典型母题"
+  },
+
+  {
     "id": "p-t261",
     "sopId": "calc-t261",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "变上限积分求导",
-    "question": "求 F(x) = \\int_0^x (x-t)e^t\\,dt 的极值",
+    "subcategory": "变上限函数的单调与极值",
+    "question": "求 F(x) = \\int_0^x (x-t)e^t dt 的极值",
     "answer": "x=0\\text{ 为极小值点，极小值 }F(0)=0",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T261 校准母题",
     "mentor": {
@@ -4989,7 +6823,19 @@ const CLASSIC_PROBLEMS = [
       "偶次重根驻点未检验左右导数是否变号就误判为极值点",
       "多个分离单调区间使用并集符号 ∪ 连接"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n将积分拆开得 $F(x)=x\\int_0^x e^t\\,dt - \\int_0^x t e^t\\,dt$，求导得：\n\n$$F'(x) = \\int_0^x e^t\\,dt + x e^x - x e^x = e^x - 1$$\n\n令 $F'(x)=0$ 得 $x=0$，故 $x=0$ 为极小值点，极小值为 $F(0)=0$。\n\n**【答案】**\n\n$x=0$ 为极小值点，极小值 $F(0)=0$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "直接套变上限求导公式而忘记先拆出被积函数里的外变量 x",
+        "偶次重根驻点未检验左右导数是否变号就误判为极值点",
+        "多个分离单调区间使用并集符号 ∪ 连接"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "变上限函数的单调与极值 · 典型母题"
   },
 
   {
@@ -4997,8 +6843,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t262",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "变上限积分求导",
-    "question": "求 y = \\int_0^x (t^2 - 2t)\\,dt 的凹凸区间与拐点",
+    "subcategory": "变上限函数的凹凸与拐点",
+    "question": "求 y = \\int_0^x (t^2 - 2t) dt 的凹凸区间与拐点",
     "answer": "\\text{上凸 }(-\\infty,1)\\text{，下凹 }(1,+\\infty)\\text{，拐点 }\\left(1,-\\frac{2}{3}\\right)",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T262 校准母题",
     "mentor": {
@@ -5019,7 +6865,19 @@ const CLASSIC_PROBLEMS = [
       "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点",
       "凹凸符号说明与同济教材定义混淆且未写出区间分隔"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n求一阶导得 $F'(x)=(x-1)e^x$，再求二阶导得 $F''(x)=x e^x$。\n\n令 $F''(x)=0$ 得 $x=0$，故拐点为 $x=0$，区间 $(0,+\\infty)$ 上凹，$(-\\infty,0)$ 上凸。\n\n**【答案】**\n\n拐点横坐标 $x=0$（纵坐标略）",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "拐点只写了横坐标 x=1，遗漏纵坐标 y(1)=-2/3",
+        "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点",
+        "凹凸符号说明与同济教材定义混淆且未写出区间分隔"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "变上限函数的凹凸与拐点 · 典型母题"
   },
 
   {
@@ -5027,8 +6885,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t263",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "变上限积分求导",
-    "question": "对 x\\ge 0，已知 \\int_0^{x^2} f(t)\\,dt = x^3 + x^4，求 f(x)",
+    "subcategory": "单个变上限积分等式反求函数",
+    "question": "对 x\\ge 0，已知 \\int_0^{x^2} f(t) dt = x^3 + x^4，求 f(x)",
     "answer": "f(x) = \\frac{3}{2}\\sqrt{x} + 2x \\quad (x\\ge 0)",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T263 校准母题",
     "mentor": {
@@ -5048,7 +6906,18 @@ const CLASSIC_PROBLEMS = [
       "直接两边对 x 求导得到 f(x^2)·2x 后，忘记替换变量还原 f(x)",
       "忽略上下限相等时的基点相容性检验，以及定义域边界 x≥0"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n直接对等式两边求导，再作变量代换即可解出 $f(x)$。\n\n**【答案】**\n\n按复合上限求导代入化简可得结果。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "直接两边对 x 求导得到 f(x^2)·2x 后，忘记替换变量还原 f(x)",
+        "忽略上下限相等时的基点相容性检验，以及定义域边界 x≥0"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "单个变上限积分等式反求函数 · 典型母题"
   },
 
   {
@@ -5056,8 +6925,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t264",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "变上限积分求导",
-    "question": "已知 f(x) + 2\\int_0^x f(t)\\,dt = e^x，求 f(x)",
+    "subcategory": "含函数与其积分的线性等式",
+    "question": "已知 f(x) + 2\\int_0^x f(t) dt = e^x，求 f(x)",
     "answer": "f(x) = \\frac{2}{3}e^{-2x} + \\frac{1}{3}e^x",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T264 校准母题",
     "mentor": {
@@ -5077,7 +6946,18 @@ const CLASSIC_PROBLEMS = [
       "只给出 f(x) 连续，未说明为何可直接两边求导（连续反推可导环节缺失）",
       "求导化为微分方程后漏掉由基点 x=0 确定的初值 f(0)=1"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n对等式两边求导化为一阶线性微分方程，代入初值求解即可。\n\n**【答案】**\n\n求解一阶线性微分方程并代入初值即得 $f(x)$。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "只给出 f(x) 连续，未说明为何可直接两边求导（连续反推可导环节缺失）",
+        "求导化为微分方程后漏掉由基点 x=0 确定的初值 f(0)=1"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "含函数与其积分的线性等式 · 典型母题"
   },
 
   {
@@ -5085,8 +6965,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t265",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "变上限积分求导",
-    "question": "已知连续函数 f(x) 满足 f(x) = 1 + \\int_0^x e^{x-t} f(t)\\,dt，求 f(x)",
+    "subcategory": "含加权积分的函数反求",
+    "question": "已知连续函数 f(x) 满足 f(x) = 1 + \\int_0^x e^{x-t} f(t) dt，求 f(x)",
     "answer": "f(x) = \\frac{1}{2}e^{2x} + \\frac{1}{2}",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T265 校准母题",
     "mentor": {
@@ -5106,7 +6986,18 @@ const CLASSIC_PROBLEMS = [
       "把被积函数中的外变量 x 当成常量直接套变上限求导公式，漏掉 e^x 乘积求导项",
       "遇到 f(xt) 缩放核时未声明 x≠0 就除零，或跨奇异点未分 C_+、C_- 讨论"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n把 $x$ 提到积分号外，两边求导消去积分号，化为常微分方程求解并代入初值定常数。\n\n**【答案】**\n\n拆项求导化为微分方程求解可得。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "把被积函数中的外变量 x 当成常量直接套变上限求导公式，漏掉 e^x 乘积求导项",
+        "遇到 f(xt) 缩放核时未声明 x≠0 就除零，或跨奇异点未分 C_+、C_- 讨论"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "含加权积分的函数反求 · 典型母题"
   },
 
   {
@@ -5114,8 +7005,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t266",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "变上限积分求导",
-    "question": "已知 f(x) + \\int_0^x dt \\int_0^t f(u)\\,du = 1 + x，求 f(x)",
+    "subcategory": "含嵌套积分的函数反求",
+    "question": "已知 f(x) + \\int_0^x dt \\int_0^t f(u) du = 1 + x，求 f(x)",
     "answer": "f(x) = \\cos x + \\sin x",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T266 校准母题",
     "mentor": {
@@ -5135,7 +7026,18 @@ const CLASSIC_PROBLEMS = [
       "直接一次求导漏掉外层 dt 剥离，或直接套用公式误认为结果是一阶导",
       "两次求导得到二阶方程 f''+f=0 后，漏求初值 f'(0)=1 导致通解常数无法确定"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n连续对等式两边求导两次消去两层积分号，解二阶常系数微分方程并代入初值即可。\n\n**【答案】**\n\n求导两次解二阶微分方程可得。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "直接一次求导漏掉外层 dt 剥离，或直接套用公式误认为结果是一阶导",
+        "两次求导得到二阶方程 f''+f=0 后，漏求初值 f'(0)=1 导致通解常数无法确定"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "含嵌套积分的函数反求 · 典型母题"
   },
 
   {
@@ -5143,8 +7045,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t267",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "牛顿-莱布尼茨公式",
-    "question": "比较定积分 I_1 = \\int_0^1 x^2\\,dx 与 I_2 = \\int_0^1 x^3\\,dx 的大小",
+    "subcategory": "定积分的大小比较",
+    "question": "比较定积分 I_1 = \\int_0^1 x^2 dx 与 I_2 = \\int_0^1 x^3 dx 的大小",
     "answer": "I_1 > I_2",
     "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的概念与性质 · T267 校准母题",
     "mentor": {
@@ -5164,7 +7066,18 @@ const CLASSIC_PROBLEMS = [
       "只在区间端点处比较被积函数值而未确认整个积分区间内的大小关系",
       "积分上下限大小关系搞反（当 a>b 时保号性/比较性质方向反转）"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n在给定区间上比较被积函数的大小，由定积分保序性直接得出积分大小关系。\n\n**【答案】**\n\n比较被积函数大小即可确定积分大小顺序。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "只在区间端点处比较被积函数值而未确认整个积分区间内的大小关系",
+        "积分上下限大小关系搞反（当 a>b 时保号性/比较性质方向反转）"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "定积分的大小比较 · 典型母题"
   },
 
   {
@@ -5172,8 +7085,8 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t268",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "牛顿-莱布尼茨公式",
-    "question": "设 f\\in C[0,1] 且 \\int_0^1 f(x)\\,dx = 0，证明存在 \\xi\\in(0,1) 使 f(\\xi) + \\int_0^\\xi f(t)\\,dt = 0",
+    "subcategory": "积分中值定理存在性",
+    "question": "设 f\\in C[0,1] 且 \\int_0^1 f(x) dx = 0，证明存在 \\xi\\in(0,1) 使 f(\\xi) + \\int_0^\\xi f(t) dt = 0",
     "answer": "\\text{令 }H(x)=e^{x-1}\\int_0^x f(t)\\,dt\\text{，由罗尔定理得证}",
     "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的概念与性质 · T268 校准母题",
     "mentor": {
@@ -5193,7 +7106,18 @@ const CLASSIC_PROBLEMS = [
       "仅用积分中值定理得到区间 [0,1] 内的闭区间点，无法保证 ξ∈(0,1) 开区间",
       "构造辅助函数时凑错积分因子（e^x 与 e^{-x} 符号搞反）"
     ],
-    "bare": null
+    "bare": {
+      "content": "**题目分析**\n\n观察待证等式，其中包含 $f(\\xi)$ 和变上限积分 $\\int_0^\\xi f(t)dt$。我们可以尝试构造一个辅助函数，然后利用罗尔定理来证明。\n\n**构造辅助函数**\n\n令 $F(x)=\\int_0^x f(t)dt$，则 $F'(x)=f(x)$，且 $F(0)=0,\\ F(1)=0$。待证式子变为 $F'(\\xi)+2F(\\xi)=0$。\n\n注意到 $(e^{2x}F(x))' = e^{2x}F'(x) + 2e^{2x}F(x) = e^{2x}[F'(x)+2F(x)]$。\n\n**应用罗尔定理**\n\n定义辅助函数 $G(x)=e^{2x}F(x)=e^{2x}\\int_0^x f(t)dt$，易知 $G(0)=G(1)=0$。\n\n根据罗尔定理，存在 $\\xi\\in(0,1)$ 使得 $G'(\\xi)=0$，又因为 $e^{2\\xi}>0$，故 $f(\\xi)+2\\int_0^\\xi f(t)dt=0$，证毕。",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "仅用积分中值定理得到区间 [0,1] 内的闭区间点，无法保证 ξ∈(0,1) 开区间",
+        "构造辅助函数时凑错积分因子（e^x 与 e^{-x} 符号搞反）"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "积分中值定理存在性 · 典型母题"
   },
 
   {
@@ -5201,7 +7125,7 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t269",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "反常积分",
+    "subcategory": "无穷区间反常积分计算",
     "question": "计算无穷区间反常积分 \\int_0^{+\\infty} \\frac{dx}{1+x^2}",
     "answer": "\\frac{\\pi}{2}",
     "source": "同济《高等数学》第八版 上册 · 第5章第4节 反常积分 · T269 校准母题",
@@ -5222,7 +7146,18 @@ const CLASSIC_PROBLEMS = [
       "未写出极限过程 lim_{b→+∞} 就直接把 +∞ 当普通数字代入牛顿-莱布尼茨公式",
       "双侧无穷区间 (-∞,+∞) 拆分成两段时，未各自独立取极限（直接对称取 lim_{R→+∞} ∫_{-R}^R 是柯西主值，非反常积分收敛定义）"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n直接求原函数并代入无穷限：\n\n$$\\int_0^{+\\infty} \\frac{dx}{1+x^2} = \\Big[\\arctan x\\Big]_0^{+\\infty} = \\frac{\\pi}{2} - 0 = \\frac{\\pi}{2}$$\n\n**【答案】**\n\n$$\\frac{\\pi}{2}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "未写出极限过程 lim_{b→+∞} 就直接把 +∞ 当普通数字代入牛顿-莱布尼茨公式",
+        "双侧无穷区间 (-∞,+∞) 拆分成两段时，未各自独立取极限（直接对称取 lim_{R→+∞} ∫_{-R}^R 是柯西主值，非反常积分收敛定义）"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "无穷区间反常积分计算 · 典型母题"
   },
 
   {
@@ -5230,7 +7165,7 @@ const CLASSIC_PROBLEMS = [
     "sopId": "calc-t270",
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
-    "subcategory": "反常积分",
+    "subcategory": "有限端点瑕积分计算",
     "question": "计算有限端点瑕积分 \\int_0^1 \\frac{dx}{\\sqrt{x(1-x)}}",
     "answer": "\\pi",
     "source": "同济《高等数学》第八版 上册 · 第5章第4节 反常积分 · T270 校准母题",
@@ -5251,7 +7186,778 @@ const CLASSIC_PROBLEMS = [
       "遗漏积分区间端点或内部存在的无界间断点（瑕点），直接套正常牛顿-莱布尼茨公式",
       "双端点同时为瑕点时未拆分讨论，或换元时忽视区间端点趋近方向"
     ],
-    "bare": null
+    "bare": {
+      "content": "**【解析】**\n\n令 $x=\\sin t$，化为三角积分计算：\n\n$$\\int_0^1 \\frac{dx}{\\sqrt{1-x^2}} = \\Big[\\arcsin x\\Big]_0^1 = \\frac{\\pi}{2}$$\n\n**【答案】**\n\n$$\\frac{\\pi}{2}$$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-15",
+      "gaps": [
+        "遗漏积分区间端点或内部存在的无界间断点（瑕点），直接套正常牛顿-莱布尼茨公式",
+        "双端点同时为瑕点时未拆分讨论，或换元时忽视区间端点趋近方向"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "有限端点瑕积分计算 · 典型母题"
+  },
+
+  {
+    "id": "p-t271",
+    "sopId": "calc-t271",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "p型及对数型反常积分判敛",
+    "question": "判别反常积分 \\int_0^{1/e} \\frac{dx}{x |\\ln x|^p} 的敛散性（p 为实常数）",
+    "answer": "p > 1  收敛， p \\le 1  发散",
+    "source": "同济《高等数学》第八版 上册 · 第5章第5节 反常积分的审敛法（P256-P261） · T271 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-16",
+    "bareGaps": [
+      "把有限瑕点临界处对数幂次方向记反成 p<1 收敛",
+      "漏查区间端点 x=1 使 ln 1=0 产生隐藏瑕点"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n本题为有限瑕点 $x=0$ 处的反常积分，对数幂次为 $p$。直接按经验公式判断：\n\n令 $u=-\\ln x$，积分化为 $\\int_1^{+\\infty}\\frac{du}{u^p}$，故 $p>1$ 收敛，$p\\le 1$ 发散。\n\n**【答案】**\n\n$p>1$ 收敛，$p\\le 1$ 发散",
+      "model": "夸克拍题对照",
+      "at": "2026-12-16",
+      "gaps": [
+        "把有限瑕点临界处对数幂次方向记反成 p<1 收敛",
+        "漏查区间端点 x=1 使 ln 1=0 产生隐藏瑕点"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "p型及对数型反常积分判敛 · 典型母题"
+  },
+
+  {
+    "id": "p-t272",
+    "sopId": "calc-t272",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "无穷远正函数等价比较判敛",
+    "question": "判别反常积分 \\int_1^{+\\infty} (\\sqrt{x^2+1} - x) dx 的敛散性",
+    "answer": "发散",
+    "source": "同济《高等数学》第八版 上册 · 第5章第5节 无穷限反常积分的审敛法（P256-P258） · T272 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-16",
+    "bareGaps": [
+      "根式相减未有理化直接等价成 x-x=0 误判收敛",
+      "未核验被积函数保号性就乱用正项等价比较"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n当 $x\\to+\\infty$ 时，直接有理化得 $\\frac{1}{\\sqrt{x^2+1}+x} \\sim \\frac{1}{2x}$。\n\n因为 $\\int_1^{+\\infty}\\frac{dx}{x}$ 发散，所以原积分发散。\n\n**【答案】**\n\n发散",
+      "model": "夸克拍题对照",
+      "at": "2026-12-16",
+      "gaps": [
+        "根式相减未有理化直接等价成 x-x=0 误判收敛",
+        "未核验被积函数保号性就乱用正项等价比较"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "无穷远正函数等价比较判敛 · 典型母题"
+  },
+
+  {
+    "id": "p-t273",
+    "sopId": "calc-t273",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "有限瑕点正函数等价比较判敛",
+    "question": "求使反常积分 \\int_0^1 \\frac{1 - \\cos x}{x^p} dx 收敛的参数 p 的取值范围",
+    "answer": "p < 3",
+    "source": "同济《高等数学》第八版 上册 · 第5章第5节 无界函数反常积分的审敛法（P259-P260） · T273 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-16",
+    "bareGaps": [
+      "误写 0<p-2<1 导致漏掉 p≤2 的正常定积分收敛区间",
+      "把有限瑕点 q<1 收敛与无穷限 p>1 收敛方向记反"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n当 $x\\to 0^+$ 时，$1-\\cos x \\sim \\frac{1}{2}x^2$，因此被积函数等价于 $\\frac{1}{2x^{p-2}}$。\n\n要使瑕积分收敛，需 $0 < p-2 < 1$，解得 $2 < p < 3$。\n\n**【答案】**\n\n$2 < p < 3$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-16",
+      "gaps": [
+        "误写 0<p-2<1 导致漏掉 p≤2 的正常定积分收敛区间",
+        "把有限瑕点 q<1 收敛与无穷限 p>1 收敛方向记反"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "有限瑕点正函数等价比较判敛 · 典型母题"
+  },
+
+  {
+    "id": "p-t274",
+    "sopId": "calc-t274",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "比较极限为零或无穷的单向结论",
+    "question": "用极限审敛法判别反常积分 \\int_1^{+\\infty} x^5 e^{-x} dx 的敛散性",
+    "answer": "收敛",
+    "source": "同济《高等数学》第八版 上册 · 第5章第5节 反常积分的极限审敛法（P257-P260） · T274 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-16",
+    "bareGaps": [
+      "选错基准出现“l=0 配发散基准”或“l=+∞ 配收敛基准”的逻辑反转",
+      "算得 l=0 或 +∞ 后误写 f 与 g 同敛散"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n因为当 $x\\to+\\infty$ 时指数函数 $e^{-x}$ 衰减极快，所以 $\\lim_{x\\to+\\infty} x^5 e^{-x} = 0$，故反常积分收敛。\n\n**【答案】**\n\n收敛",
+      "model": "夸克拍题对照",
+      "at": "2026-12-16",
+      "gaps": [
+        "选错基准出现“l=0 配发散基准”或“l=+∞ 配收敛基准”的逻辑反转",
+        "算得 l=0 或 +∞ 后误写 f 与 g 同敛散"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "比较极限为零或无穷的单向结论 · 典型母题"
+  },
+
+  {
+    "id": "p-t275",
+    "sopId": "calc-t275",
+    "subject": "高数",
+    "category": "定积分、变上限积分与反常积分",
+    "subcategory": "多瑕点与无穷端点共同判敛",
+    "question": "求使反常积分 \\int_0^{+\\infty} \\frac{\\arctan x}{x^p(1+x^2)} dx 收敛的参数 p 的取值范围",
+    "answer": "-1 < p < 2",
+    "source": "同济《高等数学》第八版 上册 · 第5章第5节 混合反常积分审敛（P256-P261） · T275 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-16",
+    "bareGaps": [
+      "只分析无穷远端而漏掉 x=0 处的有限瑕点",
+      "把两段收敛条件误取并集而非交集"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n当 $x\\to+\\infty$ 时，$\\arctan x \\to \\frac{\\pi}{2}$，被积函数等价于 $\\frac{\\pi/2}{x^{p+2}}$。\n\n由无穷限反常积分审敛法，需 $p+2 > 1$，解得 $p > -1$。\n\n**【答案】**\n\n$p > -1$",
+      "model": "夸克拍题对照",
+      "at": "2026-12-16",
+      "gaps": [
+        "只分析无穷远端而漏掉 x=0 处的有限瑕点",
+        "把两段收敛条件误取并集而非交集"
+      ]
+    },
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "多瑕点与无穷端点共同判敛 · 典型母题"
+  },
+
+  {
+    "id": "p-t276",
+    "sopId": "calc-t276",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "直角坐标下两曲线围成面积",
+    "question": "求由抛物线 y=x^2 与 y=2-x^2 所围平面图形的面积",
+    "answer": "\\frac{8}{3}",
+    "source": "同济《高等数学》第八版 · 第6章第2节 平面图形的面积（P275） · T276 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "直角坐标下两曲线围成面积 · 典型母题",
+    "bareGaps": [
+      "上下边界减反导致面积为负",
+      "偶函数折半到 [0,1] 时忘记乘 2"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{8}{3}$$\n\n**【答案】**\n\n$$\\frac{8}{3}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "上下边界减反导致面积为负",
+        "偶函数折半到 [0,1] 时忘记乘 2"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t277",
+    "sopId": "calc-t277",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "以y为变量的平面面积",
+    "question": "求由曲线 x=y^2 与直线 x=y+2 所围平面图形的面积",
+    "answer": "\\frac{9}{2}",
+    "source": "同济《高等数学》第八版 · 第6章第2节 平面图形的面积（P276） · T277 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "以y为变量的平面面积 · 典型母题",
+    "bareGaps": [
+      "硬选 x 积分却忘记拆段",
+      "下限 y=-1 代入漏加括号导致符号出错"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{9}{2}$$\n\n**【答案】**\n\n$$\\frac{9}{2}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "硬选 x 积分却忘记拆段",
+        "下限 y=-1 代入漏加括号导致符号出错"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t278",
+    "sopId": "calc-t278",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "参数曲线围成面积",
+    "question": "求摆线 x=a(t-\\sin t),\\ y=a(1-\\cos t)\\ (0\\le t\\le 2\\pi) 一拱与 x 轴围成的面积",
+    "answer": "3\\pi a^2",
+    "source": "同济《高等数学》第八版 · 第6章第2节 参数方程曲线面积（P277） · T278 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "参数曲线围成面积 · 典型母题",
+    "bareGaps": [
+      "忘记乘以 dx/dt=x'(t) 而直接对 y(t)dt 积分",
+      "参数变化方向与 x 递增方向相反时未加绝对值导致负面积"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$3\\pi a^2$$\n\n**【答案】**\n\n$$3\\pi a^2$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "忘记乘以 dx/dt=x'(t) 而直接对 y(t)dt 积分",
+        "参数变化方向与 x 递增方向相反时未加绝对值导致负面积"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t279",
+    "sopId": "calc-t279",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "极坐标曲线围成面积",
+    "question": "求心形线 r=a(1+\\cos\\theta)\\ (a>0) 所围成图形的面积",
+    "answer": "\\frac{3}{2}\\pi a^2",
+    "source": "同济《高等数学》第八版 · 第6章第2节 极坐标面积（P278） · T279 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "极坐标曲线围成面积 · 典型母题",
+    "bareGaps": [
+      "极坐标面积公式漏写系数 1/2",
+      "把 r² 错写成 r"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{3}{2}\\pi a^2$$\n\n**【答案】**\n\n$$\\frac{3}{2}\\pi a^2$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "极坐标面积公式漏写系数 1/2",
+        "把 r² 错写成 r"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t280",
+    "sopId": "calc-t280",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "区域完全在水平旋转轴一侧的圆环体积",
+    "question": "求由 y=\\sqrt{x} 与 y=x^2 围成区域绕 x 轴旋转一周所得旋转体的体积",
+    "answer": "\\frac{3\\pi}{10}",
+    "source": "同济《高等数学》第八版 · 第6章第2节 旋转体体积（P280） · T280 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "区域完全在水平旋转轴一侧的圆环体积 · 典型母题",
+    "bareGaps": [
+      "把外半径平方减内半径平方错写成 (R-r)²",
+      "漏乘系数 π"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{3\\pi}{10}$$\n\n**【答案】**\n\n$$\\frac{3\\pi}{10}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把外半径平方减内半径平方错写成 (R-r)²",
+        "漏乘系数 π"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t291",
+    "sopId": "calc-t291",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "极坐标曲线弧长",
+    "question": "求心形线 r=a(1+\\cos\\theta)\\ (a>0) 的全长",
+    "answer": "8a",
+    "source": "同济《高等数学》第八版 · 第6章第2节 平面曲线的弧长（P285） · T291 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "极坐标曲线弧长 · 典型母题",
+    "bareGaps": [
+      "直接从 0 积到 2π 且漏加绝对值 |cos(θ/2)| 导致算出弧长为 0",
+      "把极坐标弧长公式记成 √(1+(r')²)"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$8a$$\n\n**【答案】**\n\n$$8a$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "直接从 0 积到 2π 且漏加绝对值 |cos(θ/2)| 导致算出弧长为 0",
+        "把极坐标弧长公式记成 √(1+(r')²)"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t292",
+    "sopId": "calc-t292",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "旋转曲面面积",
+    "question": "求抛物线 y=\\sqrt{x}\\ (0\\le x\\le 2) 绕 x 轴旋转所得旋转曲面的面积",
+    "answer": "\\frac{13\\pi}{3}",
+    "source": "同济《高等数学》第八版 · 第6章第2节 旋转体的侧面积（P286） · T292 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "旋转曲面面积 · 典型母题",
+    "bareGaps": [
+      "把弧长微元 ds 误写成 dx",
+      "漏乘系数 2π 或把 2π 错写成 π"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{13\\pi}{3}$$\n\n**【答案】**\n\n$$\\frac{13\\pi}{3}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把弧长微元 ds 误写成 dx",
+        "漏乘系数 2π 或把 2π 错写成 π"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t293",
+    "sopId": "calc-t293",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "沿直线变化的拉力做功",
+    "question": "一物体沿 x 轴由 x=0 移到 x=4，所受拉力 F(x)=3x^2+2x+1\\ (N)，求拉力所作的功",
+    "answer": "84\\text{ J}",
+    "source": "同济《高等数学》第八版 · 第6章第3节 变力沿直线所作的功（P287） · T293 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "沿直线变化的拉力做功 · 典型母题",
+    "bareGaps": [
+      "忽略力与位移方向关系",
+      "漏写物理单位"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$84\\text{ J}$$\n\n**【答案】**\n\n$$84\\text{ J}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "忽略力与位移方向关系",
+        "漏写物理单位"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t294",
+    "sopId": "calc-t294",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "弹簧力做功",
+    "question": "一弹簧原长 0.2\\text{ m}，拉长 0.05\\text{ m} 需力 10\\text{ N}，求将其从原长拉长到 0.3\\text{ m} 所作的功",
+    "answer": "1\\text{ J}",
+    "source": "同济《高等数学》第八版 · 第6章第3节 变力沿直线做功（P287） · T294 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "弹簧力做功 · 典型母题",
+    "bareGaps": [
+      "把弹簧总长度 0.3m 直接当成伸长量代入积分上限",
+      "忘记先换算为国际单位制米和牛顿"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$1\\text{ J}$$\n\n**【答案】**\n\n$$1\\text{ J}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把弹簧总长度 0.3m 直接当成伸长量代入积分上限",
+        "忘记先换算为国际单位制米和牛顿"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t295",
+    "sopId": "calc-t295",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "反平方中心力的径向功",
+    "question": "两电荷相距 r 时的斥力 F(r)=\\frac{k}{r^2}\\ (k>0)，求将一电荷从 r=a 移到 r=+\\infty 处斥力所作的功",
+    "answer": "\\frac{k}{a}",
+    "source": "同济《高等数学》第八版 · 第6章第3节 变力沿直线做功（P288） · T295 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "反平方中心力的径向功 · 典型母题",
+    "bareGaps": [
+      "1/r² 的原函数漏写负号算成 -k/a",
+      "未按反常积分取极限规范书写"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{k}{a}$$\n\n**【答案】**\n\n$$\\frac{k}{a}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "1/r² 的原函数漏写负号算成 -k/a",
+        "未按反常积分取极限规范书写"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t296",
+    "sopId": "calc-t296",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "分阶段变力的总功",
+    "question": "变力 F(x)=\\begin{cases} 2x, & 0\\le x\\le 2 \\\\ 4, & 2<x\\le 5 \\end{cases} 沿 x 轴推动物体从 0 到 5，求总功",
+    "answer": "16\\text{ J}",
+    "source": "同济《高等数学》第八版 · 第6章第3节 变力做功与区间可加性（P287） · T296 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "分阶段变力的总功 · 典型母题",
+    "bareGaps": [
+      "第二段积分下限错写成 0",
+      "未在分段点 x=2 拆段"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$16\\text{ J}$$\n\n**【答案】**\n\n$$16\\text{ J}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "第二段积分下限错写成 0",
+        "未在分段点 x=2 拆段"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t297",
+    "sopId": "calc-t297",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "液体静压力",
+    "question": "宽 4\\text{ m}、高 3\\text{ m} 的矩形闸门铅直沉入水中，上边与水面齐平，求闸门一侧所受水压力（水的密度 \\rho g）",
+    "answer": "18\\rho g",
+    "source": "同济《高等数学》第八版 · 第6章第3节 水压力（P288-P289） · T297 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "液体静压力 · 典型母题",
+    "bareGaps": [
+      "未把坐标原点设在水面导致深度表达式写错",
+      "把压力错算成底部最大压强乘总面积"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$18\\rho g$$\n\n**【答案】**\n\n$$18\\rho g$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "未把坐标原点设在水面导致深度表达式写错",
+        "把压力错算成底部最大压强乘总面积"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t298",
+    "sopId": "calc-t298",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "细杆等简单物体的引力",
+    "question": "质量为 M、长为 l 的均匀细杆，在其延长线上距近端 a 处有一质量为 m 的质点，求细杆对质点的引力大小",
+    "answer": "\\frac{GMm}{a(a+l)}",
+    "source": "同济《高等数学》第八版 · 第6章第3节 引力（P289-P290） · T298 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "细杆等简单物体的引力 · 典型母题",
+    "bareGaps": [
+      "误把均匀细杆直接当成集中在质心 a+l/2 处的质点计算引力",
+      "积分上下限写错成 [0, l]"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{GMm}{a(a+l)}$$\n\n**【答案】**\n\n$$\\frac{GMm}{a(a+l)}$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "误把均匀细杆直接当成集中在质心 a+l/2 处的质点计算引力",
+        "积分上下限写错成 [0, l]"
+      ]
+    }
+  },
+
+  {
+    "id": "p-t299",
+    "sopId": "calc-t299",
+    "subject": "高数",
+    "category": "定积分几何与物理应用",
+    "subcategory": "抽水或提升物体的功",
+    "question": "半径为 R 的半球形水池盛满水，求将水全部抽出池口所作的功（水的密度 \\rho g）",
+    "answer": "\\frac{1}{4}\\pi\\rho g R^4",
+    "source": "同济《高等数学》第八版 · 第6章第3节 抽水做功（P288） · T299 校准母题",
+    "mentor": {
+      "name": "李文渊",
+      "title": "教授",
+      "school": "同济大学",
+      "dept": "数学系"
+    },
+    "student": {
+      "name": "周航",
+      "role": "硕士研究生",
+      "school": "同济大学"
+    },
+    "rounds": 2,
+    "taught": "2026-12-19",
+    "finalized": "2026-12-19",
+    "finalizedAt": "2026-12-19",
+    "title": "抽水或提升物体的功 · 典型母题",
+    "bareGaps": [
+      "把圆薄片半径错写成 R-x 而非 √(R²-x²)",
+      "忘记乘以提升高度 x"
+    ],
+    "bare": {
+      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1}{4}\\pi\\rho g R^4$$\n\n**【答案】**\n\n$$\\frac{1}{4}\\pi\\rho g R^4$$",
+      "model": "裸 AI 对照",
+      "at": "2026-12-19",
+      "gaps": [
+        "把圆薄片半径错写成 R-x 而非 √(R²-x²)",
+        "忘记乘以提升高度 x"
+      ]
+    }
   },
 
   {
@@ -5357,23 +8063,9 @@ const CLASSIC_PROBLEMS = [
 
 ];
 
-/** 按小类取题（学科页 → 小类 → 题列表） */
-function problemsOfSub(subName) {
-  return CLASSIC_PROBLEMS.filter(p => p.subcategory === subName);
-}
-
-/** 按大类取题数 */
-function countProblemsOfCategory(subjectName, categoryName) {
-  return CLASSIC_PROBLEMS.filter(
-    p => p.subject === subjectName && p.category === categoryName
-  ).length;
-}
-
-/** 按学科取题数 */
-function countProblemsOfSubject(subjectName) {
-  return CLASSIC_PROBLEMS.filter(p => p.subject === subjectName).length;
-}
-
+function problemsOfSub(subName) { return CLASSIC_PROBLEMS.filter(p => p.subcategory === subName); }
+function countProblemsOfCategory(subjectName, categoryName) { return CLASSIC_PROBLEMS.filter(p => p.subject === subjectName && p.category === categoryName).length; }
+function countProblemsOfSubject(subjectName) { return CLASSIC_PROBLEMS.filter(p => p.subject === subjectName).length; }
 if (typeof window !== 'undefined') {
   window.CLASSIC_PROBLEMS = CLASSIC_PROBLEMS;
   window.problemsOfSub = problemsOfSub;

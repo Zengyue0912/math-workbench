@@ -1,0 +1,39 @@
+{
+  "id": "p-t244",
+  "sopId": "calc-t244",
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "反射后两分式互补的定积分",
+  "question": "计算定积分 \\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x} dx",
+  "answer": "\\frac{\\pi}{4}",
+  "source": "同济《高等数学》第八版 上册 · 第5章第3节 区间再现与互补配对（P243） · T244 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-14",
+  "bareGaps": [
+    "相加得 2I 后忘记除以 2",
+    "分母在区间内有零点时盲目相加"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n令 $t=\\frac{\\pi}{2}-x$，得 $I = \\int_0^{\\pi/2} \\frac{\\cos x}{\\sin x+\\cos x}\\,dx$。\n\n两式相加得 $2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}$，故 $I = \\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
+    "model": "夸克拍题对照",
+    "at": "2026-12-15",
+    "gaps": [
+      "相加得 2I 后忘记除以 2",
+      "分母在区间内有零点时盲目相加"
+    ]
+  },
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "反射后两分式互补的定积分 · 典型母题"
+}

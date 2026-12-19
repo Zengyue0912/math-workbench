@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t245",
+  "text": "先认题型——「反射后符号相反的定积分」，直接看母题：\n\n$$计算定积分 \\int_0^{\\pi/2} \\ln(\\tan x) dx$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先确认收敛性（广义积分防坑）。\n\n在 $x\\to 0^+$ 和 $x\\to \\frac{\\pi}{2}^-$ 时 $|\\ln(\\tan x)|$ 为对数奇性，绝对可积，反常积分收敛。\n\n避坑核心：用 $I=-I\\Rightarrow I=0$ 必须以积分收敛为前提，发散积分不能移项相减！\n\n第 2 步：作反射代换 t=π/2-x。\n\n令 $t=\\frac{\\pi}{2}-x$，由 $\\tan(\\frac{\\pi}{2}-x)=\\cot x=\\frac{1}{\\tan x}$，得：\n$$I = \\int_0^{\\pi/2} \\ln(\\cot x)\\,dx = -\\int_0^{\\pi/2} \\ln(\\tan x)\\,dx = -I$$\n\n避坑核心：反射后整个被积函数恰好反号，构成反对称配对。\n\n第 3 步：移项得出 I=0。\n\n由 $I=-I$ 且 $I$ 有限收敛，立刻得 $2I=0\\Rightarrow I=0$。\n\n避坑核心：易错提醒：切勿在发散积分上套用 $I=-I\\Rightarrow I=0$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{0}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

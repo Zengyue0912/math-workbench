@@ -1,0 +1,94 @@
+{
+  "id": "calc-t234",
+  "version": 2,
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "指数乘三角的循环分部积分",
+  "difficulty": 3,
+  "scope": "T234 指数乘三角的循环分部积分。教材主节：第4章第3节 循环分部积分（P206）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "指数乘三角的循环分部积分",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T234",
+          "指数乘三角的"
+        ]
+      },
+      {
+        "t": "不定积分",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "指数乘三角的",
+    "exclude": [],
+    "named": [
+      "指数乘三角的循环分部积分",
+      "T234",
+      "T234 指数乘三角的循环分部积分"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第4章第3节 循环分部积分（P206）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T234 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "设 $I=\\int e^x\\sin x\\,dx$，第一次分部（选 $dv=e^x dx$）",
+      "body": "$$I = \\int \\sin x\\,d(e^x) = e^x\\sin x - \\int e^x\\cos x\\,dx$$",
+      "why": "指数和三角循环分部时，两次必须**坚持同一方向**（都把 $e^x$ 放进 $dv$），否则第二次会退回原式 $I=I$！"
+    },
+    {
+      "title": "同方向第二次分部，复现原积分 $I$",
+      "body": "$$\\int e^x\\cos x\\,dx = \\int \\cos x\\,d(e^x) = e^x\\cos x + \\int e^x\\sin x\\,dx = e^x\\cos x + I$$\n代回上式得：\n$$I = e^x\\sin x - (e^x\\cos x + I) = e^x(\\sin x - \\cos x) - I$$",
+      "why": "注意 $(\\cos x)' = -\\sin x$，负负得正变成 $+I$，再套外面的负号变成 $-I$！"
+    },
+    {
+      "title": "移项解出 $I$ 并补常数 $+C$",
+      "body": "$$2I = e^x(\\sin x - \\cos x) \\implies I = \\frac{1}{2}e^x(\\sin x - \\cos x) + C$$",
+      "why": "移项解方程后务必最后补上任意常数 $+C$。"
+    },
+    {
+      "title": "求导还原验算",
+      "body": "$\\frac{1}{2}[e^x(\\sin x-\\cos x)+e^x(\\cos x+\\sin x)] = e^x\\sin x$，精准无误！",
+      "why": "易错提醒：第二次分部换了方向会算出 $0=0$ 死循环。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{1}{2}e^x(\\sin x - \\cos x) + C",
+    "text": "二分之一 e 的 x 次方乘以括号 sin x 减 cos x 加 C",
+    "example": "计算不定积分 \\int e^x \\sin x dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$\\frac{1}{2}[e^x(\\sin x-\\cos x)+e^x(\\cos x+\\sin x)] = e^x\\sin x$，精准无误！"
+  },
+  "pitfalls": [
+    "两次分部改变 u 与 dv 的角色导致退回恒等式 I=I",
+    "移项合并 2I 时忘记最后除以 2 或漏加 +C"
+  ]
+}

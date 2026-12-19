@@ -1,0 +1,97 @@
+{
+  "id": "calc-t247",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "三角互余代换",
+  "difficulty": 2,
+  "scope": "T247 三角互余代换。教材主节：第5章第3节 三角互余代换（P243）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "三角互余",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "互余代换",
+          "π/2-x"
+        ]
+      },
+      {
+        "t": "正余弦互换",
+        "w": 4,
+        "required": false,
+        "alt": [
+          "sin^3"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "互余|π/2-x",
+    "exclude": [],
+    "named": [
+      "T247 三角互余代换",
+      "T247",
+      "三角互余代换"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 三角互余代换（P243）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别 [0,π/2] 互余结构并换元",
+      "body": "令 $t=\\frac{\\pi}{2}-x$，则 $\\sin x\\leftrightarrow\\cos x$，上下限互换与 $dt=-dx$ 的负号抵消：\n$$I = \\int_0^{\\pi/2} \\frac{\\cos^3 t}{\\cos^3 t + \\sin^3 t}\\,dt$$",
+      "why": "区间为 $[0,\\frac{\\pi}{2}]$ 且被积函数仅含 $\\sin x,\\cos x$ 时，首选互余代换。"
+    },
+    {
+      "title": "相加约分求值",
+      "body": "$$2I = \\int_0^{\\pi/2} \\frac{\\sin^3 x + \\cos^3 x}{\\sin^3 x + \\cos^3 x}\\,dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}$$",
+      "why": "只要指数相同且对称结构成立，无论幂次是 $3$ 还是 $\\alpha$，结果恒为 $\\frac{\\pi}{4}$。"
+    },
+    {
+      "title": "特例验算与收口",
+      "body": "取幂次 $0$ 时被积为 $\\frac{1}{2}$，积分亦为 $\\frac{\\pi}{4}$，符合对称预期。",
+      "why": "易错提醒：若区间不是 $[0,\\frac{\\pi}{2}]$（例如 $[0,\\pi]$），需先拆分再看是否能用互余代换。"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{\\pi}{4}",
+    "text": "四分之派",
+    "example": "计算定积分 \\int_0^{\\pi/2} \\frac{\\sin^3 x}{\\sin^3 x + \\cos^3 x} dx"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "取幂次 $0$ 时被积为 $\\frac{1}{2}$，积分亦为 $\\frac{\\pi}{4}$，符合对称预期。"
+  },
+  "pitfalls": [
+    "非 [0,π/2] 区间盲目套用互余公式",
+    "忘记把 2I 除以 2"
+  ]
+}

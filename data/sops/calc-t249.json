@@ -1,0 +1,100 @@
+{
+  "id": "calc-t249",
+  "version": 2,
+  "subject": "高数",
+  "category": "定积分、变上限积分与反常积分",
+  "subcategory": "定积分递推关系",
+  "difficulty": 3,
+  "scope": "T249 定积分递推关系。教材主节：第5章第3节 华里士公式与递推（P247）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "递推关系",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "递推公式",
+          "华里士",
+          "点火公式"
+        ]
+      },
+      {
+        "t": "定积分递推",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "I_n"
+        ]
+      },
+      {
+        "t": "积分",
+        "w": 1,
+        "required": false,
+        "alt": [
+          "∫",
+          "dx"
+        ],
+        "generic": true
+      }
+    ],
+    "pattern": "递推|华里士|点火公式|I_n",
+    "exclude": [
+      "数列"
+    ],
+    "named": [
+      "T249 定积分递推关系",
+      "T249",
+      "定积分递推关系"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 上册 · 第5章第3节 华里士公式与递推（P247）",
+    "initial": "数学教研组定稿 · 2026-12-14",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-15",
+        "author": "教研组",
+        "note": "按精简讲台规范完成审校与夸克对照补充"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "拆出一次项作分部积分",
+      "body": "把 $\\sin^n x$ 拆为 $\\sin^{n-1}x\\cdot\\sin x$，令 $u=\\sin^{n-1}x,\\ dv=\\sin x\\,dx$：\n$$I_n = \\Big[-\\sin^{n-1}x\\cos x\\Big]_0^{\\pi/2} + (n-1)\\int_0^{\\pi/2}\\sin^{n-2}x\\cos^2 x\\,dx$$",
+      "why": "端点项在 $0$ 和 $\\frac{\\pi}{2}$ 处同时归零，是建立简洁递推的关键。"
+    },
+    {
+      "title": "利用 cos²x=1-sin²x 移项解出递推",
+      "body": "$$I_n = (n-1)(I_{n-2} - I_n) \\implies n I_n = (n-1)I_{n-2} \\implies I_n = \\frac{n-1}{n}I_{n-2}$$",
+      "why": "切忌忘记把右边的 $-(n-1)I_n$ 移到左边合并成 $nI_n$。"
+    },
+    {
+      "title": "代初值计算 I_4 并验算",
+      "body": "由 $I_0=\\frac{\\pi}{2}$，得 $I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$。",
+      "why": "易错提醒：偶数次幂最终乘 $\\frac{\\pi}{2}$，奇数次幂最终乘 $1$，切勿混用。"
+    }
+  ],
+  "answer": {
+    "latex": "I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}",
+    "text": "I_n 等于 (n-1)/n 乘 I_{n-2}，I_4 等于十六分之三派",
+    "example": "建立 I_n=\\int_0^{\\pi/2} \\sin^n x dx（n\\ge 2）的递推公式并求 I_4"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "由 $I_0=\\frac{\\pi}{2}$，得 $I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$。"
+  },
+  "pitfalls": [
+    "华里士公式奇偶次幂末尾因子 π/2 与 1 混淆",
+    "移项合并系数算错"
+  ]
+}

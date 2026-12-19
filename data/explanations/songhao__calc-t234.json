@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t234",
+  "text": "同学们好，我们一起来看看这道「指数乘三角的循环分部积分」的经典母题：\n\n$$计算不定积分 \\int e^x \\sin x dx$$\n\n\n第 1 步，设 $I=\\int e^x\\sin x\\,dx$，第一次分部（选 $dv=e^x dx$）。\n\n$$I = \\int \\sin x\\,d(e^x) = e^x\\sin x - \\int e^x\\cos x\\,dx$$\n\n这里为什么要这样做呢？指数和三角循环分部时，两次必须**坚持同一方向**（都把 $e^x$ 放进 $dv$），否则第二次会退回原式 $I=I$！\n\n第 2 步，同方向第二次分部，复现原积分 $I$。\n\n$$\\int e^x\\cos x\\,dx = \\int \\cos x\\,d(e^x) = e^x\\cos x + \\int e^x\\sin x\\,dx = e^x\\cos x + I$$\n代回上式得：\n$$I = e^x\\sin x - (e^x\\cos x + I) = e^x(\\sin x - \\cos x) - I$$\n\n这里为什么要这样做呢？注意 $(\\cos x)' = -\\sin x$，负负得正变成 $+I$，再套外面的负号变成 $-I$！\n\n第 3 步，移项解出 $I$ 并补常数 $+C$。\n\n$$2I = e^x(\\sin x - \\cos x) \\implies I = \\frac{1}{2}e^x(\\sin x - \\cos x) + C$$\n\n这里为什么要这样做呢？移项解方程后务必最后补上任意常数 $+C$。\n\n第 4 步，求导还原验算。\n\n$\\frac{1}{2}[e^x(\\sin x-\\cos x)+e^x(\\cos x+\\sin x)] = e^x\\sin x$，精准无误！\n\n这里为什么要这样做呢？易错提醒：第二次分部换了方向会算出 $0=0$ 死循环。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\frac{1}{2}e^x(\\sin x - \\cos x) + C}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:47:47.000Z",
+  "generator": "curated"
+}

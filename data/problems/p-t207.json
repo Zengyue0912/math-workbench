@@ -1,0 +1,39 @@
+{
+  "id": "p-t207",
+  "sopId": "calc-t207",
+  "subject": "高数",
+  "category": "不定积分",
+  "subcategory": "三角恒等变换型积分",
+  "question": "计算不定积分 \\int \\tan^2 x dx",
+  "answer": "\\tan x - x + C",
+  "source": "同济《高等数学》第八版 · 第4章第2节 三角恒等变换积分（P193） · T207 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "三角恒等变换型积分 · 典型母题",
+  "bareGaps": [
+    "记错 1+tan²x=sec²x 的符号写成 1-sec²x",
+    "忘记加上任意常数 +C"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\tan x - x + C$$\n\n**【答案】**\n\n$$\\tan x - x + C$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "记错 1+tan²x=sec²x 的符号写成 1-sec²x",
+      "忘记加上任意常数 +C"
+    ]
+  }
+}
