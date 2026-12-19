@@ -2,7 +2,7 @@
   "id": "p-t199",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "柯西中值定理",
+  "subcategory": "含两个不同中间点的存在性",
   "sopId": "calc-t199",
   "question": "设 f(x) 在 [0,1] 上连续、(0,1) 内可导，f(0)=0, f(1)=1，证明存在不同的 \\xi,\\eta\\in(0,1) 使 \\frac{1}{f'(\\xi)}+\\frac{1}{f'(\\eta)}=2",
   "answer": "\\text{先由连续性定 }f(c)=\\frac{1}{2}\\text{，再分段用拉格朗日或柯西中值定理得证}",

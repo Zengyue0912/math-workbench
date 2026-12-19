@@ -1,8 +1,8 @@
 /**
  * SOP 解题包 · 内容库
  * ⚠ 构建产物，请勿直接编辑。
- * 生成时间：2026-12-19T09:57:07.000Z
- * 条目数：434
+ * 生成时间：2026-12-19T10:08:59.000Z
+ * 条目数：416
  */
 
 const SOP_LIBRARY = [
@@ -12,7 +12,7 @@ const SOP_LIBRARY = [
     "version": 1,
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "1 的无穷次方型",
+    "subcategory": "底数线性趋1的幂极限",
     "difficulty": 2,
     "scope": "适用于底数趋于 1、指数趋于无穷的幂指函数极限，如 $(1+2x)^{1/x}$、$\\left(\\frac{1+x}{x}\\right)^{2x}$。核心是化为 $e^{\\lim \\text{指数}\\times\\ln\\text{底数}}$。",
     "trigger": {
@@ -137,863 +137,11 @@ const SOP_LIBRARY = [
   },
 
   {
-    "id": "calc-area-plane",
-    "version": 2,
-    "subject": "高数",
-    "category": "定积分几何与物理应用",
-    "subcategory": "平面图形面积",
-    "difficulty": 2,
-    "scope": "平面图形面积。教材主节：第6章第2节 平面图形的面积（P275-P279）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "平面图形面积",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "平面面积",
-            "围成面积"
-          ]
-        },
-        {
-          "t": "抛物线",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "y^2=2x",
-            "x=y+4"
-          ]
-        },
-        {
-          "t": "定积分几何",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "面积",
-            "所围"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "平面图形.*面积|围成.*面积|y\\^2=2x",
-      "exclude": [
-        "旋转体",
-        "体积",
-        "弧长"
-      ],
-      "named": [
-        "平面图形面积",
-        "定积分几何与物理应用"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第6章第2节 平面图形的面积（P275-P279）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "联立方程求全部交点",
-        "body": "由 $x = \\frac{y^2}{2}$ 与 $x = y + 4$ 联立得：\n$$y^2 - 2y - 8 = 0 \\implies (y-4)(y+2) = 0$$\n解得两交点为 $(2, -2)$ 与 $(8, 4)$。",
-        "why": "先找准交点，才能锁定积分的精确上下限。"
-      },
-      {
-        "title": "优选积分变量 $y$（免拆段！）并判别左右边界",
-        "body": "若选 $x$ 作积分变量，须在 $x=2$ 处拆成两段；改选 $y\\in[-2,4]$ 为积分变量，全程右边界恒为直线 $x_{\\text{右}}=y+4$，左边界恒为抛物线 $x_{\\text{左}}=\\frac{y^2}{2}$，一段直出！",
-        "why": "原则：上下边界有拐点就换 $y$ 积分，左右边界一致就能省去拆段麻烦。"
-      },
-      {
-        "title": "列面积定积分（右减左）并计算",
-        "body": "$$S = \\int_{-2}^{4}\\left[(y+4) - \\frac{y^2}{2}\\right]dy = \\left[\\frac{y^2}{2} + 4y - \\frac{y^3}{6}\\right]_{-2}^{4}$$\n$$= \\left(8 + 16 - \\frac{32}{3}\\right) - \\left(2 - 8 + \\frac{4}{3}\\right) = \\frac{40}{3} - \\left(-\\frac{14}{3}\\right) = 18$$",
-        "why": "下限 $-2$ 代入奇次项 $y^3$ 时符号易错，务必先整体加括号再相减。"
-      },
-      {
-        "title": "几何量级验算与收口",
-        "body": "图形跨度 $y\\in[-2,4]$ 高 $6$，最大水平宽在 $y=1$ 处为 $5 - 0.5 = 4.5$，由抛物线弓形面积公式 $\\frac{2}{3}\\times 6\\times 4.5 = 18$，精准吻合！",
-        "why": "易错提醒：面积必为正数，若算成负数说明左右边界（或上下边界）减反了。"
-      }
-    ],
-    "answer": {
-      "latex": "18",
-      "text": "18",
-      "example": "求由抛物线 y^2=2x 与直线 y=x-4 所围成的平面图形的面积"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "图形跨度 $y\\in[-2,4]$ 高 $6$，最大水平宽在 $y=1$ 处为 $5 - 0.5 = 4.5$，由抛物线弓形面积公式 $\\frac{2}{3}\\times 6\\times 4.5 = 18$，精准吻合！"
-    },
-    "pitfalls": [
-      "硬选 x 作积分变量忘记在 x=2 处拆段导致少算左侧半圆弓形",
-      "左边界减右边界算反得出负面积"
-    ]
-  },
-
-  {
-    "id": "calc-cont-prop",
-    "version": 2,
-    "subject": "高数",
-    "category": "函数、连续与间断",
-    "subcategory": "连续函数的性质",
-    "difficulty": 2,
-    "scope": "连续函数的性质。教材主节：第1章第10节 闭区间上连续函数的性质（P64-P67）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "连续函数的性质",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "零点定理",
-            "介值定理"
-          ]
-        },
-        {
-          "t": "闭区间连续",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "连续",
-            "f(0)"
-          ]
-        },
-        {
-          "t": "证明存在",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "证明",
-            "ξ"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "连续.*证明存在|零点定理|介值定理|闭区间.*连续",
-      "exclude": [
-        "罗尔",
-        "导数"
-      ],
-      "named": [
-        "连续函数的性质",
-        "函数、连续与间断"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第1章第10节 闭区间上连续函数的性质（P64-P67）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "移项构造辅助函数",
-        "body": "把待证等式 $f(\\xi)=1-\\xi$ 移项归零，构造辅助函数：\n$$F(x) = f(x) + x - 1$$",
-        "why": "零点定理只能直接判 $F(\\xi)=0$，必须先把等式右侧全部移到左边构造新函数。"
-      },
-      {
-        "title": "核验闭区间连续性前提",
-        "body": "因 $f(x)$ 在 $[0,1]$ 上连续，一次函数 $x-1$ 也在 $[0,1]$ 上连续，故 $F(x)$ 在闭区间 $[0,1]$ 上连续。",
-        "why": "闭区间连续是零点定理的硬门槛，漏写前提在考研证明题中必扣过程分。"
-      },
-      {
-        "title": "计算两端点函数值并判异号",
-        "body": "$$F(0) = f(0) + 0 - 1 = -1 < 0, \\quad F(1) = f(1) + 1 - 1 = 1 > 0$$\n显然 $F(0)\\cdot F(1) = -1 < 0$。",
-        "why": "两端点必须严格异号才能保证零点落在开区间 $(0,1)$ 内部；若端点已为 $0$ 则直接得证。"
-      },
-      {
-        "title": "套零点定理并回代收口",
-        "body": "由闭区间连续函数的零点定理，至少存在一点 $\\xi\\in(0,1)$ 使 $F(\\xi)=0$，即 $f(\\xi)=1-\\xi$。特例验算：取 $f(x)=x$，解得 $\\xi=\\frac{1}{2}\\in(0,1)$，完全一致。",
-        "why": "易错提醒：切勿写成 $\\xi\\in[0,1]$ 或把闭区间条件写成开区间连续。"
-      }
-    ],
-    "answer": {
-      "latex": "存在 \\xi\\in(0,1) 使 f(\\xi)=1-\\xi",
-      "text": "存在克西属于开区间零到一，使得 f(克西) 等于 1 减克西",
-      "example": "设 f(x) 在 [0,1] 上连续，且 f(0)=0,\\ f(1)=1，证明存在 \\xi\\in(0,1) 使 f(\\xi)=1-\\xi"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "由闭区间连续函数的零点定理，至少存在一点 $\\xi\\in(0,1)$ 使 $F(\\xi)=0$，即 $f(\\xi)=1-\\xi$。特例验算：取 $f(x)=x$，解得 $\\xi=\\frac{1}{2}\\in(0,1)$，完全一致。"
-    },
-    "pitfalls": [
-      "未声明辅助函数在闭区间 [0,1] 上连续就直接套零点定理",
-      "漏检端点函数值严格异号，或错写成开区间连续"
-    ]
-  },
-
-  {
-    "id": "calc-deriv-chain",
-    "version": 2,
-    "subject": "高数",
-    "category": "一元导数、微分与高阶求导",
-    "subcategory": "复合函数求导",
-    "difficulty": 2,
-    "scope": "复合函数求导。教材主节：第2章第2节 复合函数的求导法则（P87-P90）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "复合函数求导",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "链式法则",
-            "复合求导"
-          ]
-        },
-        {
-          "t": "链式",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "ln(x+√",
-            "逐层求导"
-          ]
-        },
-        {
-          "t": "求导",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "导数",
-            "y'"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "复合函数求导|链式法则|\\\\ln\\(x\\+\\\\sqrt",
-      "exclude": [
-        "隐函数",
-        "高阶导数"
-      ],
-      "named": [
-        "复合函数求导",
-        "一元导数、微分与高阶求导"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第2章第2节 复合函数的求导法则（P87-P90）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "由外向内拆清复合层次",
-        "body": "共三层复合：外层 $\\ln u$，中层 $u = x + \\sqrt{v}$，内层 $v = 1+x^2$。定义域为整个实数轴（因 $\\sqrt{1+x^2}>|x|\\ge -x$）。",
-        "why": "先拆清层次再动笔，可彻底杜绝中途漏乘内层导数。"
-      },
-      {
-        "title": "逐层套用链式法则求导",
-        "body": "$$y' = \\frac{1}{x+\\sqrt{1+x^2}} \\cdot \\left(x + \\sqrt{1+x^2}\\right)' = \\frac{1}{x+\\sqrt{1+x^2}} \\cdot \\left(1 + \\frac{2x}{2\\sqrt{1+x^2}}\\right)$$",
-        "why": "对 $\\sqrt{1+x^2}$ 求导时必须乘以内层 $(1+x^2)'=2x$，分子分母的 $2$ 恰好约去。"
-      },
-      {
-        "title": "括号内通分并与外层因子约分化简",
-        "body": "$$y' = \\frac{1}{x+\\sqrt{1+x^2}} \\cdot \\frac{\\sqrt{1+x^2}+x}{\\sqrt{1+x^2}} = \\frac{1}{\\sqrt{1+x^2}}$$",
-        "why": "考研中此式是最经典原函数公式之一，通分后分子与前面分母整项消去，务必化到最简。"
-      },
-      {
-        "title": "特值验算与收口",
-        "body": "取 $x=0$：$y'(0) = \\frac{1}{1}\\cdot(1+0) = 1$，与公式 $\\frac{1}{\\sqrt{1+0}}=1$ 一致；反过来也顺手记住 $\\int\\frac{dx}{\\sqrt{1+x^2}}=\\ln(x+\\sqrt{1+x^2})+C$。",
-        "why": "易错提醒：对 $\\sqrt{1+x^2}$ 求导最易漏乘 $2x$，导致通分约不掉。"
-      }
-    ],
-    "answer": {
-      "latex": "\\frac{1}{\\sqrt{1+x^2}}",
-      "text": "根号下 1 加 x 平方分之一",
-      "example": "设 y=\\ln(x+\\sqrt{1+x^2})，求 y'"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "取 $x=0$：$y'(0) = \\frac{1}{1}\\cdot(1+0) = 1$，与公式 $\\frac{1}{\\sqrt{1+0}}=1$ 一致；反过来也顺手记住 $\\int\\frac{dx}{\\sqrt{1+x^2}}=\\ln(x+\\sqrt{1+x^2})+C$。"
-    },
-    "pitfalls": [
-      "对根号内层 1+x^2 忘记乘以内层导数 2x",
-      "未通分约简，留下冗长繁分式"
-    ]
-  },
-
-  {
-    "id": "calc-deriv-higher",
-    "version": 2,
-    "subject": "高数",
-    "category": "一元导数、微分与高阶求导",
-    "subcategory": "高阶导数",
-    "difficulty": 3,
-    "scope": "高阶导数。教材主节：第2章第3节 高阶导数与莱布尼茨公式（P94-P97）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "高阶导数",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "莱布尼茨公式",
-            "n阶导数",
-            "y^{(n)}"
-          ]
-        },
-        {
-          "t": "莱布尼茨",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "x^2 e^{2x}",
-            "高阶求导"
-          ]
-        },
-        {
-          "t": "求导",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "导数",
-            "n阶"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "高阶导数|n\\s*阶导|莱布尼茨|y\\^\\{\\(n\\)\\}",
-      "exclude": [
-        "隐函数"
-      ],
-      "named": [
-        "高阶导数",
-        "一元导数、微分与高阶求导"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第2章第3节 高阶导数与莱布尼茨公式（P94-P97）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "锁定莱布尼茨公式并合理选定 $u$ 与 $v$",
-        "body": "函数为多项式 $x^2$ 与指数函数 $e^{2x}$ 之积。令 $v = x^2$（$3$ 阶及以上导数全为 $0$，展开自动截断！），令 $u = e^{2x}$。",
-        "why": "选低次多项式作 $v$ 是莱布尼茨公式的灵魂：只需要写前 $3$ 项，后面全归零。"
-      },
-      {
-        "title": "写出 $u$ 的 $k$ 阶导与 $v$ 的前 $3$ 阶导",
-        "body": "$$u^{(k)} = (e^{2x})^{(k)} = 2^k e^{2x}$$\n$$v = x^2, \\quad v' = 2x, \\quad v'' = 2, \\quad v^{(k)} = 0\\ (k\\ge 3)$$",
-        "why": "注意 $(e^{2x})^{(k)}$ 每次求导多出一个系数 $2$，共 $2^k$，切勿漏掉底数 $2$ 的幂次。"
-      },
-      {
-        "title": "代入莱布尼茨公式展开并整理",
-        "body": "$$y^{(n)} = C_n^0 u^{(n)} v + C_n^1 u^{(n-1)} v' + C_n^2 u^{(n-2)} v''$$\n$$= 2^n e^{2x} x^2 + n\\cdot 2^{n-1} e^{2x} (2x) + \\frac{n(n-1)}{2}\\cdot 2^{n-2} e^{2x}\\cdot 2$$\n$$= 2^{n-2} e^{2x}\\big[4x^2 + 4nx + n(n-1)\\big]$$",
-        "why": "注意最后一项的 $\\frac{1}{2}$ 与 $v''=2$ 恰好约去；提出公因式 $2^{n-2}e^{2x}$ 使表达式最整洁。"
-      },
-      {
-        "title": "代 $n=1,\\ 2$ 实测验算（含退化情形）",
-        "body": "当 $n=1$ 时公式给 $2^{-1}e^{2x}(4x^2+4x) = (2x^2+2x)e^{2x}$，直接求导 $y'=2xe^{2x}+2x^2e^{2x}$ 完全一致；当 $n=2$ 时公式给 $e^{2x}(4x^2+8x+2)$，与直接二阶导一致！",
-        "why": "易错提醒：组合数 $C_n^2 = \\frac{n(n-1)}{2}$ 在 $n=1$ 时自然为 $0$，因此化简后的公式对一切 $n\\ge 1$ 均成立。"
-      }
-    ],
-    "answer": {
-      "latex": "2^{n-2}e^{2x}[4x^2+4nx+n(n-1)]",
-      "text": "2 的 n 减 2 次方乘以 e 的 2x 次方，再乘以 4x 平方加 4nx 加 n 乘 n 减 1",
-      "example": "设 y=x^2 e^{2x}，求 n 阶导数 y^{(n)}"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "当 $n=1$ 时公式给 $2^{-1}e^{2x}(4x^2+4x) = (2x^2+2x)e^{2x}$，直接求导 $y'=2xe^{2x}+2x^2e^{2x}$ 完全一致；当 $n=2$ 时公式给 $e^{2x}(4x^2+8x+2)$，与直接二阶导一致！"
-    },
-    "pitfalls": [
-      "把多项式与指数函数顺序设反导致展开无法截断",
-      "漏写组合数系数 C_n^1、C_n^2 或漏乘 (e^{2x})^{(k)} 的 2^k"
-    ]
-  },
-
-  {
-    "id": "calc-discont-type",
-    "version": 2,
-    "subject": "高数",
-    "category": "函数、连续与间断",
-    "subcategory": "间断点的分类",
-    "difficulty": 3,
-    "scope": "间断点的分类。教材主节：第1章第8节 函数的连续性与间断点（P54-P58）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "间断点的分类",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "间断点",
-            "可去间断点",
-            "无穷间断点",
-            "跳跃间断点"
-          ]
-        },
-        {
-          "t": "判定类型",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "第一类",
-            "第二类"
-          ]
-        },
-        {
-          "t": "函数",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "f(x)",
-            "极限"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "间断点|可去|跳跃|无穷间断",
-      "exclude": [
-        "连续函数性质"
-      ],
-      "named": [
-        "间断点的分类",
-        "函数、连续与间断"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第1章第8节 函数的连续性与间断点（P54-P58）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "无遗漏扫描全部无定义点",
-        "body": "初等函数在其定义域内连续，间断点只出现在无定义处：\n① 分母 $e^x-1=0 \\Rightarrow x=0$；$x-2=0 \\Rightarrow x=2$；\n② 指数分母 $x-1=0 \\Rightarrow x=1$；\n③ 对数真数 $|1+x|=0 \\Rightarrow x=-1$。\n共 $4$ 个间断点：$x=-1,\\ 0,\\ 1,\\ 2$。",
-        "why": "最常见失分是只找分母零点，漏掉 $\\ln|1+x|$ 真数为 $0$ 或指数里 $\\frac{1}{x-1}$ 的无定义点。"
-      },
-      {
-        "title": "逐点算极限：先判 $x=0$（可去间断点）",
-        "body": "当 $x\\to 0$ 时，$\\ln(1+x)\\sim x$，$e^x-1\\sim x$，故：\n$$\\lim_{x\\to 0} f(x) = \\lim_{x\\to 0} \\frac{e^{-1}\\cdot x}{x\\cdot(-2)} = -\\frac{1}{2e}$$\n左右极限存在且相等，故 $x=0$ 为**第一类可去间断点**。",
-        "why": "只要双侧极限存在且有限，不论该点有无定义，一律是可去间断点。"
-      },
-      {
-        "title": "重点核验 $x=1$ 的左右单侧极限",
-        "body": "由于含 $e^{\\frac{1}{x-1}}$，必须分左右极限：\n$$\\lim_{x\\to 1^+} f(x) = \\frac{(+\\infty)\\cdot\\ln 2}{(e-1)(-1)} = -\\infty, \\quad \\lim_{x\\to 1^-} f(x) = \\frac{0\\cdot\\ln 2}{(e-1)(-1)} = 0$$\n因右极限为 $-\\infty$，故 $x=1$ 为**第二类无穷间断点**。",
-        "why": "只要单侧极限出现 $\\infty$，该点就属于第二类无穷间断点，千万别被左极限为 $0$ 迷惑误判成跳跃间断点！"
-      },
-      {
-        "title": "判定 $x=-1$ 与 $x=2$ 并汇总收口",
-        "body": "当 $x\\to -1$ 时 $\\ln|1+x|\\to -\\infty$，其余因子非零有限，故 $\\lim_{x\\to -1} f(x)=\\infty$；\n当 $x\\to 2$ 时分母 $x-2\\to 0$ 而分子非零有限，故 $\\lim_{x\\to 2} f(x)=\\infty$。\n综上：$x=0$ 为可去间断点，$x=-1,1,2$ 为无穷间断点。",
-        "why": "易错提醒：遇到 $e^{1/(x-a)}$、$\\arctan\\frac{1}{x-a}$、$|x-a|$ 必分左右极限，不能合在一起算。"
-      }
-    ],
-    "answer": {
-      "latex": "x=0 为可去间断点；x=-1,\\ 1,\\ 2 为无穷间断点",
-      "text": "x等于0为可去间断点；x等于负1、1、2为无穷间断点",
-      "example": "求函数 f(x)=\\frac{e^{\\frac{1}{x-1}}\\ln|1+x|}{(e^x-1)(x-2)} 的间断点并判定其类型"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "当 $x\\to -1$ 时 $\\ln|1+x|\\to -\\infty$，其余因子非零有限，故 $\\lim_{x\\to -1} f(x)=\\infty$；\n当 $x\\to 2$ 时分母 $x-2\\to 0$ 而分子非零有限，故 $\\lim_{x\\to 2} f(x)=\\infty$。\n综上：$x=0$ 为可去间断点，$x=-1,1,2$ 为无穷间断点。"
-    },
-    "pitfalls": [
-      "漏找对数真数为 0 的点 x=-1 或指数分母零点 x=1",
-      "把单侧极限为 ∞、另一侧为 0 的 x=1 误判为跳跃间断点"
-    ]
-  },
-
-  {
-    "id": "calc-double-polar",
-    "version": 2,
-    "subject": "高数",
-    "category": "二重积分",
-    "subcategory": "极坐标计算",
-    "difficulty": 2,
-    "scope": "极坐标计算。教材主节：第10章第2节 利用极坐标计算二重积分（P148-P153）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "极坐标计算",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "极坐标",
-            "雅可比",
-            "r dr dθ"
-          ]
-        },
-        {
-          "t": "圆域",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "x^2+y^2",
-            "e^{-(x^2+y^2)}"
-          ]
-        },
-        {
-          "t": "二重积分",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "∬",
-            "dxdy"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "极坐标|e\\^\\{-\\(x\\^2\\+y\\^2\\)\\}",
-      "exclude": [
-        "直角坐标"
-      ],
-      "named": [
-        "极坐标计算",
-        "二重积分"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第10章第2节 利用极坐标计算二重积分（P148-P153）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "识别双极坐标信号：圆域 + $x^2+y^2$ 被积函数",
-        "body": "积分区域 $D$ 为原点圆盘 $x^2+y^2\\le R^2$，且被积函数 $e^{-(x^2+y^2)}$ 仅依赖 $x^2+y^2$（在直角坐标下原函数非初等！），果断切换极坐标。",
-        "why": "凡见 $x^2+y^2$ 配圆域/扇形域，优先用极坐标。"
-      },
-      {
-        "title": "写清极坐标限并**严防漏乘面积微元因子 $r$**",
-        "body": "令 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，则 $D$ 对应 $0\\le\\theta\\le 2\\pi,\\ 0\\le r\\le R$，且面积微元：\n$$dxdy = r\\,dr\\,d\\theta$$",
-        "why": "极坐标第一死穴：漏乘雅可比因子 $r$！这里正是多出来的 $r$ 让 $e^{-r^2}r\\,dr$ 得以凑微分求原函数。"
-      },
-      {
-        "title": "拆成独立乘积积分计算",
-        "body": "$$\\iint_D e^{-(x^2+y^2)}\\,dxdy = \\int_0^{2\\pi} d\\theta \\int_0^R e^{-r^2} r\\,dr = 2\\pi \\cdot \\left[-\\frac{1}{2}e^{-r^2}\\right]_0^R = \\pi(1 - e^{-R^2})$$",
-        "why": "因 $\\theta$ 与 $r$ 范围均是常数且被积函数分离，直接拆成两个一元积分相乘最快。"
-      },
-      {
-        "title": "极限特例与量级验算",
-        "body": "当 $R\\to +\\infty$ 时结果趋于 $\\pi$，正好推出著名的泊松概率积分 $\\int_{-\\infty}^{+\\infty} e^{-x^2}dx = \\sqrt{\\pi}$；当 $R\\to 0$ 时 $\\pi(1-e^{-R^2})\\sim \\pi R^2$（圆盘面积 $\\times 1$），双重吻合！",
-        "why": "易错提醒：极径 $r$ 必须满足 $r\\ge 0$，且每次换极坐标第一反应就是默念“$r\\,dr\\,d\\theta$”。"
-      }
-    ],
-    "answer": {
-      "latex": "\\pi(1-e^{-R^2})",
-      "text": "派乘以括号 1 减 e 的负 R 平方次方",
-      "example": "计算二重积分 \\iint_D e^{-(x^2+y^2)}\\,dxdy，其中 D=\\{(x,y)\\mid x^2+y^2\\le R^2\\}"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "当 $R\\to +\\infty$ 时结果趋于 $\\pi$，正好推出著名的泊松概率积分 $\\int_{-\\infty}^{+\\infty} e^{-x^2}dx = \\sqrt{\\pi}$；当 $R\\to 0$ 时 $\\pi(1-e^{-R^2})\\sim \\pi R^2$（圆盘面积 $\\times 1$），双重吻合！"
-    },
-    "pitfalls": [
-      "极坐标变换时漏乘雅可比面积微元因子 r",
-      "凑微分 -1/2 d(e^{-r^2}) 时丢失负号导致算成 π(e^{-R^2}-1)<0"
-    ]
-  },
-
-  {
-    "id": "calc-double-rect",
-    "version": 2,
-    "subject": "高数",
-    "category": "二重积分",
-    "subcategory": "直角坐标计算",
-    "difficulty": 2,
-    "scope": "直角坐标计算。教材主节：第10章第2节 二重积分的计算法（P141-P147）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "直角坐标计算",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "直角坐标",
-            "累次积分",
-            "X型区域"
-          ]
-        },
-        {
-          "t": "二重积分",
-          "w": 3,
-          "required": false,
-          "alt": [
-            "∬",
-            "dxdy",
-            "先y后x"
-          ]
-        },
-        {
-          "t": "积分",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "∫",
-            "围成"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "直角坐标|X型区域|\\\\iint_D\\s*xy",
-      "exclude": [
-        "极坐标",
-        "圆域"
-      ],
-      "named": [
-        "直角坐标计算",
-        "二重积分"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第10章第2节 二重积分的计算法（P141-P147）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "画区域草图并求交点定投影范围",
-        "body": "联立 $y=x^2$ 与 $y=x$ 得交点 $(0,0)$ 与 $(1,1)$。在 $x\\in[0,1]$ 上 $x^2 \\le x$，故 $D$ 既是 $X$-型又是 $Y$-型区域：\n$$D = \\{(x,y)\\mid 0\\le x\\le 1,\\ x^2\\le y\\le x\\}$$",
-        "why": "定限口诀：外层积分限必为常数，内层积分限“下穿进、上穿出”为外层变量的函数。"
-      },
-      {
-        "title": "化为先 $y$ 后 $x$ 的累次积分",
-        "body": "$$\\iint_D xy\\,dxdy = \\int_0^1 x\\,dx \\int_{x^2}^x y\\,dy$$",
-        "why": "把只含外层变量 $x$ 的因子提前放到外层积分号前，内层算起来最清爽。"
-      },
-      {
-        "title": "由内向外逐层积分求解",
-        "body": "内层：$\\int_{x^2}^x y\\,dy = \\left[\\frac{y^2}{2}\\right]_{x^2}^x = \\frac{1}{2}(x^2 - x^4)$；\n外层：$$\\int_0^1 x\\cdot\\frac{1}{2}(x^2 - x^4)\\,dx = \\frac{1}{2}\\left[\\frac{x^4}{4} - \\frac{x^6}{6}\\right]_0^1 = \\frac{1}{2}\\left(\\frac{1}{4}-\\frac{1}{6}\\right) = \\frac{1}{24}$$",
-        "why": "内层积分算完后变量 $y$ 必须彻底消失，只剩 $x$。"
-      },
-      {
-        "title": "交换积分次序（先 $x$ 后 $y$）交叉验算",
-        "body": "改写为 $Y$-型：$0\\le y\\le 1,\\ y\\le x\\le \\sqrt{y}$：\n$$\\int_0^1 y\\,dy\\int_y^{\\sqrt{y}} x\\,dx = \\frac{1}{2}\\int_0^1 y(y - y^2)\\,dy = \\frac{1}{2}\\left(\\frac{1}{3}-\\frac{1}{4}\\right) = \\frac{1}{24}$$\n两条次序结果完全一致！",
-        "why": "易错提醒：千万别把 $y$ 的上下限写反成 $[x, x^2]$，在 $(0,1)$ 上 $x^2 < x$。"
-      }
-    ],
-    "answer": {
-      "latex": "\\frac{1}{24}",
-      "text": "24 分之 1",
-      "example": "计算二重积分 \\iint_D xy\\,dxdy，其中 D 由抛物线 y=x^2 与直线 y=x 围成"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "改写为 $Y$-型：$0\\le y\\le 1,\\ y\\le x\\le \\sqrt{y}$：\n$$\\int_0^1 y\\,dy\\int_y^{\\sqrt{y}} x\\,dx = \\frac{1}{2}\\int_0^1 y(y - y^2)\\,dy = \\frac{1}{2}\\left(\\frac{1}{3}-\\frac{1}{4}\\right) = \\frac{1}{24}$$\n两条次序结果完全一致！"
-    },
-    "pitfalls": [
-      "在 (0,1) 上误把 y=x^2 当上界、y=x 当下界导致算成负值",
-      "外层积分限错误写成含变量的函数而非常数"
-    ]
-  },
-
-  {
-    "id": "calc-equiv-infinitesimal",
-    "version": 2,
-    "subject": "高数",
-    "category": "函数极限与局部展开",
-    "subcategory": "等价无穷小替换",
-    "difficulty": 2,
-    "scope": "等价无穷小替换。教材主节：第1章第7节 无穷小的比较（P50-P53）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "等价无穷小替换",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "等价无穷小",
-            "等价替换"
-          ]
-        },
-        {
-          "t": "无穷小",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "~",
-            "e^{x^2}"
-          ]
-        },
-        {
-          "t": "极限",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "lim",
-            "x→0"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "等价无穷小|等价替换|\\(e\\^\\{x\\^2\\}-1\\)",
-      "exclude": [
-        "泰勒",
-        "洛必达"
-      ],
-      "named": [
-        "等价无穷小替换",
-        "函数极限与局部展开"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第1章第7节 无穷小的比较（P50-P53）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "先确认未定式与“纯乘除结构”",
-        "body": "当 $x\\to 0$ 时分子分母均趋于 $0$，属 $\\frac{0}{0}$ 型；且分子是两因子相乘、分母是单一因子，**无加减相消**，可直接套用等价无穷小替换。",
-        "why": "等价无穷小替换的第一铁律：乘除因子可放心替换，加减法中若主部相消严禁直接替换！"
-      },
-      {
-        "title": "逐因子精准套用等价无穷小",
-        "body": "当 $x\\to 0$ 时，$x^2\\to 0,\\ 2x\\to 0,\\ x^3\\to 0$，分别有：\n$$e^{x^2}-1 \\sim x^2, \\quad \\sin 2x \\sim 2x, \\quad \\ln(1+x^3) \\sim x^3$$",
-        "why": "注意把内层整体看作 $\\square\\to 0$：$\\sin(2x)\\sim 2x$，切忌漏掉系数 $2$。"
-      },
-      {
-        "title": "代入约分化简求极限",
-        "body": "$$\\lim_{x\\to 0}\\frac{(e^{x^2}-1)\\sin 2x}{\\ln(1+x^3)} = \\lim_{x\\to 0}\\frac{x^2 \\cdot 2x}{x^3} = \\lim_{x\\to 0} 2 = 2$$",
-        "why": "替换后立刻化为同阶幂次 $x^3/x^3$，一步出答案，比洛必达法则快得多。"
-      },
-      {
-        "title": "数值代入验算与防坑收口",
-        "body": "取 $x=0.01$，$(e^{0.0001}-1)\\sin 0.02 / \\ln(1+10^{-6}) \\approx 2.0000$，完全吻合。",
-        "why": "易错提醒：若题目变成 $\\frac{\\tan x - \\sin x}{x^3}$ 这类加减相消结构，不可直接写成 $\\frac{x-x}{x^3}=0$，须先提公因式 $\\tan x(1-\\cos x)$ 或改用泰勒展开。"
-      }
-    ],
-    "answer": {
-      "latex": "2",
-      "text": "2",
-      "example": "\\lim_{x\\to 0}\\frac{(e^{x^2}-1)\\sin 2x}{\\ln(1+x^3)}"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "取 $x=0.01$，$(e^{0.0001}-1)\\sin 0.02 / \\ln(1+10^{-6}) \\approx 2.0000$，完全吻合。"
-    },
-    "pitfalls": [
-      "在加减相消项中盲目使用一阶等价无穷小替换",
-      "忘记核对内层变量确实趋于 0（如 x→1 时误用 sin x ~ x）"
-    ]
-  },
-
-  {
     "id": "calc-equiv-tan-sin",
     "version": 1,
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "tan 减 sin 型极限",
+    "subcategory": "奇函数组合需三阶展开的极限",
     "difficulty": 2,
     "scope": "本 SOP 只处理「tan 与 sin 相减」这一类。它和 sin x - x 型（见「泰勒展开求极限」）结构相似但做法不同：这里靠的是三角恒等变形，不是泰勒展开。",
     "trigger": {
@@ -1101,117 +249,10 @@ const SOP_LIBRARY = [
   },
 
   {
-    "id": "calc-global-maxmin",
-    "version": 2,
-    "subject": "高数",
-    "category": "导数应用与含参讨论",
-    "subcategory": "最值问题",
-    "difficulty": 2,
-    "scope": "最值问题。教材主节：第3章第5节 函数的最大值最小值（P152-P156）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "最值问题",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "最大值",
-            "最小值",
-            "闭区间最值"
-          ]
-        },
-        {
-          "t": "闭区间",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "端点值",
-            "驻点"
-          ]
-        },
-        {
-          "t": "导数应用",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "f'(x)",
-            "最值"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "最值|最大值.*最小值|闭区间.*最大",
-      "exclude": [
-        "极值",
-        "多元"
-      ],
-      "named": [
-        "最值问题",
-        "导数应用与含参讨论"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第3章第5节 函数的最大值最小值（P152-P156）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "求一阶导并筛选落在开区间 $(-1,4)$ 内的可疑点",
-        "body": "$f(x)$ 在 $[-1,4]$ 上连续可导。\n$$f'(x) = 3x^2 - 6x = 3x(x-2)$$\n令 $f'(x)=0$ 得驻点 $x=0$ 与 $x=2$，两者均落在 $(-1,4)$ 内。",
-        "why": "求闭区间最值第一步只找区间**内部**的驻点和不可导点，落在区间外的驻点直接舍弃。"
-      },
-      {
-        "title": "无遗漏计算“内部可疑点 + 区间两端点”的函数值",
-        "body": "把驻点与两端点同台计算：\n① 左端点：$f(-1) = -1 - 3 + 1 = -3$；\n② 驻点 $1$：$f(0) = 1$；\n③ 驻点 $2$：$f(2) = 8 - 12 + 1 = -3$；\n④ 右端点：$f(4) = 64 - 48 + 1 = 17$。",
-        "why": "闭区间最值完全不需要判别驻点是极大还是极小，直接把全部候选点算出来比大小最快最稳！"
-      },
-      {
-        "title": "同台比较得出全局最大值与最小值",
-        "body": "比较四个候选值 $\\{-3,\\ 1,\\ -3,\\ 17\\}$：\n最大值为 $f(4) = 17$（在右端点取到）；\n最小值为 $f(-1) = f(2) = -3$（在左端点与内部驻点同时取到）。",
-        "why": "看清楚：最大值往往在端点取到，极值不等于最值！"
-      },
-      {
-        "title": "单调性复核收口",
-        "body": "在 $[-1,0]$ 增、$[0,2]$ 减、$[2,4]$ 增，故最小必在 $\\{-1,2\\}$ 中、最大必在 $\\{0,4\\}$ 中，结果 $100\\%$ 吻合。",
-        "why": "易错提醒：忘记计算闭区间两端点 $f(a),\\ f(b)$ 是最值题最高频丢分点。"
-      }
-    ],
-    "answer": {
-      "latex": "最大值 17，最小值 -3",
-      "text": "最大值为 17，最小值为负 3",
-      "example": "求函数 f(x)=x^3-3x^2+1 在闭区间 [-1,4] 上的最大值与最小值"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "在 $[-1,0]$ 增、$[0,2]$ 减、$[2,4]$ 增，故最小必在 $\\{-1,2\\}$ 中、最大必在 $\\{0,4\\}$ 中，结果 $100\\%$ 吻合。"
-    },
-    "pitfalls": [
-      "把局部极大值 f(0)=1 误当成最大值，漏算闭区间端点 f(4)=17",
-      "漏写最小值同时在 x=-1 和 x=2 两处取到"
-    ]
-  },
-
-  {
     "id": "calc-imp-g11-108",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "圆域积分",
+    "subcategory": "圆心不在原点的圆域积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1299,7 +340,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-109",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "扇形与花瓣",
+    "subcategory": "扇形与花瓣区域的极坐标积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1387,7 +428,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-110",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "直线与圆共同围域",
+    "subcategory": "直线与圆共同围域的极坐标积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1475,7 +516,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-111",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "直角与极坐标累次式互化",
+    "subcategory": "直角坐标与极坐标累次式互化",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1563,7 +604,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-112",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "简单平面换元",
+    "subcategory": "简单平面换元的二重积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1651,7 +692,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-113",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "重积分的估值与大小排序",
+    "subcategory": "二重积分的估值与大小排序",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1739,7 +780,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-114",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "二重积分定义求极限",
+    "subcategory": "二重积分定义的局部平均极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -1827,7 +868,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-115",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "参数改变两边界交点",
+    "subcategory": "参数改变两边界交点的积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -3320,7 +2361,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g11-132",
     "subject": "高数",
     "category": "二重积分",
-    "subcategory": "内层无初等原函数二重积分",
+    "subcategory": "内层无初等原函数的二重积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -4985,7 +4026,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-058",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "0比0型的洛必达计算",
+    "subcategory": "0/0型的洛必达计算",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5249,7 +4290,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-061",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "无穷减无穷型函数极限",
+    "subcategory": "无穷减无穷型极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5425,7 +4466,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-063",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "底数一阶抵消后趋1的幂",
+    "subcategory": "底数一阶抵消后趋1的幂极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5601,7 +4642,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-065",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "含参底数幂极限定参",
+    "subcategory": "含参数底数的幂极限定参",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5689,7 +4730,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-066",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "0⁰与∞⁰型极限",
+    "subcategory": "0的0次幂与无穷的0次幂型",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5777,7 +4818,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-067",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "含绝对值双侧极限",
+    "subcategory": "含绝对值的双侧极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5865,7 +4906,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-068",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "小量乘正弦倒数极限",
+    "subcategory": "小量乘正弦倒数自变量的极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -5953,7 +4994,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-069",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "无衰减振幅振荡极限",
+    "subcategory": "无衰减振幅振荡函数的极限不存在",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -6041,7 +5082,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g2-070",
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "奇异三角分母导致的极限失效不存在",
+    "subcategory": "奇异三角分母导致的极限失效",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -7536,7 +6577,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g3-022",
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "非等距积分和极限",
+    "subcategory": "非等距分割的积分和极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -7710,7 +6751,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g3-024",
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "对数有限和极限",
+    "subcategory": "对数有限和的极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -7884,7 +6925,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g3-026",
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "有限乘积极限",
+    "subcategory": "有限乘积的极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -7971,7 +7012,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g3-027",
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "标准等距右端点黎曼和",
+    "subcategory": "标准等距右端点黎曼和极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -8145,7 +7186,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g3-029",
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "平移缩放区间黎曼和极限",
+    "subcategory": "平移缩放区间的黎曼和极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -8232,7 +7273,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g3-030",
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "带多项式权重黎曼和极限",
+    "subcategory": "带多项式权重的黎曼和极限",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -8754,7 +7795,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g6-086",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "恒等差函数",
+    "subcategory": "由导数恒零证明函数恒等",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -8841,7 +7882,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g6-087",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "含参辅助函数",
+    "subcategory": "含参数辅助函数证明等式",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -8928,7 +7969,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g6-088",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "反证证导数取值",
+    "subcategory": "利用反证法证明导数取值",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -9191,7 +8232,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g6-091",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "目标为f+af零点的存在性",
+    "subcategory": "目标为f'+af零点的存在性",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -9279,7 +8320,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g6-092",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "变系数f+p(x)f的存在性",
+    "subcategory": "变系数f'+p(x)f的存在性",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -10071,7 +9112,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g6-101",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "目标含f'与低阶项的高阶辅助构造",
+    "subcategory": "目标含f''与低阶项的高阶辅助构造",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -11039,7 +10080,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-005",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "根号a平方减x平方型积分",
+    "subcategory": "平方根a平方减x平方型积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -11127,7 +10168,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-006",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "根号x平方加减a平方型积分",
+    "subcategory": "平方根x平方加减a平方型积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -11567,7 +10608,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-011",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "一次分子配二次分母积分",
+    "subcategory": "一次分子配二次分母的积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -11828,7 +10869,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-014",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "二次分母配方反正切积分题型",
+    "subcategory": "二次分母配方后的反正切积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -12002,7 +11043,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-016",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "含重一次因子有理积分",
+    "subcategory": "含重一次因子的有理积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -12089,7 +11130,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-017",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "多项式乘复合指数的凑微分",
+    "subcategory": "多项式乘复合指数且有凑微分的积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -12176,7 +11217,7 @@ const SOP_LIBRARY = [
     "id": "calc-imp-g7-018",
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "多项式乘指数的积分",
+    "subcategory": "一次多项式乘指数的积分",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -13308,7 +12349,7 @@ const SOP_LIBRARY = [
     "version": 2,
     "subject": "高数",
     "category": "一元导数、微分与高阶求导",
-    "subcategory": "隐函数求导",
+    "subcategory": "隐函数的一阶导数",
     "difficulty": 2,
     "trigger": {
       "keywords": [
@@ -13432,118 +12473,11 @@ const SOP_LIBRARY = [
   },
 
   {
-    "id": "calc-indef-subst",
-    "version": 2,
-    "subject": "高数",
-    "category": "不定积分",
-    "subcategory": "换元积分法",
-    "difficulty": 2,
-    "scope": "换元积分法。教材主节：第4章第2节 换元积分法（P189-P203）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "换元积分法",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "第一类换元",
-            "凑微分",
-            "不定积分换元"
-          ]
-        },
-        {
-          "t": "凑微分",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "1+ln x",
-            "d(ln x)"
-          ]
-        },
-        {
-          "t": "不定积分",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "∫",
-            "dx"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "换元积分法|凑微分|\\\\sqrt\\{1\\+\\\\ln",
-      "exclude": [
-        "定积分",
-        "反常"
-      ],
-      "named": [
-        "换元积分法",
-        "不定积分"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第4章第2节 换元积分法（P189-P203）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "识别“函数与自身导数成对出现”凑微分信号",
-        "body": "被积函数中同时出现 $\\ln x$ 与 $\\frac{1}{x}$，而 $(\\ln x)' = \\frac{1}{x}$，正好凑出微分：\n$$\\frac{dx}{x} = d(\\ln x) = d(1 + \\ln x)$$",
-        "why": "第一类换元（凑微分）的核心就是找“某个整体 $u(x)$”和它的导数 $u'(x)dx$。"
-      },
-      {
-        "title": "整体换元化为基本幂函数积分",
-        "body": "令 $u = 1 + \\ln x$（$u > 0$），则 $du = \\frac{dx}{x}$，原积分化为：\n$$\\int \\frac{du}{\\sqrt{u}} = \\int u^{-\\frac{1}{2}}\\,du = 2u^{\\frac{1}{2}} + C = 2\\sqrt{u} + C$$",
-        "why": "套用幂函数积分公式 $\\int u^\\alpha du = \\frac{u^{\\alpha+1}}{\\alpha+1}+C$，注意 $\\frac{1}{1/2}=2$ 别算成 $\\frac{1}{2}$。"
-      },
-      {
-        "title": "回代原变量 $x$ 并保留任意常数 $+C$",
-        "body": "把 $u = 1 + \\ln x$ 代回，得：\n$$\\int \\frac{dx}{x\\sqrt{1+\\ln x}} = 2\\sqrt{1+\\ln x} + C$$",
-        "why": "不定积分换元后**必须回代原变量 $x$**，且最后必须加上任意常数 $+C$。"
-      },
-      {
-        "title": "求导还原百分百验算",
-        "body": "对结果求导：$\\left(2\\sqrt{1+\\ln x}+C\\right)' = 2\\cdot\\frac{1}{2\\sqrt{1+\\ln x}}\\cdot\\frac{1}{x} = \\frac{1}{x\\sqrt{1+\\ln x}}$，与被积函数一字不差。",
-        "why": "易错提醒：不定积分忘记回代 $u$ 或漏写 $+C$ 都会直接扣分。"
-      }
-    ],
-    "answer": {
-      "latex": "2\\sqrt{1+\\ln x}+C",
-      "text": "2 倍根号下 1 加 ln x，加常数 C",
-      "example": "计算不定积分 \\int \\frac{dx}{x\\sqrt{1+\\ln x}}"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "对结果求导：$\\left(2\\sqrt{1+\\ln x}+C\\right)' = 2\\cdot\\frac{1}{2\\sqrt{1+\\ln x}}\\cdot\\frac{1}{x} = \\frac{1}{x\\sqrt{1+\\ln x}}$，与被积函数一字不差。"
-    },
-    "pitfalls": [
-      "换元算出 2√u + C 后忘记回代原变量 x",
-      "不定积分结果漏写任意常数 +C 或系数 2 错算成 1/2"
-    ]
-  },
-
-  {
     "id": "calc-lim-lhopital",
     "version": 2,
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "洛必达法则求极限",
+    "subcategory": "0/0型的洛必达计算",
     "difficulty": 2,
     "scope": "本 SOP 演示的例题：lim(x→1) ln x/(x-1) = 1。下面的四步是洛必达的通用打法，把分子分母换成你的题即可。",
     "trigger": {
@@ -13675,7 +12609,7 @@ const SOP_LIBRARY = [
     "version": 3,
     "subject": "高数",
     "category": "函数极限与局部展开",
-    "subcategory": "泰勒展开求极限",
+    "subcategory": "奇函数组合需三阶展开的极限",
     "difficulty": 2,
     "trigger": {
       "keywords": [
@@ -13809,656 +12743,11 @@ const SOP_LIBRARY = [
   },
 
   {
-    "id": "calc-mono-extrema",
-    "version": 2,
-    "subject": "高数",
-    "category": "导数应用与含参讨论",
-    "subcategory": "单调性与极值",
-    "difficulty": 2,
-    "scope": "单调性与极值。教材主节：第3章第4-5节 函数的单调性与极值（P140-P152）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "单调性与极值",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "单调区间",
-            "极大值",
-            "极小值"
-          ]
-        },
-        {
-          "t": "驻点",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "极值",
-            "单调递增"
-          ]
-        },
-        {
-          "t": "导数应用",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "f'(x)",
-            "单调"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "单调.*极值|单调区间|极大值|极小值",
-      "exclude": [
-        "最值",
-        "变上限",
-        "多元"
-      ],
-      "named": [
-        "单调性与极值",
-        "导数应用与含参讨论"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第3章第4-5节 函数的单调性与极值（P140-P152）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "明确定义域并求一阶导数与全部驻点",
-        "body": "定义域为 $(-\\infty,+\\infty)$，处处可导。用乘积法则（比展开更省算力）求导：\n$$f'(x) = 2(x-1)(x+2) + (x-1)^2 = (x-1)(3x+3) = 3(x-1)(x+1)$$\n令 $f'(x)=0$ 得驻点 $x_1 = -1,\\ x_2 = 1$（无不可导点）。",
-        "why": "先因式分解求导，直接读出全部驻点；若函数含分母或绝对值，切记同步列出不可导点。"
-      },
-      {
-        "title": "分区间判定 $f'(x)$ 符号，定单调区间",
-        "body": "以 $x=-1, 1$ 将实轴分为三段：\n① $(-\\infty, -1)$：$f'(x)>0$，单调递增；\n② $(-1, 1)$：$f'(x)<0$，单调递减；\n③ $(1, +\\infty)$：$f'(x)>0$，单调递增。",
-        "why": "两个分开的增区间 $(-\\infty,-1]$ 与 $[1,+\\infty)$ 必须用逗号或“和”隔开，严禁用并集符号 $\\cup$！"
-      },
-      {
-        "title": "按一阶导变号判别极值并算极值点函数值",
-        "body": "① 在 $x=-1$ 处 $f'(x)$ 由正变负，故为极大值点，极大值 $f(-1)=(-2)^2(1)=4$；\n② 在 $x=1$ 处 $f'(x)$ 由负变正，故为极小值点，极小值 $f(1)=0$。",
-        "why": "驻点未必是极值点（如 $x^3$ 在 $0$ 处），必须核验导数左右变号或二阶导非零。"
-      },
-      {
-        "title": "二阶导数交叉验算与收口",
-        "body": "$f''(x)=6x$：$f''(-1)=-6<0$（确为极大值），$f''(1)=6>0$（确为极小值），两条判别法完全一致。",
-        "why": "易错提醒：问“极值”一定要算出函数值 $f(x_0)$，不能只答极值点 $x_0$。"
-      }
-    ],
-    "answer": {
-      "latex": "增区间 (-\\infty,-1],[1,+\\infty)；减区间 [-1,1]；极大值 f(-1)=4，极小值 f(1)=0",
-      "text": "单调递增区间为负无穷到负1及1到正无穷，递减区间为负1到1；极大值 4，极小值 0",
-      "example": "求函数 f(x)=(x-1)^2(x+2) 的单调区间与极值"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "$f''(x)=6x$：$f''(-1)=-6<0$（确为极大值），$f''(1)=6>0$（确为极小值），两条判别法完全一致。"
-    },
-    "pitfalls": [
-      "把两个分开的单调递增区间用并集符号 ∪ 连起来写",
-      "只求出驻点就当成极值点，未检验一阶导左右变号或二阶导符号"
-    ]
-  },
-
-  {
-    "id": "calc-multi-extrema",
-    "version": 2,
-    "subject": "高数",
-    "category": "多元函数极限、微分与极值",
-    "subcategory": "多元极值",
-    "difficulty": 3,
-    "scope": "多元极值。教材主节：第9章第8节 多元函数的极值（P111-P116）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "多元极值",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "二元函数极值",
-            "AC-B^2",
-            "驻点"
-          ]
-        },
-        {
-          "t": "无条件极值",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "极大值",
-            "极小值",
-            "二阶偏导"
-          ]
-        },
-        {
-          "t": "多元函数",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "f(x,y)",
-            "极值"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "多元.*极值|二元函数.*极值|AC-B\\^2",
-      "exclude": [
-        "条件极值",
-        "拉格朗日",
-        "一元"
-      ],
-      "named": [
-        "多元极值",
-        "多元函数极限、微分与极值"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第9章第8节 多元函数的极值（P111-P116）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "求一阶偏导联立方程组，找齐全部 $4$ 个驻点",
-        "body": "$$\\begin{cases} f_x = 3x^2 + 6x - 9 = 3(x+3)(x-1) = 0 \\\\ f_y = -3y^2 + 6y = -3y(y-2) = 0 \\end{cases}$$\n得 $x\\in\\{-3,1\\}$，$y\\in\\{0,2\\}$，两两组合共 **$4$ 个驻点**：$(1,0),\\ (1,2),\\ (-3,0),\\ (-3,2)$。",
-        "why": "高发失分点：解出 $x$ 两根、$y$ 两根后漏组合，只写了 $2$ 个点而漏掉另外 $2$ 个！"
-      },
-      {
-        "title": "求三个二阶偏导 $A,\\ B,\\ C$",
-        "body": "$$A = f_{xx} = 6x + 6, \\quad B = f_{xy} = 0, \\quad C = f_{yy} = -6y + 6$$",
-        "why": "先算出二阶偏导通式再逐点代入，比每个点重复求导更省时且零笔误。"
-      },
-      {
-        "title": "对 $4$ 个驻点逐一用 $AC-B^2$ 判别法体检",
-        "body": "① $(1,0)$：$A=12>0, B=0, C=6$，$AC-B^2=72>0$ 且 $A>0 \\Rightarrow$ **极小值** $f(1,0)=-5$；\n② $(-3,2)$：$A=-12<0, B=0, C=-6$，$AC-B^2=72>0$ 且 $A<0 \\Rightarrow$ **极大值** $f(-3,2)=31$；\n③ $(1,2)$：$A=12, C=-6$，$AC-B^2=-72<0 \\Rightarrow$ 非极值（鞍点）；\n④ $(-3,0)$：$A=-12, C=6$，$AC-B^2=-72<0 \\Rightarrow$ 非极值（鞍点）。",
-        "why": "牢记：$AC-B^2 > 0$ 才有极值（$A>0$ 极小，$A<0$ 极大）；$AC-B^2 < 0$ 必非极值；$=0$ 须用定义另判。"
-      },
-      {
-        "title": "函数值回代复核与收口",
-        "body": "复算：$f(1,0)=1-0+3+0-9=-5$；$f(-3,2)=-27-8+27+12+27=31$，计算无误。",
-        "why": "易错提醒：切勿把 $A>0$ 和 $A<0$ 对应的极小/极大记反（类比一元 $f''>0$ 凹向上取极小）。"
-      }
-    ],
-    "answer": {
-      "latex": "极大值 f(-3,2)=31，极小值 f(1,0)=-5",
-      "text": "极大值为 31，极小值为负 5",
-      "example": "求二元函数 f(x,y)=x^3-y^3+3x^2+3y^2-9x 的极值"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "复算：$f(1,0)=1-0+3+0-9=-5$；$f(-3,2)=-27-8+27+12+27=31$，计算无误。"
-    },
-    "pitfalls": [
-      "解出 x 两根和 y 两根后只配对出 2 个驻点，漏掉其余 2 个交叉组合",
-      "把 AC-B^2>0 时 A>0 极小、A<0 极大记反"
-    ]
-  },
-
-  {
-    "id": "calc-multi-partial",
-    "version": 2,
-    "subject": "高数",
-    "category": "多元函数极限、微分与极值",
-    "subcategory": "偏导数计算",
-    "difficulty": 2,
-    "scope": "偏导数计算。教材主节：第9章第2节 偏导数（P65-P71）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "偏导数计算",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "偏导数",
-            "偏导",
-            "∂z/∂x"
-          ]
-        },
-        {
-          "t": "幂指函数",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "x^y",
-            "视另一变量为常数"
-          ]
-        },
-        {
-          "t": "多元函数",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "z=",
-            "偏导"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "偏导数|\\\\partial\\s*z|z=x\\^y",
-      "exclude": [
-        "全微分",
-        "极值"
-      ],
-      "named": [
-        "偏导数计算",
-        "多元函数极限、微分与极值"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第9章第2节 偏导数（P65-P71）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "明确偏导核心原则：求谁把其余变量当常数",
-        "body": "对二元幂指函数 $z=x^y\\ (x>0)$：求对 $x$ 的偏导时把 $y$ 锁死为常数；求对 $y$ 的偏导时把 $x$ 锁死为常数。",
-        "why": "这是偏导数区别于一元幂指函数 $x^x$ 求导的关键：不用整体取对数也能秒出。"
-      },
-      {
-        "title": "把 $y$ 当常数，按幂函数求 $\\frac{\\partial z}{\\partial x}$",
-        "body": "当 $y$ 为常数时，$x^y$ 是关于 $x$ 的**幂函数**，套 $(x^\\alpha)' = \\alpha x^{\\alpha-1}$：\n$$\\frac{\\partial z}{\\partial x} = y x^{y-1}$$",
-        "why": "千万别在这里多乘一个 $\\ln x$！只有底数是常数时才出现 $\\ln$。"
-      },
-      {
-        "title": "把 $x$ 当常数，按指数函数求 $\\frac{\\partial z}{\\partial y}$",
-        "body": "当 $x>0$ 为常数时，$x^y$ 是关于 $y$ 的**指数函数**，套 $(a^y)' = a^y\\ln a$：\n$$\\frac{\\partial z}{\\partial y} = x^y \\ln x$$",
-        "why": "注意题设 $x>0$ 保证了 $\\ln x$ 有意义；千万别把指数函数错套成幂函数法则。"
-      },
-      {
-        "title": "对数恒等式 $z=e^{y\\ln x}$ 交叉验算",
-        "body": "改写为 $z=e^{y\\ln x}$ 再分别求偏导：\n$z_x = e^{y\\ln x}\\cdot\\frac{y}{x} = yx^{y-1}$，$z_y = e^{y\\ln x}\\cdot\\ln x = x^y\\ln x$，两条路径完全一致！",
-        "why": "易错提醒：若是求 $z=x^x$ 的导数则两处都变，等于二者相加 $x^x(1+\\ln x)$，注意与偏导区分。"
-      }
-    ],
-    "answer": {
-      "latex": "\\frac{\\partial z}{\\partial x}=yx^{y-1},\\ \\frac{\\partial z}{\\partial y}=x^y\\ln x",
-      "text": "z 对 x 的偏导等于 y 乘 x 的 y 减 1 次方，z 对 y 的偏导等于 x 的 y 次方乘 ln x",
-      "example": "设 z=x^y\\ (x>0)，求偏导数 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "改写为 $z=e^{y\\ln x}$ 再分别求偏导：\n$z_x = e^{y\\ln x}\\cdot\\frac{y}{x} = yx^{y-1}$，$z_y = e^{y\\ln x}\\cdot\\ln x = x^y\\ln x$，两条路径完全一致！"
-    },
-    "pitfalls": [
-      "求 ∂z/∂y 时误套幂函数法则写成 y x^{y-1}",
-      "混淆偏导数与一元幂指函数全导数"
-    ]
-  },
-
-  {
-    "id": "calc-multi-total-diff",
-    "version": 2,
-    "subject": "高数",
-    "category": "多元函数极限、微分与极值",
-    "subcategory": "全微分",
-    "difficulty": 2,
-    "scope": "全微分。教材主节：第9章第3节 全微分（P72-P77）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "全微分",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "dz",
-            "可微"
-          ]
-        },
-        {
-          "t": "偏导连续",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "e^{xy}",
-            "dx+dy"
-          ]
-        },
-        {
-          "t": "多元函数",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "z=",
-            "微分"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "全微分|dz\\b|e\\^\\{xy\\}",
-      "exclude": [
-        "极值",
-        "偏导数计算"
-      ],
-      "named": [
-        "全微分",
-        "多元函数极限、微分与极值"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第9章第3节 全微分（P72-P77）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "先确认偏导连续保证函数可微",
-        "body": "$z=e^{xy}\\sin(x+y)$ 为初等函数，在 $\\mathbb{R}^2$ 上两个一阶偏导均存在且连续，故处处可微，可直接套用 $dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$。",
-        "why": "多元函数“偏导存在”推不出“可微”，必须有“偏导连续”才能放心直接套全微分公式。"
-      },
-      {
-        "title": "用乘积法则分别求两偏导数",
-        "body": "$$\\frac{\\partial z}{\\partial x} = e^{xy}\\big[y\\sin(x+y) + \\cos(x+y)\\big]$$\n$$\\frac{\\partial z}{\\partial y} = e^{xy}\\big[x\\sin(x+y) + \\cos(x+y)\\big]$$",
-        "why": "利用 $z$ 关于 $x, y$ 的轮换对称性：算完 $z_x$ 后互换 $x\\leftrightarrow y$ 即得 $z_y$，又快又不易错。"
-      },
-      {
-        "title": "组装一般全微分表达式",
-        "body": "$$dz = e^{xy}\\big[y\\sin(x+y)+\\cos(x+y)\\big]dx + e^{xy}\\big[x\\sin(x+y)+\\cos(x+y)\\big]dy$$",
-        "why": "务必带齐 $dx$ 和 $dy$，全微分是一个关于 $dx, dy$ 的线性形式，不是普通数值。"
-      },
-      {
-        "title": "代入指定点 $(0,\\frac{\\pi}{2})$ 化简并验算",
-        "body": "代入 $x=0,\\ y=\\frac{\\pi}{2}$，得 $e^0=1,\\ \\sin\\frac{\\pi}{2}=1,\\ \\cos\\frac{\\pi}{2}=0$：\n$$z_x\\Big|_{(0,\\frac{\\pi}{2})} = \\frac{\\pi}{2}, \\quad z_y\\Big|_{(0,\\frac{\\pi}{2})} = 0 \\implies dz\\Big|_{(0,\\frac{\\pi}{2})} = \\frac{\\pi}{2}dx$$",
-        "why": "易错提醒：最终答案必须写成 $\\frac{\\pi}{2}dx$，绝不能把 $dx$ 扔掉只写个数字 $\\frac{\\pi}{2}$。"
-      }
-    ],
-    "answer": {
-      "latex": "dz|_{(0,\\pi/2)}=\\frac{\\pi}{2}dx",
-      "text": "在点 0，二分之派处的全微分为二分之派 dx",
-      "example": "设 z=e^{xy}\\sin(x+y)，求全微分 dz 及在点 (0,\\frac{\\pi}{2}) 处的全微分"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "代入 $x=0,\\ y=\\frac{\\pi}{2}$，得 $e^0=1,\\ \\sin\\frac{\\pi}{2}=1,\\ \\cos\\frac{\\pi}{2}=0$：\n$$z_x\\Big|_{(0,\\frac{\\pi}{2})} = \\frac{\\pi}{2}, \\quad z_y\\Big|_{(0,\\frac{\\pi}{2})} = 0 \\implies dz\\Big|_{(0,\\frac{\\pi}{2})} = \\frac{\\pi}{2}dx$$"
-    },
-    "pitfalls": [
-      "未说明偏导连续保证可微就直接套公式",
-      "代入具体点后忘记保留微分符号 dx，把全微分写成了纯数字"
-    ]
-  },
-
-  {
-    "id": "calc-ode-first-linear",
-    "version": 2,
-    "subject": "高数",
-    "category": "常微分方程与综合反求",
-    "subcategory": "一阶线性微分方程",
-    "difficulty": 2,
-    "scope": "一阶线性微分方程。教材主节：第7章第4节 一阶线性微分方程（P307-P312）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "一阶线性微分方程",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "一阶线性",
-            "积分因子",
-            "常数变易"
-          ]
-        },
-        {
-          "t": "初值问题",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "y'+",
-            "P(x)",
-            "Q(x)"
-          ]
-        },
-        {
-          "t": "微分方程",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "y'",
-            "特解"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "一阶线性|y'\\+\\\\frac\\{1\\}\\{x\\}y",
-      "exclude": [
-        "二阶",
-        "特征方程"
-      ],
-      "named": [
-        "一阶线性微分方程",
-        "常微分方程与综合反求"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第7章第4节 一阶线性微分方程（P307-P312）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "化标准型并读出 $P(x)$ 与 $Q(x)$",
-        "body": "方程已是标准一阶线性形式 $y' + P(x)y = Q(x)$，其中：\n$$P(x) = \\frac{1}{x}, \\quad Q(x) = \\frac{\\sin x}{x} \\quad (x>0)$$",
-        "why": "若 $y'$ 前面有系数（如 $xy'+y=\\sin x$），必须先两边同除化为 $y'$ 系数为 $1$ 的标准型！"
-      },
-      {
-        "title": "用通解公式（或直接凑积的导数）求通解",
-        "body": "积分因子 $\\mu(x) = e^{\\int \\frac{1}{x}dx} = x$（$x>0$），方程两边同乘 $x$ 恰为：\n$$(xy)' = \\sin x \\implies xy = \\int \\sin x\\,dx = -\\cos x + C$$\n故通解为：\n$$y = \\frac{C - \\cos x}{x}$$",
-        "why": "也可直接套一阶线性通解公式 $y = e^{-\\int Pdx}\\left(\\int Q e^{\\int Pdx}dx + C\\right)$，注意常数 $C$ 必须在括号内乘以 $e^{-\\int Pdx}$！"
-      },
-      {
-        "title": "代入初值条件 $y(\\pi)=1$ 定出常数 $C$",
-        "body": "将 $x=\\pi,\\ y=1$ 代入通解：\n$$1 = \\frac{C - \\cos\\pi}{\\pi} = \\frac{C + 1}{\\pi} \\implies C = \\pi - 1$$\n于是特解为 $y = \\frac{\\pi - 1 - \\cos x}{x}$。",
-        "why": "注意 $\\cos\\pi = -1$，减负一变加一，符号最容易出错。"
-      },
-      {
-        "title": "回代原方程与初值双重验算",
-        "body": "验算方程：$y' = \\frac{x\\sin x - (\\pi-1-\\cos x)}{x^2}$，故 $y' + \\frac{y}{x} = \\frac{\\sin x}{x}$；验算初值：$y(\\pi) = \\frac{\\pi-1-(-1)}{\\pi} = 1$，完全吻合！",
-        "why": "易错提醒：切勿把 $+C$ 写在括号外面（误写成 $-\\frac{\\cos x}{x}+C$）！"
-      }
-    ],
-    "answer": {
-      "latex": "y=\\frac{\\pi - 1 - \\cos x}{x}",
-      "text": "y 等于 x 分之派减 1 减 cos x",
-      "example": "求微分方程 y'+\\frac{1}{x}y=\\frac{\\sin x}{x}\\ (x>0) 满足初值条件 y(\\pi)=1 的特解"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "验算方程：$y' = \\frac{x\\sin x - (\\pi-1-\\cos x)}{x^2}$，故 $y' + \\frac{y}{x} = \\frac{\\sin x}{x}$；验算初值：$y(\\pi) = \\frac{\\pi-1-(-1)}{\\pi} = 1$，完全吻合！"
-    },
-    "pitfalls": [
-      "套通解公式时把常数 C 写在 e^{-∫Pdx} 括号外面",
-      "代初值 x=π 时算错 cos π = -1 的符号"
-    ]
-  },
-
-  {
-    "id": "calc-ode-second-const",
-    "version": 2,
-    "subject": "高数",
-    "category": "常微分方程与综合反求",
-    "subcategory": "二阶常系数线性方程",
-    "difficulty": 3,
-    "scope": "二阶常系数线性方程。教材主节：第7章第7-8节 常系数线性微分方程（P330-P346）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "二阶常系数线性方程",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "二阶常系数",
-            "特征方程",
-            "特解"
-          ]
-        },
-        {
-          "t": "非齐次",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "y''",
-            "重根",
-            "待定系数"
-          ]
-        },
-        {
-          "t": "微分方程",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "通解",
-            "y''"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "二阶常系数|y''-3y'\\+2y|特征方程",
-      "exclude": [
-        "一阶线性"
-      ],
-      "named": [
-        "二阶常系数线性方程",
-        "常微分方程与综合反求"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第7章第7-8节 常系数线性微分方程（P330-P346）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "先解对应齐次方程的特征根与齐次通解",
-        "body": "对应齐次方程 $y''-3y'+2y=0$ 的特征方程为：\n$$r^2 - 3r + 2 = 0 \\implies (r-1)(r-2) = 0 \\implies r_1 = 1,\\ r_2 = 2$$\n故齐次通解为 $Y = C_1 e^x + C_2 e^{2x}$。",
-        "why": "必须先求齐次特征根，再决定非齐次特解要不要乘 $x^k$！"
-      },
-      {
-        "title": "核对自由项指数 $\\lambda=1$ 与特征根重数（防重根坑！）",
-        "body": "自由项 $f(x) = 1\\cdot e^{1\\cdot x}$ 中 $\\lambda=1$ 恰为特征方程的**单重根**（$k=1$），因此特解必须乘以 $x^1$，设为：\n$$y^* = A x e^x$$",
-        "why": "最高频致命坑：若漏判 $\\lambda=1$ 是特征根而误设 $y^*=Ae^x$，代入左边会直接算成 $0=e^x$ 陷入死胡同！"
-      },
-      {
-        "title": "求导代入原方程定出待定系数 $A$",
-        "body": "$$(y^*)' = A(1+x)e^x, \\quad (y^*)'' = A(2+x)e^x$$\n代入 $y''-3y'+2y=e^x$：\n$$A\\big[(2+x) - 3(1+x) + 2x\\big]e^x = -A e^x = e^x \\implies A = -1$$\n即特解 $y^* = -x e^x$。",
-        "why": "注意含 $x e^x$ 的项系数 $1-3+2=0$ 必然精准抵消，这本身就是检验求导无误的天然校验！"
-      },
-      {
-        "title": "合并通解并回代验算收口",
-        "body": "原方程通解为齐次通解加非齐次特解：\n$$y = C_1 e^x + C_2 e^{2x} - x e^x$$\n回代验算：$(-xe^x)'' - 3(-xe^x)' + 2(-xe^x) = [-(2+x)+3(1+x)-2x]e^x = e^x$，完全吻合！",
-        "why": "易错提醒：通解一定包含两个独立任意常数 $C_1,\\ C_2$。"
-      }
-    ],
-    "answer": {
-      "latex": "y=C_1 e^x + C_2 e^{2x} - x e^x",
-      "text": "y 等于 C1 e 的 x 次方加 C2 e 的 2x 次方减 x 乘 e 的 x 次方",
-      "example": "求二阶常系数线性微分方程 y''-3y'+2y=e^x 的通解"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "原方程通解为齐次通解加非齐次特解：\n$$y = C_1 e^x + C_2 e^{2x} - x e^x$$\n回代验算：$(-xe^x)'' - 3(-xe^x)' + 2(-xe^x) = [-(2+x)+3(1+x)-2x]e^x = e^x$，完全吻合！"
-    },
-    "pitfalls": [
-      "未比对 λ=1 是特征根而误设特解 y*=Ae^x 导致无解",
-      "只求出特解 y*=-xe^x 而忘记加上齐次通解 C_1 e^x + C_2 e^{2x}"
-    ]
-  },
-
-  {
     "id": "calc-parts",
     "version": 2,
     "subject": "高数",
     "category": "不定积分",
-    "subcategory": "分部积分法",
+    "subcategory": "一次多项式乘指数的积分",
     "difficulty": 2,
     "trigger": {
       "keywords": [
@@ -14570,116 +12859,11 @@ const SOP_LIBRARY = [
   },
 
   {
-    "id": "calc-seq-monotone-bound",
-    "version": 2,
-    "subject": "高数",
-    "category": "数列极限",
-    "subcategory": "单调有界原理",
-    "difficulty": 3,
-    "scope": "单调有界原理。教材主节：第1章第6节 极限存在准则（P45-P47）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "单调有界原理",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "单调有界",
-            "递推数列"
-          ]
-        },
-        {
-          "t": "递推",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "x_{n+1}",
-            "数学归纳法"
-          ]
-        },
-        {
-          "t": "数列极限",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "极限",
-            "收敛"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "单调有界|x_\\{n\\+1\\}|递推.*收敛",
-      "exclude": [
-        "夹逼"
-      ],
-      "named": [
-        "单调有界原理",
-        "数列极限"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第1章第6节 极限存在准则（P45-P47）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "先用数学归纳法证有上界 $x_n < 2$",
-        "body": "① 当 $n=1$ 时，$x_1 = \\sqrt{2} < 2$ 成立；\n② 设 $x_k < 2$，则 $x_{k+1} = \\sqrt{2+x_k} < \\sqrt{2+2} = 2$。\n由归纳法，对一切 $n\\ge 1$ 均有 $0 < x_n < 2$。",
-        "why": "必须先证极限存在，才能对递推式两边取极限！直接令 $A=\\sqrt{2+A}$ 是考研最典型的循环论证失分。"
-      },
-      {
-        "title": "作差（或作商）证数列严格单调递增",
-        "body": "因 $0 < x_n < 2$，考察：\n$$x_{n+1}^2 - x_n^2 = 2 + x_n - x_n^2 = (2 - x_n)(x_n + 1) > 0$$\n又 $x_{n+1}, x_n > 0$，故 $x_{n+1} > x_n$，即 $\\{x_n\\}$ 严格单调递增。",
-        "why": "也可以用归纳法直接证 $x_{n+1}-x_n = \\frac{x_n-x_{n-1}}{\\sqrt{2+x_n}+\\sqrt{2+x_{n-1}}}>0$，两者均严密。"
-      },
-      {
-        "title": "由单调有界准则定收敛，再解极限方程",
-        "body": "因为 $\\{x_n\\}$ 单调递增且有上界 $2$，由单调有界原理知极限 $\\lim_{n\\to\\infty} x_n = A$ 存在，且 $A \\ge x_1 = \\sqrt{2} > 0$。\n对 $x_{n+1}=\\sqrt{2+x_n}$ 两边取极限得：\n$$A = \\sqrt{2+A} \\implies A^2 - A - 2 = 0 \\implies (A-2)(A+1) = 0$$",
-        "why": "此时极限存在已经证明完毕，两边取极限才完全合法。"
-      },
-      {
-        "title": "按保号性舍去负根并数值验算",
-        "body": "因 $A > 0$，舍去 $A=-1$，得 $\\lim_{n\\to\\infty} x_n = 2$。前几项：$1.414,\\ 1.848,\\ 1.962,\\ 1.990 \\to 2$，完全吻合。",
-        "why": "易错提醒：解二次方程后必须说明按 $x_n>0$（保号性）舍去负根 $A=-1$。"
-      }
-    ],
-    "answer": {
-      "latex": "2",
-      "text": "2",
-      "example": "设 x_1=\\sqrt{2},\\ x_{n+1}=\\sqrt{2+x_n}\\ (n=1,2,\\cdots)，证明 \\{x_n\\} 收敛并求 \\lim_{n\\to\\infty}x_n"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "因 $A > 0$，舍去 $A=-1$，得 $\\lim_{n\\to\\infty} x_n = 2$。前几项：$1.414,\\ 1.848,\\ 1.962,\\ 1.990 \\to 2$，完全吻合。"
-    },
-    "pitfalls": [
-      "未先证明数列收敛就直接对递推式两边取极限（循环论证）",
-      "解出 A=2 和 A=-1 后未用保号性说明舍去负根"
-    ]
-  },
-
-  {
     "id": "calc-seq-monotone",
     "version": 1,
     "subject": "高数",
     "category": "数列极限",
-    "subcategory": "单调有界求递推极限",
+    "subcategory": "递增且有上界的递推数列",
     "difficulty": 3,
     "scope": "本 SOP 演示的例题：$x_1=\\sqrt2,\\ x_{n+1}=\\sqrt{2+x_n}$，答案 2。下面三步是「先证收敛、再解方程」的通用打法，换成别的递推式照此办理即可。",
     "trigger": {
@@ -14796,113 +12980,6 @@ const SOP_LIBRARY = [
       "忘记舍去负根 $-1$，答案写成两个值"
     ],
     "next": []
-  },
-
-  {
-    "id": "calc-seq-squeeze",
-    "version": 2,
-    "subject": "高数",
-    "category": "数列极限",
-    "subcategory": "夹逼定理",
-    "difficulty": 2,
-    "scope": "夹逼定理。教材主节：第1章第6节 极限存在准则（P43-P45）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "夹逼定理",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "夹逼准则",
-            "两边夹"
-          ]
-        },
-        {
-          "t": "n项和极限",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "n^2+1",
-            "n^2+n",
-            "放缩"
-          ]
-        },
-        {
-          "t": "数列极限",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "lim",
-            "n→∞"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "夹逼|n\\^2\\+1|n\\^2\\+n",
-      "exclude": [
-        "单调有界",
-        "定积分定义"
-      ],
-      "named": [
-        "夹逼定理",
-        "数列极限"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第1章第6节 极限存在准则（P43-P45）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "识别“无穷项求和 + 次量级变化”结构",
-        "body": "共有 $n$ 项相加，且每项分母中 $1,2,\\cdots,n$ 相对 $n^2$ 均为低阶次量级，极限无法拆成有限个极限之和，锁定**夹逼定理**。",
-        "why": "常见大坑：无穷多项相加绝不能把每一项都先取极限得 $0+0+\\cdots+0=0$！"
-      },
-      {
-        "title": "抓最小项与最大项构造双边放缩不等式",
-        "body": "对 $k=1,2,\\cdots,n$，有 $\\frac{1}{\\sqrt{n^2+n}} \\le \\frac{1}{\\sqrt{n^2+k}} \\le \\frac{1}{\\sqrt{n^2+1}}$。$n$ 项累加得：\n$$\\frac{n}{\\sqrt{n^2+n}} \\le \\sum_{k=1}^n \\frac{1}{\\sqrt{n^2+k}} \\le \\frac{n}{\\sqrt{n^2+1}}$$",
-        "why": "把所有项统一放大成最大项、统一缩小成最小项，是最稳妥且不易放过头的标准手法。"
-      },
-      {
-        "title": "分别求左右两端极限并确认相等",
-        "body": "分子分母同除以 $n$：\n$$\\lim_{n\\to\\infty}\\frac{n}{\\sqrt{n^2+n}} = \\lim_{n\\to\\infty}\\frac{1}{\\sqrt{1+1/n}} = 1, \\quad \\lim_{n\\to\\infty}\\frac{n}{\\sqrt{n^2+1}} = \\lim_{n\\to\\infty}\\frac{1}{\\sqrt{1+1/n^2}} = 1$$",
-        "why": "必须验证左右两端极限**严格相等**，若两端不相等说明放缩过宽，须改用定积分定义。"
-      },
-      {
-        "title": "套夹逼准则收口并数值验算",
-        "body": "由夹逼准则，原极限 $= 1$。取 $n=100$，左右界分别为 $0.9950$ 与 $0.99995$，牢牢夹住 $1$。",
-        "why": "易错提醒：若分母变成 $\\sqrt{n^2+k^2}$（与 $n^2$ 同量级），夹逼两头极限不相等，应立刻切换定积分定义。"
-      }
-    ],
-    "answer": {
-      "latex": "1",
-      "text": "1",
-      "example": "\\lim_{n\\to\\infty}(\\frac{1}{\\sqrt{n^2+1}}+\\frac{1}{\\sqrt{n^2+2}}+\\cdots+\\frac{1}{\\sqrt{n^2+n}})"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "由夹逼准则，原极限 $= 1$。取 $n=100$，左右界分别为 $0.9950$ 与 $0.99995$，牢牢夹住 $1$。"
-    },
-    "pitfalls": [
-      "对无穷多项和错误使用有限加法法则逐项取极限得 0",
-      "放缩过宽导致左右两头极限不相等却强行下结论"
-    ]
   },
 
   {
@@ -25394,7 +23471,7 @@ const SOP_LIBRARY = [
     "id": "calc-t191",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "罗尔定理应用",
+    "subcategory": "零点定理与中值定理联合",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25480,7 +23557,7 @@ const SOP_LIBRARY = [
     "id": "calc-t192",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "展开到二阶的局部上界或下界",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25566,7 +23643,7 @@ const SOP_LIBRARY = [
     "id": "calc-t193",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "展开到三阶的奇次余项估计",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25652,7 +23729,7 @@ const SOP_LIBRARY = [
     "id": "calc-t194",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "带拉格朗日余项的区间不等式",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25725,7 +23802,7 @@ const SOP_LIBRARY = [
     "id": "calc-t195",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "参数消去低阶项的泰勒不等式",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25798,7 +23875,7 @@ const SOP_LIBRARY = [
     "id": "calc-t196",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "泰勒公式估计函数值误差",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25872,7 +23949,7 @@ const SOP_LIBRARY = [
     "id": "calc-t197",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "由二阶导数符号证明弦线不等式",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -25946,7 +24023,7 @@ const SOP_LIBRARY = [
     "id": "calc-t198",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "拉格朗日中值定理",
+    "subcategory": "导数单调性推出差商比较",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -26019,7 +24096,7 @@ const SOP_LIBRARY = [
     "id": "calc-t199",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "柯西中值定理",
+    "subcategory": "含两个不同中间点的存在性",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -26092,7 +24169,7 @@ const SOP_LIBRARY = [
     "id": "calc-t200",
     "subject": "高数",
     "category": "中值定理与微分证明",
-    "subcategory": "罗尔定理应用",
+    "subcategory": "由边界极限构造内部极值",
     "version": 1,
     "trigger": {
       "keywords": [
@@ -36295,6 +34372,122 @@ const SOP_LIBRARY = [
   },
 
   {
+    "id": "calc-t340",
+    "version": 2,
+    "subject": "高数",
+    "category": "二重积分",
+    "subcategory": "由累次积分还原区域",
+    "difficulty": 2,
+    "scope": "T340 由累次积分还原区域。教材主节：第10章第2节 二重积分的计算法。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "由累次积分还原区域",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T340",
+            "由累次积分还"
+          ]
+        },
+        {
+          "t": "二重积分",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        },
+        {
+          "t": "累次积分",
+          "w": 4,
+          "required": false
+        },
+        {
+          "t": "还原区域",
+          "w": 4,
+          "required": false
+        },
+        {
+          "t": "积分区域",
+          "w": 4,
+          "required": false
+        },
+        {
+          "t": "换序",
+          "w": 4,
+          "required": false
+        }
+      ],
+      "pattern": "由累次积分还",
+      "exclude": [],
+      "named": [
+        "由累次积分还原区域",
+        "T340",
+        "T340 由累次积分还原区域"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第10章第2节 二重积分的计算法",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T340 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "读出外层与内层不等式",
+        "body": "由外层积分限得 $0 \\le x \\le 1$，由内层积分限得 $x^2 \\le y \\le \\sqrt{x}$，因此区域 $D = \\{(x,y) \\mid 0 \\le x \\le 1,\\; x^2 \\le y \\le \\sqrt{x}\\}$。",
+        "why": "累次积分还原区域的第一步必须严格把外层常量限和内层函数限翻译成联立不等式组，不能靠肉眼猜边界。"
+      },
+      {
+        "title": "求边界曲线交点并核对上下位置",
+        "body": "联立 $y = x^2$ 与 $y = \\sqrt{x}$ 得 $x^4 = x \\Rightarrow x = 0$ 或 $x = 1$，交点为 $(0,0)$ 与 $(1,1)$。在 $(0,1)$ 内取测试点 $x = \\frac{1}{4}$，有 $x^2 = \\frac{1}{16} < \\sqrt{x} = \\frac{1}{2}$，确认上边界为 $y = \\sqrt{x}$、下边界为 $y = x^2$。",
+        "why": "考研常在 $(0,1)$ 与 $(1,+\\infty)$ 区间上埋上下边界反转的坑，必须取内点验算大小关系。"
+      },
+      {
+        "title": "画出区域草图并计算面积",
+        "body": "区域 $D$ 是第一象限内由抛物线 $y = x^2$ 与 $y^2 = x$（$y \\ge 0$）围成的叶形区域。令 $f(x,y) = 1$，面积为\n$$S = \\int_0^1 (\\sqrt{x} - x^2)\\,dx = \\left[\\frac{2}{3}x^{3/2} - \\frac{1}{3}x^3\\right]_0^1 = \\frac{2}{3} - \\frac{1}{3} = \\frac{1}{3}$$",
+        "why": "还原出准确区域后，积分面积就是上边界减下边界的一元定积分。"
+      },
+      {
+        "title": "交换积分次序反向验算",
+        "body": "改写为 $Y$ 型区域：$0 \\le y \\le 1,\\; y^2 \\le x \\le \\sqrt{y}$，面积 $S = \\int_0^1 (\\sqrt{y} - y^2)\\,dy = \\frac{1}{3}$，与前一步完全一致。",
+        "why": "用另一方向重新表示同一区域并复算面积，既验证区域边界无误，又顺带检验了换序结果。"
+      }
+    ],
+    "answer": {
+      "latex": "\\dfrac{1}{3}",
+      "text": "D={(x,y)|0≤x≤1, x²≤y≤√x}，面积为 1/3",
+      "example": "由累次积分 \\int_0^1 dx \\int_{x^2}^{\\sqrt{x}} f(x,y) dy 还原积分区域 D，并计算 f(x,y)=1 时区域 D 的面积"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "改写为 $Y$ 型区域：$0 \\le y \\le 1,\\; y^2 \\le x \\le \\sqrt{y}$，面积 $S = \\int_0^1 (\\sqrt{y} - y^2)\\,dy = \\frac{1}{3}$，与前一步完全一致。"
+    },
+    "pitfalls": [
+      "误把内层下限 $x^2$ 当成 $x$ 的范围，把 $x$ 与 $y$ 坐标轴画反",
+      "未核对 $(0,1)$ 内 $x^2 < \\sqrt{x}$ 的大小关系，导致面积算成负值",
+      "只写出边界方程却漏掉外层限制 $0 \\le x \\le 1$，导致区域未封闭"
+    ]
+  },
+
+  {
     "id": "calc-t372",
     "version": 2,
     "subject": "高数",
@@ -39351,113 +37544,6 @@ const SOP_LIBRARY = [
     "pitfalls": [
       "未求通解直接盲猜极限",
       "忽略特征根实部正负对 x→+∞ 衰减性的决定作用"
-    ]
-  },
-
-  {
-    "id": "calc-vol-revolution",
-    "version": 2,
-    "subject": "高数",
-    "category": "定积分几何与物理应用",
-    "subcategory": "旋转体体积",
-    "difficulty": 2,
-    "scope": "旋转体体积。教材主节：第6章第2节 旋转体的体积（P280-P283）。",
-    "trigger": {
-      "keywords": [
-        {
-          "t": "旋转体体积",
-          "w": 5,
-          "required": false,
-          "alt": [
-            "旋转体",
-            "绕x轴旋转",
-            "体积"
-          ]
-        },
-        {
-          "t": "切片法",
-          "w": 4,
-          "required": false,
-          "alt": [
-            "外半径",
-            "y=x^2"
-          ]
-        },
-        {
-          "t": "定积分几何",
-          "w": 1,
-          "required": false,
-          "alt": [
-            "旋转",
-            "体积"
-          ],
-          "generic": true
-        }
-      ],
-      "pattern": "旋转体.*体积|绕\\s*x\\s*轴旋转",
-      "exclude": [
-        "平面图形面积",
-        "弧长"
-      ],
-      "named": [
-        "旋转体体积",
-        "定积分几何与物理应用"
-      ]
-    },
-    "provenance": {
-      "source": "同济《高等数学》第八版 · 第6章第2节 旋转体的体积（P280-P283）",
-      "initial": "数学教研组定稿 · 2026-12-19",
-      "reviewers": [
-        {
-          "role": "审校",
-          "name": "李文渊",
-          "dept": "数学系",
-          "date": "2026-12-19"
-        }
-      ],
-      "revisions": [
-        {
-          "v": 2,
-          "date": "2026-12-19",
-          "author": "教研组",
-          "note": "补齐高数小类精调标准母题、双师精讲与对照解析"
-        }
-      ]
-    },
-    "steps": [
-      {
-        "title": "求交点并判断曲线上下位置",
-        "body": "联立 $x^2 = x$ 得交点 $(0,0)$ 与 $(1,1)$。在 $[0,1]$ 上，直线在上方、抛物线在下方：\n$$0 \\le x^2 \\le x$$",
-        "why": "必须先比清谁在上面（外半径 $R=x$）、谁在下面（内半径 $r=x^2$），否则体积会算反变负。"
-      },
-      {
-        "title": "列圆环切片体积公式（平方差，非差的平方！）",
-        "body": "绕 $x$ 轴旋转的微元截面是圆环，面积为 $\\pi(R^2 - r^2)$，故：\n$$V = \\pi\\int_0^1 \\left(x^2 - (x^2)^2\\right)dx = \\pi\\int_0^1 (x^2 - x^4)\\,dx$$",
-        "why": "全场最大坑：绝不能把圆环面积错写成 $\\pi(x - x^2)^2$！$R^2 - r^2 \\neq (R-r)^2$。"
-      },
-      {
-        "title": "计算定积分得出精确体积",
-        "body": "$$V = \\pi\\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1 = \\pi\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{2\\pi}{15}$$",
-        "why": "分别算清 $\\frac{1}{3}$ 和 $\\frac{1}{5}$ 再通分相减，稳妥零笔误。"
-      },
-      {
-        "title": "圆锥体积上界直觉验算",
-        "body": "外层直线 $y=x$ 绕 $x$ 轴围成底半径 $1$、高 $1$ 的圆锥，体积为 $\\frac{\\pi}{3} = \\frac{5\\pi}{15}$；挖去内部抛物面旋转体 $\\frac{\\pi}{5} = \\frac{3\\pi}{15}$，净剩 $\\frac{2\\pi}{15}$，完全吻合！",
-        "why": "易错提醒：绕 $x$ 轴旋转别忘乘系数 $\\pi$，也别写成 $\\pi(y_1-y_2)^2$。"
-      }
-    ],
-    "answer": {
-      "latex": "\\frac{2\\pi}{15}",
-      "text": "15 分之 2 派",
-      "example": "求由曲线 y=x^2 与直线 y=x 所围图形绕 x 轴旋转一周所得旋转体的体积"
-    },
-    "verification": {
-      "method": "symbolic",
-      "body": "外层直线 $y=x$ 绕 $x$ 轴围成底半径 $1$、高 $1$ 的圆锥，体积为 $\\frac{\\pi}{3} = \\frac{5\\pi}{15}$；挖去内部抛物面旋转体 $\\frac{\\pi}{5} = \\frac{3\\pi}{15}$，净剩 $\\frac{2\\pi}{15}$，完全吻合！"
-    },
-    "pitfalls": [
-      "把圆环面积 π(R²-r²) 误写成 π(R-r)²（直接算成 π/30 错答案）",
-      "旋转体体积公式漏乘常数 π"
     ]
   },
 

@@ -2,7 +2,7 @@
   "id": "calc-imp-g3-022",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "非等距积分和极限",
+  "subcategory": "非等距分割的积分和极限",
   "version": 1,
   "trigger": {
     "keywords": [

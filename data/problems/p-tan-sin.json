@@ -3,7 +3,7 @@
   "sopId": "calc-equiv-tan-sin",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "tan 减 sin 型极限",
+  "subcategory": "奇函数组合需三阶展开的极限",
   "question": "\\lim_{x\\to 0}\\frac{\\tan x-\\sin x}{\\sin^{3}x}",
   "answer": "\\dfrac{1}{2}",
   "source": "同济《高等数学》第八版 上册 · 习题 1-7 第 5(3) 题",

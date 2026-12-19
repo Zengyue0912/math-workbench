@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-058",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "0比0型的洛必达计算",
+  "subcategory": "0/0型的洛必达计算",
   "question": "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{x-\\ln(1+x)}{x^2}$",
   "answer": "\\dfrac{1}{2}",
   "source": "同济高数精调题库 · 0比0型的洛必达计算",

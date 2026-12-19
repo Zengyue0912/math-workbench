@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-061",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "无穷减无穷型函数极限",
+  "subcategory": "无穷减无穷型极限",
   "question": "求极限 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{1}{x}-\\dfrac{1}{\\sin x}\\right)$",
   "answer": "0",
   "source": "同济高数精调题库 · 无穷减无穷型函数极限",

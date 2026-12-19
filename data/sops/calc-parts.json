@@ -3,7 +3,7 @@
   "version": 2,
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "分部积分法",
+  "subcategory": "一次多项式乘指数的积分",
   "difficulty": 2,
   "trigger": {
     "keywords": [

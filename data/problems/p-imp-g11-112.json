@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g11-112",
   "subject": "高数",
   "category": "二重积分",
-  "subcategory": "简单平面换元",
+  "subcategory": "简单平面换元的二重积分",
   "question": "计算二重积分 $\\iint\\limits_D (x+y)\\,d\\sigma$，其中 $D$ 由直线 $x+y=1,\\,x+y=2,\\,x-y=0,\\,x-y=1$ 围成",
   "answer": "\\dfrac{3}{4}",
   "source": "同济高数精调题库 · 简单平面换元",

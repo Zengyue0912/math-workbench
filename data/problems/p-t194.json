@@ -2,7 +2,7 @@
   "id": "p-t194",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "带拉格朗日余项的区间不等式",
   "sopId": "calc-t194",
   "question": "证明：当 x>0 时，x-\\frac{x^2}{2} < \\ln(1+x) < x",
   "answer": "\\text{由拉格朗日余项符号直接放缩得 }x-\\frac{x^2}{2}<\\ln(1+x)<x",

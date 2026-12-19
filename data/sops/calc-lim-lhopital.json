@@ -3,7 +3,7 @@
   "version": 2,
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "洛必达法则求极限",
+  "subcategory": "0/0型的洛必达计算",
   "difficulty": 2,
   "scope": "本 SOP 演示的例题：lim(x→1) ln x/(x-1) = 1。下面的四步是洛必达的通用打法，把分子分母换成你的题即可。",
   "trigger": {

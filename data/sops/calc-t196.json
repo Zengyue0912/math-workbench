@@ -2,7 +2,7 @@
   "id": "calc-t196",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "泰勒公式估计函数值误差",
   "version": 1,
   "trigger": {
     "keywords": [

@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-014",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "二次分母配方反正切积分题型",
+  "subcategory": "二次分母配方后的反正切积分",
   "question": "求不定积分 $\\int \\dfrac{1}{x^2+4x+8}\\,dx$",
   "answer": "\\dfrac{1}{2}\\arctan\\dfrac{x+2}{2}+C",
   "source": "同济高数精调题库 · 二次分母配方反正切积分题型",

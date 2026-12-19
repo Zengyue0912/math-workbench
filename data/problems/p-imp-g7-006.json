@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-006",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "根号x平方加减a平方型积分",
+  "subcategory": "平方根x平方加减a平方型积分",
   "question": "求不定积分 $\\int \\dfrac{1}{\\sqrt{x^2+a^2}}\\,dx$（$a>0$）",
   "answer": "\\ln\\left(x+\\sqrt{x^2+a^2}\\right)+C",
   "source": "同济高数精调题库 · 根号x平方加减a平方型积分",

@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g11-108",
   "subject": "高数",
   "category": "二重积分",
-  "subcategory": "圆域积分",
+  "subcategory": "圆心不在原点的圆域积分",
   "question": "计算二重积分 $\\iint\\limits_D \\sqrt{x^2+y^2}\\,d\\sigma$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 4\\}$",
   "answer": "\\dfrac{16\\pi}{3}",
   "source": "同济高数精调题库 · 圆域积分",

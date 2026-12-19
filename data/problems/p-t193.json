@@ -2,7 +2,7 @@
   "id": "p-t193",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "展开到三阶的奇次余项估计",
   "sopId": "calc-t193",
   "question": "设 f(x) 在 [-1,1] 上三阶可导，f(-1)=0, f(1)=2, f'(0)=0，证明存在 \\xi\\in(-1,1) 使 f'''(\\xi)\\ge 3",
   "answer": "\\text{在 }x=0\\text{ 处三阶泰勒展开作差消偶次项，得 }f'''(\\xi)\\ge 3",

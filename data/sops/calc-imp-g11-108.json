@@ -2,7 +2,7 @@
   "id": "calc-imp-g11-108",
   "subject": "高数",
   "category": "二重积分",
-  "subcategory": "圆域积分",
+  "subcategory": "圆心不在原点的圆域积分",
   "version": 1,
   "trigger": {
     "keywords": [

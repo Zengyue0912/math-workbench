@@ -2,7 +2,7 @@
   "id": "calc-t198",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "导数单调性推出差商比较",
   "version": 1,
   "trigger": {
     "keywords": [

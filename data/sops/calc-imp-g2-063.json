@@ -2,7 +2,7 @@
   "id": "calc-imp-g2-063",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "底数一阶抵消后趋1的幂",
+  "subcategory": "底数一阶抵消后趋1的幂极限",
   "version": 1,
   "trigger": {
     "keywords": [

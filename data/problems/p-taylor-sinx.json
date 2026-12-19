@@ -3,7 +3,7 @@
   "sopId": "calc-lim-taylor",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "泰勒展开求极限",
+  "subcategory": "奇函数组合需三阶展开的极限",
   "question": "\\lim_{x\\to 0}\\frac{\\sin x-x}{x^{3}}",
   "answer": "-\\dfrac{1}{6}",
   "source": "同济《高等数学》第八版 上册 · 习题 1-7",

@@ -3,7 +3,7 @@
   "version": 2,
   "subject": "高数",
   "category": "一元导数、微分与高阶求导",
-  "subcategory": "隐函数求导",
+  "subcategory": "隐函数的一阶导数",
   "difficulty": 2,
   "trigger": {
     "keywords": [

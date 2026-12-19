@@ -2,7 +2,7 @@
   "id": "calc-imp-g7-017",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "多项式乘复合指数的凑微分",
+  "subcategory": "多项式乘复合指数且有凑微分的积分",
   "version": 1,
   "trigger": {
     "keywords": [

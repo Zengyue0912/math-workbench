@@ -2,7 +2,7 @@
   "id": "p-t191",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "罗尔定理应用",
+  "subcategory": "零点定理与中值定理联合",
   "sopId": "calc-t191",
   "question": "设 f(x) 在 [0,1] 上连续，在 (0,1) 内可导，且 f(0)=0，f(1)=1，证明存在 \\xi\\in(0,1) 使 f'(\\xi)=2\\xi",
   "answer": "\\text{令 }g(x)=f(x)-x^2\\text{，由罗尔定理得证}",

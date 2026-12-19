@@ -2,7 +2,7 @@
   "id": "p-t197",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "由二阶导数符号证明弦线不等式",
   "sopId": "calc-t197",
   "question": "设 f(x) 在 (a,b) 内满足 f''(x)>0，证明对任意 x_1,x_2\\in(a,b) 有 f\\left(\\frac{x_1+x_2}{2}\\right) \\le \\frac{f(x_1)+f(x_2)}{2}",
   "answer": "\\text{在中点 }c=\\frac{x_1+x_2}{2}\\text{ 处二阶展开相加即得}",

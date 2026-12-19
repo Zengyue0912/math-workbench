@@ -3,7 +3,7 @@
   "version": 1,
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "1 的无穷次方型",
+  "subcategory": "底数线性趋1的幂极限",
   "difficulty": 2,
   "scope": "适用于底数趋于 1、指数趋于无穷的幂指函数极限，如 $(1+2x)^{1/x}$、$\\left(\\frac{1+x}{x}\\right)^{2x}$。核心是化为 $e^{\\lim \\text{指数}\\times\\ln\\text{底数}}$。",
   "trigger": {

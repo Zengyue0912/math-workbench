@@ -2,7 +2,7 @@
   "id": "calc-imp-g2-070",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "奇异三角分母导致的极限失效不存在",
+  "subcategory": "奇异三角分母导致的极限失效",
   "version": 1,
   "trigger": {
     "keywords": [

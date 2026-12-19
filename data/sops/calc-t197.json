@@ -2,7 +2,7 @@
   "id": "calc-t197",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "由二阶导数符号证明弦线不等式",
   "version": 1,
   "trigger": {
     "keywords": [

@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-070",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "奇异三角分母导致的极限失效不存在",
+  "subcategory": "奇异三角分母导致的极限失效",
   "question": "讨论极限 $\\lim\\limits_{x\\to 0}\\dfrac{x}{\\sin(1/x)}$ 是否存在",
   "answer": "\\text{极限不存在}",
   "source": "同济高数精调题库 · 奇异三角分母导致的极限失效不存在",

@@ -2,7 +2,7 @@
   "id": "calc-imp-g2-067",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "含绝对值双侧极限",
+  "subcategory": "含绝对值的双侧极限",
   "version": 1,
   "trigger": {
     "keywords": [

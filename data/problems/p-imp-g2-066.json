@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-066",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "0⁰与∞⁰型极限",
+  "subcategory": "0的0次幂与无穷的0次幂型",
   "question": "求极限 $\\lim\\limits_{x\\to 0^+}x^x$",
   "answer": "1",
   "source": "同济高数精调题库 · 0⁰与∞⁰型极限",

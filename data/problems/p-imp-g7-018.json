@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-018",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "多项式乘指数的积分",
+  "subcategory": "一次多项式乘指数的积分",
   "question": "求不定积分 $\\int x e^x\\,dx$",
   "answer": "(x-1)e^x+C",
   "source": "同济高数精调题库 · 多项式乘指数的积分",

@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g3-030",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "带多项式权重黎曼和极限",
+  "subcategory": "带多项式权重的黎曼和极限",
   "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n^2}\\sum\\limits_{k=1}^{n}k e^{\\frac{k}{n}}$",
   "answer": "1",
   "source": "同济高数精调题库 · 带多项式权重黎曼和极限",

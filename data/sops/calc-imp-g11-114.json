@@ -2,7 +2,7 @@
   "id": "calc-imp-g11-114",
   "subject": "高数",
   "category": "二重积分",
-  "subcategory": "二重积分定义求极限",
+  "subcategory": "二重积分定义的局部平均极限",
   "version": 1,
   "trigger": {
     "keywords": [

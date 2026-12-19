@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-011",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "一次分子配二次分母积分",
+  "subcategory": "一次分子配二次分母的积分",
   "question": "求不定积分 $\\int \\dfrac{2x+3}{x^2+2x+5}\\,dx$",
   "answer": "\\ln(x^2+2x+5)+\\dfrac{1}{2}\\arctan\\dfrac{x+1}{2}+C",
   "source": "同济高数精调题库 · 一次分子配二次分母积分",

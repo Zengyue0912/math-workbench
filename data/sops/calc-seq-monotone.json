@@ -3,7 +3,7 @@
   "version": 1,
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "单调有界求递推极限",
+  "subcategory": "递增且有上界的递推数列",
   "difficulty": 3,
   "scope": "本 SOP 演示的例题：$x_1=\\sqrt2,\\ x_{n+1}=\\sqrt{2+x_n}$，答案 2。下面三步是「先证收敛、再解方程」的通用打法，换成别的递推式照此办理即可。",
   "trigger": {

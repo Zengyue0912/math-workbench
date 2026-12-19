@@ -2,7 +2,7 @@
   "id": "calc-t191",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "罗尔定理应用",
+  "subcategory": "零点定理与中值定理联合",
   "version": 1,
   "trigger": {
     "keywords": [

@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g3-027",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "标准等距右端点黎曼和",
+  "subcategory": "标准等距右端点黎曼和极限",
   "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n}\\sum\\limits_{k=1}^{n}\\dfrac{1}{1+\\left(\\frac{k}{n}\\right)^2}$",
   "answer": "\\dfrac{\\pi}{4}",
   "source": "同济高数精调题库 · 标准等距右端点黎曼和",

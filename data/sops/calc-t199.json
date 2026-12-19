@@ -2,7 +2,7 @@
   "id": "calc-t199",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "柯西中值定理",
+  "subcategory": "含两个不同中间点的存在性",
   "version": 1,
   "trigger": {
     "keywords": [

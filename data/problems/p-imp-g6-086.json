@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g6-086",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "恒等差函数",
+  "subcategory": "由导数恒零证明函数恒等",
   "question": "设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0,\\,f(1)=1$，证明存在 $\\xi\\in(0,1)$ 使得 $f'(\\xi)=1$",
   "answer": "\\text{构造恒等差函数 } F(x)=f(x)-x \\text{，由罗尔定理即证}",
   "source": "同济高数精调题库 · 恒等差函数",

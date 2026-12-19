@@ -1,7 +1,0 @@
-{
-  "teacherId": "kira",
-  "sopId": "calc-multi-partial",
-  "text": "先认题型——「偏导数计算」，直接看母题：\n\n$$设 z=x^y\\ (x>0)，求偏导数 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：明确偏导核心原则：求谁把其余变量当常数。\n\n对二元幂指函数 $z=x^y\\ (x>0)$：求对 $x$ 的偏导时把 $y$ 锁死为常数；求对 $y$ 的偏导时把 $x$ 锁死为常数。\n\n避坑核心：这是偏导数区别于一元幂指函数 $x^x$ 求导的关键：不用整体取对数也能秒出。\n\n第 2 步：把 $y$ 当常数，按幂函数求 $\\frac{\\partial z}{\\partial x}$。\n\n当 $y$ 为常数时，$x^y$ 是关于 $x$ 的**幂函数**，套 $(x^\\alpha)' = \\alpha x^{\\alpha-1}$：\n$$\\frac{\\partial z}{\\partial x} = y x^{y-1}$$\n\n避坑核心：千万别在这里多乘一个 $\\ln x$！只有底数是常数时才出现 $\\ln$。\n\n第 3 步：把 $x$ 当常数，按指数函数求 $\\frac{\\partial z}{\\partial y}$。\n\n当 $x>0$ 为常数时，$x^y$ 是关于 $y$ 的**指数函数**，套 $(a^y)' = a^y\\ln a$：\n$$\\frac{\\partial z}{\\partial y} = x^y \\ln x$$\n\n避坑核心：注意题设 $x>0$ 保证了 $\\ln x$ 有意义；千万别把指数函数错套成幂函数法则。\n\n第 4 步：对数恒等式 $z=e^{y\\ln x}$ 交叉验算。\n\n改写为 $z=e^{y\\ln x}$ 再分别求偏导：\n$z_x = e^{y\\ln x}\\cdot\\frac{y}{x} = yx^{y-1}$，$z_y = e^{y\\ln x}\\cdot\\ln x = x^y\\ln x$，两条路径完全一致！\n\n避坑核心：易错提醒：若是求 $z=x^x$ 的导数则两处都变，等于二者相加 $x^x(1+\\ln x)$，注意与偏导区分。\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\frac{\\partial z}{\\partial x}=yx^{y-1},\\ \\frac{\\partial z}{\\partial y}=x^y\\ln x}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:30:47.000Z",
-  "generator": "curated"
-}

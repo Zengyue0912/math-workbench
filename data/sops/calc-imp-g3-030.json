@@ -2,7 +2,7 @@
   "id": "calc-imp-g3-030",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "带多项式权重黎曼和极限",
+  "subcategory": "带多项式权重的黎曼和极限",
   "version": 1,
   "trigger": {
     "keywords": [

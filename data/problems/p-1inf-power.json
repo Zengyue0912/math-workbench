@@ -3,7 +3,7 @@
   "sopId": "calc-1inf-power",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "1 的无穷次方型",
+  "subcategory": "底数线性趋1的幂极限",
   "question": "\\lim_{x\\to 0}(1+2x)^{\\frac{1}{x}}",
   "answer": "e^{2}",
   "source": "同济《高等数学》第八版 上册 · 习题 1-6 第 2(2) 题",

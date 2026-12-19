@@ -2,7 +2,7 @@
   "id": "calc-imp-g2-069",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "无衰减振幅振荡极限",
+  "subcategory": "无衰减振幅振荡函数的极限不存在",
   "version": 1,
   "trigger": {
     "keywords": [

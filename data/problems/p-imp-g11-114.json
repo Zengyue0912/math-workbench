@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g11-114",
   "subject": "高数",
   "category": "二重积分",
-  "subcategory": "二重积分定义求极限",
+  "subcategory": "二重积分定义的局部平均极限",
   "question": "利用二重积分定义求极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n^2}\\sum\\limits_{i=1}^{n}\\sum\\limits_{j=1}^{n}\\dfrac{i+j}{n}$",
   "answer": "1",
   "source": "同济高数精调题库 · 二重积分定义求极限",

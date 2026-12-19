@@ -2,7 +2,7 @@
   "id": "calc-t195",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "参数消去低阶项的泰勒不等式",
   "version": 1,
   "trigger": {
     "keywords": [

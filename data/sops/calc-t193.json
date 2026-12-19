@@ -2,7 +2,7 @@
   "id": "calc-t193",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "展开到三阶的奇次余项估计",
   "version": 1,
   "trigger": {
     "keywords": [

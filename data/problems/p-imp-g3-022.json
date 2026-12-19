@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g3-022",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "非等距积分和极限",
+  "subcategory": "非等距分割的积分和极限",
   "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{1}{\\sqrt{n^2+k}}$",
   "answer": "1",
   "source": "同济高数精调题库 · 非等距积分和极限",

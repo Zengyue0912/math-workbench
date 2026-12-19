@@ -2,7 +2,7 @@
   "id": "calc-imp-g6-092",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "变系数f+p(x)f的存在性",
+  "subcategory": "变系数f'+p(x)f的存在性",
   "version": 1,
   "trigger": {
     "keywords": [

@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g11-115",
   "subject": "高数",
   "category": "二重积分",
-  "subcategory": "参数改变两边界交点",
+  "subcategory": "参数改变两边界交点的积分",
   "question": "设 $a>0$，计算 $I(a)=\\iint\\limits_D 1\\,d\\sigma$，其中 $D$ 由 $y=x^2$ 与 $y=ax$ 围成",
   "answer": "\\dfrac{a^3}{6}",
   "source": "同济高数精调题库 · 参数改变两边界交点",

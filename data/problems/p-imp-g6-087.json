@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g6-087",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "含参辅助函数",
+  "subcategory": "含参数辅助函数证明等式",
   "question": "设 $f(x)$ 在 $[0,1]$ 上连续、$(0,1)$ 内可导，且 $f(0)=0,\\,f(1)=1$，证明存在 $\\xi\\in(0,1)$ 使得 $f'(\\xi)=2\\xi$",
   "answer": "\\text{构造含参辅助函数 } F(x)=f(x)-x^2 \\text{，由罗尔定理得证}",
   "source": "同济高数精调题库 · 含参辅助函数",

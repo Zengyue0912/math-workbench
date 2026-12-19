@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-068",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "小量乘正弦倒数极限",
+  "subcategory": "小量乘正弦倒数自变量的极限",
   "question": "求极限 $\\lim\\limits_{x\\to 0}x\\sin\\dfrac{1}{x}$",
   "answer": "0",
   "source": "同济高数精调题库 · 小量乘正弦倒数极限",

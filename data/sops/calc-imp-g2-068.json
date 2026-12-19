@@ -2,7 +2,7 @@
   "id": "calc-imp-g2-068",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "小量乘正弦倒数极限",
+  "subcategory": "小量乘正弦倒数自变量的极限",
   "version": 1,
   "trigger": {
     "keywords": [

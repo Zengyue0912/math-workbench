@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-063",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "底数一阶抵消后趋1的幂",
+  "subcategory": "底数一阶抵消后趋1的幂极限",
   "question": "求极限 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{\\sin x}{x}\\right)^{\\frac{1}{x^2}}$",
   "answer": "e^{-\\frac{1}{6}}",
   "source": "同济高数精调题库 · 底数一阶抵消后趋1的幂",

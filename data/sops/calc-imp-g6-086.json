@@ -2,7 +2,7 @@
   "id": "calc-imp-g6-086",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "恒等差函数",
+  "subcategory": "由导数恒零证明函数恒等",
   "version": 1,
   "trigger": {
     "keywords": [

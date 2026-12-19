@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-016",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "含重一次因子有理积分",
+  "subcategory": "含重一次因子的有理积分",
   "question": "求不定积分 $\\int \\dfrac{2x+1}{(x-1)^2}\\,dx$",
   "answer": "2\\ln|x-1|-\\dfrac{3}{x-1}+C",
   "source": "同济高数精调题库 · 含重一次因子有理积分",

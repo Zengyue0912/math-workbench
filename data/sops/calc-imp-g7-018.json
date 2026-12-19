@@ -2,7 +2,7 @@
   "id": "calc-imp-g7-018",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "多项式乘指数的积分",
+  "subcategory": "一次多项式乘指数的积分",
   "version": 1,
   "trigger": {
     "keywords": [

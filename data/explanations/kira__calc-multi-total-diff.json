@@ -1,7 +1,0 @@
-{
-  "teacherId": "kira",
-  "sopId": "calc-multi-total-diff",
-  "text": "先认题型——「全微分」，直接看母题：\n\n$$设 z=e^{xy}\\sin(x+y)，求全微分 dz 及在点 (0,\\frac{\\pi}{2}) 处的全微分$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先确认偏导连续保证函数可微。\n\n$z=e^{xy}\\sin(x+y)$ 为初等函数，在 $\\mathbb{R}^2$ 上两个一阶偏导均存在且连续，故处处可微，可直接套用 $dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$。\n\n避坑核心：多元函数“偏导存在”推不出“可微”，必须有“偏导连续”才能放心直接套全微分公式。\n\n第 2 步：用乘积法则分别求两偏导数。\n\n$$\\frac{\\partial z}{\\partial x} = e^{xy}\\big[y\\sin(x+y) + \\cos(x+y)\\big]$$\n$$\\frac{\\partial z}{\\partial y} = e^{xy}\\big[x\\sin(x+y) + \\cos(x+y)\\big]$$\n\n避坑核心：利用 $z$ 关于 $x, y$ 的轮换对称性：算完 $z_x$ 后互换 $x\\leftrightarrow y$ 即得 $z_y$，又快又不易错。\n\n第 3 步：组装一般全微分表达式。\n\n$$dz = e^{xy}\\big[y\\sin(x+y)+\\cos(x+y)\\big]dx + e^{xy}\\big[x\\sin(x+y)+\\cos(x+y)\\big]dy$$\n\n避坑核心：务必带齐 $dx$ 和 $dy$，全微分是一个关于 $dx, dy$ 的线性形式，不是普通数值。\n\n第 4 步：代入指定点 $(0,\\frac{\\pi}{2})$ 化简并验算。\n\n代入 $x=0,\\ y=\\frac{\\pi}{2}$，得 $e^0=1,\\ \\sin\\frac{\\pi}{2}=1,\\ \\cos\\frac{\\pi}{2}=0$：\n$$z_x\\Big|_{(0,\\frac{\\pi}{2})} = \\frac{\\pi}{2}, \\quad z_y\\Big|_{(0,\\frac{\\pi}{2})} = 0 \\implies dz\\Big|_{(0,\\frac{\\pi}{2})} = \\frac{\\pi}{2}dx$$\n\n避坑核心：易错提醒：最终答案必须写成 $\\frac{\\pi}{2}dx$，绝不能把 $dx$ 扔掉只写个数字 $\\frac{\\pi}{2}$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{dz|_{(0,\\pi/2)}=\\frac{\\pi}{2}dx}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:30:47.000Z",
-  "generator": "curated"
-}

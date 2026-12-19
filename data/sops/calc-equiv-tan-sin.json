@@ -3,7 +3,7 @@
   "version": 1,
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "tan 减 sin 型极限",
+  "subcategory": "奇函数组合需三阶展开的极限",
   "difficulty": 2,
   "scope": "本 SOP 只处理「tan 与 sin 相减」这一类。它和 sin x - x 型（见「泰勒展开求极限」）结构相似但做法不同：这里靠的是三角恒等变形，不是泰勒展开。",
   "trigger": {

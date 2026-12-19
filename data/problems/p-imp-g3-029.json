@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g3-029",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "平移缩放区间黎曼和极限",
+  "subcategory": "平移缩放区间的黎曼和极限",
   "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{2}{n}\\sum\\limits_{k=1}^{n}e^{1+\\frac{2k}{n}}$",
   "answer": "e^3-e",
   "source": "同济高数精调题库 · 平移缩放区间黎曼和极限",

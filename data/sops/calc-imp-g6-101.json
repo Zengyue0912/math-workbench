@@ -2,7 +2,7 @@
   "id": "calc-imp-g6-101",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "目标含f'与低阶项的高阶辅助构造",
+  "subcategory": "目标含f''与低阶项的高阶辅助构造",
   "version": 1,
   "trigger": {
     "keywords": [

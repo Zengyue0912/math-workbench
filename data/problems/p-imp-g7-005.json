@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-005",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "根号a平方减x平方型积分",
+  "subcategory": "平方根a平方减x平方型积分",
   "question": "求不定积分 $\\int \\sqrt{a^2-x^2}\\,dx$（$a>0$）",
   "answer": "\\dfrac{x}{2}\\sqrt{a^2-x^2}+\\dfrac{a^2}{2}\\arcsin\\dfrac{x}{a}+C",
   "source": "同济高数精调题库 · 根号a平方减x平方型积分",

@@ -3,7 +3,7 @@
   "sopId": "calc-lim-lhopital",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "洛必达法则求极限",
+  "subcategory": "0/0型的洛必达计算",
   "question": "\\lim_{x\\to 1}\\frac{\\ln x}{x-1}",
   "answer": "1",
   "source": "同济《高等数学》第八版 上册 · 习题 1-8",

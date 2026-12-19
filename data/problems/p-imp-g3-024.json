@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g3-024",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "对数有限和极限",
+  "subcategory": "对数有限和的极限",
   "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\ln\\left(1+\\dfrac{1}{n+k}\\right)$",
   "answer": "\\ln 2",
   "source": "同济高数精调题库 · 对数有限和极限",

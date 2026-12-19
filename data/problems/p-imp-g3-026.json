@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g3-026",
   "subject": "高数",
   "category": "数列极限",
-  "subcategory": "有限乘积极限",
+  "subcategory": "有限乘积的极限",
   "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\prod\\limits_{k=2}^{n}\\left(1-\\dfrac{1}{k^2}\\right)$",
   "answer": "\\dfrac{1}{2}",
   "source": "同济高数精调题库 · 有限乘积极限",

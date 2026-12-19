@@ -2,7 +2,7 @@
   "id": "calc-imp-g6-087",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "含参辅助函数",
+  "subcategory": "含参数辅助函数证明等式",
   "version": 1,
   "trigger": {
     "keywords": [

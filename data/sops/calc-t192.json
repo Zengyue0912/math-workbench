@@ -2,7 +2,7 @@
   "id": "calc-t192",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "展开到二阶的局部上界或下界",
   "version": 1,
   "trigger": {
     "keywords": [

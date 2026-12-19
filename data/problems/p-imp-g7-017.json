@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g7-017",
   "subject": "高数",
   "category": "不定积分",
-  "subcategory": "多项式乘复合指数的凑微分",
+  "subcategory": "多项式乘复合指数且有凑微分的积分",
   "question": "求不定积分 $\\int x e^{x^2}\\,dx$",
   "answer": "\\dfrac{1}{2}e^{x^2}+C",
   "source": "同济高数精调题库 · 多项式乘复合指数的凑微分",

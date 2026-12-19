@@ -2,7 +2,7 @@
   "id": "calc-t200",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "罗尔定理应用",
+  "subcategory": "由边界极限构造内部极值",
   "version": 1,
   "trigger": {
     "keywords": [

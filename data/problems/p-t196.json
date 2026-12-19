@@ -2,7 +2,7 @@
   "id": "p-t196",
   "subject": "高数",
   "category": "中值定理与微分证明",
-  "subcategory": "拉格朗日中值定理",
+  "subcategory": "泰勒公式估计函数值误差",
   "sopId": "calc-t196",
   "question": "用三阶泰勒公式近似计算 \\sin 18^\\circ，并估计其截断误差",
   "answer": "\\sin 18^\\circ \\approx \\frac{\\pi}{10}-\\frac{\\pi^3}{6000}\\approx 0.3090,\\ |R_3|\\le \\frac{(\\pi/10)^5}{120}<2.6\\times 10^{-5}",

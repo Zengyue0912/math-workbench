@@ -3,7 +3,7 @@
   "sopId": "calc-imp-g2-065",
   "subject": "高数",
   "category": "函数极限与局部展开",
-  "subcategory": "含参底数幂极限定参",
+  "subcategory": "含参数底数的幂极限定参",
   "question": "已知 $\\lim\\limits_{x\\to\\infty}\\left(\\dfrac{x+a}{x-a}\\right)^x=e^4$，求常数 $a$ 的值",
   "answer": "a=2",
   "source": "同济高数精调题库 · 含参底数幂极限定参",
