@@ -431,47 +431,65 @@ body .lab-index-card:hover, body .lab-index-card:focus-within { transform: trans
 
 /* ─────────────────────────── 5. 活页夹入口（驾驶舱） ─────────────────────────── */
 body .hub-cockpit-band { background: none !important; border: 0 !important; box-shadow: none !important; padding: 64px 0 40px !important; }
-.lab-binder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding-top: 22px; }
+.lab-binder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-top: 24px; }
 .lab-binder-card {
-  position: relative; text-align: left; cursor: pointer; border: 0; font: inherit; color: var(--ink);
-  background: var(--tab-bg, #F1E3C2);
-  border-radius: 0 6px 6px 6px;
-  padding: 22px 20px 20px;
-  min-height: 178px;
+  position: relative; text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+  background: #FFFEFA;
+  border: 1px solid rgba(23, 25, 30, 0.10);
+  border-top: 3px solid var(--card-accent, #1B4332);
+  border-radius: 0 8px 10px 10px;
+  padding: 22px 22px 18px;
+  min-height: 176px;
   display: flex; flex-direction: column;
-  box-shadow: var(--paper-shadow);
-  transform: rotate(var(--rot, 0deg));
-  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  box-shadow: 0 6px 18px rgba(23, 25, 30, 0.05);
+  transform: none;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }
 .lab-binder-card::before {
-  /* 分隔页的标签耳朵 */
+  /* 分隔页标签耳朵：统一左对齐 */
   content: attr(data-tab);
-  position: absolute; left: 0; top: -22px; height: 23px; min-width: 62px; padding: 0 12px;
-  background: var(--tab-bg, #F1E3C2);
+  position: absolute; left: -1px; top: -25px; height: 24px; min-width: 78px; padding: 0 11px;
+  background: #FFFEFA;
+  border: 1px solid rgba(23, 25, 30, 0.10);
+  border-bottom: 0;
   border-radius: 6px 6px 0 0;
-  font-family: var(--font-type); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-2);
+  font-family: var(--font-type); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--card-accent, #1B4332);
   display: flex; align-items: center;
 }
-.lab-binder-card:hover, .lab-binder-card:focus-visible { transform: translateY(-6px) rotate(0deg); box-shadow: var(--paper-shadow-hover); }
-.lab-binder-card:nth-child(1) { --tab-bg: #F2E2BF; --rot: -1.1deg; }
-.lab-binder-card:nth-child(2) { --tab-bg: #D8E6F3; --rot: 0.8deg; }
-.lab-binder-card:nth-child(3) { --tab-bg: #DCEBD3; --rot: -0.6deg; }
-.lab-binder-card:nth-child(4) { --tab-bg: #E7DEF0; --rot: 1.2deg; }
-.lab-binder-card:nth-child(2)::before { left: 72px; }
-.lab-binder-card:nth-child(3)::before { left: 144px; }
-.lab-binder-card:nth-child(4)::before { left: auto; right: 0; }
-.lab-binder-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.lab-binder-ico { width: 40px; height: 40px; color: var(--ink); }
-.lab-binder-ico svg { width: 100%; height: 100%; }
-.lab-binder-stamp {
-  font-size: 12px; font-weight: 800; color: var(--pen-red); border: 1.5px solid currentColor;
-  padding: 2px 7px; border-radius: 3px; transform: rotate(4deg); white-space: nowrap;
-  background: rgba(255, 253, 248, 0.45);
+.lab-binder-card:hover, .lab-binder-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(23, 25, 30, 0.10);
+  border-color: rgba(23, 25, 30, 0.18);
+  border-top-color: var(--card-accent, #1B4332);
 }
-.lab-binder-stamp.is-ok { color: var(--linalg); }
-.lab-binder-title { font-family: var(--font-serif-cn); font-weight: 900; font-size: 19px; margin-top: auto; padding-top: 18px; line-height: 1.3; }
-.lab-binder-go { font-size: 13px; color: var(--ink-2); margin-top: 6px; font-weight: 600; }
-.lab-binder-card:hover .lab-binder-go { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.lab-binder-card:nth-child(1) { --card-accent: #1B4332; --ico-bg: #E6F0EC; }
+.lab-binder-card:nth-child(2) { --card-accent: #1E4E79; --ico-bg: #E6EEF6; }
+.lab-binder-card:nth-child(3) { --card-accent: #B83B2B; --ico-bg: #F9EAE7; }
+.lab-binder-card:nth-child(4) { --card-accent: #B45309; --ico-bg: #FBF1E1; }
+.lab-binder-card:nth-child(2)::before,
+.lab-binder-card:nth-child(3)::before,
+.lab-binder-card:nth-child(4)::before { left: -1px; right: auto; }
+.lab-binder-top { display: flex; align-items: center; justify-content: flex-start; gap: 10px; }
+.lab-binder-ico {
+  width: 46px; height: 46px; padding: 10px; border-radius: 12px;
+  background: var(--ico-bg, #E6F0EC); color: var(--card-accent, #1B4332);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.25s var(--ease-out);
+}
+.lab-binder-card:hover .lab-binder-ico { transform: scale(1.06); }
+.lab-binder-ico svg { width: 100%; height: 100%; }
+.lab-binder-stamp { display: none !important; }
+.lab-binder-title { font-family: var(--font-serif-cn); font-weight: 900; font-size: 18.5px; margin-top: auto; padding-top: 22px; line-height: 1.3; color: #17191E; }
+.lab-binder-go {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; color: #5C666F; margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid rgba(23, 25, 30, 0.06); font-weight: 600;
+  transition: color 0.2s ease;
+}
+.lab-binder-arrow { transition: transform 0.2s ease; font-size: 14px; }
+.lab-binder-card:hover .lab-binder-go { color: var(--card-accent, #1B4332); text-decoration: none; }
+.lab-binder-card:hover .lab-binder-arrow { transform: translateX(4px); }
 
 /* ─────────────────────────── 6. 极限显微镜 ─────────────────────────── */
 .lab-scope {
@@ -1337,13 +1355,12 @@ body #view-compare .cmp-stat-good::before {
 body .lab-margin-note {
   margin-top: 8px !important;
 }
-/* 活页卡四色底统一为纸面，顶部标签色只用印章区分 */
+/* 活页卡统一为纸面，使用顶部学术四色线条区分 */
 body .lab-binder-card:nth-child(1),
 body .lab-binder-card:nth-child(2),
 body .lab-binder-card:nth-child(3),
 body .lab-binder-card:nth-child(4) {
-  --tab-bg: #FFFDF8 !important;
-  background: #FFFDF8 !important;
+  background: #FFFEFA !important;
 }
 /* 印章：红笔章不动，绿章（.is-ok）改笔蓝 */
 body .lab-binder-stamp.is-ok {

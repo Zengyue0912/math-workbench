@@ -6487,7 +6487,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261219">
+<link rel="stylesheet" href="css/notebook.css?v=20261219b">
 </head>
 <body>
 
@@ -9335,10 +9335,9 @@ function renderHomeCockpit() {
         <button type="button" class="lab-binder-card" data-tab="${c.tab}" onclick="${c.on}">
           <div class="lab-binder-top">
             ${ico(c.icon)}
-            <span class="lab-binder-stamp ${c.ok ? 'is-ok' : ''}">${c.stamp}</span>
           </div>
           <div class="lab-binder-title">${c.title}</div>
-          <span class="lab-binder-go">${c.go}</span>
+          <span class="lab-binder-go"><span>${c.go.replace(/\s*→\s*$/, '')}</span><span class="lab-binder-arrow" aria-hidden="true">→</span></span>
         </button>`).join('')}
     </div>`;
 }
