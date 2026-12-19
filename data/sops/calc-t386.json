@@ -1,0 +1,89 @@
+{
+  "id": "calc-t386",
+  "version": 2,
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "二阶齐次常系数方程的共轭复根",
+  "difficulty": 2,
+  "scope": "T386 二阶齐次常系数方程的共轭复根。教材主节：第7章 微分方程（P290-P355）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "二阶齐次常系数方程的共轭复根",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T386",
+          "二阶齐次常系"
+        ]
+      },
+      {
+        "t": "常微分方程与综合反求",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "二阶齐次常系",
+    "exclude": [],
+    "named": [
+      "二阶齐次常系数方程的共轭复根",
+      "T386",
+      "T386 二阶齐次常系数方程的共轭复根"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T386 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "求共轭复根 $r = \\alpha \\pm \\beta i$",
+      "body": "$r^2 - 2r + 5 = 0 \\implies (r-1)^2 + 4 = 0 \\implies r = 1 \\pm 2i$，即实部 $\\alpha=1$，虚部 $\\beta=2$。",
+      "why": "配方法求复根比套求根公式更不易错！"
+    },
+    {
+      "title": "套共轭复根实通解公式",
+      "body": "$$y = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x) = e^x(C_1\\cos 2x + C_2\\sin 2x)$$",
+      "why": "实部 $\\alpha$ 管指数衰减/增长，虚部 $\\beta$ 管三角振荡频率。"
+    },
+    {
+      "title": "特解 $e^x\\cos 2x$ 回代验算",
+      "body": "算得 $y''-2y'+5y = 0$，精准无误！",
+      "why": "易错提醒：千万别把虚部 $\\beta=2$ 错写成 $\\beta^2=4$！"
+    }
+  ],
+  "answer": {
+    "latex": "y = e^x(C_1\\cos 2x + C_2\\sin 2x)",
+    "text": "y = e^x(C_1\\cos 2x + C_2\\sin 2x)",
+    "example": "求微分方程 y'' - 2y' + 5y = 0 的通解"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "算得 $y''-2y'+5y = 0$，精准无误！"
+  },
+  "pitfalls": [
+    "把虚部 β=2 错写成 4",
+    "把实部 α 与虚部 β 的位置放反"
+  ]
+}

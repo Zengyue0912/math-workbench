@@ -1,0 +1,39 @@
+{
+  "id": "p-t377",
+  "sopId": "calc-t377",
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "一阶齐次型方程",
+  "question": "求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解",
+  "answer": "\\sin\\frac{y}{x} = C x",
+  "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T377 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "一阶齐次型方程 · 典型母题",
+  "bareGaps": [
+    "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
+    "求出关于 u 的解后忘记回代 u=y/x"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\sin\\frac{y}{x} = C x$$\n\n**【答案】**\n\n$$\\sin\\frac{y}{x} = C x$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
+      "求出关于 u 的解后忘记回代 u=y/x"
+    ]
+  }
+}

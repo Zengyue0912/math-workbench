@@ -1,0 +1,89 @@
+{
+  "id": "calc-t383",
+  "version": 2,
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "不显含x的二阶方程",
+  "difficulty": 2,
+  "scope": "T383 不显含x的二阶方程。教材主节：第7章 微分方程（P290-P355）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "不显含x的二阶方程",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T383",
+          "不显含x的二"
+        ]
+      },
+      {
+        "t": "常微分方程与综合反求",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "不显含x的二",
+    "exclude": [],
+    "named": [
+      "不显含x的二阶方程",
+      "T383",
+      "T383 不显含x的二阶方程"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T383 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别“缺 $x$ 型”$F(y,y',y'')=0$，令 $p=y'$ 且 $y''=p\\frac{dp}{dy}$",
+      "body": "链式法则：$y'' = \\frac{dp}{dx} = \\frac{dp}{dy}\\cdot\\frac{dy}{dx} = p\\frac{dp}{dy}$！代入原方程：\n$$p\\frac{dp}{dy} = 2y p$$",
+      "why": "口诀：缺 $x$ 令 $p=y',\\ y''=p\\frac{dp}{dy}$（以 $y$ 为新自变量）！"
+    },
+    {
+      "title": "代入初值定 $p$ 与 $y$ 的关系（注意别漏 $p=0$）",
+      "body": "由 $y'(0)=1\\neq 0$，约去 $p$ 得 $dp = 2y\\,dy \\Rightarrow p = y^2 + C_1$。代 $y(0)=1, p(0)=1$ 得 $C_1=0$，即 $y'=y^2$。",
+      "why": "直接带初值在第一步就能把 $C_1$ 定死，大大化简第二步积分！"
+    },
+    {
+      "title": "再解一阶方程 $y'=y^2,\\ y(0)=1$ 并验算",
+      "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！",
+      "why": "易错提醒：切勿把缺 $x$ 型的 $y''$ 错写成 $\\frac{dp}{dy}$ 而漏乘前面的 $p$！"
+    }
+  ],
+  "answer": {
+    "latex": "y = \\frac{1}{1-x}（特解）",
+    "text": "y = \\frac{1}{1-x}（特解）",
+    "example": "求微分方程 y'' = 2y y' 的通解（或满足 y(0)=1, y'(0)=1 的特解）"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！"
+  },
+  "pitfalls": [
+    "把缺 x 型的 y'' 漏乘 p 错写成 dp/dy",
+    "求完 p(y) 后忘记还原 y'=p(y) 再积分"
+  ]
+}

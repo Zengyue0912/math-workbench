@@ -1,0 +1,89 @@
+{
+  "id": "calc-t377",
+  "version": 2,
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "一阶齐次型方程",
+  "difficulty": 2,
+  "scope": "T377 一阶齐次型方程。教材主节：第7章 微分方程（P290-P355）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "一阶齐次型方程",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T377",
+          "一阶齐次型方"
+        ]
+      },
+      {
+        "t": "常微分方程与综合反求",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "一阶齐次型方",
+    "exclude": [],
+    "named": [
+      "一阶齐次型方程",
+      "T377",
+      "T377 一阶齐次型方程"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T377 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "识别齐次特征 $y'=\\varphi(\\frac{y}{x})$，作标准换元 $u=\\frac{y}{x}$",
+      "body": "令 $y = xu$，则 $y' = u + x\\frac{du}{dx}$。",
+      "why": "凡右端只含 $\\frac{y}{x}$ 的方程，一律令 $u=\\frac{y}{x}$ 瞬间化为可分离变量方程！"
+    },
+    {
+      "title": "代入消去 $u$ 并分离变量积分",
+      "body": "$$u + x\\frac{du}{dx} = u + \\tan u \\implies \\cot u\\,du = \\frac{dx}{x}$$\n两边积分：$\\ln|\\sin u| = \\ln x + C_1 \\implies \\sin u = C x$。",
+      "why": "注意 $\\int\\cot u\\,du = \\int\\frac{d(\\sin u)}{\\sin u} = \\ln|\\sin u| + C$。"
+    },
+    {
+      "title": "回代 $u=\\frac{y}{x}$ 并验算",
+      "body": "通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！",
+      "why": "易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！"
+    }
+  ],
+  "answer": {
+    "latex": "\\sin\\frac{y}{x} = C x",
+    "text": "\\sin\\frac{y}{x} = C x",
+    "example": "求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！"
+  },
+  "pitfalls": [
+    "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
+    "求出关于 u 的解后忘记回代 u=y/x"
+  ]
+}

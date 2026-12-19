@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t373",
+  "text": "同学们好，我们一起来看看这道「乘积型可分离方程」的经典母题：\n\n$$求微分方程 y' = 2xy 的通解$$\n\n\n第 1 步，分离变量（先记下 $y\\equiv 0$ 也是解！）。\n\n当 $y\\neq 0$ 时，写成 $\\frac{dy}{y} = 2x\\,dx$。\n\n这里为什么要这样做呢？分离变量除以 $y$ 前，必须单独检查 $y=0$ 是否为原方程的解！\n\n第 2 步，两边积分并整理为显式通解。\n\n$$\\ln|y| = x^2 + C_1 \\implies |y| = e^{C_1} e^{x^2} \\implies y = \\pm e^{C_1} e^{x^2}$$\n\n这里为什么要这样做呢？令 $C = \\pm e^{C_1}\\neq 0$，再把特解 $y\\equiv 0$ 吸收进来令 $C\\in\\mathbb{R}$！\n\n第 3 步，回代验算收口。\n\n得通解 $y = C e^{x^2}\\ (C\\in\\mathbb{R})$。求导 $y'=2x C e^{x^2}=2xy$，完全吻合！\n\n这里为什么要这样做呢？易错提醒：记得把 $y\\equiv 0$ 合并进任意常数 $C\\in\\mathbb{R}$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{y = C e^{x^2}}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:57:07.000Z",
+  "generator": "curated"
+}

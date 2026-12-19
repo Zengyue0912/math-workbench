@@ -1,0 +1,89 @@
+{
+  "id": "calc-t373",
+  "version": 2,
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "乘积型可分离方程",
+  "difficulty": 2,
+  "scope": "T373 乘积型可分离方程。教材主节：第7章 微分方程（P290-P355）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "乘积型可分离方程",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T373",
+          "乘积型可分离"
+        ]
+      },
+      {
+        "t": "常微分方程与综合反求",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "乘积型可分离",
+    "exclude": [],
+    "named": [
+      "乘积型可分离方程",
+      "T373",
+      "T373 乘积型可分离方程"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T373 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "分离变量（先记下 $y\\equiv 0$ 也是解！）",
+      "body": "当 $y\\neq 0$ 时，写成 $\\frac{dy}{y} = 2x\\,dx$。",
+      "why": "分离变量除以 $y$ 前，必须单独检查 $y=0$ 是否为原方程的解！"
+    },
+    {
+      "title": "两边积分并整理为显式通解",
+      "body": "$$\\ln|y| = x^2 + C_1 \\implies |y| = e^{C_1} e^{x^2} \\implies y = \\pm e^{C_1} e^{x^2}$$",
+      "why": "令 $C = \\pm e^{C_1}\\neq 0$，再把特解 $y\\equiv 0$ 吸收进来令 $C\\in\\mathbb{R}$！"
+    },
+    {
+      "title": "回代验算收口",
+      "body": "得通解 $y = C e^{x^2}\\ (C\\in\\mathbb{R})$。求导 $y'=2x C e^{x^2}=2xy$，完全吻合！",
+      "why": "易错提醒：记得把 $y\\equiv 0$ 合并进任意常数 $C\\in\\mathbb{R}$。"
+    }
+  ],
+  "answer": {
+    "latex": "y = C e^{x^2}",
+    "text": "y = C e^{x^2}",
+    "example": "求微分方程 y' = 2xy 的通解"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "得通解 $y = C e^{x^2}\\ (C\\in\\mathbb{R})$。求导 $y'=2x C e^{x^2}=2xy$，完全吻合！"
+  },
+  "pitfalls": [
+    "除以 y 时忘记检查 y≡0 也是解",
+    "积分 ln|y| 时忘记加绝对值导致漏掉负支"
+  ]
+}

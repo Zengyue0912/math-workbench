@@ -1,0 +1,39 @@
+{
+  "id": "p-t404",
+  "sopId": "calc-t404",
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "运动与阻力模型",
+  "question": "质量为 m 的物体从静止下落，受重力 mg 与空气阻力 kv\\ (k>0)，求速度 v(t) 及终端速度",
+  "answer": "v(t)=\\frac{mg}{k}(1-e^{-\\frac{k}{m}t})，终端速度 \\frac{mg}{k}",
+  "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T404 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "运动与阻力模型 · 典型母题",
+  "bareGaps": [
+    "阻力方向符号写反成 +kv",
+    "漏代静止初值 v(0)=0"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$v(t)=\\frac{mg}{k}(1-e^{-\\frac{k}{m}t})，终端速度 \\frac{mg}{k}$$\n\n**【答案】**\n\n$$v(t)=\\frac{mg}{k}(1-e^{-\\frac{k}{m}t})，终端速度 \\frac{mg}{k}$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "阻力方向符号写反成 +kv",
+      "漏代静止初值 v(0)=0"
+    ]
+  }
+}

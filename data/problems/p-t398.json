@@ -1,0 +1,39 @@
+{
+  "id": "p-t398",
+  "sopId": "calc-t398",
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "积分中含自变量权重的反求方程",
+  "question": "设连续函数 f(x) 满足 f(x) = x + \\int_0^x (x-t)f(t) dt，求 f(x)",
+  "answer": "f(x) = \\sinh x = \\frac{e^x-e^{-x}}{2}",
+  "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T398 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "积分中含自变量权重的反求方程 · 典型母题",
+  "bareGaps": [
+    "未先把 x 提到积分号外就直接求导",
+    "漏掉第二个隐藏初值 f'(0)=1"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$f(x) = \\sinh x = \\frac{e^x-e^{-x}}{2}$$\n\n**【答案】**\n\n$$f(x) = \\sinh x = \\frac{e^x-e^{-x}}{2}$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "未先把 x 提到积分号外就直接求导",
+      "漏掉第二个隐藏初值 f'(0)=1"
+    ]
+  }
+}

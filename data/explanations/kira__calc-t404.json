@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t404",
+  "text": "先认题型——「运动与阻力模型」，直接看母题：\n\n$$质量为 m 的物体从静止下落，受重力 mg 与空气阻力 kv\\ (k>0)，求速度 v(t) 及终端速度$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：由牛顿第二定律列一阶线性微分方程。\n\n$m\\frac{dv}{dt} = mg - kv \\implies \\frac{dv}{dt} + \\frac{k}{m}v = g$，初值 $v(0)=0$。\n\n避坑核心：阻力方向与速度相反，故为 $mg - kv$。\n\n第 2 步：求解一阶线性初值问题得 $v(t)$。\n\n特解 $v^*=\\frac{mg}{k}$，齐次解 $Ce^{-\\frac{k}{m}t}$。由 $v(0)=0$ 得 $C=-\\frac{mg}{k}$，故：\n$$v(t) = \\frac{mg}{k}\\left(1 - e^{-\\frac{k}{m}t}\\right)$$\n\n避坑核心：用齐次通解加常数特解比硬套公式快得多！\n\n第 3 步：取 $t\\to+\\infty$ 求终端速度并物理验算。\n\n$\\lim_{t\\to+\\infty} v(t) = \\frac{mg}{k}$，此时恰满足阻力 $kv=mg$ 合力为零，物理直觉 $100\\%$ 吻合！\n\n避坑核心：易错提醒：检查初值 $v(0)=0$ 与阻力负号。\n\n秒杀收口，最终答案：\n\n$$\\boxed{v(t)=\\frac{mg}{k}(1-e^{-\\frac{k}{m}t})，终端速度 \\frac{mg}{k}}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:57:07.000Z",
+  "generator": "curated"
+}

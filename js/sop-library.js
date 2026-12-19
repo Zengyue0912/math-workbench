@@ -1,8 +1,8 @@
 /**
  * SOP 解题包 · 内容库
  * ⚠ 构建产物，请勿直接编辑。
- * 生成时间：2026-12-19T09:55:08.000Z
- * 条目数：400
+ * 生成时间：2026-12-19T09:57:07.000Z
+ * 条目数：434
  */
 
 const SOP_LIBRARY = [
@@ -36291,6 +36291,3066 @@ const SOP_LIBRARY = [
     "pitfalls": [
       "解拉格朗日方程组时随意同除变量 x 导致丢根",
       "忘记把解出的驻点代回目标函数比大小"
+    ]
+  },
+
+  {
+    "id": "calc-t372",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "方程阶数、通解与特解的辨析",
+    "difficulty": 2,
+    "scope": "T372 方程阶数、通解与特解的辨析。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "方程阶数、通解与特解的辨析",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T372",
+            "方程阶数、通"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "方程阶数、通",
+      "exclude": [],
+      "named": [
+        "方程阶数、通解与特解的辨析",
+        "T372",
+        "T372 方程阶数、通解与特解的辨析"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T372 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "按“最高阶导数的阶数”定方程阶数",
+        "body": "方程中出现的最高阶导数是 $y''$（$2$ 阶），外面的三次方 $(y'')^3$ 只影响线性/非线性，**不改变阶数**！",
+        "why": "高频概念坑：别把 $(y'')^3$ 的幂次 $3$ 误当成三阶方程！"
+      },
+      {
+        "title": "核对通解任意常数个数等于阶数",
+        "body": "$n$ 阶常微分方程的通解必须包含且仅包含 $n$ 个**相互独立**的任意常数，故本题通解含 $2$ 个独立任意常数。",
+        "why": "注意如 $C_1+C_2$ 可合并成单个常数，不算两个独立常数！"
+      },
+      {
+        "title": "特解与通解关系收口",
+        "body": "给任意常数赋具体数值得到的解是特解；但部分非线性方程还存在不在通解中的奇解。",
+        "why": "易错提醒：通解未必包含全部解，但必定含 $n$ 个独立任意常数。"
+      }
+    ],
+    "answer": {
+      "latex": "二阶非线性微分方程，通解含 2 个独立任意常数",
+      "text": "二阶非线性微分方程，通解含 2 个独立任意常数",
+      "example": "判断微分方程 (y'')^3 + 2x y' - y = 0 的阶数，并说明通解含几个独立任意常数"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "给任意常数赋具体数值得到的解是特解；但部分非线性方程还存在不在通解中的奇解。"
+    },
+    "pitfalls": [
+      "把 (y'')³ 的幂次 3 误当成方程的阶数",
+      "误把可合并的常数 C₁+C₂ 当成两个独立常数"
+    ]
+  },
+
+  {
+    "id": "calc-t373",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "乘积型可分离方程",
+    "difficulty": 2,
+    "scope": "T373 乘积型可分离方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "乘积型可分离方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T373",
+            "乘积型可分离"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "乘积型可分离",
+      "exclude": [],
+      "named": [
+        "乘积型可分离方程",
+        "T373",
+        "T373 乘积型可分离方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T373 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "分离变量（先记下 $y\\equiv 0$ 也是解！）",
+        "body": "当 $y\\neq 0$ 时，写成 $\\frac{dy}{y} = 2x\\,dx$。",
+        "why": "分离变量除以 $y$ 前，必须单独检查 $y=0$ 是否为原方程的解！"
+      },
+      {
+        "title": "两边积分并整理为显式通解",
+        "body": "$$\\ln|y| = x^2 + C_1 \\implies |y| = e^{C_1} e^{x^2} \\implies y = \\pm e^{C_1} e^{x^2}$$",
+        "why": "令 $C = \\pm e^{C_1}\\neq 0$，再把特解 $y\\equiv 0$ 吸收进来令 $C\\in\\mathbb{R}$！"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "得通解 $y = C e^{x^2}\\ (C\\in\\mathbb{R})$。求导 $y'=2x C e^{x^2}=2xy$，完全吻合！",
+        "why": "易错提醒：记得把 $y\\equiv 0$ 合并进任意常数 $C\\in\\mathbb{R}$。"
+      }
+    ],
+    "answer": {
+      "latex": "y = C e^{x^2}",
+      "text": "y = C e^{x^2}",
+      "example": "求微分方程 y' = 2xy 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "得通解 $y = C e^{x^2}\\ (C\\in\\mathbb{R})$。求导 $y'=2x C e^{x^2}=2xy$，完全吻合！"
+    },
+    "pitfalls": [
+      "除以 y 时忘记检查 y≡0 也是解",
+      "积分 ln|y| 时忘记加绝对值导致漏掉负支"
+    ]
+  },
+
+  {
+    "id": "calc-t374",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "除法分离时遗漏的平衡解",
+    "difficulty": 2,
+    "scope": "T374 除法分离时遗漏的平衡解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "除法分离时遗漏的平衡解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T374",
+            "除法分离时遗"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "除法分离时遗",
+      "exclude": [],
+      "named": [
+        "除法分离时遗漏的平衡解",
+        "T374",
+        "T374 除法分离时遗漏的平衡解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T374 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先找全部平衡解（令右边为零）",
+        "body": "令 $y^2-1=0$ 得两条常数平衡解：$y\\equiv 1$ 与 $y\\equiv -1$。",
+        "why": "除法分离 $\\frac{dy}{y^2-1}=dx$ 前必先单独列出使分母为零的平衡解！"
+      },
+      {
+        "title": "当 $y\\neq\\pm 1$ 时裂项积分",
+        "body": "$$\\frac{1}{2}\\ln\\left|\\frac{y-1}{y+1}\\right| = x + C_1 \\implies \\frac{y-1}{y+1} = C e^{2x} \\implies y = \\frac{1+Ce^{2x}}{1-Ce^{2x}}$$",
+        "why": "解出显式通解后，检查 $C=0$ 可包含 $y\\equiv 1$，但 $y\\equiv -1$ 对应 $C\\to\\infty$ 无法被有限 $C$ 包含！"
+      },
+      {
+        "title": "补写无法被通解吸收的平衡解 $y\\equiv -1$",
+        "body": "全部解为 $y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (C\\in\\mathbb{R})$ 以及平衡解 $y\\equiv -1$。",
+        "why": "易错提醒：漏写无法被 $C$ 吸收的平衡解 $y\\equiv -1$ 是考研经典失分点！"
+      }
+    ],
+    "answer": {
+      "latex": "y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1",
+      "text": "y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1",
+      "example": "求微分方程 y' = y^2 - 1 的全部解（含平衡解）"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "全部解为 $y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (C\\in\\mathbb{R})$ 以及平衡解 $y\\equiv -1$。"
+    },
+    "pitfalls": [
+      "分离变量时直接除以 y²-1 丢掉平衡解 y=-1",
+      "裂项系数 1/2 漏写"
+    ]
+  },
+
+  {
+    "id": "calc-t375",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "含初值的隐式分离解",
+    "difficulty": 2,
+    "scope": "T375 含初值的隐式分离解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "含初值的隐式分离解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T375",
+            "含初值的隐式"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "含初值的隐式",
+      "exclude": [],
+      "named": [
+        "含初值的隐式分离解",
+        "T375",
+        "T375 含初值的隐式分离解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T375 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "直接两边不定积分得隐式通解",
+        "body": "$$y + \\frac{y^3}{3} = x + \\frac{x^3}{3} + C$$",
+        "why": "当 $y$ 难以显式解出时（如三次方程），保留隐式解最规范！"
+      },
+      {
+        "title": "代入初值条件 $x=0,\\ y=1$ 定常数 $C$",
+        "body": "$1 + \\frac{1}{3} = 0 + 0 + C \\implies C = \\frac{4}{3}$。",
+        "why": "直接代初值，不必强行解三次方程。"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "特解为 $y + \\frac{y^3}{3} = x + \\frac{x^3}{3} + \\frac{4}{3}$。两端求微分 $(1+y^2)dy=(1+x^2)dx$ 且过 $(0,1)$，完全吻合！",
+        "why": "易错提醒：别忘了把 $C$ 换算回具体数值写进最终特解。"
+      }
+    ],
+    "answer": {
+      "latex": "y + \\frac{y^3}{3} = x + \\frac{x^3}{3} + \\frac{4}{3}",
+      "text": "y + \\frac{y^3}{3} = x + \\frac{x^3}{3} + \\frac{4}{3}",
+      "example": "求初值问题 (1+y^2)dy = (1+x^2)dx,\\ y(0)=1 的隐式特解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "特解为 $y + \\frac{y^3}{3} = x + \\frac{x^3}{3} + \\frac{4}{3}$。两端求微分 $(1+y^2)dy=(1+x^2)dx$ 且过 $(0,1)$，完全吻合！"
+    },
+    "pitfalls": [
+      "忘记代入初值条件定出常数 C",
+      "两边积分后两边都加 C 造成冗余"
+    ]
+  },
+
+  {
+    "id": "calc-t376",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "分离解的有效区间",
+    "difficulty": 2,
+    "scope": "T376 分离解的有效区间。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "分离解的有效区间",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T376",
+            "分离解的有效"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "分离解的有效",
+      "exclude": [],
+      "named": [
+        "分离解的有效区间",
+        "T376",
+        "T376 分离解的有效区间"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T376 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "分离变量并代初值求解",
+        "body": "$\\frac{dy}{y^2}=dx \\Rightarrow -\\frac{1}{y}=x+C$。代 $x=0,y=1$ 得 $C=-1$，故 $y=\\frac{1}{1-x}$。",
+        "why": "注意 $y(0)=1\\neq 0$，无需担心零解。"
+      },
+      {
+        "title": "找间断点 $x=1$，锁定包含初值点 $x=0$ 的连通区间！",
+        "body": "函数 $\\frac{1}{1-x}$ 在 $x=1$ 处爆破到无穷大；解的有效区间必须是**包含初值点 $x=0$ 的最大开区间**，即 $(-\\infty, 1)$！",
+        "why": "核心概念：微分方程的解必须定义在**单个连通区间**上，绝不能写成 $(-\\infty,1)\\cup(1,+\\infty)$！"
+      },
+      {
+        "title": "爆破检验收口",
+        "body": "当 $x\\to 1^-$ 时 $y\\to+\\infty$，解在有限时间 $x=1$ 爆破，故最大存在区间为 $(-\\infty,1)$。",
+        "why": "易错提醒：切勿把最大存在区间错写成定义域 $(-\\infty,1)\\cup(1,+\\infty)$！"
+      }
+    ],
+    "answer": {
+      "latex": "y=\\frac{1}{1-x}，最大存在区间 (-\\infty, 1)",
+      "text": "y=\\frac{1}{1-x}，最大存在区间 (-\\infty, 1)",
+      "example": "求初值问题 y'=y^2,\\ y(0)=1 的特解及其最大存在区间"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "当 $x\\to 1^-$ 时 $y\\to+\\infty$，解在有限时间 $x=1$ 爆破，故最大存在区间为 $(-\\infty,1)$。"
+    },
+    "pitfalls": [
+      "把解的最大存在区间错写成两段并集 (-∞,1)∪(1,+∞)",
+      "忘记最大存在区间必须包含初值点 x=0"
+    ]
+  },
+
+  {
+    "id": "calc-t377",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "一阶齐次型方程",
+    "difficulty": 2,
+    "scope": "T377 一阶齐次型方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "一阶齐次型方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T377",
+            "一阶齐次型方"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "一阶齐次型方",
+      "exclude": [],
+      "named": [
+        "一阶齐次型方程",
+        "T377",
+        "T377 一阶齐次型方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T377 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "识别齐次特征 $y'=\\varphi(\\frac{y}{x})$，作标准换元 $u=\\frac{y}{x}$",
+        "body": "令 $y = xu$，则 $y' = u + x\\frac{du}{dx}$。",
+        "why": "凡右端只含 $\\frac{y}{x}$ 的方程，一律令 $u=\\frac{y}{x}$ 瞬间化为可分离变量方程！"
+      },
+      {
+        "title": "代入消去 $u$ 并分离变量积分",
+        "body": "$$u + x\\frac{du}{dx} = u + \\tan u \\implies \\cot u\\,du = \\frac{dx}{x}$$\n两边积分：$\\ln|\\sin u| = \\ln x + C_1 \\implies \\sin u = C x$。",
+        "why": "注意 $\\int\\cot u\\,du = \\int\\frac{d(\\sin u)}{\\sin u} = \\ln|\\sin u| + C$。"
+      },
+      {
+        "title": "回代 $u=\\frac{y}{x}$ 并验算",
+        "body": "通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！",
+        "why": "易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！"
+      }
+    ],
+    "answer": {
+      "latex": "\\sin\\frac{y}{x} = C x",
+      "text": "\\sin\\frac{y}{x} = C x",
+      "example": "求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！"
+    },
+    "pitfalls": [
+      "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
+      "求出关于 u 的解后忘记回代 u=y/x"
+    ]
+  },
+
+  {
+    "id": "calc-t378",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "一阶线性方程的一般解",
+    "difficulty": 2,
+    "scope": "T378 一阶线性方程的一般解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "一阶线性方程的一般解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T378",
+            "一阶线性方程"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "一阶线性方程",
+      "exclude": [],
+      "named": [
+        "一阶线性方程的一般解",
+        "T378",
+        "T378 一阶线性方程的一般解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T378 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "识别标准型 $y'+P(x)y=Q(x)$ 中的 $P(x)=-2,\\ Q(x)=e^{2x}$",
+        "body": "注意 $P(x)$ 前面是负号！",
+        "why": "读 $P(x)$ 必须连同符号一起读，漏负号全盘皆错。"
+      },
+      {
+        "title": "套一阶线性通解公式（$C$ 必须在括号内！）",
+        "body": "$$y = e^{-\\int(-2)dx}\\left(\\int e^{2x}e^{\\int(-2)dx}\\,dx + C\\right) = e^{2x}\\left(\\int 1\\,dx + C\\right) = (x+C)e^{2x}$$",
+        "why": "两处指数正好互为倒数 $e^{2x}\\cdot e^{-2x}=1$，积分极其清爽！"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "$y' = e^{2x} + 2(x+C)e^{2x} = e^{2x} + 2y \\Rightarrow y'-2y=e^{2x}$，完全一致！",
+        "why": "易错提醒：切勿把 $+C$ 写在括号外面错成 $xe^{2x}+C$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = (x + C)e^{2x}",
+      "text": "y = (x + C)e^{2x}",
+      "example": "求一阶线性微分方程 y' - 2y = e^{2x} 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$y' = e^{2x} + 2(x+C)e^{2x} = e^{2x} + 2y \\Rightarrow y'-2y=e^{2x}$，完全一致！"
+    },
+    "pitfalls": [
+      "读 P(x) 漏掉负号",
+      "把任意常数 C 写在括号外面"
+    ]
+  },
+
+  {
+    "id": "calc-t379",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "一阶线性方程初值问题",
+    "difficulty": 2,
+    "scope": "T379 一阶线性方程初值问题。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "一阶线性方程初值问题",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T379",
+            "一阶线性方程"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "一阶线性方程",
+      "exclude": [],
+      "named": [
+        "一阶线性方程初值问题",
+        "T379",
+        "T379 一阶线性方程初值问题"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T379 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "第一步先除以 $x$ 化为标准型（或直接乘 $x$ 凑全导数！）",
+        "body": "标准型：$y' + \\frac{2}{x}y = 4x$；或更巧妙地两边同乘 $x$ 得 $(x^2 y)' = 4x^3$！",
+        "why": "见到 $xy'+ny=Q$，两边同乘 $x^{n-1}$ 立凑 $(x^n y)'$，秒杀公式！"
+      },
+      {
+        "title": "积分求通解并代入 $y(1)=2$ 定常数 $C$",
+        "body": "$$x^2 y = \\int 4x^3\\,dx = x^4 + C \\implies y = x^2 + \\frac{C}{x^2}$$\n代 $x=1,y=2$ 得 $2 = 1 + C \\implies C = 1$。",
+        "why": "常数 $C$ 也要除以 $x^2$，变成 $\\frac{C}{x^2}$！"
+      },
+      {
+        "title": "回代原方程与初值验算",
+        "body": "特解 $y=x^2+\\frac{1}{x^2}$：$xy'+2y = (2x^2-\\frac{2}{x^2})+(2x^2+\\frac{2}{x^2})=4x^2$，且 $y(1)=2$，完美！",
+        "why": "易错提醒：若套标准公式，必须先把 $y'$ 系数化为 $1$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = x^2 + \\frac{1}{x^2}",
+      "text": "y = x^2 + \\frac{1}{x^2}",
+      "example": "求初值问题 x y' + 2y = 4x^2\\ (x>0),\\ y(1)=2 的特解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "特解 $y=x^2+\\frac{1}{x^2}$：$xy'+2y = (2x^2-\\frac{2}{x^2})+(2x^2+\\frac{2}{x^2})=4x^2$，且 $y(1)=2$，完美！"
+    },
+    "pitfalls": [
+      "未把 y' 系数化为 1 就直接套公式",
+      "常数 C 忘记除以 x²"
+    ]
+  },
+
+  {
+    "id": "calc-t380",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "将自变量与因变量互换的方程",
+    "difficulty": 2,
+    "scope": "T380 将自变量与因变量互换的方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "将自变量与因变量互换的方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T380",
+            "将自变量与因"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "将自变量与因",
+      "exclude": [],
+      "named": [
+        "将自变量与因变量互换的方程",
+        "T380",
+        "T380 将自变量与因变量互换的方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T380 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "发现关于 $y$ 非线性，立刻把 $x$ 看作 $y$ 的函数互换角色！",
+        "body": "两边同除 $y\\,dy$ 得：\n$$\\frac{dx}{dy} - \\frac{1}{y}x = y$$\n瞬间变成关于 $x(y)$ 的**标准一阶线性微分方程**！",
+        "why": "遇到 $y'$ 含 $y^2$ 但 $x$ 只出现一次的方程，倒过来求 $\\frac{dx}{dy}$ 立马柳暗花明！"
+      },
+      {
+        "title": "套一阶线性通解公式求 $x(y)$",
+        "body": "$$x = e^{\\int \\frac{1}{y}dy}\\left(\\int y\\cdot e^{-\\int\\frac{1}{y}dy}\\,dy + C\\right) = y\\left(\\int 1\\,dy + C\\right) = y^2 + Cy$$",
+        "why": "一气呵成，比硬解 $y(x)$ 简单十倍！"
+      },
+      {
+        "title": "求微分回代验算",
+        "body": "$dx=(2y+C)dy$，故 $y\\,dx=(2y^2+Cy)dy=(x+y^2)dy$，完全吻合！",
+        "why": "易错提醒：切勿死磕把 $y$ 写成 $x$ 的函数，考研大题中互换 $x,y$ 是超级高频神技！"
+      }
+    ],
+    "answer": {
+      "latex": "x = y^2 + C y",
+      "text": "x = y^2 + C y",
+      "example": "求微分方程 (x + y^2)dy = y dx\\ (y>0) 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$dx=(2y+C)dy$，故 $y\\,dx=(2y^2+Cy)dy=(x+y^2)dy$，完全吻合！"
+    },
+    "pitfalls": [
+      "死磕把 y 当因变量导致无法求解",
+      "换算 dx/dy 时移项符号出错"
+    ]
+  },
+
+  {
+    "id": "calc-t381",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "可降阶的y的n阶导等于f(x)",
+    "difficulty": 2,
+    "scope": "T381 可降阶的y的n阶导等于f(x)。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "可降阶的y的n阶导等于f(x)",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T381",
+            "可降阶的y的"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "可降阶的y的",
+      "exclude": [],
+      "named": [
+        "可降阶的y的n阶导等于f(x)",
+        "T381",
+        "T381 可降阶的y的n阶导等于f(x)"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T381 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "连续积分 $3$ 次，每次补一个独立任意常数",
+        "body": "① $y'' = e^x + 3x^2 + A$；\n② $y' = e^x + x^3 + Ax + B$；\n③ $y = e^x + \\frac{x^4}{4} + \\frac{A}{2}x^2 + Bx + D$。",
+        "why": "三阶方程必须连续积分 $3$ 次，产生 $3$ 个独立任意常数！"
+      },
+      {
+        "title": "重命名独立常数为标准多项式形式",
+        "body": "记 $C_1=\\frac{A}{2},\\ C_2=B,\\ C_3=D$，得 $y = e^x + \\frac{x^4}{4} + C_1 x^2 + C_2 x + C_3$。",
+        "why": "每次积分产生的常数都会在后续积分中升次变成 $C_1 x^2 + C_2 x + C_3$。"
+      },
+      {
+        "title": "求三阶导还原验算",
+        "body": "$y''' = e^x + 6x$，准确无误！",
+        "why": "易错提醒：千万别把 $3$ 次积分的常数漏写成最后只加一个 $+C$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = e^x + \\frac{x^4}{4} + C_1 x^2 + C_2 x + C_3",
+      "text": "y = e^x + \\frac{x^4}{4} + C_1 x^2 + C_2 x + C_3",
+      "example": "求三阶微分方程 y''' = e^x + 6x 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$y''' = e^x + 6x$，准确无误！"
+    },
+    "pitfalls": [
+      "积分三次只在最后加了一个常数 C 漏掉 C₁x²+C₂x",
+      "多项式幂次积分系数算错"
+    ]
+  },
+
+  {
+    "id": "calc-t382",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "不显含y的二阶方程",
+    "difficulty": 2,
+    "scope": "T382 不显含y的二阶方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "不显含y的二阶方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T382",
+            "不显含y的二"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "不显含y的二",
+      "exclude": [],
+      "named": [
+        "不显含y的二阶方程",
+        "T382",
+        "T382 不显含y的二阶方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T382 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "识别“缺 $y$ 型”$F(x,y',y'')=0$，令 $p=y'$ 降为一阶",
+        "body": "令 $p = y'$，则 $y'' = p'$，原方程降为关于 $p(x)$ 的一阶方程：$xp' + p = 0$。",
+        "why": "口诀：缺 $y$ 令 $p=y',\\ y''=p'$（对 $x$ 求导）！"
+      },
+      {
+        "title": "解出一阶方程得 $p=y'$",
+        "body": "$(xp)' = 0 \\implies xp = C_1 \\implies y' = \\frac{C_1}{x}$。",
+        "why": "别忘了先把第一个常数 $C_1$ 留住！"
+      },
+      {
+        "title": "再积分一次求 $y$ 并验算",
+        "body": "$y = C_1\\ln x + C_2$。验算 $xy''+y' = x(-\\frac{C_1}{x^2})+\\frac{C_1}{x}=0$，完全一致！",
+        "why": "易错提醒：两步积分共 $2$ 个独立常数 $C_1, C_2$。"
+      }
+    ],
+    "answer": {
+      "latex": "y = C_1\\ln x + C_2",
+      "text": "y = C_1\\ln x + C_2",
+      "example": "求微分方程 x y'' + y' = 0\\ (x>0) 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$y = C_1\\ln x + C_2$。验算 $xy''+y' = x(-\\frac{C_1}{x^2})+\\frac{C_1}{x}=0$，完全一致！"
+    },
+    "pitfalls": [
+      "解出 p 后忘记再积分一次求 y",
+      "漏掉第一个任意常数 C₁"
+    ]
+  },
+
+  {
+    "id": "calc-t383",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "不显含x的二阶方程",
+    "difficulty": 2,
+    "scope": "T383 不显含x的二阶方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "不显含x的二阶方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T383",
+            "不显含x的二"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "不显含x的二",
+      "exclude": [],
+      "named": [
+        "不显含x的二阶方程",
+        "T383",
+        "T383 不显含x的二阶方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T383 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "识别“缺 $x$ 型”$F(y,y',y'')=0$，令 $p=y'$ 且 $y''=p\\frac{dp}{dy}$",
+        "body": "链式法则：$y'' = \\frac{dp}{dx} = \\frac{dp}{dy}\\cdot\\frac{dy}{dx} = p\\frac{dp}{dy}$！代入原方程：\n$$p\\frac{dp}{dy} = 2y p$$",
+        "why": "口诀：缺 $x$ 令 $p=y',\\ y''=p\\frac{dp}{dy}$（以 $y$ 为新自变量）！"
+      },
+      {
+        "title": "代入初值定 $p$ 与 $y$ 的关系（注意别漏 $p=0$）",
+        "body": "由 $y'(0)=1\\neq 0$，约去 $p$ 得 $dp = 2y\\,dy \\Rightarrow p = y^2 + C_1$。代 $y(0)=1, p(0)=1$ 得 $C_1=0$，即 $y'=y^2$。",
+        "why": "直接带初值在第一步就能把 $C_1$ 定死，大大化简第二步积分！"
+      },
+      {
+        "title": "再解一阶方程 $y'=y^2,\\ y(0)=1$ 并验算",
+        "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！",
+        "why": "易错提醒：切勿把缺 $x$ 型的 $y''$ 错写成 $\\frac{dp}{dy}$ 而漏乘前面的 $p$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = \\frac{1}{1-x}（特解）",
+      "text": "y = \\frac{1}{1-x}（特解）",
+      "example": "求微分方程 y'' = 2y y' 的通解（或满足 y(0)=1, y'(0)=1 的特解）"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！"
+    },
+    "pitfalls": [
+      "把缺 x 型的 y'' 漏乘 p 错写成 dp/dy",
+      "求完 p(y) 后忘记还原 y'=p(y) 再积分"
+    ]
+  },
+
+  {
+    "id": "calc-t384",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "二阶齐次常系数方程的互异实根",
+    "difficulty": 2,
+    "scope": "T384 二阶齐次常系数方程的互异实根。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "二阶齐次常系数方程的互异实根",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T384",
+            "二阶齐次常系"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "二阶齐次常系",
+      "exclude": [],
+      "named": [
+        "二阶齐次常系数方程的互异实根",
+        "T384",
+        "T384 二阶齐次常系数方程的互异实根"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T384 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "写出特征方程并因式分解求特征根",
+        "body": "$r^2 - 5r + 6 = 0 \\implies (r-2)(r-3) = 0 \\implies r_1=2,\\ r_2=3$（互异实根）。",
+        "why": "二阶常系数齐次方程第一步永远先写特征方程 $r^2+pr+q=0$。"
+      },
+      {
+        "title": "套互异实根通解公式",
+        "body": "$$y = C_1 e^{2x} + C_2 e^{3x}$$",
+        "why": "互异实根对应两个线性无关特解 $e^{r_1 x}$ 与 $e^{r_2 x}$。"
+      },
+      {
+        "title": "回代验算",
+        "body": "代入 $e^{2x}$ 得 $(4-10+6)e^{2x}=0$；代入 $e^{3x}$ 得 $(9-15+6)e^{3x}=0$，完全吻合！",
+        "why": "易错提醒：通解必须包含两个独立常数 $C_1, C_2$。"
+      }
+    ],
+    "answer": {
+      "latex": "y = C_1 e^{2x} + C_2 e^{3x}",
+      "text": "y = C_1 e^{2x} + C_2 e^{3x}",
+      "example": "求微分方程 y'' - 5y' + 6y = 0 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "代入 $e^{2x}$ 得 $(4-10+6)e^{2x}=0$；代入 $e^{3x}$ 得 $(9-15+6)e^{3x}=0$，完全吻合！"
+    },
+    "pitfalls": [
+      "特征方程一次项符号写错",
+      "通解只写了一个常数"
+    ]
+  },
+
+  {
+    "id": "calc-t385",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "二阶齐次常系数方程的重实根",
+    "difficulty": 2,
+    "scope": "T385 二阶齐次常系数方程的重实根。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "二阶齐次常系数方程的重实根",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T385",
+            "二阶齐次常系"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "二阶齐次常系",
+      "exclude": [],
+      "named": [
+        "二阶齐次常系数方程的重实根",
+        "T385",
+        "T385 二阶齐次常系数方程的重实根"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T385 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "解特征方程识别二重实根 $r_1=r_2=2$",
+        "body": "$r^2 - 4r + 4 = (r-2)^2 = 0 \\implies r_1 = r_2 = 2$。",
+        "why": "判别式 $\\Delta=0$ 时特征根重合！"
+      },
+      {
+        "title": "套重实根通解公式（第二项必乘 $x$ 保证线性无关！）",
+        "body": "$$y = (C_1 + C_2 x) e^{2x}$$",
+        "why": "若漏乘 $x$ 写成 $C_1 e^{2x}+C_2 e^{2x}$，两项合并只剩一个常数，不是通解！"
+      },
+      {
+        "title": "回代验算",
+        "body": "$(xe^{2x})'=(1+2x)e^{2x}$，$(xe^{2x})''=(4+4x)e^{2x}$，代入得 $(4+4x-4-8x+4x)e^{2x}=0$，准确无误！",
+        "why": "易错提醒：重根一定要乘 $x$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = (C_1 + C_2 x)e^{2x}",
+      "text": "y = (C_1 + C_2 x)e^{2x}",
+      "example": "求微分方程 y'' - 4y' + 4y = 0 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$(xe^{2x})'=(1+2x)e^{2x}$，$(xe^{2x})''=(4+4x)e^{2x}$，代入得 $(4+4x-4-8x+4x)e^{2x}=0$，准确无误！"
+    },
+    "pitfalls": [
+      "重根时漏乘 x 写成 C₁e^{2x}+C₂e^{2x}",
+      "展开 (C₁+C₂x)e^{2x} 漏掉括号"
+    ]
+  },
+
+  {
+    "id": "calc-t386",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "二阶齐次常系数方程的共轭复根",
+    "difficulty": 2,
+    "scope": "T386 二阶齐次常系数方程的共轭复根。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "二阶齐次常系数方程的共轭复根",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T386",
+            "二阶齐次常系"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "二阶齐次常系",
+      "exclude": [],
+      "named": [
+        "二阶齐次常系数方程的共轭复根",
+        "T386",
+        "T386 二阶齐次常系数方程的共轭复根"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T386 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "求共轭复根 $r = \\alpha \\pm \\beta i$",
+        "body": "$r^2 - 2r + 5 = 0 \\implies (r-1)^2 + 4 = 0 \\implies r = 1 \\pm 2i$，即实部 $\\alpha=1$，虚部 $\\beta=2$。",
+        "why": "配方法求复根比套求根公式更不易错！"
+      },
+      {
+        "title": "套共轭复根实通解公式",
+        "body": "$$y = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x) = e^x(C_1\\cos 2x + C_2\\sin 2x)$$",
+        "why": "实部 $\\alpha$ 管指数衰减/增长，虚部 $\\beta$ 管三角振荡频率。"
+      },
+      {
+        "title": "特解 $e^x\\cos 2x$ 回代验算",
+        "body": "算得 $y''-2y'+5y = 0$，精准无误！",
+        "why": "易错提醒：千万别把虚部 $\\beta=2$ 错写成 $\\beta^2=4$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = e^x(C_1\\cos 2x + C_2\\sin 2x)",
+      "text": "y = e^x(C_1\\cos 2x + C_2\\sin 2x)",
+      "example": "求微分方程 y'' - 2y' + 5y = 0 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "算得 $y''-2y'+5y = 0$，精准无误！"
+    },
+    "pitfalls": [
+      "把虚部 β=2 错写成 4",
+      "把实部 α 与虚部 β 的位置放反"
+    ]
+  },
+
+  {
+    "id": "calc-t387",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "多项式自由项的非齐次方程",
+    "difficulty": 2,
+    "scope": "T387 多项式自由项的非齐次方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "多项式自由项的非齐次方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T387",
+            "多项式自由项"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "多项式自由项",
+      "exclude": [],
+      "named": [
+        "多项式自由项的非齐次方程",
+        "T387",
+        "T387 多项式自由项的非齐次方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T387 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先求齐次通解，确认 $\\lambda=0$ 非特征根",
+        "body": "特征方程 $r^2-r-2=0 \\Rightarrow r_1=-1,\\ r_2=2$，齐次通解 $Y=C_1 e^{-x}+C_2 e^{2x}$。自由项是 $e^{0\\cdot x}(2x+1)$，$0$ 不是特征根。",
+        "why": "多项式自由项相当于 $\\lambda=0$，只要方程含 $y$ 项（$q\\neq 0$），$0$ 就不是特征根！"
+      },
+      {
+        "title": "设一次多项式特解 $y^* = ax + b$ 代入定系数",
+        "body": "$(y^*)'=a,\\ (y^*)''=0$，代入原方程得：\n$$0 - a - 2(ax+b) = -2ax - (a+2b) = 2x + 1$$\n对比系数：$-2a=2\\Rightarrow a=-1$；$-(a+2b)=1\\Rightarrow b=0$，故 $y^*=-x$。",
+        "why": "对比 $x$ 一次项与常数项系数，秒解 $a,b$！"
+      },
+      {
+        "title": "合并通解并验算",
+        "body": "$y = C_1 e^{-x} + C_2 e^{2x} - x$。验算 $0-(-1)-2(-x)=2x+1$，完全吻合！",
+        "why": "易错提醒：即使自由项缺常数项（如 $2x$），特解仍必须设完整的 $ax+b$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = C_1 e^{-x} + C_2 e^{2x} - x",
+      "text": "y = C_1 e^{-x} + C_2 e^{2x} - x",
+      "example": "求微分方程 y'' - y' - 2y = 2x + 1 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$y = C_1 e^{-x} + C_2 e^{2x} - x$。验算 $0-(-1)-2(-x)=2x+1$，完全吻合！"
+    },
+    "pitfalls": [
+      "自由项缺常数项时特解漏设常数项 b",
+      "忘记把齐次通解加回最终答案"
+    ]
+  },
+
+  {
+    "id": "calc-t388",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "指数对应非特征根的特解",
+    "difficulty": 2,
+    "scope": "T388 指数对应非特征根的特解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "指数对应非特征根的特解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T388",
+            "指数对应非特"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "指数对应非特",
+      "exclude": [],
+      "named": [
+        "指数对应非特征根的特解",
+        "T388",
+        "T388 指数对应非特征根的特解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T388 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "核对特征根，确认 $\\lambda=3$ 不是特征根（$k=0$）",
+        "body": "特征方程 $r^2-3r+2=0$ 的根为 $1,\\ 2$，而 $\\lambda=3$ 不是根，故无需乘 $x$！",
+        "why": "先算特征根比对 $\\lambda$ 是设特解不可跳过的第一关。"
+      },
+      {
+        "title": "设 $y^* = A e^{3x}$ 代入特征多项式秒算 $A$",
+        "body": "代入左边恰等于 $(3^2 - 3\\cdot 3 + 2)A e^{3x} = 2A e^{3x} = 6e^{3x} \\implies A = 3$。",
+        "why": "快捷规律：对 $A e^{\\lambda x}$ 代入左边直接等于 $P(\\lambda)A e^{\\lambda x}$！"
+      },
+      {
+        "title": "回代验算",
+        "body": "$y^*=3e^{3x}$：$27-27+6=6$，精准吻合！",
+        "why": "易错提醒：若题目问“通解”，别忘了加上 $C_1 e^x + C_2 e^{2x}$。"
+      }
+    ],
+    "answer": {
+      "latex": "y^* = 3e^{3x}",
+      "text": "y^* = 3e^{3x}",
+      "example": "求微分方程 y'' - 3y' + 2y = 6e^{3x} 的一个特解 y^*"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$y^*=3e^{3x}$：$27-27+6=6$，精准吻合！"
+    },
+    "pitfalls": [
+      "未比对特征根就盲目多乘 x",
+      "系数代入 P(λ) 算错"
+    ]
+  },
+
+  {
+    "id": "calc-t389",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "指数对应单特征根的特解",
+    "difficulty": 2,
+    "scope": "T389 指数对应单特征根的特解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "指数对应单特征根的特解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T389",
+            "指数对应单特"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "指数对应单特",
+      "exclude": [],
+      "named": [
+        "指数对应单特征根的特解",
+        "T389",
+        "T389 指数对应单特征根的特解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T389 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "核对特征根：$\\lambda=1$ 恰为单特征根（$k=1$）",
+        "body": "特征根 $r_1=1,\\ r_2=-1$，自由项指数 $\\lambda=1$ 撞上单重根，特解必须乘 $x^1$！",
+        "why": "若不乘 $x$，代入左边直接得 $0=2e^x$ 报错！"
+      },
+      {
+        "title": "设 $y^* = A x e^x$ 求导代入定 $A$",
+        "body": "$(y^*)'=A(1+x)e^x,\\ (y^*)''=A(2+x)e^x$。代入 $y''-y=2e^x$：\n$$A(2+x - x)e^x = 2A e^x = 2e^x \\implies A = 1$$",
+        "why": "含 $xe^x$ 项自动抵消，直接读出 $A=1$！"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "得特解 $y^* = x e^x$，回代 $(xe^x)'' - xe^x = (2+x-x)e^x = 2e^x$，完美！",
+        "why": "易错提醒：单特征根乘 $x$，切勿漏乘或错乘成 $x^2$。"
+      }
+    ],
+    "answer": {
+      "latex": "y^* = x e^x",
+      "text": "y^* = x e^x",
+      "example": "求微分方程 y'' - y = 2e^x 的一个特解 y^*"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "得特解 $y^* = x e^x$，回代 $(xe^x)'' - xe^x = (2+x-x)e^x = 2e^x$，完美！"
+    },
+    "pitfalls": [
+      "漏判 λ=1 是单特征根而误设 y*=Ae^x",
+      "把 (xe^x)'' 算错漏掉 2e^x"
+    ]
+  },
+
+  {
+    "id": "calc-t390",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "指数对应二重特征根的特解",
+    "difficulty": 2,
+    "scope": "T390 指数对应二重特征根的特解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "指数对应二重特征根的特解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T390",
+            "指数对应二重"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "指数对应二重",
+      "exclude": [],
+      "named": [
+        "指数对应二重特征根的特解",
+        "T390",
+        "T390 指数对应二重特征根的特解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T390 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "核对特征根：$\\lambda=1$ 恰为**二重特征根**（$k=2$）",
+        "body": "特征方程 $(r-1)^2=0$ 有二重根 $r_1=r_2=1$！自由项指数 $\\lambda=1$ 撞上二重根，特解必须乘 $x^2$！",
+        "why": "二重根下 $e^x$ 和 $xe^x$ 都是齐次解，代入左边全归零，必须升到 $x^2 e^x$！"
+      },
+      {
+        "title": "设 $y^* = A x^2 e^x$ 代入定 $A$",
+        "body": "用算子法（或直接求导）：$(y^*)''-2(y^*)'+y^* = e^x (Ax^2)'' = 2A e^x = 4e^x \\implies A = 2$。",
+        "why": "神技：对 $(D-1)^2(u e^x) = e^x u''$，两秒钟直接出 $2Ae^x=4e^x$！"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "得特解 $y^* = 2x^2 e^x$，精准无误！",
+        "why": "易错提醒：二重根一定要乘 $x^2$，只乘 $x$ 依然会算出 $0=4e^x$！"
+      }
+    ],
+    "answer": {
+      "latex": "y^* = 2x^2 e^x",
+      "text": "y^* = 2x^2 e^x",
+      "example": "求微分方程 y'' - 2y' + y = 4e^x 的一个特解 y^*"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "得特解 $y^* = 2x^2 e^x$，精准无误！"
+    },
+    "pitfalls": [
+      "撞上二重根只乘了 x 而未乘 x²",
+      "求 (x²e^x)'' 时漏项出错"
+    ]
+  },
+
+  {
+    "id": "calc-t391",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "多项式系数缺项时的特解设置",
+    "difficulty": 2,
+    "scope": "T391 多项式系数缺项时的特解设置。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "多项式系数缺项时的特解设置",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T391",
+            "多项式系数缺"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "多项式系数缺",
+      "exclude": [],
+      "named": [
+        "多项式系数缺项时的特解设置",
+        "T391",
+        "T391 多项式系数缺项时的特解设置"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T391 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "自由项 $x^2$ 虽缺一次项与常数项，特解仍须设**全项二次多项式**",
+        "body": "设 $y^* = ax^2 + bx + c$（绝不可偷懒只设 $ax^2$！）。",
+        "why": "因为求导会产生低次项 $2ax$ 和 $2a$，特解必须保留从最高次到常数项的全部系数！"
+      },
+      {
+        "title": "代入 $y''+y=x^2$ 对比各次幂系数",
+        "body": "$2a + (ax^2 + bx + c) = ax^2 + bx + (2a+c) = x^2$。\n得 $a=1,\\ b=0,\\ 2a+c=0 \\Rightarrow c=-2$！",
+        "why": "看，自由项没有常数项，但特解却必须有 $-2$ 来抵消 $y''=2$！"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "$y^* = x^2 - 2$：$y''+y = 2 + (x^2-2) = x^2$，完全吻合！",
+        "why": "易错提醒：只要自由项是 $m$ 次多项式，不管中间缺多少项，特解多项式必须从 $x^m$ 设到常数项 $1$！"
+      }
+    ],
+    "answer": {
+      "latex": "y^* = x^2 - 2",
+      "text": "y^* = x^2 - 2",
+      "example": "求微分方程 y'' + y = x^2 的一个特解 y^*"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$y^* = x^2 - 2$：$y''+y = 2 + (x^2-2) = x^2$，完全吻合！"
+    },
+    "pitfalls": [
+      "见自由项只有 x² 就偷懒设 y*=ax² 导致无解",
+      "常数项方程 2a+c=0 解错符号"
+    ]
+  },
+
+  {
+    "id": "calc-t392",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "正弦余弦自由项",
+    "difficulty": 2,
+    "scope": "T392 正弦余弦自由项。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "正弦余弦自由项",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T392",
+            "正弦余弦自由"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "正弦余弦自由",
+      "exclude": [],
+      "named": [
+        "正弦余弦自由项",
+        "T392",
+        "T392 正弦余弦自由项"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T392 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先查共轭特征根：$r = \\pm 2i$ 恰与自由项频率 $\\omega=2$ 共振！",
+        "body": "因 $\\pm 2i$ 是特征根（$k=1$），特解必须乘 $x$，且必须**同时包含 $\\cos 2x$ 与 $\\sin 2x$**：\n$$y^* = x(A\\cos 2x + B\\sin 2x)$$",
+        "why": "双坑齐防：① 撞复根必乘 $x$；② 自由项只有 $\\sin$，特解也必设 $\\cos$ 与 $\\sin$ 两项！"
+      },
+      {
+        "title": "求导代入 $y''+4y=\\sin 2x$（共振项自动抵消）",
+        "body": "$y''+4y = 4(-A\\sin 2x + B\\cos 2x) = \\sin 2x$。\n对比系数：$-4A=1 \\Rightarrow A=-\\frac{1}{4}$，$4B=0 \\Rightarrow B=0$。",
+        "why": "注意共振项 $x\\cos 2x,\\ x\\sin 2x$ 必然全部消掉！"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "得特解 $y^* = -\\frac{1}{4}x\\cos 2x$，回代验算完全成立！",
+        "why": "易错提醒：切勿因为右边只有 $\\sin 2x$ 就只设 $Ax\\sin 2x$（实则结果恰是 $\\cos 2x$！）。"
+      }
+    ],
+    "answer": {
+      "latex": "y^* = -\\frac{1}{4}x\\cos 2x",
+      "text": "y^* = -\\frac{1}{4}x\\cos 2x",
+      "example": "求微分方程 y'' + 4y = \\sin 2x 的一个特解 y^*"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "得特解 $y^* = -\\frac{1}{4}x\\cos 2x$，回代验算完全成立！"
+    },
+    "pitfalls": [
+      "自由项只有 sin 2x 就只设 Asin 2x 漏设 cos 2x",
+      "未发现 ±2i 是特征根而漏乘 x"
+    ]
+  },
+
+  {
+    "id": "calc-t393",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "多项自由项的叠加求解",
+    "difficulty": 2,
+    "scope": "T393 多项自由项的叠加求解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "多项自由项的叠加求解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T393",
+            "多项自由项的"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "多项自由项的",
+      "exclude": [],
+      "named": [
+        "多项自由项的叠加求解",
+        "T393",
+        "T393 多项自由项的叠加求解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T393 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "用线性叠加原理把右端拆成两个独立子方程",
+        "body": "齐次通解 $Y = C_1 e^x + C_2 e^{-x}$。把非齐次特解拆为 $y^* = y_1^* + y_2^*$：\n① $y''-y=2e^x$；② $y''-y=x$。",
+        "why": "线性微分方程的叠加原理：不同类型自由项分别求特解再相加，绝不搅在一起算！"
+      },
+      {
+        "title": "分别求两段特解并相加",
+        "body": "① 对 $2e^x$（$\\lambda=1$ 是单根）：设 $y_1^*=Axe^x \\Rightarrow 2Ae^x=2e^x \\Rightarrow y_1^*=xe^x$；\n② 对 $x$（$\\lambda=0$ 非根）：设 $y_2^*=ax+b \\Rightarrow -ax-b=x \\Rightarrow y_2^*=-x$。",
+        "why": "分段设特解，清清楚楚、互不干扰。"
+      },
+      {
+        "title": "合并齐次通解与两特解收口",
+        "body": "$$y = C_1 e^x + C_2 e^{-x} + x e^x - x$$\n回代验算完全吻合！",
+        "why": "易错提醒：最后务必加上齐次通解 $Y$。"
+      }
+    ],
+    "answer": {
+      "latex": "y = C_1 e^x + C_2 e^{-x} + x e^x - x",
+      "text": "y = C_1 e^x + C_2 e^{-x} + x e^x - x",
+      "example": "求微分方程 y'' - y = 2e^x + x 的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$$y = C_1 e^x + C_2 e^{-x} + x e^x - x$$\n回代验算完全吻合！"
+    },
+    "pitfalls": [
+      "两类不同自由项未拆分叠加导致系数混淆",
+      "忘记把两个特解相加或漏加齐次通解"
+    ]
+  },
+
+  {
+    "id": "calc-t394",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "由若干解的差恢复齐次解",
+    "difficulty": 2,
+    "scope": "T394 由若干解的差恢复齐次解。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "由若干解的差恢复齐次解",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T394",
+            "由若干解的差"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "由若干解的差",
+      "exclude": [],
+      "named": [
+        "由若干解的差恢复齐次解",
+        "T394",
+        "T394 由若干解的差恢复齐次解"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T394 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "利用核心结构定理：非齐次解之差必是对应齐次方程的解！",
+        "body": "作差得两个齐次解：\n$$Y_1 = y_2 - y_1 = e^x, \\quad Y_2 = y_3 - y_1 = e^{2x}$$",
+        "why": "考研经典送分大法：根本不用反求原方程，直接相减即得齐次解！"
+      },
+      {
+        "title": "验证 $Y_1, Y_2$ 线性无关",
+        "body": "$\\frac{Y_2}{Y_1} = e^x \\neq \\text{常数}$，故 $e^x$ 与 $e^{2x}$ 线性无关，构成二阶齐次方程的基本解组！",
+        "why": "二阶方程需要 $2$ 个线性无关齐次解，必须说明比值不为常数。"
+      },
+      {
+        "title": "拼出“齐次通解 + 任一非齐次特解”收口",
+        "body": "取最简非齐次特解 $y_1=x$，通解为：\n$$y = C_1 e^x + C_2 e^{2x} + x$$",
+        "why": "易错提醒：记住结构公式 $y = C_1(y_2-y_1) + C_2(y_3-y_1) + y_1$，切勿直接把三个特解加起来！"
+      }
+    ],
+    "answer": {
+      "latex": "y = C_1 e^x + C_2 e^{2x} + x",
+      "text": "y = C_1 e^x + C_2 e^{2x} + x",
+      "example": "已知 y_1=x,\\ y_2=x+e^x,\\ y_3=x+e^{2x} 是某二阶线性非齐次方程的三个特解，求该方程的通解"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "取最简非齐次特解 $y_1=x$，通解为：\n$$y = C_1 e^x + C_2 e^{2x} + x$$"
+    },
+    "pitfalls": [
+      "把三个非齐次特解直接线性组合 C₁y₁+C₂y₂+C₃y₃",
+      "未验证两个差解线性无关"
+    ]
+  },
+
+  {
+    "id": "calc-t395",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "由已知通解反求常系数方程",
+    "difficulty": 2,
+    "scope": "T395 由已知通解反求常系数方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "由已知通解反求常系数方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T395",
+            "由已知通解反"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "由已知通解反",
+      "exclude": [],
+      "named": [
+        "由已知通解反求常系数方程",
+        "T395",
+        "T395 由已知通解反求常系数方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T395 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "由通解形式逆推全部特征根及重数",
+        "body": "通解含 $(C_1+C_2 x)e^{-2x}$，说明特征方程有**二重实根** $r_1 = r_2 = -2$！",
+        "why": "通解 $\\leftrightarrow$ 特征根 $\\leftrightarrow$ 特征多项式 $\\leftrightarrow$ 微分方程，完全一一对应！"
+      },
+      {
+        "title": "由特征根重构特征方程并还原微分方程",
+        "body": "特征方程为 $(r + 2)^2 = 0 \\iff r^2 + 4r + 4 = 0$。\n将 $r^k$ 还原为 $y^{(k)}$，得：\n$$y'' + 4y' + 4y = 0$$",
+        "why": "把 $r^2\\to y'',\\ r\\to y',\\ 1\\to y$ 一一换回即可。"
+      },
+      {
+        "title": "正向代入验算",
+        "body": "求 $y''+4y'+4y=0$ 的通解确为 $(C_1+C_2 x)e^{-2x}$，无误！",
+        "why": "易错提醒：注意根为 $-2$ 时因式是 $(r+2)^2$，别把加减号写反成 $(r-2)^2$！"
+      }
+    ],
+    "answer": {
+      "latex": "y'' + 4y' + 4y = 0",
+      "text": "y'' + 4y' + 4y = 0",
+      "example": "已知某二阶常系数齐次线性微分方程的通解为 y=(C_1+C_2 x)e^{-2x}，反求该微分方程"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "求 $y''+4y'+4y=0$ 的通解确为 $(C_1+C_2 x)e^{-2x}$，无误！"
+    },
+    "pitfalls": [
+      "把特征根 r=-2 的因式错写成 (r-2)²",
+      "忘记二重根对应平方"
+    ]
+  },
+
+  {
+    "id": "calc-t396",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "由函数与导数关系反求函数",
+    "difficulty": 2,
+    "scope": "T396 由函数与导数关系反求函数。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "由函数与导数关系反求函数",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T396",
+            "由函数与导数"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "由函数与导数",
+      "exclude": [],
+      "named": [
+        "由函数与导数关系反求函数",
+        "T396",
+        "T396 由函数与导数关系反求函数"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T396 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "识别一阶齐次线性方程（或直接凑 $(e^{-2x}f(x))'=0$）",
+        "body": "将 $f'(x)-2f(x)=0$ 两边同乘积分因子 $e^{-2x}$：\n$$\\big(e^{-2x}f(x)\\big)' = 0 \\implies e^{-2x}f(x) = C \\implies f(x) = C e^{2x}$$",
+        "why": "凑全导数比分离变量更严谨，天然不丢零解！"
+      },
+      {
+        "title": "代入初值 $f(0)=3$ 定常数",
+        "body": "$f(0) = C e^0 = 3 \\implies C = 3$，故 $f(x) = 3e^{2x}$。",
+        "why": "一步定参。"
+      },
+      {
+        "title": "回代验算收口",
+        "body": "$f'(x)=6e^{2x}=2f(x)$ 且 $f(0)=3$，完全吻合！",
+        "why": "易错提醒：分离变量若未检验 $f(x)=0$ 会有严谨性瑕疵，乘 $e^{-2x}$ 最完美。"
+      }
+    ],
+    "answer": {
+      "latex": "f(x) = 3e^{2x}",
+      "text": "f(x) = 3e^{2x}",
+      "example": "设可微函数 f(x) 满足 f'(x) = 2f(x) 且 f(0)=3，求 f(x)"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$f'(x)=6e^{2x}=2f(x)$ 且 $f(0)=3$，完全吻合！"
+    },
+    "pitfalls": [
+      "忘记代入初值 f(0)=3 定常数",
+      "积分因子指数漏写负号"
+    ]
+  },
+
+  {
+    "id": "calc-t397",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "积分上限为自变量的反求方程",
+    "difficulty": 2,
+    "scope": "T397 积分上限为自变量的反求方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "积分上限为自变量的反求方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T397",
+            "积分上限为自"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "积分上限为自",
+      "exclude": [],
+      "named": [
+        "积分上限为自变量的反求方程",
+        "T397",
+        "T397 积分上限为自变量的反求方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T397 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先代 $x=0$ 免费拿初值（绝不能忘！）",
+        "body": "令 $x=0$ 得 $f(0) = 1 + 0 = 1$！",
+        "why": "所有积分方程反求函数，第一步永远先代使积分上下限相等的点拿初值！"
+      },
+      {
+        "title": "两边对 $x$ 求导消去积分号，化为微分方程",
+        "body": "由变上限积分求导公式得：$f'(x) = f(x)$。",
+        "why": "积分方程求导一次秒变微分方程！"
+      },
+      {
+        "title": "解初值问题并验算",
+        "body": "由 $f'(x)=f(x)$ 及 $f(0)=1$ 得 $f(x) = e^x$。回代 $1+\\int_0^x e^t dt = 1+e^x-1=e^x$，完全吻合！",
+        "why": "易错提醒：漏找隐藏初值 $f(0)=1$ 会导致结果残留任意常数 $C$！"
+      }
+    ],
+    "answer": {
+      "latex": "f(x) = e^x",
+      "text": "f(x) = e^x",
+      "example": "设连续函数 f(x) 满足 f(x) = 1 + \\int_0^x f(t) dt，求 f(x)"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "由 $f'(x)=f(x)$ 及 $f(0)=1$ 得 $f(x) = e^x$。回代 $1+\\int_0^x e^t dt = 1+e^x-1=e^x$，完全吻合！"
+    },
+    "pitfalls": [
+      "求导后忘记代 x=0 提取隐藏初值 f(0)=1",
+      "对常数 1 求导忘记归零"
+    ]
+  },
+
+  {
+    "id": "calc-t398",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "积分中含自变量权重的反求方程",
+    "difficulty": 2,
+    "scope": "T398 积分中含自变量权重的反求方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "积分中含自变量权重的反求方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T398",
+            "积分中含自变"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "积分中含自变",
+      "exclude": [],
+      "named": [
+        "积分中含自变量权重的反求方程",
+        "T398",
+        "T398 积分中含自变量权重的反求方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T398 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先把 $x$ 提到积分号外（或换元），顺手拿 $f(0)=0$",
+        "body": "拆开得 $f(x) = x + x\\int_0^x f(t)dt - \\int_0^x t f(t)dt$，且 $f(0)=0$。",
+        "why": "积分号内含外部变量 $x$ 时，**严禁直接求导**，必须先拆出 $x$ 到积分号外！"
+      },
+      {
+        "title": "连续求导两次消净积分号，同时拿第二个初值 $f'(0)=1$",
+        "body": "① 一阶导：$f'(x) = 1 + \\int_0^x f(t)dt + xf(x) - xf(x) = 1 + \\int_0^x f(t)dt$，立得 $f'(0)=1$！\n② 二阶导：$f''(x) = f(x)$！",
+        "why": "两项 $xf(x)$ 神奇抵消，再求一次导直接变成 $f''-f=0$！"
+      },
+      {
+        "title": "解二阶初值问题并验算",
+        "body": "特征根 $\\pm 1$，$f(x)=C_1 e^x + C_2 e^{-x}$。由 $f(0)=0,\\ f'(0)=1$ 解得 $C_1=\\frac{1}{2},\\ C_2=-\\frac{1}{2}$，即 $f(x)=\\frac{e^x-e^{-x}}{2}$。",
+        "why": "易错提醒：切勿漏拿一阶导里的隐藏初值 $f'(0)=1$！"
+      }
+    ],
+    "answer": {
+      "latex": "f(x) = \\sinh x = \\frac{e^x-e^{-x}}{2}",
+      "text": "f(x) = \\sinh x = \\frac{e^x-e^{-x}}{2}",
+      "example": "设连续函数 f(x) 满足 f(x) = x + \\int_0^x (x-t)f(t) dt，求 f(x)"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "特征根 $\\pm 1$，$f(x)=C_1 e^x + C_2 e^{-x}$。由 $f(0)=0,\\ f'(0)=1$ 解得 $C_1=\\frac{1}{2},\\ C_2=-\\frac{1}{2}$，即 $f(x)=\\frac{e^x-e^{-x}}{2}$。"
+    },
+    "pitfalls": [
+      "未先把 x 提到积分号外就直接求导",
+      "漏掉第二个隐藏初值 f'(0)=1"
+    ]
+  },
+
+  {
+    "id": "calc-t399",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "二重嵌套一元积分的反求方程",
+    "difficulty": 2,
+    "scope": "T399 二重嵌套一元积分的反求方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "二重嵌套一元积分的反求方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T399",
+            "二重嵌套一元"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "二重嵌套一元",
+      "exclude": [],
+      "named": [
+        "二重嵌套一元积分的反求方程",
+        "T399",
+        "T399 二重嵌套一元积分的反求方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T399 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先代 $x=0$ 拿第一个初值 $f(0)=1$",
+        "body": "令 $x=0$，外层积分上下限重合归零，得 $f(0)=1$。",
+        "why": "两层嵌套积分需要求导两次，相应需要 $2$ 个初值！"
+      },
+      {
+        "title": "逐层求导两次，同时拿第二个初值 $f'(0)=0$",
+        "body": "① 一阶导：$f'(x) = \\int_0^x f(t)\\,dt$，代 $x=0$ 得 $f'(0)=0$！\n② 二阶导：$f''(x) = f(x)$！",
+        "why": "每剥一层积分号就立刻代 $x=0$ 提取一个初值，绝不遗漏！"
+      },
+      {
+        "title": "解二阶常系数初值问题并验算",
+        "body": "$f(x)=C_1 e^x + C_2 e^{-x}$，由 $f(0)=1,\\ f'(0)=0$ 得 $C_1=C_2=\\frac{1}{2}$，即 $f(x)=\\frac{e^x+e^{-x}}{2}$。",
+        "why": "易错提醒：两层嵌套积分与含 $(x-t)$ 权重的积分本质上是等价的（交换积分次序即互化）！"
+      }
+    ],
+    "answer": {
+      "latex": "f(x) = \\cosh x = \\frac{e^x+e^{-x}}{2}",
+      "text": "f(x) = \\cosh x = \\frac{e^x+e^{-x}}{2}",
+      "example": "设连续函数 f(x) 满足 f(x) = 1 + \\int_0^x du \\int_0^u f(t) dt，求 f(x)"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$f(x)=C_1 e^x + C_2 e^{-x}$，由 $f(0)=1,\\ f'(0)=0$ 得 $C_1=C_2=\\frac{1}{2}$，即 $f(x)=\\frac{e^x+e^{-x}}{2}$。"
+    },
+    "pitfalls": [
+      "忘记在一阶导处提取第二个初值 f'(0)=0",
+      "求导时漏剥一层积分号"
+    ]
+  },
+
+  {
+    "id": "calc-t400",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "含未知常数积分值的反求方程",
+    "difficulty": 2,
+    "scope": "T400 含未知常数积分值的反求方程。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "含未知常数积分值的反求方程",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T400",
+            "含未知常数积"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "含未知常数积",
+      "exclude": [],
+      "named": [
+        "含未知常数积分值的反求方程",
+        "T400",
+        "T400 含未知常数积分值的反求方程"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T400 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "识别定积分是**常数**：记 $A = \\int_0^1 f(t)\\,dt$",
+        "body": "若方程为 $f(x) = x + 2\\int_0^1 f(t)\\,dt$，记常数 $A = \\int_0^1 f(t)\\,dt$，则 $f(x) = x + 2A$！",
+        "why": "上下限均为常数时，千万别求导（求导会把 $A$ 杀掉！），而是直接把定积分设为常数 $A$！"
+      },
+      {
+        "title": "将 $f(x)=x+2A$ 回代进 $A$ 的定义式解出 $A$",
+        "body": "$$A = \\int_0^1 (t + 2A)\\,dt = \\frac{1}{2} + 2A \\implies A = -\\frac{1}{2}$$",
+        "why": "把 $f(t)$ 代回定积分定义式，立刻得到关于 $A$ 的一元一次方程！"
+      },
+      {
+        "title": "还原 $f(x)$ 并回代验算",
+        "body": "故 $f(x) = x - 1$！验算 $\\int_0^1 (t-1)dt = -\\frac{1}{2}$，则 $x + 2(-\\frac{1}{2}) = x - 1 = f(x)$，精准吻合！",
+        "why": "易错提醒：注意若原题系数是 $1$（$f(x)=x+\\int_0^1 f(t)dt$），回代得 $A=\\frac{1}{2}+A$ 矛盾无解，务必细心核对系数！"
+      }
+    ],
+    "answer": {
+      "latex": "f(x) = x - 1",
+      "text": "f(x) 等于 x 减 1",
+      "example": "设连续函数 f(x) 满足 f(x) = x + 2\\int_0^1 f(t) dt，求 f(x)"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "故 $f(x) = x - 1$！验算 $\\int_0^1 (t-1)dt = -\\frac{1}{2}$，则 $x + 2(-\\frac{1}{2}) = x - 1 = f(x)$，精准吻合！"
+    },
+    "pitfalls": [
+      "对含常数上下限的定积分错误求导",
+      "设完常数 A 后忘记代回 A 的定义式求解"
+    ]
+  },
+
+  {
+    "id": "calc-t401",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "由切线或法线性质求曲线",
+    "difficulty": 2,
+    "scope": "T401 由切线或法线性质求曲线。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "由切线或法线性质求曲线",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T401",
+            "由切线或法线"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "由切线或法线",
+      "exclude": [],
+      "named": [
+        "由切线或法线性质求曲线",
+        "T401",
+        "T401 由切线或法线性质求曲线"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T401 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "把几何语言翻译成微分方程与初值条件",
+        "body": "切线斜率即 $y'$，故 $y' = 2x$，且曲线过 $(1,2)$ 即初值条件 $y(1)=2$。",
+        "why": "几何应用核心：切线斜率 $= y'$，法线斜率 $= -\\frac{1}{y'}$，切线截距 $= y - xy'$！"
+      },
+      {
+        "title": "积分求通解并代入点 $(1,2)$ 定常数",
+        "body": "$y = \\int 2x\\,dx = x^2 + C$。代 $x=1,y=2$ 得 $2=1+C \\Rightarrow C=1$。",
+        "why": "直接积分定参。"
+      },
+      {
+        "title": "回代验算",
+        "body": "曲线方程为 $y = x^2 + 1$，过 $(1,2)$ 且 $y'=2x$，完全吻合！",
+        "why": "易错提醒：若条件给的是“法线斜率”，别忘了负倒数 $-\\frac{1}{y'}$！"
+      }
+    ],
+    "answer": {
+      "latex": "y = x^2 + 1",
+      "text": "y = x^2 + 1",
+      "example": "求过点 (1,2) 且任意点 (x,y) 处切线斜率等于 2x 的曲线方程"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "曲线方程为 $y = x^2 + 1$，过 $(1,2)$ 且 $y'=2x$，完全吻合！"
+    },
+    "pitfalls": [
+      "把法线斜率误写成 1/y' 漏负号",
+      "忘记代入已知点定出常数 C"
+    ]
+  },
+
+  {
+    "id": "calc-t402",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "由面积、体积变化关系求函数",
+    "difficulty": 2,
+    "scope": "T402 由面积、体积变化关系求函数。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "由面积、体积变化关系求函数",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T402",
+            "由面积、体积"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "由面积、体积",
+      "exclude": [],
+      "named": [
+        "由面积、体积变化关系求函数",
+        "T402",
+        "T402 由面积、体积变化关系求函数"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T402 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "把几何面积条件写成积分方程并核对初值 $f(0)=1$",
+        "body": "$\\int_0^x f(t)\\,dt = f(x) - 1$，代 $x=0$ 得 $0=f(0)-1\\Rightarrow f(0)=1$ 与题设一致。",
+        "why": "遇到面积、旋转体体积与 $f(x)$ 的等式，先写出定积分表达式，再求导化微分方程！"
+      },
+      {
+        "title": "两边对 $x$ 求导化为一阶微分方程",
+        "body": "$$f(x) = f'(x)$$",
+        "why": "一求导立刻消去积分号！"
+      },
+      {
+        "title": "解初值问题并验算",
+        "body": "结合 $f(0)=1$ 解得 $f(x)=e^x$。验算 $\\int_0^x e^t dt = e^x-1 = f(x)-1$，完美！",
+        "why": "易错提醒：若是旋转体体积，别漏了 $\\pi\\int_0^x [f(t)]^2 dt$ 里的 $\\pi$ 和平方！"
+      }
+    ],
+    "answer": {
+      "latex": "f(x) = e^x",
+      "text": "f(x) 等于 e 的 x 次方",
+      "example": "设正函数 y=f(x) (x\\ge 0) 过 (0,1)，且曲边梯形面积满足 \\int_0^x f(t) dt = f(x) - 1，求 f(x)"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "结合 $f(0)=1$ 解得 $f(x)=e^x$。验算 $\\int_0^x e^t dt = e^x-1 = f(x)-1$，完美！"
+    },
+    "pitfalls": [
+      "旋转体体积建模漏写系数 π 或漏平方",
+      "忘记利用已知过定点确定常数"
+    ]
+  },
+
+  {
+    "id": "calc-t403",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "增长与衰减模型",
+    "difficulty": 2,
+    "scope": "T403 增长与衰减模型。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "增长与衰减模型",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T403",
+            "增长与衰减模"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "增长与衰减模",
+      "exclude": [],
+      "named": [
+        "增长与衰减模型",
+        "T403",
+        "T403 增长与衰减模型"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T403 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "建立一阶衰减微分方程（衰变取负号！）",
+        "body": "$\\frac{dm}{dt} = -k m\\ (k>0)$，初值 $m(0)=m_0$。",
+        "why": "增长速率取 $+km$，衰减速率取 $-km$，符号反映增减方向。"
+      },
+      {
+        "title": "求解通解并由半衰期 $m(T)=\\frac{1}{2}m_0$ 定出衰减系数 $k$",
+        "body": "解得 $m(t)=m_0 e^{-kt}$。代入 $m(T)=m_0 e^{-kT}=\\frac{1}{2}m_0$ 得 $k=\\frac{\\ln 2}{T}$。",
+        "why": "利用半衰期直接消去未知比例常数 $k$！"
+      },
+      {
+        "title": "化简整理并验算",
+        "body": "$$m(t) = m_0 e^{-\\frac{\\ln 2}{T}t} = m_0 \\cdot 2^{-\\frac{t}{T}}$$\n代 $t=0$ 得 $m_0$，代 $t=T$ 得 $\\frac{1}{2}m_0$，代 $t=2T$ 得 $\\frac{1}{4}m_0$，完全吻合！",
+        "why": "易错提醒：增长/衰减模型记住指数底数公式 $m_0 e^{\\pm kt}$ 即可快速核验。"
+      }
+    ],
+    "answer": {
+      "latex": "m(t) = m_0 \\cdot 2^{-t/T}",
+      "text": "m(t) = m_0 \\cdot 2^{-t/T}",
+      "example": "某放射性物质衰变速率与当前质量成正比，初始质量 m_0，半衰期为 T，求质量 m(t) 随时间 t 的变化规律"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$$m(t) = m_0 e^{-\\frac{\\ln 2}{T}t} = m_0 \\cdot 2^{-\\frac{t}{T}}$$\n代 $t=0$ 得 $m_0$，代 $t=T$ 得 $\\frac{1}{2}m_0$，代 $t=2T$ 得 $\\frac{1}{4}m_0$，完全吻合！"
+    },
+    "pitfalls": [
+      "衰减模型比例系数漏写负号",
+      "未用半衰期条件消去比例常数 k"
+    ]
+  },
+
+  {
+    "id": "calc-t404",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "运动与阻力模型",
+    "difficulty": 2,
+    "scope": "T404 运动与阻力模型。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "运动与阻力模型",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T404",
+            "运动与阻力模"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "运动与阻力模",
+      "exclude": [],
+      "named": [
+        "运动与阻力模型",
+        "T404",
+        "T404 运动与阻力模型"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T404 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "由牛顿第二定律列一阶线性微分方程",
+        "body": "$m\\frac{dv}{dt} = mg - kv \\implies \\frac{dv}{dt} + \\frac{k}{m}v = g$，初值 $v(0)=0$。",
+        "why": "阻力方向与速度相反，故为 $mg - kv$。"
+      },
+      {
+        "title": "求解一阶线性初值问题得 $v(t)$",
+        "body": "特解 $v^*=\\frac{mg}{k}$，齐次解 $Ce^{-\\frac{k}{m}t}$。由 $v(0)=0$ 得 $C=-\\frac{mg}{k}$，故：\n$$v(t) = \\frac{mg}{k}\\left(1 - e^{-\\frac{k}{m}t}\\right)$$",
+        "why": "用齐次通解加常数特解比硬套公式快得多！"
+      },
+      {
+        "title": "取 $t\\to+\\infty$ 求终端速度并物理验算",
+        "body": "$\\lim_{t\\to+\\infty} v(t) = \\frac{mg}{k}$，此时恰满足阻力 $kv=mg$ 合力为零，物理直觉 $100\\%$ 吻合！",
+        "why": "易错提醒：检查初值 $v(0)=0$ 与阻力负号。"
+      }
+    ],
+    "answer": {
+      "latex": "v(t)=\\frac{mg}{k}(1-e^{-\\frac{k}{m}t})，终端速度 \\frac{mg}{k}",
+      "text": "v(t)=\\frac{mg}{k}(1-e^{-\\frac{k}{m}t})，终端速度 \\frac{mg}{k}",
+      "example": "质量为 m 的物体从静止下落，受重力 mg 与空气阻力 kv\\ (k>0)，求速度 v(t) 及终端速度"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "$\\lim_{t\\to+\\infty} v(t) = \\frac{mg}{k}$，此时恰满足阻力 $kv=mg$ 合力为零，物理直觉 $100\\%$ 吻合！"
+    },
+    "pitfalls": [
+      "阻力方向符号写反成 +kv",
+      "漏代静止初值 v(0)=0"
+    ]
+  },
+
+  {
+    "id": "calc-t405",
+    "version": 2,
+    "subject": "高数",
+    "category": "常微分方程与综合反求",
+    "subcategory": "微分方程解的渐近行为",
+    "difficulty": 2,
+    "scope": "T405 微分方程解的渐近行为。教材主节：第7章 微分方程（P290-P355）。",
+    "trigger": {
+      "keywords": [
+        {
+          "t": "微分方程解的渐近行为",
+          "w": 5,
+          "required": false,
+          "alt": [
+            "T405",
+            "微分方程解的"
+          ]
+        },
+        {
+          "t": "常微分方程与综合反求",
+          "w": 2,
+          "required": false,
+          "generic": true,
+          "alt": [
+            "高数",
+            "考研"
+          ]
+        }
+      ],
+      "pattern": "微分方程解的",
+      "exclude": [],
+      "named": [
+        "微分方程解的渐近行为",
+        "T405",
+        "T405 微分方程解的渐近行为"
+      ]
+    },
+    "provenance": {
+      "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+      "initial": "数学教研组定稿 · 2026-12-19",
+      "reviewers": [
+        {
+          "role": "审校",
+          "name": "李文渊",
+          "dept": "数学系",
+          "date": "2026-12-19"
+        }
+      ],
+      "revisions": [
+        {
+          "v": 2,
+          "date": "2026-12-19",
+          "author": "教研组",
+          "note": "按405题型总表补齐 T405 标准精讲与对照"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "先求通解：齐次特征根全负 + 常数特解",
+        "body": "特征方程 $r^2+3r+2=0 \\Rightarrow r_1=-1,\\ r_2=-2$（全为负实根！）；常数特解 $y^*=2$。\n故通解为 $y(x) = C_1 e^{-x} + C_2 e^{-2x} + 2$。",
+        "why": "微分方程解的长期渐近行为完全由特征根实部的正负决定！"
+      },
+      {
+        "title": "令 $x\\to+\\infty$ 取极限观察暂态项衰减",
+        "body": "因 $r_1=-1<0,\\ r_2=-2<0$，对任意 $C_1, C_2\\in\\mathbb{R}$ 均有 $C_1 e^{-x}\\to 0,\\ C_2 e^{-2x}\\to 0$，故：\n$$\\lim_{x\\to+\\infty} y(x) = 2$$",
+        "why": "只要全部特征根实部严格小于 $0$，无论初值怎么选，所有解最终都收敛到稳态特解 $2$！"
+      },
+      {
+        "title": "稳定性判据总结收口",
+        "body": "若存在实部 $>0$ 的特征根，则一般解在 $x\\to+\\infty$ 时发散到 $\\infty$；若纯虚根则等幅周期振荡。",
+        "why": "易错提醒：若题目问“存在初值使解有界”，只需让对应正实根的系数 $C_i=0$ 即可！"
+      }
+    ],
+    "answer": {
+      "latex": "\\lim_{x\\to+\\infty} y(x) = 2（与初值无关，全局渐近稳定于平衡点 2）",
+      "text": "\\lim_{x\\to+\\infty} y(x) = 2（与初值无关，全局渐近稳定于平衡点 2）",
+      "example": "分析二阶方程 y'' + 3y' + 2y = 4 的任意解在 x\\to+\\infty 时的极限（渐近行为）"
+    },
+    "verification": {
+      "method": "symbolic",
+      "body": "若存在实部 $>0$ 的特征根，则一般解在 $x\\to+\\infty$ 时发散到 $\\infty$；若纯虚根则等幅周期振荡。"
+    },
+    "pitfalls": [
+      "未求通解直接盲猜极限",
+      "忽略特征根实部正负对 x→+∞ 衰减性的决定作用"
     ]
   },
 

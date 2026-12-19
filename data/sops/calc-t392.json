@@ -1,0 +1,89 @@
+{
+  "id": "calc-t392",
+  "version": 2,
+  "subject": "高数",
+  "category": "常微分方程与综合反求",
+  "subcategory": "正弦余弦自由项",
+  "difficulty": 2,
+  "scope": "T392 正弦余弦自由项。教材主节：第7章 微分方程（P290-P355）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "正弦余弦自由项",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T392",
+          "正弦余弦自由"
+        ]
+      },
+      {
+        "t": "常微分方程与综合反求",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "正弦余弦自由",
+    "exclude": [],
+    "named": [
+      "正弦余弦自由项",
+      "T392",
+      "T392 正弦余弦自由项"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T392 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先查共轭特征根：$r = \\pm 2i$ 恰与自由项频率 $\\omega=2$ 共振！",
+      "body": "因 $\\pm 2i$ 是特征根（$k=1$），特解必须乘 $x$，且必须**同时包含 $\\cos 2x$ 与 $\\sin 2x$**：\n$$y^* = x(A\\cos 2x + B\\sin 2x)$$",
+      "why": "双坑齐防：① 撞复根必乘 $x$；② 自由项只有 $\\sin$，特解也必设 $\\cos$ 与 $\\sin$ 两项！"
+    },
+    {
+      "title": "求导代入 $y''+4y=\\sin 2x$（共振项自动抵消）",
+      "body": "$y''+4y = 4(-A\\sin 2x + B\\cos 2x) = \\sin 2x$。\n对比系数：$-4A=1 \\Rightarrow A=-\\frac{1}{4}$，$4B=0 \\Rightarrow B=0$。",
+      "why": "注意共振项 $x\\cos 2x,\\ x\\sin 2x$ 必然全部消掉！"
+    },
+    {
+      "title": "回代验算收口",
+      "body": "得特解 $y^* = -\\frac{1}{4}x\\cos 2x$，回代验算完全成立！",
+      "why": "易错提醒：切勿因为右边只有 $\\sin 2x$ 就只设 $Ax\\sin 2x$（实则结果恰是 $\\cos 2x$！）。"
+    }
+  ],
+  "answer": {
+    "latex": "y^* = -\\frac{1}{4}x\\cos 2x",
+    "text": "y^* = -\\frac{1}{4}x\\cos 2x",
+    "example": "求微分方程 y'' + 4y = \\sin 2x 的一个特解 y^*"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "得特解 $y^* = -\\frac{1}{4}x\\cos 2x$，回代验算完全成立！"
+  },
+  "pitfalls": [
+    "自由项只有 sin 2x 就只设 Asin 2x 漏设 cos 2x",
+    "未发现 ±2i 是特征根而漏乘 x"
+  ]
+}
