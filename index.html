@@ -8804,7 +8804,49 @@ function mergeLocalImports(sopsList, probsList) {
     const raw = localStorage.getItem(LOCAL_IMPORT_KEY);
     if (!raw) return;
     const saved = JSON.parse(raw);
-    mergeLocalImports(saved.sops, saved.problems);
+    const validSubs = new Set();
+    (window.SUBJECTS || []).forEach(subj => {
+      (subj.categories || []).forEach(cat => {
+        (cat.subs || []).forEach(sub => validSubs.add(sub));
+      });
+    });
+    const builtinSopById = new Map((window.SOP_LIBRARY || []).map(x => [x.id, x]));
+    const staleSopIds = new Set();
+    let dirty = false;
+
+    const keptSops = Array.isArray(saved.sops) ? saved.sops.filter(s => {
+      if (!s || !s.id) { dirty = true; return false; }
+      const builtin = builtinSopById.get(s.id);
+      if (builtin) {
+        const savedSubValid = validSubs.size === 0 || validSubs.has(s.subcategory);
+        const builtinSubValid = validSubs.size === 0 || validSubs.has(builtin.subcategory);
+        if (!savedSubValid && builtinSubValid) {
+          staleSopIds.add(s.id);
+          dirty = true;
+          return false;
+        }
+      }
+      return true;
+    }) : [];
+
+    const builtinProbIds = new Set((window.CLASSIC_PROBLEMS || []).map(x => x.id));
+    const keptProbs = Array.isArray(saved.problems) ? saved.problems.filter(p => {
+      if (!p || !p.id) { dirty = true; return false; }
+      if (staleSopIds.has(p.sopId) && builtinProbIds.has(p.id)) {
+        dirty = true;
+        return false;
+      }
+      return true;
+    }) : [];
+
+    if (dirty) {
+      if (keptSops.length || keptProbs.length) {
+        localStorage.setItem(LOCAL_IMPORT_KEY, JSON.stringify({ sops: keptSops, problems: keptProbs }));
+      } else {
+        localStorage.removeItem(LOCAL_IMPORT_KEY);
+      }
+    }
+    mergeLocalImports(keptSops, keptProbs);
   } catch {}
 })();
 
