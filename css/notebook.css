@@ -341,7 +341,7 @@ body .lab-hero {
 /* ─────────────────────────── 4. 试跑索引卡（#heroTryCard） ─────────────────────────── */
 .lab-card-slot { position: relative; padding-top: 18px; }
 .lab-card-slot .lab-clip {
-  position: absolute; top: -14px; left: 38px; z-index: 4; width: 28px; transform: rotate(-6deg);
+  position: absolute; top: -12px; left: 22px; z-index: 4; width: 24px; transform: rotate(-6deg);
   filter: drop-shadow(1px 3px 2px rgba(60, 40, 10, 0.28));
 }
 body .lab-index-card {
@@ -351,36 +351,36 @@ body .lab-index-card {
     repeating-linear-gradient(transparent 0 29px, rgba(58, 104, 160, 0.16) 29px 30px) 0 60px / 100% calc(100% - 60px) no-repeat,
     var(--card) !important;
   border: 0 !important;
-  border-radius: 4px !important;
+  border-radius: 6px !important;
   padding: 18px 26px 24px !important;
   box-shadow: var(--paper-shadow) !important;
-  transform: rotate(1.3deg);
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  transform: rotate(0deg);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
-body .lab-index-card:hover, body .lab-index-card:focus-within { transform: rotate(0deg); box-shadow: var(--paper-shadow-hover) !important; }
+body .lab-index-card:hover, body .lab-index-card:focus-within { transform: translateY(-2px); box-shadow: var(--paper-shadow-hover) !important; }
 
-.lab-try-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 34px; padding-left: 40px; }
+.lab-try-head { display: flex; align-items: center; justify-content: flex-start; gap: 12px; height: 34px; padding-left: 34px; }
 .lab-try-title { font-family: var(--font-type); font-size: 12.5px; letter-spacing: 0.08em; color: var(--ink-2); }
-.lab-try-title b { font-family: var(--font-serif-cn); font-size: 15px; letter-spacing: 0.02em; color: var(--ink); margin-left: 6px; }
+.lab-try-title b { font-family: var(--font-serif-cn); font-size: 16px; letter-spacing: 0.03em; color: var(--ink); margin-left: 0; line-height: 1; }
 .lab-try-live {
   font-family: var(--font-kai); font-size: 15px; color: var(--pen-red);
   border: 1.5px solid var(--pen-red); border-radius: 4px; padding: 0 8px; transform: rotate(-4deg);
   white-space: nowrap;
 }
-.lab-try-input-row { display: flex; gap: 12px; align-items: flex-end; margin-top: 20px; }
+.lab-try-input-row { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
 .lab-try-input {
   flex: 1; min-width: 0; border: 0; border-bottom: 2px solid var(--ink); background: transparent;
-  font-size: 16px; padding: 8px 2px; color: var(--pen-blue); font-family: var(--font-kai);
+  font-size: 15.5px; padding: 8px 2px; color: var(--pen-blue); font-family: var(--font-kai);
   outline: none; border-radius: 0;
 }
 .lab-try-input::placeholder { color: var(--ink-3); font-family: inherit; }
 .lab-try-input:focus { border-bottom-color: var(--pen-blue); background: rgba(36, 71, 201, 0.04); }
 .lab-try-run {
   flex: 0 0 auto; border: 2px solid var(--pen-red); color: var(--pen-red); background: transparent;
-  font-weight: 900; font-size: 14px; letter-spacing: 0.12em; padding: 7px 12px; border-radius: 6px;
-  cursor: pointer; transform: rotate(-3deg); transition: transform 0.15s, background 0.15s, color 0.15s;
+  font-weight: 800; font-size: 13.5px; letter-spacing: 0.06em; padding: 7px 14px; border-radius: 6px;
+  cursor: pointer; transform: rotate(0deg); transition: transform 0.15s, background 0.15s, color 0.15s;
 }
-.lab-try-run:hover { background: var(--pen-red); color: #FFF; transform: rotate(0); }
+.lab-try-run:hover { background: var(--pen-red); color: #FFF; }
 .lab-try-run:disabled { opacity: 0.6; cursor: progress; }
 
 .lab-try-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -400,14 +400,15 @@ body .lab-index-card:hover, body .lab-index-card:focus-within { transform: rotat
   margin-top: 16px; padding: 10px 0 4px; text-align: center; color: var(--ink);
   overflow-x: auto; overflow-y: hidden;
 }
-.lab-try-formula .katex { font-size: 1.5em; color: var(--ink); }
+.lab-try-formula .katex { font-size: 1.35em; color: var(--ink); }
 
 .lab-try-steps { margin-top: 10px; }
 .lab-try-steps-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  min-height: 28px; line-height: 1;
   font-size: 12.5px; color: var(--ink-3); font-family: var(--font-type); letter-spacing: 0.04em;
 }
-.lab-try-steps-head b { color: var(--linalg); font-family: var(--font-kai); font-size: 15px; letter-spacing: 0; }
+.lab-try-steps-head b { color: var(--linalg); font-family: var(--font-kai); font-size: 14.5px; letter-spacing: 0; line-height: 1; }
 .lab-try-steps ol { list-style: none; margin: 6px 0 0; padding: 0; }
 .lab-try-steps li {
   display: flex; align-items: center; gap: 12px; height: 30px; font-size: 14.5px; color: var(--ink);
