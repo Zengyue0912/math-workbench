@@ -1,0 +1,89 @@
+{
+  "id": "calc-t168",
+  "version": 2,
+  "subject": "高数",
+  "category": "导数应用与含参讨论",
+  "subcategory": "开区间恒成立的临界参数",
+  "difficulty": 2,
+  "scope": "T168 开区间恒成立的临界参数。教材主节：第3章 微分中值定理与导数的应用（P140-P175）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "开区间恒成立的临界参数",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T168",
+          "开区间恒成立"
+        ]
+      },
+      {
+        "t": "导数应用与含参讨论",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "开区间恒成立",
+    "exclude": [],
+    "named": [
+      "开区间恒成立的临界参数",
+      "T168",
+      "T168 开区间恒成立的临界参数"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第3章 微分中值定理与导数的应用（P140-P175）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T168 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "参变分离并求右端 $g(x)=\\frac{x-\\sin x}{x^3}$ 的单调性",
+      "body": "原式等价于 $a \\ge \\frac{x-\\sin x}{x^3}$ 在 $(0,\\pi)$ 恒成立。\n求导：$g'(x) = \\frac{x(1-\\cos x) - 3(x-\\sin x)}{x^4} = \\frac{3\\sin x - 2x - x\\cos x}{x^4}$。",
+      "why": "开区间 $(0,\\pi)$ 上没有闭端点，最值往往落在端点极限（上确界）处！"
+    },
+    {
+      "title": "证分子 $h(x)=3\\sin x-2x-x\\cos x < 0$ 得 $g(x)$ 递减",
+      "body": "$h(0)=0$，$h'(x)=2\\cos x - 2 + x\\sin x$，$h''(x)=x\\cos x - \\sin x < 0$（$(0,\\pi)$ 上 $\\tan x > x$ 或再求导 $h'''=-x\\sin x<0$）！\n倒推知 $g'(x)<0$，故 $g(x)$ 在 $(0,\\pi)$ 严格递减，上确界在 $x\\to 0^+$ 处取得！",
+      "why": "高阶求导一层层倒推符号，严密无懈可击。"
+    },
+    {
+      "title": "计算 $x\\to 0^+$ 极限锁定临界参数",
+      "body": "$$\\sup_{x\\in(0,\\pi)} g(x) = \\lim_{x\\to 0^+}\\frac{x-\\sin x}{x^3} = \\frac{1}{6} \\implies a \\ge \\frac{1}{6}$$",
+      "why": "易错提醒：因为是开区间 $(0,\\pi)$，$g(x)<\\frac{1}{6}$ 严格成立，所以临界点 $a=\\frac{1}{6}$ 必须包含！"
+    }
+  ],
+  "answer": {
+    "latex": "a\\ge \\frac{1}{6}",
+    "text": "a\\ge \\frac{1}{6}",
+    "example": "若 x - \\sin x \\le a x^3 在 (0,\\pi) 上恒成立，求 a 的取值范围"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$$\\sup_{x\\in(0,\\pi)} g(x) = \\lim_{x\\to 0^+}\\frac{x-\\sin x}{x^3} = \\frac{1}{6} \\implies a \\ge \\frac{1}{6}$$"
+  },
+  "pitfalls": [
+    "在开区间上漏取临界等号 a=1/6",
+    "只求了 x→0 极限却未证明函数单调递减"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "calc-t323",
+  "version": 2,
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "多元函数沿单参数曲线求导",
+  "difficulty": 2,
+  "scope": "T323 多元函数沿单参数曲线求导。教材主节：第9章 多元函数微分法及其应用（P58-P125）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "多元函数沿单参数曲线求导",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T323",
+          "多元函数沿单"
+        ]
+      },
+      {
+        "t": "多元函数极限、微分与极值",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "多元函数沿单",
+    "exclude": [],
+    "named": [
+      "多元函数沿单参数曲线求导",
+      "T323",
+      "T323 多元函数沿单参数曲线求导"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T323 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "套用全导数链式公式 $\\frac{dz}{dt}=z_x x'(t)+z_y y'(t)$",
+      "body": "$z_x=2xy,\\ z_y=x^2$；$x'(t)=-\\sin t,\\ y'(t)=\\cos t$。",
+      "why": "当所有中间变量只依赖单一参数 $t$ 时，得到的是普通全导数 $\\frac{dz}{dt}$！"
+    },
+    {
+      "title": "代入并统一化为参数 $t$ 的表达式",
+      "body": "$$\\frac{dz}{dt} = (2\\cos t\\sin t)(-\\sin t) + (\\cos^2 t)(\\cos t) = \\cos^3 t - 2\\cos t\\sin^2 t$$",
+      "why": "结果最好全部换成 $t$ 表示。"
+    },
+    {
+      "title": "直接代入求导验算",
+      "body": "$z=\\cos^2 t\\sin t \\Rightarrow \\frac{dz}{dt} = -2\\cos t\\sin^2 t + \\cos^3 t$，完全一致！",
+      "why": "易错提醒：全导数用直体 $d$，不要写成偏导符号 $\\partial$。"
+    }
+  ],
+  "answer": {
+    "latex": "\\cos^3 t - 2\\cos t\\sin^2 t",
+    "text": "\\cos^3 t - 2\\cos t\\sin^2 t",
+    "example": "设 z=x^2 y，其中 x=\\cos t,\\ y=\\sin t，求全导数 \\frac{dz}{dt}"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$z=\\cos^2 t\\sin t \\Rightarrow \\frac{dz}{dt} = -2\\cos t\\sin^2 t + \\cos^3 t$，完全一致！"
+  },
+  "pitfalls": [
+    "忘记把结果里的 x,y 换成 t",
+    "链式法则中两项漏加或符号写错"
+  ]
+}

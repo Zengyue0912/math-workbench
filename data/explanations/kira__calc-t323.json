@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t323",
+  "text": "先认题型——「多元函数沿单参数曲线求导」，直接看母题：\n\n$$设 z=x^2 y，其中 x=\\cos t,\\ y=\\sin t，求全导数 \\frac{dz}{dt}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：套用全导数链式公式 $\\frac{dz}{dt}=z_x x'(t)+z_y y'(t)$。\n\n$z_x=2xy,\\ z_y=x^2$；$x'(t)=-\\sin t,\\ y'(t)=\\cos t$。\n\n避坑核心：当所有中间变量只依赖单一参数 $t$ 时，得到的是普通全导数 $\\frac{dz}{dt}$！\n\n第 2 步：代入并统一化为参数 $t$ 的表达式。\n\n$$\\frac{dz}{dt} = (2\\cos t\\sin t)(-\\sin t) + (\\cos^2 t)(\\cos t) = \\cos^3 t - 2\\cos t\\sin^2 t$$\n\n避坑核心：结果最好全部换成 $t$ 表示。\n\n第 3 步：直接代入求导验算。\n\n$z=\\cos^2 t\\sin t \\Rightarrow \\frac{dz}{dt} = -2\\cos t\\sin^2 t + \\cos^3 t$，完全一致！\n\n避坑核心：易错提醒：全导数用直体 $d$，不要写成偏导符号 $\\partial$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\cos^3 t - 2\\cos t\\sin^2 t}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

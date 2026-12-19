@@ -1,0 +1,39 @@
+{
+  "id": "p-t323",
+  "sopId": "calc-t323",
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "多元函数沿单参数曲线求导",
+  "question": "设 z=x^2 y，其中 x=\\cos t,\\ y=\\sin t，求全导数 \\frac{dz}{dt}",
+  "answer": "\\cos^3 t - 2\\cos t\\sin^2 t",
+  "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T323 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "多元函数沿单参数曲线求导 · 典型母题",
+  "bareGaps": [
+    "忘记把结果里的 x,y 换成 t",
+    "链式法则中两项漏加或符号写错"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\cos^3 t - 2\\cos t\\sin^2 t$$\n\n**【答案】**\n\n$$\\cos^3 t - 2\\cos t\\sin^2 t$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "忘记把结果里的 x,y 换成 t",
+      "链式法则中两项漏加或符号写错"
+    ]
+  }
+}

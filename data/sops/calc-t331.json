@@ -1,0 +1,89 @@
+{
+  "id": "calc-t331",
+  "version": 2,
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "由给定全微分恢复函数",
+  "difficulty": 2,
+  "scope": "T331 由给定全微分恢复函数。教材主节：第9章 多元函数微分法及其应用（P58-P125）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "由给定全微分恢复函数",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T331",
+          "由给定全微分"
+        ]
+      },
+      {
+        "t": "多元函数极限、微分与极值",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "由给定全微分",
+    "exclude": [],
+    "named": [
+      "由给定全微分恢复函数",
+      "T331",
+      "T331 由给定全微分恢复函数"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T331 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先验证全微分充要条件 $P_y = Q_x$",
+      "body": "$P=2xy+y^2 \\Rightarrow P_y = 2x+2y$；$Q=x^2+2xy \\Rightarrow Q_x = 2x+2y$，二者相等确为全微分！",
+      "why": "必须先验 $P_y=Q_x$ 确认原函数存在。"
+    },
+    {
+      "title": "偏积分法恢复 $u(x,y)$（先对 $x$ 积，再对 $y$ 定待定函数 $\\varphi(y)$）",
+      "body": "对 $x$ 积分：$u(x,y) = \\int (2xy+y^2)\\,dx = x^2 y + x y^2 + \\varphi(y)$。\n对 $y$ 求偏导并对接 $Q$：$u_y = x^2 + 2xy + \\varphi'(y) = x^2 + 2xy \\implies \\varphi'(y)=0 \\implies \\varphi(y)=C$。",
+      "why": "偏积分后加的一定是关于另一变量的未知函数 $\\varphi(y)$，不是常数！"
+    },
+    {
+      "title": "凑全微分法秒杀交叉验算",
+      "body": "$(2xy dx + x^2 dy) + (y^2 dx + 2xy dy) = d(x^2 y) + d(xy^2) = d(x^2 y + xy^2)$，完全一致！",
+      "why": "易错提醒：最终原函数别忘了加上任意常数 $+C$。"
+    }
+  ],
+  "answer": {
+    "latex": "u(x,y) = x^2 y + x y^2 + C",
+    "text": "u(x,y) = x^2 y + x y^2 + C",
+    "example": "已知 du = (2xy + y^2)dx + (x^2 + 2xy)dy，求原函数 u(x,y)"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$(2xy dx + x^2 dy) + (y^2 dx + 2xy dy) = d(x^2 y) + d(xy^2) = d(x^2 y + xy^2)$，完全一致！"
+  },
+  "pitfalls": [
+    "对 x 偏积分后漏写待定函数 φ(y) 直接写成常数 C",
+    "忘记先检验 P_y=Q_x"
+  ]
+}

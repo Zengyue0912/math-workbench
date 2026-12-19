@@ -1,0 +1,89 @@
+{
+  "id": "calc-t169",
+  "version": 2,
+  "subject": "高数",
+  "category": "导数应用与含参讨论",
+  "subcategory": "两函数大小比较",
+  "difficulty": 2,
+  "scope": "T169 两函数大小比较。教材主节：第3章 微分中值定理与导数的应用（P140-P175）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "两函数大小比较",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T169",
+          "两函数大小比"
+        ]
+      },
+      {
+        "t": "导数应用与含参讨论",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "两函数大小比",
+    "exclude": [],
+    "named": [
+      "两函数大小比较",
+      "T169",
+      "T169 两函数大小比较"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第3章 微分中值定理与导数的应用（P140-P175）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T169 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "两边取自然对数分离变量",
+      "body": "比较 $e^\\pi$ 与 $\\pi^e \\iff$ 比较 $\\pi\\ln e$ 与 $e\\ln\\pi \\iff$ 比较 $\\frac{\\ln e}{e}$ 与 $\\frac{\\ln\\pi}{\\pi}$！",
+      "why": "遇到 $a^b$ 与 $b^a$ 比大小，永远两边取对数同除 $ab$ 构造 $f(x)=\\frac{\\ln x}{x}$！"
+    },
+    {
+      "title": "利用 $f(x)=\\frac{\\ln x}{x}$ 在 $[e,+\\infty)$ 单调递减",
+      "body": "$f'(x)=\\frac{1-\\ln x}{x^2}$，当 $x>e$ 时 $f'(x)<0$ 严格递减。\n因 $\\pi > e$，故 $f(e) > f(\\pi)$，即 $\\frac{\\ln e}{e} > \\frac{\\ln\\pi}{\\pi}$。",
+      "why": "一行导数秒杀经典名题！"
+    },
+    {
+      "title": "还原结论并数值验算",
+      "body": "两边同乘 $e\\pi>0$ 得 $\\pi\\ln e > e\\ln\\pi \\Rightarrow e^\\pi > \\pi^e$（约 $23.14 > 22.46$）。",
+      "why": "易错提醒：切勿死算近似值，必须用单调性严格证明。"
+    }
+  ],
+  "answer": {
+    "latex": "e^\\pi > \\pi^e",
+    "text": "e^\\pi > \\pi^e",
+    "example": "比较 e^\\pi 与 \\pi^e 的大小"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "两边同乘 $e\\pi>0$ 得 $\\pi\\ln e > e\\ln\\pi \\Rightarrow e^\\pi > \\pi^e$（约 $23.14 > 22.46$）。"
+  },
+  "pitfalls": [
+    "未构造 f(x)=(ln x)/x 而是盲目硬算",
+    "把单调递减区间 (e,+∞) 记错方向"
+  ]
+}

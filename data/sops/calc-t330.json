@@ -1,0 +1,89 @@
+{
+  "id": "calc-t330",
+  "version": 2,
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "全微分的计算",
+  "difficulty": 2,
+  "scope": "T330 全微分的计算。教材主节：第9章 多元函数微分法及其应用（P58-P125）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "全微分的计算",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T330",
+          "全微分的计算"
+        ]
+      },
+      {
+        "t": "多元函数极限、微分与极值",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "全微分的计算",
+    "exclude": [],
+    "named": [
+      "全微分的计算",
+      "T330",
+      "T330 全微分的计算"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T330 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先求两个一阶偏导并化简",
+      "body": "$$z_x = \\frac{1}{1+(y/x)^2}\\cdot\\left(-\\frac{y}{x^2}\\right) = -\\frac{y}{x^2+y^2}$$\n$$z_y = \\frac{1}{1+(y/x)^2}\\cdot\\frac{1}{x} = \\frac{x}{x^2+y^2}$$",
+      "why": "分母同乘 $x^2$ 立刻化简成漂亮的 $x^2+y^2$！"
+    },
+    {
+      "title": "套全微分公式 $dz = z_x dx + z_y dy$",
+      "body": "$$dz = \\frac{x\\,dy - y\\,dx}{x^2+y^2}$$",
+      "why": "考研线积分中极其高频的核心微分式，务必熟记！"
+    },
+    {
+      "title": "一阶微分形式不变性交叉验算",
+      "body": "$d(\\arctan\\frac{y}{x}) = \\frac{d(y/x)}{1+(y/x)^2} = \\frac{(xdy-ydx)/x^2}{(x^2+y^2)/x^2} = \\frac{xdy-ydx}{x^2+y^2}$，一步直出！",
+      "why": "易错提醒：分子是 $xdy - ydx$，别把负号放反！"
+    }
+  ],
+  "answer": {
+    "latex": "dz = \\frac{x\\,dy - y\\,dx}{x^2+y^2}",
+    "text": "dz = \\frac{x\\,dy - y\\,dx}{x^2+y^2}",
+    "example": "设 z=\\arctan\\frac{y}{x}\\ (x\\neq 0)，求全微分 dz"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$d(\\arctan\\frac{y}{x}) = \\frac{d(y/x)}{1+(y/x)^2} = \\frac{(xdy-ydx)/x^2}{(x^2+y^2)/x^2} = \\frac{xdy-ydx}{x^2+y^2}$，一步直出！"
+  },
+  "pitfalls": [
+    "把分子 xdy-ydx 的正负号写反",
+    "忘记约去分母里的 x²"
+  ]
+}

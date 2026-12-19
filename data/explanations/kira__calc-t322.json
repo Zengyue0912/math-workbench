@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t322",
+  "text": "先认题型——「中间变量含原自变量的复合求导」，直接看母题：\n\n$$设 z=f(x,\\ x+y,\\ xy)，f 可微，求 \\frac{\\partial z}{\\partial x}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：给三个位置编号 $1,2,3$，绝不写 $f_x$。\n\n记 $u_1=x,\\ u_2=x+y,\\ u_3=xy$，三个位置都含 $x$，共有 $3$ 条路径！\n\n避坑核心：当自变量 $x$ 同时直接和间接出现在多个槽位时，数字编号 $f'_1, f'_2, f'_3$ 彻底消除歧义！\n\n第 2 步：三条路径分别求导相加。\n\n$$\\frac{\\partial z}{\\partial x} = f'_1\\cdot 1 + f'_2\\cdot 1 + f'_3\\cdot y = f'_1 + f'_2 + y f'_3$$\n\n避坑核心：清晰利落，零歧义。\n\n第 3 步：特例 $f(u_1,u_2,u_3)=u_1+u_2+u_3$ 验算。\n\n$z=2x+y+xy\\Rightarrow z_x=2+y$，公式 $1+1+y=2+y$，吻合！\n\n避坑核心：易错提醒：切勿把 $\\frac{\\partial z}{\\partial x}$ 和 $f'_1$ 混为一谈！\n\n秒杀收口，最终答案：\n\n$$\\boxed{f'_1 + f'_2 + y f'_3}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

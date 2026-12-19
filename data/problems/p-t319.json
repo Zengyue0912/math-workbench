@@ -1,0 +1,39 @@
+{
+  "id": "p-t319",
+  "sopId": "calc-t319",
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "外层显含自变量的纯二阶偏导",
+  "question": "设 z=x f(x+y)，f 二阶可微，求 \\frac{\\partial^2 z}{\\partial x^2}",
+  "answer": "2f'(x+y) + x f''(x+y)",
+  "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T319 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "外层显含自变量的纯二阶偏导 · 典型母题",
+  "bareGaps": [
+    "漏合并两个 f'(x+y) 写成 1 倍",
+    "忘记外层 x 本身也要对 x 求导"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$2f'(x+y) + x f''(x+y)$$\n\n**【答案】**\n\n$$2f'(x+y) + x f''(x+y)$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "漏合并两个 f'(x+y) 写成 1 倍",
+      "忘记外层 x 本身也要对 x 求导"
+    ]
+  }
+}

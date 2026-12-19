@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t330",
+  "text": "先认题型——「全微分的计算」，直接看母题：\n\n$$设 z=\\arctan\\frac{y}{x}\\ (x\\neq 0)，求全微分 dz$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先求两个一阶偏导并化简。\n\n$$z_x = \\frac{1}{1+(y/x)^2}\\cdot\\left(-\\frac{y}{x^2}\\right) = -\\frac{y}{x^2+y^2}$$\n$$z_y = \\frac{1}{1+(y/x)^2}\\cdot\\frac{1}{x} = \\frac{x}{x^2+y^2}$$\n\n避坑核心：分母同乘 $x^2$ 立刻化简成漂亮的 $x^2+y^2$！\n\n第 2 步：套全微分公式 $dz = z_x dx + z_y dy$。\n\n$$dz = \\frac{x\\,dy - y\\,dx}{x^2+y^2}$$\n\n避坑核心：考研线积分中极其高频的核心微分式，务必熟记！\n\n第 3 步：一阶微分形式不变性交叉验算。\n\n$d(\\arctan\\frac{y}{x}) = \\frac{d(y/x)}{1+(y/x)^2} = \\frac{(xdy-ydx)/x^2}{(x^2+y^2)/x^2} = \\frac{xdy-ydx}{x^2+y^2}$，一步直出！\n\n避坑核心：易错提醒：分子是 $xdy - ydx$，别把负号放反！\n\n秒杀收口，最终答案：\n\n$$\\boxed{dz = \\frac{x\\,dy - y\\,dx}{x^2+y^2}}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

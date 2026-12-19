@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t331",
+  "text": "先认题型——「由给定全微分恢复函数」，直接看母题：\n\n$$已知 du = (2xy + y^2)dx + (x^2 + 2xy)dy，求原函数 u(x,y)$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先验证全微分充要条件 $P_y = Q_x$。\n\n$P=2xy+y^2 \\Rightarrow P_y = 2x+2y$；$Q=x^2+2xy \\Rightarrow Q_x = 2x+2y$，二者相等确为全微分！\n\n避坑核心：必须先验 $P_y=Q_x$ 确认原函数存在。\n\n第 2 步：偏积分法恢复 $u(x,y)$（先对 $x$ 积，再对 $y$ 定待定函数 $\\varphi(y)$）。\n\n对 $x$ 积分：$u(x,y) = \\int (2xy+y^2)\\,dx = x^2 y + x y^2 + \\varphi(y)$。\n对 $y$ 求偏导并对接 $Q$：$u_y = x^2 + 2xy + \\varphi'(y) = x^2 + 2xy \\implies \\varphi'(y)=0 \\implies \\varphi(y)=C$。\n\n避坑核心：偏积分后加的一定是关于另一变量的未知函数 $\\varphi(y)$，不是常数！\n\n第 3 步：凑全微分法秒杀交叉验算。\n\n$(2xy dx + x^2 dy) + (y^2 dx + 2xy dy) = d(x^2 y) + d(xy^2) = d(x^2 y + xy^2)$，完全一致！\n\n避坑核心：易错提醒：最终原函数别忘了加上任意常数 $+C$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{u(x,y) = x^2 y + x y^2 + C}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

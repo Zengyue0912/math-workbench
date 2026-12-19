@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t169",
+  "text": "先认题型——「两函数大小比较」，直接看母题：\n\n$$比较 e^\\pi 与 \\pi^e 的大小$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：两边取自然对数分离变量。\n\n比较 $e^\\pi$ 与 $\\pi^e \\iff$ 比较 $\\pi\\ln e$ 与 $e\\ln\\pi \\iff$ 比较 $\\frac{\\ln e}{e}$ 与 $\\frac{\\ln\\pi}{\\pi}$！\n\n避坑核心：遇到 $a^b$ 与 $b^a$ 比大小，永远两边取对数同除 $ab$ 构造 $f(x)=\\frac{\\ln x}{x}$！\n\n第 2 步：利用 $f(x)=\\frac{\\ln x}{x}$ 在 $[e,+\\infty)$ 单调递减。\n\n$f'(x)=\\frac{1-\\ln x}{x^2}$，当 $x>e$ 时 $f'(x)<0$ 严格递减。\n因 $\\pi > e$，故 $f(e) > f(\\pi)$，即 $\\frac{\\ln e}{e} > \\frac{\\ln\\pi}{\\pi}$。\n\n避坑核心：一行导数秒杀经典名题！\n\n第 3 步：还原结论并数值验算。\n\n两边同乘 $e\\pi>0$ 得 $\\pi\\ln e > e\\ln\\pi \\Rightarrow e^\\pi > \\pi^e$（约 $23.14 > 22.46$）。\n\n避坑核心：易错提醒：切勿死算近似值，必须用单调性严格证明。\n\n秒杀收口，最终答案：\n\n$$\\boxed{e^\\pi > \\pi^e}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

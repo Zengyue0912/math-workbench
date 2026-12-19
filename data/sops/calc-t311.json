@@ -1,0 +1,89 @@
+{
+  "id": "calc-t311",
+  "version": 2,
+  "subject": "高数",
+  "category": "多元函数极限、微分与极值",
+  "subcategory": "含参数分段函数的可微定参",
+  "difficulty": 2,
+  "scope": "T311 含参数分段函数的可微定参。教材主节：第9章 多元函数微分法及其应用（P58-P125）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "含参数分段函数的可微定参",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T311",
+          "含参数分段函"
+        ]
+      },
+      {
+        "t": "多元函数极限、微分与极值",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "含参数分段函",
+    "exclude": [],
+    "named": [
+      "含参数分段函数的可微定参",
+      "T311",
+      "T311 含参数分段函数的可微定参"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T311 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先用可微必推偏导存在锁定 $p>\\frac{1}{2}$",
+      "body": "$f_x(0,0)=\\lim_{x\\to 0}\\frac{x^{2p}\\sin(1/x^2)}{x}=\\lim_{x\\to 0} x^{2p-1}\\sin\\frac{1}{x^2}$ 存在 $\\iff 2p-1>0 \\iff p>\\frac{1}{2}$，此时 $f_x(0,0)=f_y(0,0)=0$。",
+      "why": "先由偏导存在卡出必要条件 $p>\\frac{1}{2}$！"
+    },
+    {
+      "title": "再验可微定义充分性",
+      "body": "$$\\left|\\frac{f(x,y)-0}{\\sqrt{x^2+y^2}}\\right| = (x^2+y^2)^{p-\\frac{1}{2}}\\left|\\sin\\frac{1}{x^2+y^2}\\right| \\le (x^2+y^2)^{p-\\frac{1}{2}} \\to 0 \\iff p > \\frac{1}{2}$$",
+      "why": "注意 $\\sqrt{x^2+y^2} = (x^2+y^2)^{1/2}$，指数相减得 $p-\\frac{1}{2}>0$！"
+    },
+    {
+      "title": "收口对比",
+      "body": "故可微充要条件为 $p>\\frac{1}{2}$（连续条件为 $p>0$）。",
+      "why": "易错提醒：看清底数是 $x^2+y^2$ 还是 $\\sqrt{x^2+y^2}$，别把 $\\frac{1}{2}$ 写成 $1$！"
+    }
+  ],
+  "answer": {
+    "latex": "p > \\frac{1}{2}",
+    "text": "p > \\frac{1}{2}",
+    "example": "设 f(x,y)=\\begin{cases} (x^2+y^2)^p\\sin\\frac{1}{x^2+y^2}, & (x,y)\\neq(0,0) \\\\ 0, & (x,y)=(0,0) \\end{cases} 在 (0,0) 可微，求 p 的范围"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "故可微充要条件为 $p>\\frac{1}{2}$（连续条件为 $p>0$）。"
+  },
+  "pitfalls": [
+    "把底数 (x²+y²)^p 错当成 r^p 导致答案写成 p>1",
+    "未验证充分性只算了偏导存在"
+  ]
+}

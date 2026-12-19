@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t316",
+  "text": "同学们好，我们一起来看看这道「多元复合的一阶偏导」的经典母题：\n\n$$设 z=f(x+y,\\ xy)，f 可微，求 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}$$\n\n\n第 1 步，标清中间变量槽位 $u=x+y,\\ v=xy$（用下标 $f'_1, f'_2$ 防歧义！）。\n\n抽象复合函数千万别写 $f_x, f_y$（极易和 $z_x, z_y$ 混淆！），统一用 $f'_1, f'_2$ 表示对第 $1,2$ 个位置的偏导。\n\n这里为什么要这样做呢？标槽位 $1, 2$ 是多元抽象复合求导零失误的铁律！\n\n第 2 步，画路径树套链式法则相加。\n\n$$\\frac{\\partial z}{\\partial x} = f'_1\\cdot 1 + f'_2\\cdot y = f'_1 + y f'_2$$\n$$\\frac{\\partial z}{\\partial y} = f'_1\\cdot 1 + f'_2\\cdot x = f'_1 + x f'_2$$\n\n这里为什么要这样做呢？每条从 $z$ 到 $x$ 的路径求导相乘，所有路径相加。\n\n第 3 步，特例 $f(u,v)=u+v$ 验算。\n\n$z=x+y+xy\\Rightarrow z_x=1+y$，套公式 $1+y\\cdot 1=1+y$，精准一致！\n\n这里为什么要这样做呢？易错提醒：切勿漏掉 $v=xy$ 对 $x$ 求导吐出的系数 $y$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{z_x=f'_1+y f'_2,\\ z_y=f'_1+x f'_2}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t304",
+  "text": "同学们好，我们一起来看看这道「二元极限的极坐标估计」的经典母题：\n\n$$计算 \\lim_{(x,y)\\to(0,0)} \\frac{x^3+y^3}{x^2+y^2}$$\n\n\n第 1 步，作极坐标变换 $x=r\\cos\\theta,\\ y=r\\sin\\theta$（$r\\to 0^+$）。\n\n$$\\left|\\frac{x^3+y^3}{x^2+y^2}\\right| = \\frac{r^3|\\cos^3\\theta+\\sin^3\\theta|}{r^2} = r|\\cos^3\\theta+\\sin^3\\theta|$$\n\n这里为什么要这样做呢？证二元极限存在且为 $0$，极坐标配合三角有界估计是王牌武器！\n\n第 2 步，用与 $\\theta$ 无关的上界夹逼归零（一致趋零！）。\n\n因 $|\\cos^3\\theta+\\sin^3\\theta|\\le 1+1=2$，故：\n$$0 \\le \\left|\\frac{x^3+y^3}{x^2+y^2}\\right| \\le 2r \\to 0 \\quad (r\\to 0^+)$$\n\n这里为什么要这样做呢？关键红线：上界必须**与角度 $\\theta$ 无关**，才是真正的一致趋零！\n\n第 3 步，由夹逼定理收口。\n\n故原二元极限为 $0$。\n\n这里为什么要这样做呢？易错提醒：如果极坐标化简后还剩 $\\frac{r}{\\cos\\theta}$ 这种在 $\\theta=\\frac{\\pi}{2}$ 无界的因子，绝不能说趋于 $0$！\n\n所以这道题最终的结论就是：\n\n$$\\boxed{0}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}

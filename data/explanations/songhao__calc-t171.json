@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t171",
+  "text": "同学们好，我们一起来看看这道「变化率与相关变化率」的经典母题：\n\n$$球形气球体积以 100\\text{ cm}^3/\\text{s} 的速率膨胀，求半径 r=5\\text{ cm} 时半径的膨胀速率 \\frac{dr}{dt}$$\n\n\n第 1 步，建立几何关系式 $V(t) = \\frac{4}{3}\\pi [r(t)]^3$。\n\n已知 $\\frac{dV}{dt}=100$，求 $r=5$ 时的 $\\frac{dr}{dt}$。\n\n这里为什么要这样做呢？相关变化率核心：先找静态几何方程，再对时间 $t$ 隐函数求导！\n\n第 2 步，方程两边对时间 $t$ 求导。\n\n$$\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}$$\n\n这里为什么要这样做呢？注意 $r$ 是时间 $t$ 的函数，必须乘链式因子 $\\frac{dr}{dt}$！\n\n第 3 步，代入已知瞬时值 $r=5,\\ \\frac{dV}{dt}=100$ 求解。\n\n$$100 = 4\\pi (5^2)\\frac{dr}{dt} = 100\\pi\\frac{dr}{dt} \\implies \\frac{dr}{dt} = \\frac{1}{\\pi}\\text{ cm/s}$$\n\n这里为什么要这样做呢？易错提醒：千万不能在求导之前就把瞬时值 $r=5$ 代进公式（那样求导全变成 $0$）！\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\frac{1}{\\pi}\\text{ cm/s}}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:55:08.000Z",
+  "generator": "curated"
+}
