@@ -11,12 +11,18 @@
       {
         "t": "tan",
         "w": 4,
-        "required": true
+        "required": true,
+        "alt": [
+          "正切"
+        ]
       },
       {
         "t": "sin",
         "w": 4,
-        "required": true
+        "required": true,
+        "alt": [
+          "正弦"
+        ]
       },
       {
         "t": "x→0",

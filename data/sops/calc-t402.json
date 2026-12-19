@@ -75,8 +75,8 @@
   ],
   "answer": {
     "latex": "f(x) = e^x",
-    "text": "f(x) 等于 e 的 x 次方",
-    "example": "设正函数 y=f(x) (x\\ge 0) 过 (0,1)，且曲边梯形面积满足 \\int_0^x f(t) dt = f(x) - 1，求 f(x)"
+    "text": "f(x) = e^x",
+    "example": "设连续正函数 y=f(x) (x\\ge 0) 过 (0,1)，且曲边梯形面积满足 \\int_0^x f(t) dt = f(x) - 1，求 f(x)"
   },
   "verification": {
     "method": "symbolic",

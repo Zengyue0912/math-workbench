@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "参数决定区域是否为空的积分",
-  "question": "设 $D_a=\\{(x,y)\\mid x^2+y^2\\le 1,\\,x+y\\ge a\\}$，确定使 $D_a$ 非空（面积大于 $0$）的参数 $a$ 的范围",
-  "answer": "a<\\sqrt{2}",
-  "source": "同济高数精调题库 · 参数决定区域是否为空的积分",
+  "question": "设 $D_a=\\{(x,y)\\mid x^2+y^2\\le1,\\ x+y\\ge a\\}$。分别求区域非空和区域面积为正的参数范围。",
+  "answer": "\\text{非空 }a\\le\\sqrt2,\\quad\\text{面积为正 }a<\\sqrt2",
+  "source": "T369 · 自编练习",
   "mentor": {
     "name": "李文渊",
     "title": "教授",

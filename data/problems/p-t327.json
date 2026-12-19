@@ -4,7 +4,7 @@
   "subject": "高数",
   "category": "多元函数极限、微分与极值",
   "subcategory": "三元隐关系确定z的混合偏导",
-  "question": "设 x+y+z=e^z 确定 z=z(x,y)，求 \\frac{\\partial^2 z}{\\partial x\\partial y}",
+  "question": "设 x+y+z=e^z 确定 z=z(x,y)，在 e^z\\ne1 时求 \\frac{\\partial^2 z}{\\partial x\\partial y}",
   "answer": "-\\frac{e^z}{(e^z-1)^3}",
   "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T327 校准母题",
   "mentor": {
@@ -26,14 +26,5 @@
   "bareGaps": [
     "对 (e^z-1)^{-1} 求导漏掉负号",
     "对 z_x 关于 y 求导时忘记乘 z_y"
-  ],
-  "bare": {
-    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$-\\frac{e^z}{(e^z-1)^3}$$\n\n**【答案】**\n\n$$-\\frac{e^z}{(e^z-1)^3}$$",
-    "model": "裸 AI 对照",
-    "at": "2026-12-19",
-    "gaps": [
-      "对 (e^z-1)^{-1} 求导漏掉负号",
-      "对 z_x 关于 y 求导时忘记乘 z_y"
-    ]
-  }
+  ]
 }

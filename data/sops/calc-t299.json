@@ -80,8 +80,8 @@
   ],
   "answer": {
     "latex": "\\frac{1}{4}\\pi\\rho g R^4",
-    "text": "四分之一派 rou g R 的四次方",
-    "example": "半径为 R 的半球形水池盛满水，求将水全部抽出池口所作的功（水的密度 \\rho g）"
+    "text": "\\frac{1}{4}\\pi\\rho g R^4",
+    "example": "半径为 R 的半球形水池盛满水，求将水全部抽出池口所作的功（水的密度为 \\rho，重力加速度为 g）"
   },
   "verification": {
     "method": "symbolic",

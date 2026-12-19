@@ -1,7 +1,7 @@
 {
   "teacherId": "songhao",
   "sopId": "calc-t329",
-  "text": "同学们好，我们一起来看看这道「隐函数组求导」的经典母题：\n\n$$设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}$$\n\n\n第 1 步，对两方程同时关于 $x$ 求偏导（视 $y$ 为常数！）。\n\n$$\\begin{cases} u_x + v_x = 1 \\\\ 2u u_x + 2v v_x = 0 \\end{cases}$$\n\n这里为什么要这样做呢？隐函数组求导直接对整个方程组求偏导（或全微分），得到关于 $u_x, v_x$ 的线性方程组！\n\n第 2 步，解二元一次线性方程组（克拉默法则或消元）。\n\n由下式得 $u u_x + v v_x = 0$，将 $v_x = 1 - u_x$ 代入：\n$$(u - v)u_x + v = 0 \\implies u_x = \\frac{v}{v-u}, \\quad v_x = \\frac{u}{u-v} \\quad (u\\neq v)$$\n\n这里为什么要这样做呢？无需背复杂雅可比行列式符号，直接消元最稳最快！\n\n第 3 步，验算两方程。\n\n$u_x + v_x = \\frac{v-u}{v-u}=1$，$u u_x + v v_x = \\frac{uv-uv}{v-u}=0$，完全吻合！\n\n这里为什么要这样做呢？易错提醒：雅可比行列式 $J = 2(v-u)\\neq 0$（即 $u\\neq v$）是可解前提。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
-  "generatedAt": "2026-12-19T09:55:08.000Z",
-  "generator": "curated"
+  "text": "隐函数组求导\n\n$设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，在 u\\ne v 时求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}$\n\n第 1 步　对两方程同时关于 $x$ 求偏导（视 $y$ 为常数！）\n\n$$\\begin{cases} u_x + v_x = 1 \\\\ 2u u_x + 2v v_x = 0 \\end{cases}$$\n\n隐函数组求导直接对整个方程组求偏导（或全微分），得到关于 $u_x, v_x$ 的线性方程组！\n\n第 2 步　解二元一次线性方程组（克拉默法则或消元）\n\n由下式得 $u u_x + v v_x = 0$，将 $v_x = 1 - u_x$ 代入：\n$$(u - v)u_x + v = 0 \\implies u_x = \\frac{v}{v-u}, \\quad v_x = \\frac{u}{u-v} \\quad (u\\neq v)$$\n\n无需背复杂雅可比行列式符号，直接消元最稳最快！\n\n第 3 步　验算两方程\n\n$u_x + v_x = \\frac{v-u}{v-u}=1$，$u u_x + v v_x = \\frac{uv-uv}{v-u}=0$，完全吻合！\n\n易错提醒：雅可比行列式 $J = 2(v-u)\\neq 0$（即 $u\\neq v$）是可解前提。\n\n结论\n\n$u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}$",
+  "generatedAt": "2026-12-19T11:48:25.506586+00:00",
+  "generator": "sop-steps"
 }

@@ -66,12 +66,12 @@
   "steps": [
     {
       "title": "先用反射代换 t=π-x 配对",
-      "body": "设 $I=\\int_0^{\\pi}\\ln(1+\\cos x)\\,dx$，令 $t=\\pi-x$ 得 $I=\\int_0^{\\pi}\\ln(1-\\cos x)\\,dx$。\n两式相加：\n$$2I = \\int_0^{\\pi}\\ln(\\sin^2 x)\\,dx = 2\\int_0^{\\pi}\\ln(\\sin x)\\,dx$$",
+      "body": "当 $h=\\pi-x\\to0^+$ 时，$1+\\cos x\\sim h^2/2$，对数为 $2\\ln h-\\ln2+o(1)$，绝对可积。设 $I=\\int_0^{\\pi}\\ln(1+\\cos x)\\,dx$，令 $t=\\pi-x$ 得 $I=\\int_0^{\\pi}\\ln(1-\\cos x)\\,dx$。\n两式相加：\n$$2I = \\int_0^{\\pi}\\ln(\\sin^2 x)\\,dx = 2\\int_0^{\\pi}\\ln(\\sin x)\\,dx$$",
       "why": "通过反射把 $1+\\cos x$ 与 $1-\\cos x$ 配成平方差 $\\sin^2 x$。"
     },
     {
       "title": "拆分与倍角化归到已知核心积分",
-      "body": "由对称性 $I = 2\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx$；再令 $x=2u$ 拆分 $[0,\\frac{\\pi}{2}]$，利用 $\\sin 2u=2\\sin u\\cos u$ 得：\n$$\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx = -\\frac{\\pi}{2}\\ln 2$$",
+      "body": "设 $J=\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx$，则 $I=2J$。互余代换得 $J=\\int_0^{\\pi/2}\\ln(\\cos x)\\,dx$。相加得 $2J=\\int_0^{\\pi/2}\\ln(\\sin 2x)\\,dx-\\frac\\pi2\\ln2$。令 $u=2x$，首项为 $\\frac12\\int_0^\\pi\\ln(\\sin u)\\,du=J$，故 $J=-\\frac\\pi2\\ln2$。",
       "why": "把 $[0,\\pi]$ 拆成 $[0,\\frac{\\pi}{2}]+[\\frac{\\pi}{2},\\pi]$ 并在后段反射，能直接复用经典 $\\ln\\sin x$ 积分。"
     },
     {

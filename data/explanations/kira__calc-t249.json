@@ -1,7 +1,7 @@
 {
   "teacherId": "kira",
   "sopId": "calc-t249",
-  "text": "先认题型——「定积分递推关系」，直接看母题：\n\n$$建立 I_n=\\int_0^{\\pi/2} \\sin^n x dx（n\\ge 2）的递推公式并求 I_4$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：拆出一次项作分部积分。\n\n把 $\\sin^n x$ 拆为 $\\sin^{n-1}x\\cdot\\sin x$，令 $u=\\sin^{n-1}x,\\ dv=\\sin x\\,dx$：\n$$I_n = \\Big[-\\sin^{n-1}x\\cos x\\Big]_0^{\\pi/2} + (n-1)\\int_0^{\\pi/2}\\sin^{n-2}x\\cos^2 x\\,dx$$\n\n避坑核心：端点项在 $0$ 和 $\\frac{\\pi}{2}$ 处同时归零，是建立简洁递推的关键。\n\n第 2 步：利用 cos²x=1-sin²x 移项解出递推。\n\n$$I_n = (n-1)(I_{n-2} - I_n) \\implies n I_n = (n-1)I_{n-2} \\implies I_n = \\frac{n-1}{n}I_{n-2}$$\n\n避坑核心：切忌忘记把右边的 $-(n-1)I_n$ 移到左边合并成 $nI_n$。\n\n第 3 步：代初值计算 I_4 并验算。\n\n由 $I_0=\\frac{\\pi}{2}$，得 $I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$。\n\n避坑核心：易错提醒：偶数次幂最终乘 $\\frac{\\pi}{2}$，奇数次幂最终乘 $1$，切勿混用。\n\n秒杀收口，最终答案：\n\n$$\\boxed{I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:47:47.000Z",
-  "generator": "curated"
+  "text": "定积分递推关系\n\n$建立 I_n=\\int_0^{\\pi/2} \\sin^n x dx（n\\ge 2）的递推公式并求 I_4$\n\n第 1 步　拆出一次项作分部积分\n\n把 $\\sin^n x$ 拆为 $\\sin^{n-1}x\\cdot\\sin x$，令 $u=\\sin^{n-1}x,\\ dv=\\sin x\\,dx$：\n$$I_n = \\Big[-\\sin^{n-1}x\\cos x\\Big]_0^{\\pi/2} + (n-1)\\int_0^{\\pi/2}\\sin^{n-2}x\\cos^2 x\\,dx$$\n\n端点项在 $0$ 和 $\\frac{\\pi}{2}$ 处同时归零，是建立简洁递推的关键。\n\n第 2 步　利用 cos²x=1-sin²x 移项解出递推\n\n$$I_n = (n-1)(I_{n-2} - I_n) \\implies n I_n = (n-1)I_{n-2} \\implies I_n = \\frac{n-1}{n}I_{n-2}$$\n\n切忌忘记把右边的 $-(n-1)I_n$ 移到左边合并成 $nI_n$。\n\n第 3 步　代初值计算 I_4 并验算\n\n由 $I_0=\\frac{\\pi}{2}$，得 $I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$。\n\n易错提醒：偶数次幂最终乘 $\\frac{\\pi}{2}$，奇数次幂最终乘 $1$，切勿混用。\n\n结论\n\n$I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}$",
+  "generatedAt": "2026-12-19T11:08:58.455091+00:00",
+  "generator": "sop-steps"
 }

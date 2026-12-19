@@ -1,7 +1,7 @@
 {
   "teacherId": "kira",
   "sopId": "calc-t326",
-  "text": "先认题型——「三元隐关系确定z的纯二阶偏导」，直接看母题：\n\n$$设 z - x - y e^z = 0 确定 z=z(x,y)，求 \\frac{\\partial^2 z}{\\partial x^2}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先对 $x$ 求一阶偏导解出 $z_x$。\n\n两边对 $x$ 求偏导：$z_x - 1 - y e^z z_x = 0 \\implies z_x = \\frac{1}{1 - y e^z}$。\n\n避坑核心：此时 $y$ 当常数，只有 $z$ 依赖 $x$！\n\n第 2 步：再对 $x$ 求偏导并回代 $z_x$。\n\n$$z_{xx} = \\frac{-(-y e^z z_x)}{(1 - y e^z)^2} = \\frac{y e^z}{(1 - y e^z)^2}\\cdot\\frac{1}{1 - y e^z} = \\frac{y e^z}{(1 - y e^z)^3}$$\n\n避坑核心：对分母 $1-ye^z$ 求导时切记乘 $z_x$，最后再把 $z_x$ 代入化简！\n\n第 3 步：特例 $y=0$ 验算。\n\n$y=0$ 时 $z=x\\Rightarrow z_{xx}=0$，公式分子为 $0$ 完全吻合！\n\n避坑核心：易错提醒：对 $e^z$ 关于 $x$ 求偏导别漏乘 $z_x$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\frac{y e^z}{(1-y e^z)^3}}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:55:08.000Z",
-  "generator": "curated"
+  "text": "三元隐关系确定z的纯二阶偏导\n\n$设 z - x - y e^z = 0 确定 z=z(x,y)，在 1-ye^z\\ne0 时求 \\frac{\\partial^2 z}{\\partial x^2}$\n\n第 1 步　先对 $x$ 求一阶偏导解出 $z_x$\n\n两边对 $x$ 求偏导：$z_x - 1 - y e^z z_x = 0 \\implies z_x = \\frac{1}{1 - y e^z}$。\n\n此时 $y$ 当常数，只有 $z$ 依赖 $x$！\n\n第 2 步　再对 $x$ 求偏导并回代 $z_x$\n\n$$z_{xx} = \\frac{-(-y e^z z_x)}{(1 - y e^z)^2} = \\frac{y e^z}{(1 - y e^z)^2}\\cdot\\frac{1}{1 - y e^z} = \\frac{y e^z}{(1 - y e^z)^3}$$\n\n对分母 $1-ye^z$ 求导时切记乘 $z_x$，最后再把 $z_x$ 代入化简！\n\n第 3 步　特例 $y=0$ 验算\n\n$y=0$ 时 $z=x\\Rightarrow z_{xx}=0$，公式分子为 $0$ 完全吻合！\n\n易错提醒：对 $e^z$ 关于 $x$ 求偏导别漏乘 $z_x$。\n\n结论\n\n$\\frac{y e^z}{(1-y e^z)^3}$",
+  "generatedAt": "2026-12-19T11:48:25.481168+00:00",
+  "generator": "sop-steps"
 }

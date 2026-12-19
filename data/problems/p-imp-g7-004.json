@@ -4,7 +4,7 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "三角商满足齐次结构的代换",
-  "question": "求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$",
+  "question": "在 $\\cos x\\ne0$ 的任一连续区间上求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$",
   "answer": "\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C",
   "source": "同济高数精调题库 · 三角商满足齐次结构的代换",
   "mentor": {

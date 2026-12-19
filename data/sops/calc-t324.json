@@ -76,7 +76,7 @@
   "answer": {
     "latex": "z_x=\\frac{x}{1-z},\\ z_y=\\frac{y}{1-z}",
     "text": "z_x=\\frac{x}{1-z},\\ z_y=\\frac{y}{1-z}",
-    "example": "设方程 x^2+y^2+z^2-2z=0 确定隐函数 z=z(x,y)，求 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}"
+    "example": "设方程 x^2+y^2+z^2-2z=0 确定隐函数 z=z(x,y)，在 z\\ne1 时求 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}"
   },
   "verification": {
     "method": "symbolic",

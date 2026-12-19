@@ -1,7 +1,7 @@
 {
   "teacherId": "songhao",
   "sopId": "calc-t245",
-  "text": "同学们好，我们一起来看看这道「反射后符号相反的定积分」的经典母题：\n\n$$计算定积分 \\int_0^{\\pi/2} \\ln(\\tan x) dx$$\n\n\n第 1 步，先确认收敛性（广义积分防坑）。\n\n在 $x\\to 0^+$ 和 $x\\to \\frac{\\pi}{2}^-$ 时 $|\\ln(\\tan x)|$ 为对数奇性，绝对可积，反常积分收敛。\n\n这里为什么要这样做呢？用 $I=-I\\Rightarrow I=0$ 必须以积分收敛为前提，发散积分不能移项相减！\n\n第 2 步，作反射代换 t=π/2-x。\n\n令 $t=\\frac{\\pi}{2}-x$，由 $\\tan(\\frac{\\pi}{2}-x)=\\cot x=\\frac{1}{\\tan x}$，得：\n$$I = \\int_0^{\\pi/2} \\ln(\\cot x)\\,dx = -\\int_0^{\\pi/2} \\ln(\\tan x)\\,dx = -I$$\n\n这里为什么要这样做呢？反射后整个被积函数恰好反号，构成反对称配对。\n\n第 3 步，移项得出 I=0。\n\n由 $I=-I$ 且 $I$ 有限收敛，立刻得 $2I=0\\Rightarrow I=0$。\n\n这里为什么要这样做呢？易错提醒：切勿在发散积分上套用 $I=-I\\Rightarrow I=0$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{0}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
-  "generatedAt": "2026-12-19T09:47:47.000Z",
-  "generator": "curated"
+  "text": "反射后符号相反的定积分\n\n$计算定积分 \\int_0^{\\pi/2} \\ln(\\tan x) dx$\n\n第 1 步　先确认收敛性（广义积分防坑）\n\n在 $x\\to 0^+$ 和 $x\\to \\frac{\\pi}{2}^-$ 时 $|\\ln(\\tan x)|$ 为对数奇性，绝对可积，反常积分收敛。\n\n用 $I=-I\\Rightarrow I=0$ 必须以积分收敛为前提，发散积分不能移项相减！\n\n第 2 步　作反射代换 t=π/2-x\n\n令 $t=\\frac{\\pi}{2}-x$，由 $\\tan(\\frac{\\pi}{2}-x)=\\cot x=\\frac{1}{\\tan x}$，得：\n$$I = \\int_0^{\\pi/2} \\ln(\\cot x)\\,dx = -\\int_0^{\\pi/2} \\ln(\\tan x)\\,dx = -I$$\n\n反射后整个被积函数恰好反号，构成反对称配对。\n\n第 3 步　移项得出 I=0\n\n由 $I=-I$ 且 $I$ 有限收敛，立刻得 $2I=0\\Rightarrow I=0$。\n\n易错提醒：切勿在发散积分上套用 $I=-I\\Rightarrow I=0$。\n\n结论\n\n$0$",
+  "generatedAt": "2026-12-19T11:08:58.420437+00:00",
+  "generator": "sop-steps"
 }

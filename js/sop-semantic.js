@@ -219,13 +219,22 @@ function createLocalJudge() {
 
     const qg = bigrams(q);
 
-    const scored = candidates.map(c => {
+    const isLimit = /lim|趋于|→|极限/.test(q);
+
+    const scored = candidates.filter(c => {
+      if (isLimit && /积分/.test(c.category) && !/积分|∫|\\int|判敛|敛散/.test(question)) return false;
+      return true;
+    }).map(c => {
       // 只用 subcategory + 前两步标题。scope 太长，会把分母撑爆导致短题永远低分。
       const text = normalizeForSemantic([c.subcategory, ...c.firstSteps].join('|'));
       const tg = bigrams(text);
 
       let hit = 0;
-      for (const g of tg) if (q.includes(g)) hit++;
+      for (const g of tg) {
+        // 括号、标点、变量与 0 拼成的片段以及泛化动作词不提供独立题型证据。
+        if (/^[\dxyz()=→,，+\-\/]+$/.test(g) || g === '求导') continue;
+        if (q.includes(g)) hit++;
+      }
 
       // 两个方向都要看：
       //   covT —— SOP 的描述被题目覆盖了多少（长题、专业题占优）

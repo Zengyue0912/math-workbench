@@ -1,7 +1,7 @@
 {
   "teacherId": "songhao",
   "sopId": "calc-t137",
-  "text": "同学们好，我们一起来看看这道「微分与函数增量的比较」的经典母题：\n\n$$设 y=x^2，求在 x=1 处当 \\Delta x=0.1 时的增量 \\Delta y、微分 dy 及二者之差$$\n\n\n第 1 步，分别按定义计算 $\\Delta y$ 与 $dy$。\n\n$\\Delta y = (1+0.1)^2 - 1^2 = 0.21$；\n$dy = y'(1)\\Delta x = 2(1)\\cdot 0.1 = 0.2$。\n\n这里为什么要这样做呢？$\\Delta y$ 是精确增量，$dy$ 是切线线性主部。\n\n第 2 步，求差并验证高阶无穷小关系。\n\n$$\\Delta y - dy = (\\Delta x)^2 = 0.01 = o(\\Delta x) \\quad (\\Delta x\\to 0)$$\n\n这里为什么要这样做呢？可微的本质就是 $\\Delta y = A\\Delta x + o(\\Delta x)$，误差比 $\\Delta x$ 更高阶。\n\n第 3 步，几何直观收口。\n\n$\\Delta y$ 是曲线纵坐标增量，$dy$ 是切线纵坐标增量，在 $\\Delta x$ 很小时 $dy$ 是 $\\Delta y$ 的最优线性近似。\n\n这里为什么要这样做呢？易错提醒：不要把 $dy$ 误当成 $\\Delta y$，只有线性函数才有 $\\Delta y=dy$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01 = o(\\Delta x)}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
-  "generatedAt": "2026-12-19T09:51:25.000Z",
-  "generator": "curated"
+  "text": "微分与函数增量的比较\n\n$设 y=x^2，求在 x=1 处当 \\Delta x=0.1 时的增量 \\Delta y、微分 dy 及二者之差$\n\n第 1 步　分别按定义计算 $\\Delta y$ 与 $dy$\n\n$\\Delta y = (1+0.1)^2 - 1^2 = 0.21$；\n$dy = y'(1)\\Delta x = 2(1)\\cdot 0.1 = 0.2$。\n\n$\\Delta y$ 是精确增量，$dy$ 是切线线性主部。\n\n第 2 步　求差并验证高阶无穷小关系\n\n一般增量 $h$ 下误差为 $h^2$，当 $h\\to0$ 时有 $h^2=o(h)$。本题代入 $h=0.1$ 得误差 $0.01$。\n\n可微的本质就是 $\\Delta y = A\\Delta x + o(\\Delta x)$，误差比 $\\Delta x$ 更高阶。\n\n第 3 步　几何直观收口\n\n$\\Delta y$ 是曲线纵坐标增量，$dy$ 是切线纵坐标增量，在 $\\Delta x$ 很小时 $dy$ 是 $\\Delta y$ 的最优线性近似。\n\n易错提醒：不要把 $dy$ 误当成 $\\Delta y$，只有线性函数才有 $\\Delta y=dy$。\n\n结论\n\n$\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01$",
+  "generatedAt": "2026-12-19T11:48:25.159353+00:00",
+  "generator": "sop-steps"
 }

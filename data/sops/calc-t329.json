@@ -76,7 +76,7 @@
   "answer": {
     "latex": "u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}",
     "text": "u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}",
-    "example": "设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}"
+    "example": "设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，在 u\\ne v 时求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}"
   },
   "verification": {
     "method": "symbolic",

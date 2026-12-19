@@ -4,7 +4,7 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "多块累次积分合并与换序",
-  "question": "合并累次积分 $\\int_0^1 dx\\int_0^x f(x,y)\\,dy+\\int_1^2 dx\\int_0^{2-x} f(x,y)\\,dy$ 为一个累次积分",
+  "question": "设 $f$ 在所涉区域上连续。合并累次积分 $\\int_0^1 dx\\int_0^x f(x,y)\\,dy+\\int_1^2 dx\\int_0^{2-x} f(x,y)\\,dy$ 为一个累次积分",
   "answer": "\\int_0^1 dy\\int_y^{2-y} f(x,y)\\,dx",
   "source": "同济高数精调题库 · 多块累次积分合并与换序",
   "mentor": {

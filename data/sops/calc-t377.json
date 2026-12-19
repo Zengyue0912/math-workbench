@@ -69,18 +69,18 @@
     },
     {
       "title": "回代 $u=\\frac{y}{x}$ 并验算",
-      "body": "通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！",
+      "body": "由 $\\sin(y/x)=Cx$ 求导可还原原式。应限制 $|Cx|<1$，以避开正切无定义处。分离时除去的 $\\sin u=0$ 对应 $y=k\\pi x$，在 $C=0$ 中补回。",
       "why": "易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！"
     }
   ],
   "answer": {
-    "latex": "\\sin\\frac{y}{x} = C x",
-    "text": "\\sin\\frac{y}{x} = C x",
+    "latex": "\\sin(y/x)=Cx,\\quad x>0,\\quad |Cx|<1",
+    "text": "\\sin(y/x)=Cx,\\quad x>0,\\quad |Cx|<1",
     "example": "求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解"
   },
   "verification": {
     "method": "symbolic",
-    "body": "通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！"
+    "body": "由 $\\sin(y/x)=Cx$ 求导可还原原式。应限制 $|Cx|<1$，以避开正切无定义处。分离时除去的 $\\sin u=0$ 对应 $y=k\\pi x$，在 $C=0$ 中补回。"
   },
   "pitfalls": [
     "令 y=xu 求导漏写 u 错写成 y'=x du/dx",

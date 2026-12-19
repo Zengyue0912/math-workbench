@@ -4,7 +4,7 @@
   "subject": "高数",
   "category": "定积分、变上限积分与反常积分",
   "subcategory": "固定下限变上限函数求导",
-  "question": "设 f 在 x=0 连续，f(0)=0,\\ f'(0)=2，求 \\lim_{x\\to 0}\\frac{\\int_0^x f(t) dt}{x^2}",
+  "question": "设 f 在 x=0 的某邻域内连续，f(0)=0,\\ f'(0)=2，求 \\lim_{x\\to 0}\\frac{\\int_0^x f(t) dt}{x^2}",
   "answer": "1",
   "source": "同济《高等数学》第八版 上册 · 第5章第2节 变上限函数求导（P232） · T254 校准母题",
   "mentor": {
@@ -25,8 +25,8 @@
     "被积函数含 x 时未先换元赶参就直接求导"
   ],
   "bare": {
-    "content": "**【解析】**\n\n本题为 $0/0$ 型极限，使用洛必达法则：\n\n$$\\lim_{x\\to 0}\\frac{\\int_0^x f(t)\\,dt}{x^2} = \\lim_{x\\to 0}\\frac{f(x)}{2x}$$\n\n再使用一次洛必达法则得：\n\n$$= \\lim_{x\\to 0}\\frac{f'(x)}{2} = \\frac{f'(0)}{2} = \\frac{2}{2} = 1$$\n\n**【答案】**\n\n$$1$$",
-    "model": "夸克拍题对照",
+    "content": "**【解析】**\n\n把积分中的函数写成线性主项与余项。\n\n由导数定义，$f(t)=2t+t\\varepsilon(t)$，其中 $\\varepsilon(t)\\to0$，取 $\\varepsilon(0)=0$。\n\n主项积分为 $x^2$。余项积分的绝对值至多为 $\\frac{x^2}2\\sup_{\\lvert t\\rvert\\le\\lvert x\\rvert}\\lvert\\varepsilon(t)\\rvert=o(x^2)$。\n\n除以 $x^2$ 得 $1+o(1)$，左右极限一致。\n\n**【答案】**\n\n$1$",
+    "model": "独立编写",
     "at": "2026-12-15",
     "gaps": [
       "仅一点可导时违规使用第二次洛必达写 f'(x)",

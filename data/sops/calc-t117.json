@@ -74,9 +74,9 @@
     }
   ],
   "answer": {
-    "latex": "\\frac{3}{4t}",
-    "text": "\\frac{3}{4t}",
-    "example": "设 x=t^2,\\ y=t^3，求 \\frac{d^2y}{dx^2}"
+    "latex": "\\frac{3}{4t}\\quad(t\\ne0)",
+    "text": "\\frac{3}{4t}\\quad(t\\ne0)",
+    "example": "设 x=t^2,\\ y=t^3，t\\ne0，求 \\frac{d^2y}{dx^2}"
   },
   "verification": {
     "method": "symbolic",

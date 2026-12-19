@@ -43,9 +43,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "圆心不在原点的圆域积分",
-    "question": "计算二重积分 $\\iint\\limits_D \\sqrt{x^2+y^2}\\,d\\sigma$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 4\\}$",
-    "answer": "\\dfrac{16\\pi}{3}",
-    "source": "同济高数精调题库 · 圆域积分",
+    "question": "计算 $\\iint_D\\sqrt{x^2+y^2}\\,d\\sigma$，其中 $D=\\{(x,y)\\mid(x-1)^2+y^2\\le1\\}$。",
+    "answer": "\\frac{32}{9}",
+    "source": "T361 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -97,7 +97,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "直线与圆共同围域的极坐标积分",
-    "question": "计算二重积分 $\\iint\\limits_D x\\,d\\sigma$，其中 $D$ 由圆 $x^2+y^2=2x$ 与直线 $y=x$ 在第一象限围成（$y\\le x$ 部分）",
+    "question": "计算 $\\iint_D x\\,d\\sigma$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le2x,\\ 0\\le y\\le x\\}$。",
     "answer": "\\dfrac{\\pi}{4}+\\dfrac{2}{3}",
     "source": "同济高数精调题库 · 直线与圆共同围域",
     "mentor": {
@@ -124,7 +124,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "直角坐标与极坐标累次式互化",
-    "question": "将直角坐标累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}}f(x^2+y^2)\\,dy$ 化为极坐标累次积分",
+    "question": "设 $f$ 在所涉区域上连续。将直角坐标累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}}f(x^2+y^2)\\,dy$ 化为极坐标累次积分",
     "answer": "\\int_0^{\\frac{\\pi}{2}}d\\theta\\int_0^1 f(r^2)\\,r\\,dr",
     "source": "同济高数精调题库 · 直角与极坐标累次式互化",
     "mentor": {
@@ -259,9 +259,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "参数决定区域是否为空的积分",
-    "question": "设 $D_a=\\{(x,y)\\mid x^2+y^2\\le 1,\\,x+y\\ge a\\}$，确定使 $D_a$ 非空（面积大于 $0$）的参数 $a$ 的范围",
-    "answer": "a<\\sqrt{2}",
-    "source": "同济高数精调题库 · 参数决定区域是否为空的积分",
+    "question": "设 $D_a=\\{(x,y)\\mid x^2+y^2\\le1,\\ x+y\\ge a\\}$。分别求区域非空和区域面积为正的参数范围。",
+    "answer": "\\text{非空 }a\\le\\sqrt2,\\quad\\text{面积为正 }a<\\sqrt2",
+    "source": "T369 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -664,7 +664,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "三角形区域换序",
-    "question": "交换累次积分 $\\int_0^1 dx\\int_x^1 f(x,y)\\,dy$ 的积分次序",
+    "question": "设 $f$ 在所涉区域上连续。交换累次积分 $\\int_0^1 dx\\int_x^1 f(x,y)\\,dy$ 的积分次序",
     "answer": "\\int_0^1 dy\\int_0^y f(x,y)\\,dx",
     "source": "同济高数精调题库 · 三角形区域换序",
     "mentor": {
@@ -745,7 +745,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "圆弧围域换序",
-    "question": "交换累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}} f(x,y)\\,dy$ 的积分次序",
+    "question": "设 $f$ 在所涉区域上连续。交换累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}} f(x,y)\\,dy$ 的积分次序",
     "answer": "\\int_0^1 dy\\int_0^{\\sqrt{1-y^2}} f(x,y)\\,dx",
     "source": "同济高数精调题库 · 圆弧围域换序",
     "mentor": {
@@ -772,7 +772,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "多块累次积分合并与换序",
-    "question": "合并累次积分 $\\int_0^1 dx\\int_0^x f(x,y)\\,dy+\\int_1^2 dx\\int_0^{2-x} f(x,y)\\,dy$ 为一个累次积分",
+    "question": "设 $f$ 在所涉区域上连续。合并累次积分 $\\int_0^1 dx\\int_0^x f(x,y)\\,dy+\\int_1^2 dx\\int_0^{2-x} f(x,y)\\,dy$ 为一个累次积分",
     "answer": "\\int_0^1 dy\\int_y^{2-y} f(x,y)\\,dx",
     "source": "同济高数精调题库 · 多块累次积分合并与换序",
     "mentor": {
@@ -799,7 +799,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "抛物线与直线围域换序",
-    "question": "交换累次积分 $\\int_0^1 dx\\int_{x^2}^{x} f(x,y)\\,dy$ 的积分次序",
+    "question": "设 $f$ 在所涉区域上连续。交换累次积分 $\\int_0^1 dx\\int_{x^2}^{x} f(x,y)\\,dy$ 的积分次序",
     "answer": "\\int_0^1 dy\\int_y^{\\sqrt{y}} f(x,y)\\,dx",
     "source": "同济高数精调题库 · 抛物线与直线围域换序",
     "mentor": {
@@ -826,7 +826,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "二重积分",
     "subcategory": "指数或对数曲线围域换序",
-    "question": "交换累次积分 $\\int_0^1 dx\\int_1^{e^x} f(x,y)\\,dy$ 的积分次序",
+    "question": "设 $f$ 在所涉区域上连续。交换累次积分 $\\int_0^1 dx\\int_1^{e^x} f(x,y)\\,dy$ 的积分次序",
     "answer": "\\int_1^e dy\\int_{\\ln y}^{1} f(x,y)\\,dx",
     "source": "同济高数精调题库 · 指数或对数曲线围域换序",
     "mentor": {
@@ -1987,9 +1987,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "数列极限",
     "subcategory": "非等距分割的积分和极限",
-    "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{1}{\\sqrt{n^2+k}}$",
-    "answer": "1",
-    "source": "同济高数精调题库 · 非等距积分和极限",
+    "question": "求极限 $\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac{2k-1}{n^2}e^{k^2/n^2}$。",
+    "answer": "e-1",
+    "source": "T090 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -2365,9 +2365,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "中值定理与微分证明",
     "subcategory": "由导数恒零证明函数恒等",
-    "question": "设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0,\\,f(1)=1$，证明存在 $\\xi\\in(0,1)$ 使得 $f'(\\xi)=1$",
-    "answer": "\\text{构造恒等差函数 } F(x)=f(x)-x \\text{，由罗尔定理即证}",
-    "source": "同济高数精调题库 · 恒等差函数",
+    "question": "设 $f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，且 $f(0)=0$，对内部各点有 $f'(x)=1$。证明 $f(x)=x$ 在整个区间成立。",
+    "answer": "f(x)=x\\quad(0\\le x\\le1)",
+    "source": "T201 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -2392,9 +2392,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "中值定理与微分证明",
     "subcategory": "含参数辅助函数证明等式",
-    "question": "设 $f(x)$ 在 $[0,1]$ 上连续、$(0,1)$ 内可导，且 $f(0)=0,\\,f(1)=1$，证明存在 $\\xi\\in(0,1)$ 使得 $f'(\\xi)=2\\xi$",
-    "answer": "\\text{构造含参辅助函数 } F(x)=f(x)-x^2 \\text{，由罗尔定理得证}",
-    "source": "同济高数精调题库 · 含参辅助函数",
+    "question": "设 $f$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，$f(0)=0$，$f(1)=1$。证明对任意实数 $p>1$，存在 $\\xi\\in(0,1)$ 使 $f^\\prime(\\xi)=p\\xi^{p-1}$。",
+    "answer": "\\exists\\,\\xi\\in(0,1),\\quad f^\\prime(\\xi)=p\\xi^{p-1}",
+    "source": "T202 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -2770,7 +2770,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "中值定理与微分证明",
     "subcategory": "目标含f''与低阶项的高阶辅助构造",
-    "question": "设 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$，证明存在 $\\xi\\in(0,1)$ 使 $f''(\\xi)+2f'(\\xi)=0$（已知 $f'(0)=f'(1)=0$）",
+    "question": "设 f 在 [0,1] 上二阶可导且 f'(0)=f'(1)=0，证明存在 \\xi\\in(0,1) 使 f''(\\xi)+2f'(\\xi)=0",
     "answer": "\\text{构造 } F(x)=e^{2x}f'(x) \\text{，由罗尔定理得证}",
     "source": "同济高数精调题库 · 目标含f'与低阶项的高阶辅助构造",
     "mentor": {
@@ -3040,7 +3040,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "不定积分",
     "subcategory": "三角商满足齐次结构的代换",
-    "question": "求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$",
+    "question": "在 $\\cos x\\ne0$ 的任一连续区间上求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$",
     "answer": "\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C",
     "source": "同济高数精调题库 · 三角商满足齐次结构的代换",
     "mentor": {
@@ -5113,7 +5113,7 @@ const CLASSIC_PROBLEMS = [
     "category": "函数、连续与间断",
     "subcategory": "指数型分段极限决定间断点",
     "question": "求 f(x)=\\lim_{n\\to\\infty}\\frac{1+x^{2n}}{1+x^{2n+2}} 的表达式并判别间断点类型",
-    "answer": "x=\\pm 1 为跳跃间断点",
+    "answer": "f(x)=\\begin{cases}1,&|x|\\le1\\\\x^{-2},&|x|>1\\end{cases}\\quad\\text{处处连续}",
     "source": "同济《高等数学》第八版 · 第1章 函数与极限（P1-P67） · T030 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -5136,8 +5136,8 @@ const CLASSIC_PROBLEMS = [
       "未核对分界点左右极限就盲判间断"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$x=\\pm 1 为跳跃间断点$$\n\n**【答案】**\n\n$$x=\\pm 1 为跳跃间断点$$",
-      "model": "裸 AI 对照",
+      "content": "**【解析】**\n\n先看 $x^{2n}$ 的极限，再检查两个边界。\n\n当 $|x|<1$ 时高次幂趋零。若 $|x|=1$，分子与分母都等于 2。这两种情形都得到 1。\n\n当 $|x|>1$ 时同除以 $x^{2n}$，得 $(x^{-2n}+1)/(x^{-2n}+x^2)\\to1/x^2$。\n\n外侧分支在 $x=\\pm1$ 的极限都为 1，正好接上内侧常值。\n\n**【答案】**\n\n$f(x)=\\begin{cases}1,&|x|\\le1\\\\x^{-2},&|x|>1\\end{cases}\\quad\\text{处处连续}$",
+      "model": "常规解法",
       "at": "2026-12-19",
       "gaps": [
         "未分 |x|<1、|x|=1、|x|>1 三支讨论",
@@ -5792,8 +5792,8 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "一元导数、微分与高阶求导",
     "subcategory": "含振荡项的原点可导性",
-    "question": "讨论 f(x)=\\begin{cases} x^p\\sin\\frac{1}{x}, & x\\neq 0 \\\\ 0, & x=0 \\end{cases} 在 x=0 处连续与可导的参数 p 范围",
-    "answer": "p>0 连续；p>1 可导",
+    "question": "设 p 为实数，讨论 f(x)=\\begin{cases} |x|^p\\sin\\frac{1}{x}, & x\\neq 0 \\\\ 0, & x=0 \\end{cases} 在 x=0 处连续与可导的参数 p 范围",
+    "answer": "p>0\\ \\text{时且仅此时连续，}\\quad p>1\\ \\text{时且仅此时可导}",
     "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110） · T102 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -5816,8 +5816,8 @@ const CLASSIC_PROBLEMS = [
       "混淆 p>1 可导与 p>2 导函数连续"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$p>0 连续；p>1 可导$$\n\n**【答案】**\n\n$$p>0 连续；p>1 可导$$",
-      "model": "裸 AI 对照",
+      "content": "**【解析】**\n\n连续看函数值，可导看差商。\n\n若 $p>0$，绝对值被 $|x|^p$ 控制，趋于零。若 $p\\le0$，沿 $x_n=1/(2n\\pi+\\pi/2)$ 函数值至少为 1，故不连续。\n\n差商为 $\\operatorname{sgn}(x)|x|^{p-1}\\sin(1/x)$。若 $p>1$，绝对值至多为 $|x|^{p-1}$，极限为零。若 $p\\le1$，沿上述正数列差商至少为 1，沿 $1/(n\\pi)$ 又恒为零，因此不可导。\n\n**【答案】**\n\n$p>0\\ \\text{时且仅此时连续，}\\quad p>1\\ \\text{时且仅此时可导}$",
+      "model": "常规解法",
       "at": "2026-12-19",
       "gaps": [
         "对 x≠0 表达式直接求导取极限来判 f'(0)，漏掉 1<p≤2 区间",
@@ -6392,8 +6392,8 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "一元导数、微分与高阶求导",
     "subcategory": "参数曲线的二阶导数",
-    "question": "设 x=t^2,\\ y=t^3，求 \\frac{d^2y}{dx^2}",
-    "answer": "\\frac{3}{4t}",
+    "question": "设 x=t^2,\\ y=t^3，t\\ne0，求 \\frac{d^2y}{dx^2}",
+    "answer": "\\frac{3}{4t}\\quad(t\\ne0)",
     "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110） · T117 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -6416,8 +6416,8 @@ const CLASSIC_PROBLEMS = [
       "对 t 求导后忘记再除以 x'(t)"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{3}{4t}$$\n\n**【答案】**\n\n$$\\frac{3}{4t}$$",
-      "model": "裸 AI 对照",
+      "content": "**【解析】**\n\n同一参数点处，求一次关于 $x$ 的导数，就要除一次 $dx/dt$。\n\n$x^\\prime(t)=2t$，$y^\\prime(t)=3t^2$，因此 $dy/dx=3t/2$。\n\n将斜率对 $t$ 求导得 $3/2$，再除以 $2t$。零参数处不能这样约分。\n\n**【答案】**\n\n$\\frac{3}{4t}\\quad(t\\ne0)$",
+      "model": "常规解法",
       "at": "2026-12-19",
       "gaps": [
         "把参数二阶导错算成 y''(t)/x''(t)",
@@ -7193,7 +7193,7 @@ const CLASSIC_PROBLEMS = [
     "category": "一元导数、微分与高阶求导",
     "subcategory": "微分与函数增量的比较",
     "question": "设 y=x^2，求在 x=1 处当 \\Delta x=0.1 时的增量 \\Delta y、微分 dy 及二者之差",
-    "answer": "\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01 = o(\\Delta x)",
+    "answer": "\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01",
     "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110） · T137 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -7214,16 +7214,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "混淆函数增量 Δy 与微分 dy",
       "误以为 Δy-dy 一定是 0"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01 = o(\\Delta x)$$\n\n**【答案】**\n\n$$\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01 = o(\\Delta x)$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "混淆函数增量 Δy 与微分 dy",
-        "误以为 Δy-dy 一定是 0"
-      ]
-    }
+    ]
   },
 
   {
@@ -9323,7 +9314,7 @@ const CLASSIC_PROBLEMS = [
     "category": "不定积分",
     "subcategory": "分段函数的连续原函数拼接",
     "question": "求分段函数 f(x)=\\begin{cases} 2x, & x<1 \\\\ 3x^2, & x\\ge 1 \\end{cases} 的全体原函数（若不存在则说明）",
-    "answer": "x=1 处有跳跃间断点，在 R 上无全局原函数；若改 f(x)=2x(x<1), 2(x≥1) 则连续原函数为 F(x)=x^2+C(x<1), 2x-1+C(x≥1)",
+    "answer": "\\text{在整个实轴上不存在原函数}",
     "source": "同济《高等数学》第八版 · 第4章第1节 原函数连续性（P181） · T235 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -9346,8 +9337,8 @@ const CLASSIC_PROBLEMS = [
       "两段积分直接共用同一个常数 C 导致原函数在分界点断开"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$x=1 处有跳跃间断点，在 R 上无全局原函数；若改 f(x)=2x(x<1), 2(x≥1) 则连续原函数为 F(x)=x^2+C(x<1), 2x-1+C(x≥1)$$\n\n**【答案】**\n\n$$x=1 处有跳跃间断点，在 R 上无全局原函数；若改 f(x)=2x(x<1), 2(x≥1) 则连续原函数为 F(x)=x^2+C(x<1), 2x-1+C(x≥1)$$",
-      "model": "裸 AI 对照",
+      "content": "**【解析】**\n\n先尝试拼接两段原函数。\n\n两边分别可积得 $x^2+C_1$ 和 $x^3+C_2$，即便接成连续函数，连接点的左右导数仍分别为 2 和 3。\n\n连接处不可导，无法得到全实轴上的原函数。\n\n**【答案】**\n\n$\\text{在整个实轴上不存在原函数}$",
+      "model": "常规解法",
       "at": "2026-12-19",
       "gaps": [
         "未检验分段点是否存在跳跃间断点就盲目强拼原函数",
@@ -9383,8 +9374,8 @@ const CLASSIC_PROBLEMS = [
       "下限代入漏加括号或误把 e^0、e^1 当 0"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接求原函数并代入上下限：\n\n$$\\int_1^2 \\left(3x^2 - \\frac{2}{x} + e^x\\right)dx = \\Big[x^3 - 2\\ln x + e^x\\Big]_1^2$$\n\n代入上限 $2$ 和下限 $1$：\n\n$$= (8 - 2\\ln 2 + e^2) - (1 - 0 + e) = 7 - 2\\ln 2 + e^2 - e$$\n\n**【答案】**\n\n$$7 - 2\\ln 2 + e^2 - e$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n逐项取原函数，再代入上下限。\n\n在 $[1,2]$ 上 $x>0$，原函数为 $F(x)=x^3-2\\ln x+e^x$。\n\n上端为 $8-2\\ln2+e^2$，下端为 $1+e$，两者相减。\n\n**【答案】**\n\n$7 - 2\\ln 2 + e^2 - e$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "未检查闭区间内是否存在瑕点就直接套公式",
@@ -9423,8 +9414,8 @@ const CLASSIC_PROBLEMS = [
       "去根号 $\\sqrt{\\cos^2 t}=|\\cos t|$ 未核对区间符号"
     ],
     "bare": {
-      "content": "**【解析】**\n\n令 $x=\\sin t$，则 $dx=\\cos t\\,dt$，积分限变为 $0$ 到 $\\frac{\\pi}{2}$：\n\n$$\\int_0^1 \\sqrt{1-x^2}\\,dx = \\int_0^{\\pi/2} \\cos^2 t\\,dt = \\int_0^{\\pi/2} \\frac{1+\\cos 2t}{2}\\,dt = \\left[\\frac{t}{2}+\\frac{\\sin 2t}{4}\\right]_0^{\\pi/2} = \\frac{\\pi}{4}$$\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n把根式看作单位圆的上半部。\n\n令 $y=\\sqrt{1-x^2}$，则 $x^2+y^2=1$，且 $x,y\\ge0$。\n\n所求面积是半径为 $1$ 的圆面积的四分之一。\n\n**【答案】**\n\n$\\frac{\\pi}{4}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "换元后忘记同步更换上下限",
@@ -9583,8 +9574,8 @@ const CLASSIC_PROBLEMS = [
       "把非原点对称区间 [0,π] 误当奇偶对称区间"
     ],
     "bare": {
-      "content": "**【解析】**\n\n因为积分区间 $[-1,1]$ 关于原点对称，且被积函数 $f(x)=\\frac{x^3\\cos x+x}{1+x^2}$ 为奇函数，所以：\n\n$$\\int_{-1}^1 \\frac{x^3\\cos x+x}{1+x^2}\\,dx = 0$$\n\n**【答案】**\n\n$$0$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先检查分母，再看奇偶性。\n\n分母 $1+x^2>0$ 且为偶函数。分子中 $x^3\\cos x$ 和 $x$ 都是奇函数。\n\n整个分式连续且为奇函数，关于原点对称的两段积分相消。\n\n**【答案】**\n\n$0$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "未验证区间内无发散瑕点就直接用奇函数归零",
@@ -9603,7 +9594,7 @@ const CLASSIC_PROBLEMS = [
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "偶函数对称区间积分",
     "question": "计算定积分 \\int_{-1}^{1} (x^2 + \\sin x)\\sqrt{1-x^2} dx",
-    "answer": "\\frac{\\pi}{4}",
+    "answer": "\\frac{\\pi}{8}",
     "source": "同济《高等数学》第八版 上册 · 第5章第3节 对称区间奇偶性（P244） · T242 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -9623,8 +9614,8 @@ const CLASSIC_PROBLEMS = [
       "未拆分整体非奇非偶函数就放弃奇偶性"
     ],
     "bare": {
-      "content": "**【解析】**\n\n由奇偶性消去奇函数部分，得：\n\n$$I = 2\\int_0^1 x^2\\sqrt{1-x^2}\\,dx$$\n\n令 $x=\\sin t$，直接套公式得 $I = 2\\int_0^{\\pi/2}\\sin^2 t\\cos^2 t\\,dt = \\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先消去奇函数项，再用二倍角降幂。\n\n$\\sin x\\sqrt{1-x^2}$ 为奇函数，剩余部分给出 $I=2\\int_0^1 x^2\\sqrt{1-x^2}\\,dx$。\n\n令 $x=\\sin t$，则 $dx=\\cos t\\,dt$，根式为 $\\cos t$。于是 $I=2\\int_0^{\\pi/2}\\sin^2t\\cos^2t\\,dt$。\n\n用 $2\\sin^2t\\cos^2t=(1-\\cos4t)/4$，积分得 $[t/4-\\sin(4t)/16]_0^{\\pi/2}$。\n\n**【答案】**\n\n$\\frac{\\pi}{8}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "偶函数折半区间后漏乘系数 2",
@@ -9703,8 +9694,8 @@ const CLASSIC_PROBLEMS = [
       "分母在区间内有零点时盲目相加"
     ],
     "bare": {
-      "content": "**【解析】**\n\n令 $t=\\frac{\\pi}{2}-x$，得 $I = \\int_0^{\\pi/2} \\frac{\\cos x}{\\sin x+\\cos x}\\,dx$。\n\n两式相加得 $2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}$，故 $I = \\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n用互余角把两个分子凑成分母。\n\n令 $t=\\pi/2-x$，原积分也等于 $\\int_0^{\\pi/2}\\frac{\\cos t}{\\sin t+\\cos t}\\,dt$。\n\n两式相加，分母始终为正，$2I=\\int_0^{\\pi/2}1\\,dt=\\pi/2$。\n\n**【答案】**\n\n$\\frac{\\pi}{4}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "相加得 2I 后忘记除以 2",
@@ -9743,8 +9734,8 @@ const CLASSIC_PROBLEMS = [
       "倒数取对数漏掉负号"
     ],
     "bare": {
-      "content": "**【解析】**\n\n令 $t=\\frac{\\pi}{2}-x$，则：\n\n$$I = \\int_0^{\\pi/2} \\ln(\\cot x)\\,dx = -\\int_0^{\\pi/2} \\ln(\\tan x)\\,dx = -I$$\n\n所以 $2I=0$，即 $I=0$。\n\n**【答案】**\n\n$$0$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先判两端可积，再反射。\n\n在零点附近 $\\ln(\\tan x)=\\ln x+o(1)$，而 $\\int_0^1\\lvert\\ln x\\rvert\\,dx=1$。右端令 $u=\\pi/2-x$ 后得到相反数，也绝对可积。\n\n反射后 $\\ln(\\tan x)$ 变为 $-\\ln(\\tan u)$，所以 $I=-I$。\n\n**【答案】**\n\n$0$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "未核验反常积分收敛性就直接移项得 0",
@@ -9783,8 +9774,8 @@ const CLASSIC_PROBLEMS = [
       "遗忘 $\\int_0^{\\pi/2}\\ln\\sin x\\,dx=-\\frac{\\pi}{2}\\ln 2$ 的负号"
     ],
     "bare": {
-      "content": "**【解析】**\n\n令 $t=\\pi-x$，相加得 $2I = \\int_0^{\\pi}\\ln(\\sin^2 x)\\,dx = 2\\int_0^{\\pi}\\ln(\\sin x)\\,dx$。\n\n由已知结论 $\\int_0^{\\pi/2}\\ln(\\sin x)\\,dx = -\\frac{\\pi}{2}\\ln 2$，得 $I = -\\pi\\ln 2$。\n\n**【答案】**\n\n$$-\\pi\\ln 2$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n用半角公式化为对数余弦积分。\n\n$1+\\cos x=2\\cos^2(x/2)$，右端只有可积的对数奇性。令 $J=\\int_0^{\\pi/2}\\ln(\\cos t)\\,dt$，则 $I=\\pi\\ln2+4J$。\n\n互余代换给出 $J=\\int_0^{\\pi/2}\\ln(\\sin t)\\,dt$。相加得 $2J=\\int_0^{\\pi/2}\\ln(\\sin 2t)\\,dt-\\frac\\pi2\\ln2$。\n\n令 $u=2t$，由对称性第一项等于 $J$，故 $J=-\\frac\\pi2\\ln2$。代回即得。\n\n**【答案】**\n\n$-\\pi\\ln 2$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "拆分后半区间换元漏写负号或伸缩系数",
@@ -9802,9 +9793,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "三角互余代换",
-    "question": "计算定积分 \\int_0^{\\pi/2} \\frac{\\sin^3 x}{\\sin^3 x + \\cos^3 x} dx",
-    "answer": "\\frac{\\pi}{4}",
-    "source": "同济《高等数学》第八版 上册 · 第5章第3节 三角互余代换（P243） · T247 校准母题",
+    "question": "计算定积分 I=\\int_0^{\\pi/2}\\frac{\\sin^2x}{(\\sin x+\\cos x)^2}\\,dx",
+    "answer": "\\frac12",
+    "source": "T247 · 自编互余代换练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -9819,16 +9810,16 @@ const CLASSIC_PROBLEMS = [
     "rounds": 2,
     "taught": "2026-12-14",
     "bareGaps": [
-      "非 [0,π/2] 区间盲目套用互余公式",
-      "忘记把 2I 除以 2"
+      "平方和与和的平方不同",
+      "相加后仍要除以 2"
     ],
     "bare": {
-      "content": "**【解析】**\n\n由对称性知 $\\int_0^{\\pi/2}\\frac{\\sin^3 x}{\\sin^3 x+\\cos^3 x}\\,dx = \\int_0^{\\pi/2}\\frac{\\cos^3 x}{\\sin^3 x+\\cos^3 x}\\,dx$，两式相加得 $2I=\\frac{\\pi}{2}$，所以 $I=\\frac{\\pi}{4}$。\n\n**【答案】**\n\n$$\\frac{\\pi}{4}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n直接令 $u=\\tan x$，化为有理函数积分。\n\n得到 $I=\\int_0^\\infty\\frac{u^2}{(1+u)^2(1+u^2)}du$。\n\n部分分式分解后，原函数为 $-\\frac12\\ln(1+u)-\\frac1{2(1+u)}+\\frac14\\ln(1+u^2)$。\n\n合并对数得 $\\frac14\\ln\\frac{1+u^2}{(1+u)^2}$，上端极限为零，下端原函数值为 $-1/2$。\n\n**【答案】**\n\n$\\frac12$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
-        "非 [0,π/2] 区间盲目套用互余公式",
-        "忘记把 2I 除以 2"
+        "平方和与和的平方不同",
+        "相加后仍要除以 2"
       ]
     },
     "finalized": "2026-12-19",
@@ -9859,15 +9850,15 @@ const CLASSIC_PROBLEMS = [
     "rounds": 2,
     "taught": "2026-12-14",
     "bareGaps": [
-      "误把 |sin x| 的周期当成 2π",
+      "把 2π 误认作最小正周期",
       "余区间漏算或平移区间时写错上下限"
     ],
     "bare": {
-      "content": "**【解析】**\n\n因为 $|\\sin x|$ 周期为 $\\pi$，故：\n\n$$\\int_0^{2\\pi} |\\sin x|\\,dx = 2\\int_0^{\\pi} \\sin x\\,dx = 2\\Big[-\\cos x\\Big]_0^{\\pi} = 4$$\n\n**【答案】**\n\n$$4$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n把绝对值正弦拆成两个相同的波峰。\n\n$\\lvert\\sin(x+\\pi)\\rvert=\\lvert\\sin x\\rvert$，原区间恰有两个最小正周期。\n\n在 $[0,\\pi]$ 上正弦非负，一个周期积分为 $[-\\cos x]_0^\\pi=2$，总计 $2\\times2$。\n\n**【答案】**\n\n$4$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
-        "误把 |sin x| 的周期当成 2π",
+        "把 2π 误认作最小正周期",
         "余区间漏算或平移区间时写错上下限"
       ]
     },
@@ -9903,8 +9894,8 @@ const CLASSIC_PROBLEMS = [
       "移项合并系数算错"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接应用华里士（点火）公式，得递推式 $I_n = \\frac{n-1}{n}I_{n-2}$，代入 $n=4$：\n\n$$I_4 = \\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2} = \\frac{3\\pi}{16}$$\n\n**【答案】**\n\n$$I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n留一个正弦因子做分部积分。\n\n取 $u=\\sin^{n-1}x$，$dv=\\sin x\\,dx$。当 $n\\ge2$ 时两端乘积均为零。\n\n故 $I_n=(n-1)\\int_0^{\\pi/2}\\sin^{n-2}x(1-\\sin^2x)\\,dx=(n-1)(I_{n-2}-I_n)$。\n\n移项得 $nI_n=(n-1)I_{n-2}$。从 $I_0=\\pi/2$ 递推到 $I_2=\\pi/4$，再乘 $3/4$。\n\n**【答案】**\n\n$I_n=\\frac{n-1}{n}I_{n-2},\\quad I_4=\\frac{3\\pi}{16}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "华里士公式奇偶次幂末尾因子 π/2 与 1 混淆",
@@ -9983,8 +9974,8 @@ const CLASSIC_PROBLEMS = [
       "两个不同和式相乘时误当成同一和式平方"
     ],
     "bare": {
-      "content": "**【解析】**\n\n利用三角函数系在 $[0,2\\pi]$ 上的正交性，交叉项积分为 $0$，每一项 $\\int_0^{2\\pi}\\cos^2 kx\\,dx = \\pi$，共 $n$ 项，故结果为 $n\\pi$。\n\n**【答案】**\n\n$$n\\pi$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n展开平方，分别计算同频项和异频项。\n\n当 $j\\ne k$ 时，$2\\cos jx\\cos kx=\\cos((j-k)x)+\\cos((j+k)x)$，两项在整周期上积分均为零。\n\n当 $j=k$ 时，$\\cos^2kx=(1+\\cos(2kx))/2$，每项积分为 $\\pi$。同频项共 $n$ 个。\n\n**【答案】**\n\n$n\\pi$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "混淆 [0,2π] 与 [0,π] 上的平方积分值",
@@ -10023,8 +10014,8 @@ const CLASSIC_PROBLEMS = [
       "代数方程通分计算出错未回代验算"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接积分得 $\\frac{a}{3}+\\frac{b}{2}+1=2$，即 $2a+3b=6$。联立 $a+b=3$，解得 $a=3,\\ b=0$。\n\n**【答案】**\n\n$$a=3,\\ b=0$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n积分后得到关于系数的第二个方程。\n\n逐项积分得 $a/3+b/2+1=2$，即 $2a+3b=6$。\n\n减去 $2(a+b)=6$ 得 $b=0$，于是 $a=3$。\n\n**【答案】**\n\n$a=3,\\ b=0$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "混淆积分变量与参数",
@@ -10063,8 +10054,8 @@ const CLASSIC_PROBLEMS = [
       "累加求和的起止下标错位导致差首末项"
     ],
     "bare": {
-      "content": "**【解析】**\n\n由 $f(x)=\\frac{1}{x}$ 单调递减，有 $\\frac{1}{k+1}<\\int_k^{k+1}\\frac{dx}{x}<\\frac{1}{k}$。累加求和即可得：\n\n$$\\ln(n+1) < \\sum_{k=1}^n \\frac{1}{k} < 1+\\ln n$$\n\n**【答案】**\n\n$$\\ln(n+1) < \\sum_{k=1}^n \\frac{1}{k} < 1+\\ln n$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n用递减函数的左右矩形夹住面积。\n\n在 $[k,k+1]$ 上，$\\frac1{k+1}<\\int_k^{k+1}\\frac{dx}{x}<\\frac1k$。\n\n对右边不等式从 $1$ 累加到 $n$，得 $\\ln(n+1)<H_n$，其中 $H_n=\\sum_{k=1}^n1/k$。\n\n对左边不等式从 $1$ 累加到 $n-1$，得 $H_n-1<\\ln n$。\n\n**【答案】**\n\n$\\ln(n+1) < \\sum_{k=1}^n \\frac{1}{k} < 1 + \\ln n$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "递增/递减函数上下界方向写反",
@@ -10082,7 +10073,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "固定下限变上限函数求导",
-    "question": "设 f 在 x=0 连续，f(0)=0,\\ f'(0)=2，求 \\lim_{x\\to 0}\\frac{\\int_0^x f(t) dt}{x^2}",
+    "question": "设 f 在 x=0 的某邻域内连续，f(0)=0,\\ f'(0)=2，求 \\lim_{x\\to 0}\\frac{\\int_0^x f(t) dt}{x^2}",
     "answer": "1",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 变上限函数求导（P232） · T254 校准母题",
     "mentor": {
@@ -10103,8 +10094,8 @@ const CLASSIC_PROBLEMS = [
       "被积函数含 x 时未先换元赶参就直接求导"
     ],
     "bare": {
-      "content": "**【解析】**\n\n本题为 $0/0$ 型极限，使用洛必达法则：\n\n$$\\lim_{x\\to 0}\\frac{\\int_0^x f(t)\\,dt}{x^2} = \\lim_{x\\to 0}\\frac{f(x)}{2x}$$\n\n再使用一次洛必达法则得：\n\n$$= \\lim_{x\\to 0}\\frac{f'(x)}{2} = \\frac{f'(0)}{2} = \\frac{2}{2} = 1$$\n\n**【答案】**\n\n$$1$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n把积分中的函数写成线性主项与余项。\n\n由导数定义，$f(t)=2t+t\\varepsilon(t)$，其中 $\\varepsilon(t)\\to0$，取 $\\varepsilon(0)=0$。\n\n主项积分为 $x^2$。余项积分的绝对值至多为 $\\frac{x^2}2\\sup_{\\lvert t\\rvert\\le\\lvert x\\rvert}\\lvert\\varepsilon(t)\\rvert=o(x^2)$。\n\n除以 $x^2$ 得 $1+o(1)$，左右极限一致。\n\n**【答案】**\n\n$1$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "仅一点可导时违规使用第二次洛必达写 f'(x)",
@@ -10202,8 +10193,8 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "两端非线性变化的积分求导",
-    "question": "求 F(x)=\\int_{x}^{x^2} \\ln(1+t) dt 的导数 F'(x) 及 F'(1)",
-    "answer": "F'(x)=2x\\ln(1+x^2)-\\ln(1+x),\\quad F'(1)=\\ln 2",
+    "question": "设 x>-1，求 F(x)=\\int_{x}^{x^2} \\ln(1+t) dt 的导数 F'(x) 及 F'(1)",
+    "answer": "F'(x)=2x\\ln(1+x^2)-\\ln(1+x)\\ (x>-1),\\quad F'(1)=\\ln 2",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 双非线性变限与含参全公式（P232） · T257 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -10223,8 +10214,8 @@ const CLASSIC_PROBLEMS = [
       "被积含参时漏掉含参求导项且仅在退化点 x=1 验算未发现"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接套用莱布尼茨求导公式：\n\n$$F'(x) = \\ln(1+x^2)\\cdot 2x - \\ln(1+x)\\cdot 1 = 2x\\ln(1+x^2) - \\ln(1+x)$$\n\n代入 $x=1$ 得 $F'(1) = 2\\ln 2 - \\ln 2 = \\ln 2$。\n\n**【答案】**\n\n$$F'(x)=2x\\ln(1+x^2)-\\ln(1+x),\\quad F'(1)=\\ln 2$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先确认对数的定义域，再分别处理两个端点。\n\n当 $x>-1$ 时，两个积分限之间均有 $1+t>0$。取 $A'(t)=\\ln(1+t)$，则 $F=A(x^2)-A(x)$。\n\n求导得 $2x\\ln(1+x^2)-\\ln(1+x)$。在 $x=1$ 时为 $2\\ln2-\\ln2$。\n\n**【答案】**\n\n$F'(x)=2x\\ln(1+x^2)-\\ln(1+x)\\ (x>-1),\\quad F'(1)=\\ln 2$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "把上限 t=x^2 误代入成 x^4",
@@ -10263,8 +10254,8 @@ const CLASSIC_PROBLEMS = [
       "等价替换或凑标准极限时漏乘幂次缩放因子"
     ],
     "bare": {
-      "content": "**【解析】**\n\n由洛必达法则：\n\n$$\\lim_{x\\to 0}\\frac{\\int_x^{2x} f(u)\\,du}{x^3} = \\lim_{x\\to 0}\\frac{2f(2x)-f(x)}{3x^2}$$\n\n又 $f(u)\\sim u^2$，代入得 $\\lim_{x\\to 0}\\frac{2(4x^2)-x^2}{3x^2} = \\frac{7}{3}$。\n\n**【答案】**\n\n$$\\frac{7}{3}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n分子分母都趋于零，求导一次。\n\n由连续性可对变限积分求导，分子导数是 $2f(2x)-f(x)$，分母导数是 $3x^2$。\n\n导数之比为 $\\frac13(8\\frac{f(2x)}{(2x)^2}-\\frac{f(x)}{x^2})$，极限为 $(8-1)/3$。由洛必达法则得到原极限。\n\n**【答案】**\n\n$\\frac{7}{3}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "双变限求导漏乘上限导数 2",
@@ -10303,8 +10294,8 @@ const CLASSIC_PROBLEMS = [
       "在分段点直接写 Φ'(1)=f(1) 而未比较左右导数"
     ],
     "bare": {
-      "content": "**【解析】**\n\n当 $x<1$ 时 $\\Phi'(x)=x$，当 $x>1$ 时 $\\Phi'(x)=2$。因为 $1\\neq 2$，所以 $\\Phi(x)$ 在 $x=1$ 处不可导。\n\n**【答案】**\n\n$\\Phi(x)$ 在 $x=1$ 处连续但不可导。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n分别计算左右两侧的面积增量。\n\n当 $h<0$ 时，$\\Phi(1+h)-\\Phi(1)=h+h^2/2$。当 $h>0$ 时，增量为 $2h$。\n\n两侧增量都趋于零。除以 $h$ 后，左极限为 $1$，右极限为 $2$。\n\n**【答案】**\n\n$\\Phi(x)\\text{ 在 }x=1\\text{ 连续但不可导（左导 }1\\text{，右导 }2\\text{）}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "误以为 f 跳跃间断会导致 Φ(x) 也间断",
@@ -10343,8 +10334,8 @@ const CLASSIC_PROBLEMS = [
       "当 x<a 时忘记积分上下限顺序与符号"
     ],
     "bare": {
-      "content": "**【解析】**\n\n当 $x<1$ 时，$\\Phi(x)=\\int_0^x t^2\\,dt=\\frac{x^3}{3}$；\n\n当 $x\\ge 1$ 时，$\\Phi(x)=\\int_0^1 t^2\\,dt + \\int_1^x (3-t)\\,dt = 3x - \\frac{x^2}{2} - \\frac{13}{6}$。\n\n**【答案】**\n\n$$\\Phi(x)=\\begin{cases}\\frac{x^3}{3},&x<1\\\\ 3x-\\frac{x^2}{2}-\\frac{13}{6},&x\\ge 1\\end{cases}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n越过分段点后保留前一段面积。\n\n当 $x<1$ 时，直接积分得 $\\Phi(x)=x^3/3$。\n\n当 $x\\ge1$ 时，$\\Phi(x)=1/3+[3t-t^2/2]_1^x$，常数为 $1/3-3+1/2=-13/6$。\n\n**【答案】**\n\n$\\Phi(x)=\\begin{cases}\\frac{x^3}{3},&x<1\\\\ 3x-\\frac{x^2}{2}-\\frac{13}{6},&x\\ge 1\\end{cases}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "第二段积分忘记累加前面区间的定积分常数",
@@ -10380,17 +10371,15 @@ const CLASSIC_PROBLEMS = [
     "taught": "2026-12-07",
     "bareGaps": [
       "直接套变上限求导公式而忘记先拆出被积函数里的外变量 x",
-      "偶次重根驻点未检验左右导数是否变号就误判为极值点",
-      "多个分离单调区间使用并集符号 ∪ 连接"
+      "偶次重根驻点未检验左右导数是否变号就误判为极值点"
     ],
     "bare": {
-      "content": "**【解析】**\n\n将积分拆开得 $F(x)=x\\int_0^x e^t\\,dt - \\int_0^x t e^t\\,dt$，求导得：\n\n$$F'(x) = \\int_0^x e^t\\,dt + x e^x - x e^x = e^x - 1$$\n\n令 $F'(x)=0$ 得 $x=0$，故 $x=0$ 为极小值点，极小值为 $F(0)=0$。\n\n**【答案】**\n\n$x=0$ 为极小值点，极小值 $F(0)=0$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先用分部积分求出显式表达式。\n\n取 $u=x-t$，$dv=e^t\\,dt$，则 $F(x)=[(x-t)e^t]_0^x+\\int_0^x e^t\\,dt=e^x-1-x$。\n\n$F'(x)=e^x-1$，在零点左侧为负，右侧为正，故只有一个极小值，无极大值。\n\n**【答案】**\n\n$x=0\\text{ 为极小值点，极小值 }F(0)=0$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "直接套变上限求导公式而忘记先拆出被积函数里的外变量 x",
-        "偶次重根驻点未检验左右导数是否变号就误判为极值点",
-        "多个分离单调区间使用并集符号 ∪ 连接"
+        "偶次重根驻点未检验左右导数是否变号就误判为极值点"
       ]
     },
     "finalized": "2026-12-19",
@@ -10422,17 +10411,15 @@ const CLASSIC_PROBLEMS = [
     "taught": "2026-12-07",
     "bareGaps": [
       "拐点只写了横坐标 x=1，遗漏纵坐标 y(1)=-2/3",
-      "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点",
-      "凹凸符号说明与同济教材定义混淆且未写出区间分隔"
+      "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点"
     ],
     "bare": {
-      "content": "**【解析】**\n\n求一阶导得 $F'(x)=(x-1)e^x$，再求二阶导得 $F''(x)=x e^x$。\n\n令 $F''(x)=0$ 得 $x=0$，故拐点为 $x=0$，区间 $(0,+\\infty)$ 上凹，$(-\\infty,0)$ 上凸。\n\n**【答案】**\n\n拐点横坐标 $x=0$（纵坐标略）",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先积分得到三次多项式。\n\n$y=x^3/3-x^2$，所以 $y'=x^2-2x$，$y''=2(x-1)$。\n\n二阶导在 $1$ 左侧为负、右侧为正，凹凸性改变。代入得 $y(1)=1/3-1=-2/3$。\n\n**【答案】**\n\n$\\text{上凸 }(-\\infty,1)\\text{，下凹 }(1,+\\infty)\\text{，拐点 }\\left(1,-\\frac{2}{3}\\right)$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "拐点只写了横坐标 x=1，遗漏纵坐标 y(1)=-2/3",
-        "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点",
-        "凹凸符号说明与同济教材定义混淆且未写出区间分隔"
+        "二阶导等于 0 的点未检查两侧是否变号就下结论为拐点"
       ]
     },
     "finalized": "2026-12-19",
@@ -10446,7 +10433,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "单个变上限积分等式反求函数",
-    "question": "对 x\\ge 0，已知 \\int_0^{x^2} f(t) dt = x^3 + x^4，求 f(x)",
+    "question": "设 f 在 [0,+\\infty) 上连续，对任意 x\\ge 0，已知 \\int_0^{x^2} f(t) dt = x^3 + x^4，求 f(x)",
     "answer": "f(x) = \\frac{3}{2}\\sqrt{x} + 2x \\quad (x\\ge 0)",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T263 校准母题",
     "mentor": {
@@ -10467,8 +10454,8 @@ const CLASSIC_PROBLEMS = [
       "忽略上下限相等时的基点相容性检验，以及定义域边界 x≥0"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接对等式两边求导，再作变量代换即可解出 $f(x)$。\n\n**【答案】**\n\n按复合上限求导代入化简可得结果。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n把上限直接换成新的自变量。\n\n设 $u=x^2$，因 $x\\ge0$，有 $\\int_0^u f(t)\\,dt=u^{3/2}+u^2$。\n\n连续性允许在 $u>0$ 求导，得 $f(u)=3\\sqrt u/2+2u$。令 $u\\downarrow0$，连续性又给出 $f(0)=0$。\n\n积分复核得 $[t^{3/2}+t^2]_0^{x^2}=x^3+x^4$。\n\n**【答案】**\n\n$f(x) = \\frac{3}{2}\\sqrt{x} + 2x \\quad (x\\ge 0)$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "直接两边对 x 求导得到 f(x^2)·2x 后，忘记替换变量还原 f(x)",
@@ -10486,7 +10473,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "含函数与其积分的线性等式",
-    "question": "已知 f(x) + 2\\int_0^x f(t) dt = e^x，求 f(x)",
+    "question": "设连续函数 f 在实数轴上满足  f(x) + 2\\int_0^x f(t) dt = e^x，求 f(x)",
     "answer": "f(x) = \\frac{2}{3}e^{-2x} + \\frac{1}{3}e^x",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T264 校准母题",
     "mentor": {
@@ -10507,8 +10494,8 @@ const CLASSIC_PROBLEMS = [
       "求导化为微分方程后漏掉由基点 x=0 确定的初值 f(0)=1"
     ],
     "bare": {
-      "content": "**【解析】**\n\n对等式两边求导化为一阶线性微分方程，代入初值求解即可。\n\n**【答案】**\n\n求解一阶线性微分方程并代入初值即得 $f(x)$。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n用原函数作未知量，直接解一阶方程。\n\n令 $F(x)=\\int_0^x f(t)\\,dt$，则 $F'=f$，$F(0)=0$，故 $F'+2F=e^x$。\n\n乘以 $e^{2x}$ 后有 $(e^{2x}F)'=e^{3x}$。从 $0$ 积到 $x$ 得 $F=(e^x-e^{-2x})/3$。\n\n对 $F$ 求导，所得函数满足原式。\n\n**【答案】**\n\n$f(x) = \\frac{2}{3}e^{-2x} + \\frac{1}{3}e^x$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "只给出 f(x) 连续，未说明为何可直接两边求导（连续反推可导环节缺失）",
@@ -10544,15 +10531,15 @@ const CLASSIC_PROBLEMS = [
     "taught": "2026-12-07",
     "bareGaps": [
       "把被积函数中的外变量 x 当成常量直接套变上限求导公式，漏掉 e^x 乘积求导项",
-      "遇到 f(xt) 缩放核时未声明 x≠0 就除零，或跨奇异点未分 C_+、C_- 讨论"
+      "求导后忘记使用原积分等式消去积分项"
     ],
     "bare": {
-      "content": "**【解析】**\n\n把 $x$ 提到积分号外，两边求导消去积分号，化为常微分方程求解并代入初值定常数。\n\n**【答案】**\n\n拆项求导化为微分方程求解可得。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n先乘指数因子消去积分核中的外变量。\n\n令 $g(x)=e^{-x}f(x)$，则 $g(x)=e^{-x}+\\int_0^x g(t)\\,dt$，故 $g(0)=1$。\n\n因 $g$ 连续，右端可导。于是 $g'-g=-e^{-x}$，即 $(e^{-x}g)'=-e^{-2x}$。\n\n积分得 $e^{-x}g=(1+e^{-2x})/2$，再乘以 $e^{2x}$ 还原 $f$。\n\n**【答案】**\n\n$f(x) = \\frac{1}{2}e^{2x} + \\frac{1}{2}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "把被积函数中的外变量 x 当成常量直接套变上限求导公式，漏掉 e^x 乘积求导项",
-        "遇到 f(xt) 缩放核时未声明 x≠0 就除零，或跨奇异点未分 C_+、C_- 讨论"
+        "求导后忘记使用原积分等式消去积分项"
       ]
     },
     "finalized": "2026-12-19",
@@ -10566,7 +10553,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "含嵌套积分的函数反求",
-    "question": "已知 f(x) + \\int_0^x dt \\int_0^t f(u) du = 1 + x，求 f(x)",
+    "question": "设连续函数 f 在实数轴上满足  f(x) + \\int_0^x dt \\int_0^t f(u) du = 1 + x，求 f(x)",
     "answer": "f(x) = \\cos x + \\sin x",
     "source": "同济《高等数学》第八版 上册 · 第5章第2节 微积分基本公式 · T266 校准母题",
     "mentor": {
@@ -10587,8 +10574,8 @@ const CLASSIC_PROBLEMS = [
       "两次求导得到二阶方程 f''+f=0 后，漏求初值 f'(0)=1 导致通解常数无法确定"
     ],
     "bare": {
-      "content": "**【解析】**\n\n连续对等式两边求导两次消去两层积分号，解二阶常系数微分方程并代入初值即可。\n\n**【答案】**\n\n求导两次解二阶微分方程可得。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n逐层求导，每次保留零点初值。\n\n原式给出 $f(0)=1$。连续函数的两重原函数二阶可导，因此 $f$ 也二阶可导。\n\n求导得 $f'(x)+\\int_0^x f(u)\\,du=1$，故 $f'(0)=1$。再求导得 $f''+f=0$。\n\n通解为 $A\\cos x+B\\sin x$，由两个初值得 $A=B=1$。两次积分并用初值可还原原式。\n\n**【答案】**\n\n$f(x) = \\cos x + \\sin x$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "直接一次求导漏掉外层 dt 剥离，或直接套用公式误认为结果是一阶导",
@@ -10606,9 +10593,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "定积分的大小比较",
-    "question": "比较定积分 I_1 = \\int_0^1 x^2 dx 与 I_2 = \\int_0^1 x^3 dx 的大小",
+    "question": "比较 I_1=\\int_0^1e^{-x^2}\\,dx 与 I_2=\\int_0^1 e^{-x}\\,dx 的大小",
     "answer": "I_1 > I_2",
-    "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的概念与性质 · T267 校准母题",
+    "source": "T267 · 自编积分比较练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -10627,8 +10614,8 @@ const CLASSIC_PROBLEMS = [
       "积分上下限大小关系搞反（当 a>b 时保号性/比较性质方向反转）"
     ],
     "bare": {
-      "content": "**【解析】**\n\n在给定区间上比较被积函数的大小，由定积分保序性直接得出积分大小关系。\n\n**【答案】**\n\n比较被积函数大小即可确定积分大小顺序。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n比较指数，避开难求的原函数。\n\n对 $0<x<1$，有 $x^2<x$，取相反数得 $-x^2>-x$。\n\n指数函数严格递增，故 $e^{-x^2}>e^{-x}$。差函数连续，在开区间恒正，积分也严格为正。\n\n**【答案】**\n\n$I_1 > I_2$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "只在区间端点处比较被积函数值而未确认整个积分区间内的大小关系",
@@ -10647,7 +10634,7 @@ const CLASSIC_PROBLEMS = [
     "category": "定积分、变上限积分与反常积分",
     "subcategory": "积分中值定理存在性",
     "question": "设 f\\in C[0,1] 且 \\int_0^1 f(x) dx = 0，证明存在 \\xi\\in(0,1) 使 f(\\xi) + \\int_0^\\xi f(t) dt = 0",
-    "answer": "\\text{令 }H(x)=e^{x-1}\\int_0^x f(t)\\,dt\\text{，由罗尔定理得证}",
+    "answer": "\\text{令 }H(x)=e^{x}\\int_0^x f(t)\\,dt\\text{，由罗尔定理得证}",
     "source": "同济《高等数学》第八版 上册 · 第5章第1节 定积分的概念与性质 · T268 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -10667,8 +10654,8 @@ const CLASSIC_PROBLEMS = [
       "构造辅助函数时凑错积分因子（e^x 与 e^{-x} 符号搞反）"
     ],
     "bare": {
-      "content": "**题目分析**\n\n观察待证等式，其中包含 $f(\\xi)$ 和变上限积分 $\\int_0^\\xi f(t)dt$。我们可以尝试构造一个辅助函数，然后利用罗尔定理来证明。\n\n**构造辅助函数**\n\n令 $F(x)=\\int_0^x f(t)dt$，则 $F'(x)=f(x)$，且 $F(0)=0,\\ F(1)=0$。待证式子变为 $F'(\\xi)+2F(\\xi)=0$。\n\n注意到 $(e^{2x}F(x))' = e^{2x}F'(x) + 2e^{2x}F(x) = e^{2x}[F'(x)+2F(x)]$。\n\n**应用罗尔定理**\n\n定义辅助函数 $G(x)=e^{2x}F(x)=e^{2x}\\int_0^x f(t)dt$，易知 $G(0)=G(1)=0$。\n\n根据罗尔定理，存在 $\\xi\\in(0,1)$ 使得 $G'(\\xi)=0$，又因为 $e^{2\\xi}>0$，故 $f(\\xi)+2\\int_0^\\xi f(t)dt=0$，证毕。",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n把目标式凑成一个乘积的导数。\n\n令 $F(x)=\\int_0^x f(t)\\,dt$，则 $F'=f$，且 $F(0)=F(1)=0$。\n\n取 $H=e^xF$，在闭区间连续、开区间可导，两端值均为零。由罗尔定理，存在 $\\xi\\in(0,1)$ 使 $H'(\\xi)=0$。\n\n展开得 $e^\\xi(f(\\xi)+F(\\xi))=0$，除以正数 $e^\\xi$ 即得证。\n\n**【答案】**\n\n$\\text{令 }H(x)=e^{x}\\int_0^x f(t)\\,dt\\text{，由罗尔定理得证}$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "仅用积分中值定理得到区间 [0,1] 内的闭区间点，无法保证 ξ∈(0,1) 开区间",
@@ -10747,8 +10734,8 @@ const CLASSIC_PROBLEMS = [
       "双端点同时为瑕点时未拆分讨论，或换元时忽视区间端点趋近方向"
     ],
     "bare": {
-      "content": "**【解析】**\n\n令 $x=\\sin t$，化为三角积分计算：\n\n$$\\int_0^1 \\frac{dx}{\\sqrt{1-x^2}} = \\Big[\\arcsin x\\Big]_0^1 = \\frac{\\pi}{2}$$\n\n**【答案】**\n\n$$\\frac{\\pi}{2}$$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n配方后把两个瑕点移到单位圆两端。\n\n令 $u=2x-1$，则 $x(1-x)=(1-u^2)/4$，$dx=du/2$。\n\n在 $u=0$ 处分开，左右两段都以 $\\arcsin u$ 为原函数。\n\n左段为 $0-(-\\pi/2)$，右段为 $\\pi/2-0$，两个单侧极限均有限。\n\n**【答案】**\n\n$\\pi$",
+      "model": "独立编写",
       "at": "2026-12-15",
       "gaps": [
         "遗漏积分区间端点或内部存在的无界间断点（瑕点），直接套正常牛顿-莱布尼茨公式",
@@ -10787,8 +10774,8 @@ const CLASSIC_PROBLEMS = [
       "漏查区间端点 x=1 使 ln 1=0 产生隐藏瑕点"
     ],
     "bare": {
-      "content": "**【解析】**\n\n本题为有限瑕点 $x=0$ 处的反常积分，对数幂次为 $p$。直接按经验公式判断：\n\n令 $u=-\\ln x$，积分化为 $\\int_1^{+\\infty}\\frac{du}{u^p}$，故 $p>1$ 收敛，$p\\le 1$ 发散。\n\n**【答案】**\n\n$p>1$ 收敛，$p\\le 1$ 发散",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n换元把对数幂化成普通幂。\n\n令 $u=-\\ln x$，$du=-dx/x$。当 $x$ 从 $0^+$ 增至 $1/e$ 时，$u$ 从正无穷降至 $1$。\n\n所得积分为 $\\int_1^\\infty u^{-p}\\,du$。当 $p=1$ 时对数发散，其余情形看 $u^{1-p}$ 在无穷远的极限。\n\n**【答案】**\n\n$p > 1  收敛， p \\le 1  发散$",
+      "model": "独立编写",
       "at": "2026-12-16",
       "gaps": [
         "把有限瑕点临界处对数幂次方向记反成 p<1 收敛",
@@ -10827,8 +10814,8 @@ const CLASSIC_PROBLEMS = [
       "未核验被积函数保号性就乱用正项等价比较"
     ],
     "bare": {
-      "content": "**【解析】**\n\n当 $x\\to+\\infty$ 时，直接有理化得 $\\frac{1}{\\sqrt{x^2+1}+x} \\sim \\frac{1}{2x}$。\n\n因为 $\\int_1^{+\\infty}\\frac{dx}{x}$ 发散，所以原积分发散。\n\n**【答案】**\n\n发散",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n有理化消去两大项的相减。\n\n$\\sqrt{x^2+1}-x=1/(\\sqrt{x^2+1}+x)$。\n\n与 $1/x$ 的比值为 $1/(\\sqrt{1+1/x^2}+1)\\to1/2$。两者同敛散，而 $\\int_1^\\infty dx/x$ 发散。\n\n**【答案】**\n\n$发散$",
+      "model": "独立编写",
       "at": "2026-12-16",
       "gaps": [
         "根式相减未有理化直接等价成 x-x=0 误判收敛",
@@ -10867,8 +10854,8 @@ const CLASSIC_PROBLEMS = [
       "把有限瑕点 q<1 收敛与无穷限 p>1 收敛方向记反"
     ],
     "bare": {
-      "content": "**【解析】**\n\n当 $x\\to 0^+$ 时，$1-\\cos x \\sim \\frac{1}{2}x^2$，因此被积函数等价于 $\\frac{1}{2x^{p-2}}$。\n\n要使瑕积分收敛，需 $0 < p-2 < 1$，解得 $2 < p < 3$。\n\n**【答案】**\n\n$2 < p < 3$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n只需判断零点附近的幂次。\n\n由 $1-\\cos x=2\\sin^2(x/2)\\sim x^2/2$，原被积函数等价于 $x^{2-p}/2$。\n\n零点处幂积分收敛要求 $2-p>-1$。等号对应 $1/x$ 型发散。\n\n**【答案】**\n\n$p < 3$",
+      "model": "独立编写",
       "at": "2026-12-16",
       "gaps": [
         "误写 0<p-2<1 导致漏掉 p≤2 的正常定积分收敛区间",
@@ -10907,8 +10894,8 @@ const CLASSIC_PROBLEMS = [
       "算得 l=0 或 +∞ 后误写 f 与 g 同敛散"
     ],
     "bare": {
-      "content": "**【解析】**\n\n因为当 $x\\to+\\infty$ 时指数函数 $e^{-x}$ 衰减极快，所以 $\\lim_{x\\to+\\infty} x^5 e^{-x} = 0$，故反常积分收敛。\n\n**【答案】**\n\n收敛",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n用已知收敛的幂函数控制尾部。\n\n取 $g(x)=x^{-2}$，则与它的比值为 $x^7/e^x\\to0$，因为指数增长快于固定次幂。\n\n充分大时 $0\\le x^5e^{-x}\\le x^{-2}$。右边尾积分有限，前面有限区间上函数连续。\n\n**【答案】**\n\n$收敛$",
+      "model": "独立编写",
       "at": "2026-12-16",
       "gaps": [
         "选错基准出现“l=0 配发散基准”或“l=+∞ 配收敛基准”的逻辑反转",
@@ -10943,15 +10930,15 @@ const CLASSIC_PROBLEMS = [
     "rounds": 2,
     "taught": "2026-12-16",
     "bareGaps": [
-      "只分析无穷远端而漏掉 x=0 处的有限瑕点",
+      "只检查无穷远，遗漏零端的收敛条件",
       "把两段收敛条件误取并集而非交集"
     ],
     "bare": {
-      "content": "**【解析】**\n\n当 $x\\to+\\infty$ 时，$\\arctan x \\to \\frac{\\pi}{2}$，被积函数等价于 $\\frac{\\pi/2}{x^{p+2}}$。\n\n由无穷限反常积分审敛法，需 $p+2 > 1$，解得 $p > -1$。\n\n**【答案】**\n\n$p > -1$",
-      "model": "夸克拍题对照",
+      "content": "**【解析】**\n\n在 $1$ 处分段，两个端点分别判敛。\n\n当 $x\\to0^+$ 时，被积函数等价于 $x^{1-p}$。要求 $1-p>-1$，即 $p<2$。\n\n当 $x\\to+\\infty$ 时，被积函数等价于 $(\\pi/2)x^{-p-2}$。要求 $p+2>1$，即 $p>-1$。\n\n两个条件取交集。两端临界值都会在相应端点产生对数发散。\n\n**【答案】**\n\n$-1 < p < 2$",
+      "model": "独立编写",
       "at": "2026-12-16",
       "gaps": [
-        "只分析无穷远端而漏掉 x=0 处的有限瑕点",
+        "只检查无穷远，遗漏零端的收敛条件",
         "把两段收敛条件误取并集而非交集"
       ]
     },
@@ -11046,7 +11033,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分几何与物理应用",
     "subcategory": "参数曲线围成面积",
-    "question": "求摆线 x=a(t-\\sin t),\\ y=a(1-\\cos t)\\ (0\\le t\\le 2\\pi) 一拱与 x 轴围成的面积",
+    "question": "设 a>0，求摆线 x=a(t-\\sin t),\\ y=a(1-\\cos t)\\ (0\\le t\\le 2\\pi) 一拱与 x 轴围成的面积",
     "answer": "3\\pi a^2",
     "source": "同济《高等数学》第八版 · 第6章第2节 参数方程曲线面积（P277） · T278 校准母题",
     "mentor": {
@@ -11068,16 +11055,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "忘记乘以 dx/dt=x'(t) 而直接对 y(t)dt 积分",
       "参数变化方向与 x 递增方向相反时未加绝对值导致负面积"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$3\\pi a^2$$\n\n**【答案】**\n\n$$3\\pi a^2$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "忘记乘以 dx/dt=x'(t) 而直接对 y(t)dt 积分",
-        "参数变化方向与 x 递增方向相反时未加绝对值导致负面积"
-      ]
-    }
+    ]
   },
 
   {
@@ -11326,7 +11304,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分几何与物理应用",
     "subcategory": "反平方中心力的径向功",
-    "question": "两电荷相距 r 时的斥力 F(r)=\\frac{k}{r^2}\\ (k>0)，求将一电荷从 r=a 移到 r=+\\infty 处斥力所作的功",
+    "question": "两电荷相距 r 时的斥力 F(r)=\\frac{k}{r^2}\\ (k>0)，求将一电荷从 r=a>0 移到 r=+\\infty 处斥力所作的功",
     "answer": "\\frac{k}{a}",
     "source": "同济《高等数学》第八版 · 第6章第3节 变力沿直线做功（P288） · T295 校准母题",
     "mentor": {
@@ -11348,16 +11326,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "1/r² 的原函数漏写负号算成 -k/a",
       "未按反常积分取极限规范书写"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{k}{a}$$\n\n**【答案】**\n\n$$\\frac{k}{a}$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "1/r² 的原函数漏写负号算成 -k/a",
-        "未按反常积分取极限规范书写"
-      ]
-    }
+    ]
   },
 
   {
@@ -11406,7 +11375,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分几何与物理应用",
     "subcategory": "液体静压力",
-    "question": "宽 4\\text{ m}、高 3\\text{ m} 的矩形闸门铅直沉入水中，上边与水面齐平，求闸门一侧所受水压力（水的密度 \\rho g）",
+    "question": "宽 4\\text{ m}、高 3\\text{ m} 的矩形闸门铅直沉入水中，上边与水面齐平，求闸门一侧所受水压力（水的密度为 \\rho，重力加速度为 g）",
     "answer": "18\\rho g",
     "source": "同济《高等数学》第八版 · 第6章第3节 水压力（P288-P289） · T297 校准母题",
     "mentor": {
@@ -11428,16 +11397,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "未把坐标原点设在水面导致深度表达式写错",
       "把压力错算成底部最大压强乘总面积"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$18\\rho g$$\n\n**【答案】**\n\n$$18\\rho g$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "未把坐标原点设在水面导致深度表达式写错",
-        "把压力错算成底部最大压强乘总面积"
-      ]
-    }
+    ]
   },
 
   {
@@ -11486,7 +11446,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "定积分几何与物理应用",
     "subcategory": "抽水或提升物体的功",
-    "question": "半径为 R 的半球形水池盛满水，求将水全部抽出池口所作的功（水的密度 \\rho g）",
+    "question": "半径为 R 的半球形水池盛满水，求将水全部抽出池口所作的功（水的密度为 \\rho，重力加速度为 g）",
     "answer": "\\frac{1}{4}\\pi\\rho g R^4",
     "source": "同济《高等数学》第八版 · 第6章第3节 抽水做功（P288） · T299 校准母题",
     "mentor": {
@@ -11508,16 +11468,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "把圆薄片半径错写成 R-x 而非 √(R²-x²)",
       "忘记乘以提升高度 x"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{1}{4}\\pi\\rho g R^4$$\n\n**【答案】**\n\n$$\\frac{1}{4}\\pi\\rho g R^4$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "把圆薄片半径错写成 R-x 而非 √(R²-x²)",
-        "忘记乘以提升高度 x"
-      ]
-    }
+    ]
   },
 
   {
@@ -11926,9 +11877,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "分段函数偏导非零时的可微性",
-    "question": "判断 f(x,y)=x + 2y + \\sqrt{x^2+y^2} 在 (0,0) 处是否可微",
-    "answer": "不可微（偏导不存在）",
-    "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T310 校准母题",
+    "question": "设 f(x,y)=\\begin{cases}x+2y+\\frac{xy}{\\sqrt{x^2+y^2}},&(x,y)\\ne(0,0)\\\\0,&(x,y)=(0,0)\\end{cases}，判断 f 在原点是否可微",
+    "answer": "f_x(0,0)=1,\\quad f_y(0,0)=2,\\quad\\text{不可微}",
+    "source": "T310 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -11946,16 +11897,16 @@ const CLASSIC_PROBLEMS = [
     "finalizedAt": "2026-12-19",
     "title": "分段函数偏导非零时的可微性 · 典型母题",
     "bareGaps": [
-      "对 √(x²+y²) 盲目求偏导 x/√(x²+y²) 后代 (0,0)",
-      "忘记先判偏导存在性"
+      "把偏导存在误作可微的充分条件",
+      "未扣除线性主部就除以距离"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$不可微（偏导不存在）$$\n\n**【答案】**\n\n$$不可微（偏导不存在）$$",
-      "model": "裸 AI 对照",
+      "content": "**【解析】**\n\n用方向导数检查线性近似。\n\n$f(h,0)=h$，$f(0,h)=2h$，故 $f_x(0,0)=1$，$f_y(0,0)=2$。\n\n若可微，沿 $(1,1)$ 的方向增量应满足 $f(h,h)=3h+o(|h|)$。实际上 $f(h,h)=3h+|h|/\\sqrt2$，矛盾。\n\n**【答案】**\n\n$f_x(0,0)=1,\\quad f_y(0,0)=2,\\quad\\text{不可微}$",
+      "model": "常规解法",
       "at": "2026-12-19",
       "gaps": [
-        "对 √(x²+y²) 盲目求偏导 x/√(x²+y²) 后代 (0,0)",
-        "忘记先判偏导存在性"
+        "把偏导存在误作可微的充分条件",
+        "未扣除线性主部就除以距离"
       ]
     }
   },
@@ -12127,7 +12078,7 @@ const CLASSIC_PROBLEMS = [
     "category": "多元函数极限、微分与极值",
     "subcategory": "混合偏导交换的条件",
     "question": "说明二元函数满足什么条件时必有 f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0)，并指出经典反例",
-    "answer": "两个混合偏导在 (x_0,y_0) 处连续时必相等",
+    "answer": "\\text{两混合偏导在邻域存在且在该点连续时相等。反例见推导。}",
     "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T315 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -12148,16 +12099,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "未检查混合偏导连续性就默认 f_{xy}=f_{yx}",
       "反例中不按定义直接套公式求混合偏导"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$两个混合偏导在 (x_0,y_0) 处连续时必相等$$\n\n**【答案】**\n\n$$两个混合偏导在 (x_0,y_0) 处连续时必相等$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "未检查混合偏导连续性就默认 f_{xy}=f_{yx}",
-        "反例中不按定义直接套公式求混合偏导"
-      ]
-    }
+    ]
   },
 
   {
@@ -12486,7 +12428,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "单方程隐函数的一阶偏导",
-    "question": "设方程 x^2+y^2+z^2-2z=0 确定隐函数 z=z(x,y)，求 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}",
+    "question": "设方程 x^2+y^2+z^2-2z=0 确定隐函数 z=z(x,y)，在 z\\ne1 时求 \\frac{\\partial z}{\\partial x} 与 \\frac{\\partial z}{\\partial y}",
     "answer": "z_x=\\frac{x}{1-z},\\ z_y=\\frac{y}{1-z}",
     "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T324 校准母题",
     "mentor": {
@@ -12508,16 +12450,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "隐函数求导公式 -F_x/F_z 漏写负号",
       "未说明 F_z≠0 即 z≠1 条件"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$z_x=\\frac{x}{1-z},\\ z_y=\\frac{y}{1-z}$$\n\n**【答案】**\n\n$$z_x=\\frac{x}{1-z},\\ z_y=\\frac{y}{1-z}$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "隐函数求导公式 -F_x/F_z 漏写负号",
-        "未说明 F_z≠0 即 z≠1 条件"
-      ]
-    }
+    ]
   },
 
   {
@@ -12566,7 +12499,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "三元隐关系确定z的纯二阶偏导",
-    "question": "设 z - x - y e^z = 0 确定 z=z(x,y)，求 \\frac{\\partial^2 z}{\\partial x^2}",
+    "question": "设 z - x - y e^z = 0 确定 z=z(x,y)，在 1-ye^z\\ne0 时求 \\frac{\\partial^2 z}{\\partial x^2}",
     "answer": "\\frac{y e^z}{(1-y e^z)^3}",
     "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T326 校准母题",
     "mentor": {
@@ -12588,16 +12521,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "对 e^z 关于 x 求导忘记乘 z_x",
       "结果中残留未消去的 z_x"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{y e^z}{(1-y e^z)^3}$$\n\n**【答案】**\n\n$$\\frac{y e^z}{(1-y e^z)^3}$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "对 e^z 关于 x 求导忘记乘 z_x",
-        "结果中残留未消去的 z_x"
-      ]
-    }
+    ]
   },
 
   {
@@ -12606,7 +12530,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "三元隐关系确定z的混合偏导",
-    "question": "设 x+y+z=e^z 确定 z=z(x,y)，求 \\frac{\\partial^2 z}{\\partial x\\partial y}",
+    "question": "设 x+y+z=e^z 确定 z=z(x,y)，在 e^z\\ne1 时求 \\frac{\\partial^2 z}{\\partial x\\partial y}",
     "answer": "-\\frac{e^z}{(e^z-1)^3}",
     "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T327 校准母题",
     "mentor": {
@@ -12628,16 +12552,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "对 (e^z-1)^{-1} 求导漏掉负号",
       "对 z_x 关于 y 求导时忘记乘 z_y"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$-\\frac{e^z}{(e^z-1)^3}$$\n\n**【答案】**\n\n$$-\\frac{e^z}{(e^z-1)^3}$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "对 (e^z-1)^{-1} 求导漏掉负号",
-        "对 z_x 关于 y 求导时忘记乘 z_y"
-      ]
-    }
+    ]
   },
 
   {
@@ -12646,9 +12561,9 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "隐式方程指定点的二阶偏导",
-    "question": "设 e^z - xyz = 1 确定 z=z(x,y)，求点 (1,1,0) 处的 z_{xx}(1,1)",
-    "answer": "0",
-    "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T328 校准母题",
+    "question": "设 z+e^z=1+xy 在 (0,1,0) 附近确定隐函数 z=z(x,y)，求 z_{xx}(0,1)",
+    "answer": "-\\frac18",
+    "source": "T328 · 自编练习",
     "mentor": {
       "name": "李文渊",
       "title": "教授",
@@ -12670,8 +12585,8 @@ const CLASSIC_PROBLEMS = [
       "求二阶偏导前就代入了具体数值"
     ],
     "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$0$$\n\n**【答案】**\n\n$$0$$",
-      "model": "裸 AI 对照",
+      "content": "**【解析】**\n\n固定 $y=1$，把 $z$ 看成 $x=z+e^z-1$ 的反函数。\n\n在 $z=0$ 处，$dx/dz=1+e^z=2$，$d^2x/dz^2=e^z=1$。\n\n反函数二阶导为 $-x^{\\prime\\prime}(z)/(x^\\prime(z))^3=-1/2^3$。\n\n**【答案】**\n\n$-\\frac18$",
+      "model": "常规解法",
       "at": "2026-12-19",
       "gaps": [
         "未检验 F_z≠0 就直接套公式",
@@ -12686,7 +12601,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "隐函数组求导",
-    "question": "设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}",
+    "question": "设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，在 u\\ne v 时求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}",
     "answer": "u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}",
     "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T329 校准母题",
     "mentor": {
@@ -12708,16 +12623,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "对 y 求导时忘记 y 是另一自变量（关于 x 偏导为 0）",
       "解线性方程组时正负号出错"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}$$\n\n**【答案】**\n\n$$u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "对 y 求导时忘记 y 是另一自变量（关于 x 偏导为 0）",
-        "解线性方程组时正负号出错"
-      ]
-    }
+    ]
   },
 
   {
@@ -13249,7 +13155,7 @@ const CLASSIC_PROBLEMS = [
     "category": "常微分方程与综合反求",
     "subcategory": "除法分离时遗漏的平衡解",
     "question": "求微分方程 y' = y^2 - 1 的全部解（含平衡解）",
-    "answer": "y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1",
+    "answer": "y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (1-Ce^{2x}\\ne0),\\quad y\\equiv-1\\quad(C=0\\text{ 时得 }y\\equiv1)",
     "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T374 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -13270,16 +13176,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "分离变量时直接除以 y²-1 丢掉平衡解 y=-1",
       "裂项系数 1/2 漏写"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1$$\n\n**【答案】**\n\n$$y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "分离变量时直接除以 y²-1 丢掉平衡解 y=-1",
-        "裂项系数 1/2 漏写"
-      ]
-    }
+    ]
   },
 
   {
@@ -13369,7 +13266,7 @@ const CLASSIC_PROBLEMS = [
     "category": "常微分方程与综合反求",
     "subcategory": "一阶齐次型方程",
     "question": "求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解",
-    "answer": "\\sin\\frac{y}{x} = C x",
+    "answer": "\\sin(y/x)=Cx,\\quad x>0,\\quad |Cx|<1",
     "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T377 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -13390,16 +13287,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
       "求出关于 u 的解后忘记回代 u=y/x"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\sin\\frac{y}{x} = C x$$\n\n**【答案】**\n\n$$\\sin\\frac{y}{x} = C x$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
-        "求出关于 u 的解后忘记回代 u=y/x"
-      ]
-    }
+    ]
   },
 
   {
@@ -13608,8 +13496,8 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "不显含x的二阶方程",
-    "question": "求微分方程 y'' = 2y y' 的通解（或满足 y(0)=1, y'(0)=1 的特解）",
-    "answer": "y = \\frac{1}{1-x}（特解）",
+    "question": "求初值问题 y''=2yy',\\ y(0)=1,\\ y'(0)=1 的解及包含零点的最大存在区间",
+    "answer": "y=1/(1-x),\\quad x\\in(-\\infty,1)",
     "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T383 校准母题",
     "mentor": {
       "name": "李文渊",
@@ -13630,16 +13518,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "把缺 x 型的 y'' 漏乘 p 错写成 dp/dy",
       "求完 p(y) 后忘记还原 y'=p(y) 再积分"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$y = \\frac{1}{1-x}（特解）$$\n\n**【答案】**\n\n$$y = \\frac{1}{1-x}（特解）$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "把缺 x 型的 y'' 漏乘 p 错写成 dp/dy",
-        "求完 p(y) 后忘记还原 y'=p(y) 再积分"
-      ]
-    }
+    ]
   },
 
   {
@@ -14368,7 +14247,7 @@ const CLASSIC_PROBLEMS = [
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "由面积、体积变化关系求函数",
-    "question": "设正函数 y=f(x) (x\\ge 0) 过 (0,1)，且曲边梯形面积满足 \\int_0^x f(t) dt = f(x) - 1，求 f(x)",
+    "question": "设连续正函数 y=f(x) (x\\ge 0) 过 (0,1)，且曲边梯形面积满足 \\int_0^x f(t) dt = f(x) - 1，求 f(x)",
     "answer": "f(x) = e^x",
     "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T402 校准母题",
     "mentor": {
@@ -14390,16 +14269,7 @@ const CLASSIC_PROBLEMS = [
     "bareGaps": [
       "旋转体体积建模漏写系数 π 或漏平方",
       "忘记利用已知过定点确定常数"
-    ],
-    "bare": {
-      "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$f(x) = e^x$$\n\n**【答案】**\n\n$$f(x) = e^x$$",
-      "model": "裸 AI 对照",
-      "at": "2026-12-19",
-      "gaps": [
-        "旋转体体积建模漏写系数 π 或漏平方",
-        "忘记利用已知过定点确定常数"
-      ]
-    }
+    ]
   },
 
   {

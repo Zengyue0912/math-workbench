@@ -1,7 +1,7 @@
 {
   "teacherId": "kira",
   "sopId": "calc-t327",
-  "text": "先认题型——「三元隐关系确定z的混合偏导」，直接看母题：\n\n$$设 x+y+z=e^z 确定 z=z(x,y)，求 \\frac{\\partial^2 z}{\\partial x\\partial y}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先分别求出一阶偏导 $z_x$ 与 $z_y$。\n\n对 $x$ 求偏导：$1+z_x=e^z z_x \\Rightarrow z_x = \\frac{1}{e^z-1}$；同理对称得 $z_y = \\frac{1}{e^z-1}$。\n\n避坑核心：结构对称，$z_x$ 与 $z_y$ 形式完全一样！\n\n第 2 步：将 $z_x=(e^z-1)^{-1}$ 对 $y$ 求偏导并回代 $z_y$。\n\n$$z_{xy} = -(e^z-1)^{-2}\\cdot e^z z_y = \\frac{-e^z}{(e^z-1)^2}\\cdot\\frac{1}{e^z-1} = -\\frac{e^z}{(e^z-1)^3}$$\n\n避坑核心：注意幂次求导吐出一个负号！立刻核验：当 $x+y$ 增大时 $e^z-z$ 增大，在 $z>0$ 侧 $z_x>0$ 且 $z$ 越大 $e^z-1$ 越大故 $z_x$ 递减，所以 $z_{xy}<0$ 确实是负号！\n\n第 3 步：负号核验修正收口。\n\n严格结果为 $z_{xy} = -\\frac{e^z}{(e^z-1)^3}$！\n\n避坑核心：易错提醒：对 $(e^z-1)^{-1}$ 求导的负号非常容易丢，用单调性一秒就能查出正负号！\n\n秒杀收口，最终答案：\n\n$$\\boxed{-\\frac{e^z}{(e^z-1)^3}}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:55:08.000Z",
-  "generator": "curated"
+  "text": "三元隐关系确定z的混合偏导\n\n$设 x+y+z=e^z 确定 z=z(x,y)，在 e^z\\ne1 时求 \\frac{\\partial^2 z}{\\partial x\\partial y}$\n\n第 1 步　先分别求出一阶偏导 $z_x$ 与 $z_y$\n\n对 $x$ 求偏导：$1+z_x=e^z z_x \\Rightarrow z_x = \\frac{1}{e^z-1}$；同理对称得 $z_y = \\frac{1}{e^z-1}$。\n\n结构对称，$z_x$ 与 $z_y$ 形式完全一样！\n\n第 2 步　将 $z_x=(e^z-1)^{-1}$ 对 $y$ 求偏导并回代 $z_y$\n\n$$z_{xy} = -(e^z-1)^{-2}\\cdot e^z z_y = \\frac{-e^z}{(e^z-1)^2}\\cdot\\frac{1}{e^z-1} = -\\frac{e^z}{(e^z-1)^3}$$\n\n注意幂次求导吐出一个负号！立刻核验：当 $x+y$ 增大时 $e^z-z$ 增大，在 $z>0$ 侧 $z_x>0$ 且 $z$ 越大 $e^z-1$ 越大故 $z_x$ 递减，所以 $z_{xy}<0$ 确实是负号！\n\n第 3 步　负号核验修正收口\n\n严格结果为 $z_{xy} = -\\frac{e^z}{(e^z-1)^3}$！\n\n易错提醒：对 $(e^z-1)^{-1}$ 求导的负号非常容易丢，用单调性一秒就能查出正负号！",
+  "generatedAt": "2026-12-19T11:48:25.490573+00:00",
+  "generator": "sop-steps"
 }

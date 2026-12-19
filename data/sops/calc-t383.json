@@ -69,18 +69,18 @@
     },
     {
       "title": "再解一阶方程 $y'=y^2,\\ y(0)=1$ 并验算",
-      "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！",
+      "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！在 $x=1$ 处无界，包含初值点的最大区间是 $(-\\infty,1)$。",
       "why": "易错提醒：切勿把缺 $x$ 型的 $y''$ 错写成 $\\frac{dp}{dy}$ 而漏乘前面的 $p$！"
     }
   ],
   "answer": {
-    "latex": "y = \\frac{1}{1-x}（特解）",
-    "text": "y = \\frac{1}{1-x}（特解）",
-    "example": "求微分方程 y'' = 2y y' 的通解（或满足 y(0)=1, y'(0)=1 的特解）"
+    "latex": "y=1/(1-x),\\quad x\\in(-\\infty,1)",
+    "text": "y=1/(1-x),\\quad x\\in(-\\infty,1)",
+    "example": "求初值问题 y''=2yy',\\ y(0)=1,\\ y'(0)=1 的解及包含零点的最大存在区间"
   },
   "verification": {
     "method": "symbolic",
-    "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！"
+    "body": "得特解 $y = \\frac{1}{1-x}$。验算 $y''=\\frac{2}{(1-x)^3}=2\\cdot\\frac{1}{1-x}\\cdot\\frac{1}{(1-x)^2}=2yy'$，精准吻合！在 $x=1$ 处无界，包含初值点的最大区间是 $(-\\infty,1)$。"
   },
   "pitfalls": [
     "把缺 x 型的 y'' 漏乘 p 错写成 dp/dy",

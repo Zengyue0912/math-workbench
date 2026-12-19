@@ -1164,7 +1164,7 @@
     /* 对照页：两栏变上下后，用户滚到第二栏时已经忘了上面是什么。
        在两个卡片之间加一条明确的转场提示。 */
     .cmp-col.sop::before {
-      content: '↓ 同一道题，换成调教后的讲法';
+      content: '↓ 继续看分步推导和易错点';
       display: block; padding: 11px 18px;
       background: #EDF5FD; color: #0C447C;
       font-size: 12px; font-weight: 500; text-align: center;
@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261219d">
+<link rel="stylesheet" href="css/notebook.css?v=20261219h">
 </head>
 <body>
 
@@ -6962,16 +6962,18 @@
 <script src="js/teachers.js"></script>
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
-<script src="js/teacher-ui.js"></script>
-<script src="js/sop-library.js?v=20261208"></script>
-<script src="data/classic-problems.js?v=20261208"></script>
+<script src="js/teacher-ui.js?v=20261219h"></script>
+<script src="js/sop-library.js?v=20261219h"></script>
+<script src="data/classic-problems.js?v=20261219h"></script>
+<script src="data/practice-pairs.js?v=20261219h"></script>
+<script src="data/direct-solutions.js?v=20261219h"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
 <script src="js/study-hub.js"></script>
 <script src="js/exam-hub.js"></script>
 <script src="js/ai-tutor-chat.js"></script>
-<script src="js/sop-semantic.js"></script>
+<script src="js/sop-semantic.js?v=20261219h"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
 <script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
 <script>
@@ -7537,7 +7539,7 @@ function renderSubjectExplorer() {
               <div class="sub-clean-row" onclick="openSop('${escapeHtml(sp.id)}')">
                 <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
                 <div class="sub-clean-body">
-                  <div class="sub-clean-q">${escapeHtml(sp.subcategory)} · ${sp.steps.length} 步标准思维链</div>
+                  <div class="sub-clean-q">${escapeHtml(sp.subcategory)} · ${sp.steps.length} 步推导</div>
                 </div>
                 <div class="sub-clean-acts">
                   <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromSop('${escapeHtml(sp.id)}')">去工作台练 →</button>
@@ -7764,6 +7766,7 @@ function solveFromProblem(problemId) {
   setTimeout(() => { solve({ forcedSopId: p.sopId }); }, 60);
 }
 
+let quickObserver;
 function openProblem(problemId) {
   const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
   if (!p) return;
@@ -7773,7 +7776,7 @@ function openProblem(problemId) {
     window.__activeSopCtx = { sop, question: p.question || p.subcategory };
     if (typeof window.syncTutorContext === 'function') window.syncTutorContext();
   }
-  const bare = (window.BARE_ANSWERS || {})[p.id] || (p.bare && p.bare.content ? p.bare : null);
+
   const subjKey = (SUBJECTS.find(x => x.name === p.subject) || {}).key || 'calculus';
 
   const siblings = problemsOfSub(p.subcategory);
@@ -7800,201 +7803,71 @@ function openProblem(problemId) {
       </div>
       <button class="cmp-solve-cta" onclick="solveFromProblem('${p.id}')">听 AI 老师讲这题 →</button>
     </div>
-    <div class="cmp-kicker">经典题精调对照 · 裸 AI vs 名校教研 SOP</div>
+    <div class="cmp-kicker">经典题对照 · 常规解法与 SOP 精讲</div>
     <div class="cmp-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
-    <div class="cmp-meta">
+    <details class="quick-meta"><summary>查看题目来源与参考答案</summary><div class="cmp-meta">
       <div class="cmp-meta-item"><b>${escapeHtml(p.mentor.name)} · ${escapeHtml(p.mentor.title)}</b>${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.dept)}</div>
       <div class="cmp-meta-item"><b>${escapeHtml(p.student.name)} · ${escapeHtml(p.student.role)}</b>${escapeHtml(p.student.school)}</div>
       <div class="cmp-meta-item"><b>精调 ${p.rounds} 轮</b>定稿 ${escapeHtml(p.taught)}</div>
-      <div class="cmp-meta-item"><b>${p.answerSource === 'derived' ? '参考答案' : '教材答案'} ${md('$' + p.answer + '$')}</b>${escapeHtml(p.source)}</div>
-    </div>
-    ${sibHtml}`;
+      <div class="cmp-meta-item"><b>参考答案 ${md('$' + p.answer + '$')}</b>${escapeHtml(p.source)}</div>
+    </div></details>
+    ${sibHtml}
+    ${window.PRACTICE_PAIRS?.[p.id] ? '<details class="pair-set"><summary>同题型练习 · 变式与易错题</summary>' +
+      window.PRACTICE_PAIRS[p.id].map(([q,a],i) => '<article><b>'+(i?'02　易错题':'01　变式题')+'</b><div>'+md(q)+'</div><details><summary>查看解答</summary><div>'+md(a)+'</div></details></article>').join('')+'</details>' : ''}`;
 
-  /* ── 常规搜题简答兜底（当后续新增题尚未录入专属对照时，生成干净无截断的简答） ── */
-  function buildSimulatedBare(prob, sopObj) {
-    const ans = prob.answer || (sopObj && sopObj.answer && sopObj.answer.latex) || '';
-    const lines = [
-      '**【解析】**',
-      `由题意，按「${prob.subcategory || '常规方法'}」直接化简计算即可得出结论。`,
-    ];
-    if (ans) {
-      lines.push(`**【答案】**\n\n$$\\boxed{${ans}}$$`);
-    }
-    return {
-      model: '夸克题解风格 · 常规简答',
-      at: '传统搜题对照',
-      isSimulated: true,
-      content: lines.join('\n\n'),
-    };
+  const direct = window.DIRECT_SOLUTIONS?.[p.id];
+  const source = direct ? '独立编写' : '待补充';
+  const label = '常规解法 · 无 SOP';
+  function renderQuick() {
+    if (!direct) return '<p>本题常规解法待补充。</p>';
+    const rows = direct.slice(1,-1).map(row => '<li><div>' + md(row) + '</div></li>').join('');
+    return '<div class="quick-idea"><b>思路</b>' + md(direct[0]) + '</div>' +
+      '<ol class="quick-list">' + rows + '</ol><div class="quick-result"><b>答案</b><div>' +
+      md(direct.at(-1)) + '</div></div>';
   }
-
-  function buildBareStepAuditHtml(sopObj) {
-    if (!sopObj || !Array.isArray(sopObj.steps) || !sopObj.steps.length) return '';
-    const rows = sopObj.steps.map((st, i) => {
-      const title = String(st.title || '');
-      let cls = 'is-weak';
-      let label = '△ 略写原因';
-      if (/判断|前提|条件|验证|验算|检查|边界|定义域|收敛/.test(title)) {
-        cls = 'is-miss';
-        label = '✗ 跳过未验';
-      } else if (/代入|计算|求解|化简|写出|解出/.test(title)) {
-        cls = 'is-bare';
-        label = '○ 仅给算式';
-      }
-      return `
-        <div class="bare-audit-row">
-          <span class="bare-audit-step">
-            <span class="bare-audit-num">${i + 1}</span>
-            <span>${escapeHtml(title)}</span>
-          </span>
-          <span class="bare-audit-tag ${cls}">${label}</span>
-        </div>`;
-    });
-    rows.push(`
-      <div class="bare-audit-row">
-        <span class="bare-audit-step">
-          <span class="bare-audit-num">!</span>
-          <span>考场高频易错防坑与教材定理出处</span>
-        </span>
-        <span class="bare-audit-tag is-miss">✗ 完全缺失</span>
-      </div>`);
-    return `
-      <div class="bare-step-audit">
-        <div class="bare-audit-head">
-          <span>对照右侧 SOP 逐项核查</span>
-          <span class="bare-audit-sub">普通直接问答的典型缺口</span>
-        </div>
-        <div class="bare-audit-list">${rows.join('')}</div>
-      </div>`;
-  }
-
-  const effectiveBare = (bare && bare.content) ? bare : buildSimulatedBare(p, sop);
-  const autoGaps = (p.bareGaps && p.bareGaps.length) ? p.bareGaps : [
-    '跳过前置条件与适用边界检查，换一道边界变式题容易直接套错。',
-    '没有解释「为什么选这一步」，学生只能背过程，无法迁移到同类题。',
-    '缺少考场高频易错点提醒与独立的反向验算步骤。',
-    '未标注同济教材章节、定理出处与教研审校链路，无法回溯核对。',
-  ];
-
-  const bareScoreHtml = `
-    <div class="bare-score-card">
-      <div class="bare-score-head">
-        <span>裸 AI 回答教研质量评估</span>
-        <span class="bare-score-badge">仅作参考 · 易丢过程分</span>
-      </div>
-      <div class="bare-score-rows">
-        <div class="bare-score-row">
-          <span>前置条件核验</span>
-          <div class="bare-score-track"><div class="bare-score-fill is-low" style="width:18%"></div></div>
-          <span class="bare-score-val">弱</span>
-        </div>
-        <div class="bare-score-row">
-          <span>方法迁移讲解</span>
-          <div class="bare-score-track"><div class="bare-score-fill" style="width:32%"></div></div>
-          <span class="bare-score-val">偏低</span>
-        </div>
-        <div class="bare-score-row">
-          <span>考场防坑覆盖</span>
-          <div class="bare-score-track"><div class="bare-score-fill is-low" style="width:5%"></div></div>
-          <span class="bare-score-val">0 条</span>
-        </div>
-        <div class="bare-score-row">
-          <span>教材定理溯源</span>
-          <div class="bare-score-track"><div class="bare-score-fill is-low" style="width:5%"></div></div>
-          <span class="bare-score-val">无</span>
-        </div>
-      </div>
-    </div>`;
-
-  /* ── 左栏：裸 AI（吸顶跟随 + 四维评估 + 逐项核查 + 缺口清单，零空白） ── */
-  const bareBlock = `
-    <div class="cmp-col bare">
-      <div class="cmp-col-head">
-        <span class="cmp-col-title">没有 SOP 的 AI</span>
-        <span class="cmp-col-sub">${escapeHtml(effectiveBare.model)} · ${escapeHtml(effectiveBare.at)}</span>
-      </div>
-      <div class="bare-body">${md(effectiveBare.content)}</div>
-      ${effectiveBare.isSimulated ? `<div class="bare-sim-note">说明：以上为基于普通大模型直接问答特征构造的模拟对照，直观呈现「无 SOP 约束」与右侧「教研精调 SOP」在严谨度与教学深度上的差距。</div>` : ''}
-      ${bareScoreHtml}
-      ${buildBareStepAuditHtml(sop)}
-      <div class="bare-gaps">
-        <div class="bare-gaps-title">对照这道题，它没做到的事</div>
-        <ul>${autoGaps.map(g => `<li>${md(g)}</li>`).join('')}</ul>
-      </div>
-    </div>`;
-
+  const bareBlock = '<div class="cmp-col bare"><div class="cmp-col-head"><span class="cmp-col-title">' +
+    label + '</span><span class="cmp-col-sub">' + escapeHtml(source) + '</span></div>' +
+    '<div class="bare-body">' + renderQuick() + '</div></div>';
+  const hasVerify = hasSeparateVerification(sop);
   /* ── 右栏：SOP（顶部增值徽章 + 精简聚焦推导 + 细则按需展开） ── */
   const sopWhyCnt = sop ? sop.steps.filter(s => s.why).length : 0;
   const sopPitCnt = sop ? (sop.pitfalls || []).length : 0;
   const sopHighlightsHtml = sop ? `
     <div class="cmp-sop-highlights">
-      <span class="cmp-sop-hl-pill">✓ ${sop.steps.length} 步标准思维链</span>
-      ${sopWhyCnt ? `<span class="cmp-sop-hl-pill is-blue">✓ ${sopWhyCnt} 步讲清「为什么」</span>` : ''}
-      ${sopPitCnt ? `<span class="cmp-sop-hl-pill">✓ ${sopPitCnt} 条考场防坑</span>` : ''}
-      ${sop.verification && sop.verification.body ? `<span class="cmp-sop-hl-pill is-blue">✓ 独立反向验算</span>` : ''}
+      <span class="cmp-sop-hl-pill">✓ ${sop.steps.length} 步推导</span>
+      ${sopWhyCnt ? `<span class="cmp-sop-hl-pill is-blue">✓ ${sopWhyCnt} 处原理说明</span>` : ''}
+      ${sopPitCnt ? `<span class="cmp-sop-hl-pill">✓ ${sopPitCnt} 个易错点</span>` : ''}
+      ${hasVerify ? `<span class="cmp-sop-hl-pill is-blue">✓ 验算</span>` : ''}
     </div>` : '';
 
   const sopBlock = sop ? `
     <div class="cmp-col sop">
       <div class="cmp-col-head">
-        <span class="cmp-col-title"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span>
-        <span class="cmp-col-sub">v${sop.version} · ${sop.steps.length} 步 · 已审校</span>
+        <span class="cmp-col-title"><span class="cmp-sop-dot"></span>SOP 分步精讲</span>
+        <span class="cmp-col-sub">v${sop.version} · ${sop.steps.length} 步</span>
       </div>
       ${sopHighlightsHtml}
-      ${renderSopDetail(sop)}
+      ${renderSopDetail(sop, {compare:true})}
     </div>` : `
     <div class="cmp-col sop">
-      <div class="cmp-col-head"><span class="cmp-col-title"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span></div>
+      <div class="cmp-col-head"><span class="cmp-col-title"><span class="cmp-sop-dot"></span>SOP 分步精讲</span></div>
       <div class="bare-body" style="color:#86868B">这条小类的 SOP 尚未编写。</div>
     </div>`;
 
-  /* ── 差异摘要：全部由数据算出，不写死 ── */
-  const bareLen = effectiveBare && effectiveBare.content ? effectiveBare.content.length : 0;
-  const whyCount = sop ? sop.steps.filter(s => s.why).length : 0;
-  const pitCount = sop ? (sop.pitfalls || []).length : 0;
-  const hasVerify = !!(sop && sop.verification && sop.verification.body);
-  const reviewers = sop ? (sop.provenance.reviewers || []) : [];
-
-  const VERIFY_METHOD_ZH = {
-    'numerical': '数值代入验算',
-    'symbolic': '符号回代验算',
-    'geometric': '几何意义验证',
-    'cross-check': '多法交叉验算',
-    'differentiate': '求导回代验算',
-    'trace-determinant': '迹与行列式验算',
-    'matrix-multiplication': '矩阵相乘验算',
-    'extreme-case': '极端情形验算',
-    'sanity': '合理性边界验算'
-  };
-  window.__VERIFY_METHOD_ZH = VERIFY_METHOD_ZH;
-  const verifyMethodLabel = hasVerify
-    ? (VERIFY_METHOD_ZH[sop.verification.method] || sop.verification.method)
-    : '';
-
-  const statRow = (k, bad, good) =>
-    `<div class="cmp-stat"><span class="cmp-stat-k">${k}</span><span class="cmp-stat-bad"><span>${bad}</span></span><span class="cmp-stat-good"><span>${good}</span></span></div>`;
-
-  document.getElementById('cmpBodyInner').innerHTML = `
-    <div class="cmp-grid">
-      ${bareBlock}
-      ${sopBlock}
-    </div>
-
-    <div class="cmp-summary">
-      <div class="cmp-summary-title">这道题，两组回答的差别</div>
-      <div class="cmp-stat-head">
-        <span>对比维度</span>
-        <span>没有 SOP 的 AI</span>
-        <span class="cmp-stat-head-good"><span class="cmp-sop-dot"></span>名校教研精调 SOP</span>
-      </div>
-      ${statRow('讲解方式', `自由发挥，${bareLen} 字`, sop ? `固定 ${sop.steps.length} 步，其中 ${whyCount} 步带「为什么」` : '—')}
-      ${statRow('易错点', '0 条', `${pitCount} 条明确标注`)}
-      ${statRow('验算', '不保证做', hasVerify ? `必做（${escapeHtml(verifyMethodLabel)}）` : '—')}
-      ${statRow('可追溯', '无出处、无人核对', reviewers.length ? `${escapeHtml(sop.provenance.source)}<br>${reviewers.map(r => escapeHtml(r.name + (r.role && r.role !== '审校' ? ' ' + r.role : ''))).join('、')} 审校` : '—')}
-      ${statRow('下次问到', '长度和路径都可能不同', '同一份，逐字一致')}
-    </div>`;
+  document.getElementById('cmpBodyInner').innerHTML =
+    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>';
 
   go('compare');
+  // 只让一屏能读完的短解随页面滚动，长解跟随文档自然滚动。
+  const quick = document.querySelector('#cmpBodyInner .bare');
+  if (window.ResizeObserver) {
+    quickObserver?.disconnect();
+    quickObserver = new ResizeObserver(() => {
+      quick.classList.toggle('fits-screen', quick.offsetHeight <= innerHeight - 108);
+    });
+    quickObserver.observe(quick);
+    quickObserver.observe(document.documentElement);
+  }
   // 1. 右侧适用范围超过 88px（超过约 3 行）时才收起并挂展开按钮，短文本直接清爽完整显示
   const cmpScope = document.querySelector('#cmpBodyInner .cmp-col.sop .sop-scope');
   if (cmpScope && cmpScope.scrollHeight > 88) {
@@ -8008,31 +7881,12 @@ function openProblem(problemId) {
     };
     cmpScope.insertAdjacentElement('afterend', tgl);
   }
-  // 2. 右侧超长教研细则步骤默认精炼收起，并给“左栏缺失”的关键步打上高亮差异徽章
-  document.querySelectorAll('#cmpBodyInner .cmp-col.sop .step').forEach(stepEl => {
-    const titleEl = stepEl.querySelector('.step-title');
-    const bodyEl = stepEl.querySelector('.step-body');
-    const tText = titleEl ? titleEl.textContent : '';
-    if (titleEl && /审题|定型|判断|前提|条件|验证|验算|检验|核验|溯源|图谱/.test(tText)) {
-      const tag = document.createElement('span');
-      tag.className = 'step-diff-tag';
-      tag.textContent = 'SOP 独有 · 左栏缺失';
-      titleEl.appendChild(tag);
-    }
-    if (bodyEl && bodyEl.textContent.trim().length > 150) {
-      bodyEl.classList.add('is-clamped');
-      const moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'step-more-btn';
-      moreBtn.textContent = '展开本步教研细则 ▾';
-      moreBtn.onclick = function () {
-        const clamped = bodyEl.classList.toggle('is-clamped');
-        moreBtn.textContent = clamped ? '展开本步教研细则 ▾' : '收起细则 ▴';
-      };
-      bodyEl.insertAdjacentElement('afterend', moreBtn);
-    }
-  });
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
+}
+
+function hasSeparateVerification(s) {
+  const check = s?.verification?.body?.trim();
+  return check && !s.steps.some(step => step.body.trim() === check);
 }
 
 function isKeySopStep(st) {
@@ -8058,7 +7912,7 @@ function renderSopDetail(s, opts) {
     <div class="step ${i === s.steps.length - 1 ? 'is-verify' : ''}">
       <div class="step-num">${i + 1}</div>
       <div class="step-content">
-        <div class="step-title"><span>${escapeHtml(st.title)}</span>${renderStepKeyBadge(st)}</div>
+        <div class="step-title"><span>${md(st.title)}</span>${renderStepKeyBadge(st)}</div>
         <div class="step-body">${md(st.body)}</div>
         ${st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${md(st.why)}</div>` : ''}
       </div>
@@ -8103,11 +7957,11 @@ function renderSopDetail(s, opts) {
       <div>
         <div class="ans-label">答案</div>
         <div class="ans-value">${md('$' + s.answer.latex + '$')}</div>
-        ${s.answer.example ? `<div class="ans-example">这条精讲方案讲的是通用方法，上面结论对应例题 ${/[\\_^∫=]/.test(s.answer.example) && !s.answer.example.includes('$') ? md('$' + s.answer.example + '$') : `<b>${escapeHtml(s.answer.example)}</b>`}。遇到同类新题时，按步骤框架套用，具体数值按题面代入。</div>` : ''}
-        <div class="ans-verify">
+        ${!opts.compare && s.answer.example ? `<div class="ans-example">这条精讲方案讲的是通用方法，上面结论对应例题 ${/[\\_^∫=]/.test(s.answer.example) && !s.answer.example.includes('$') ? md('$' + s.answer.example + '$') : md(s.answer.example)}。遇到同类新题时，按步骤框架套用，具体数值按题面代入。</div>` : ''}
+        ${hasSeparateVerification(s) ? `<div class="ans-verify">
           <span class="ans-verify-method">${escapeHtml(({ numerical: '数值代入验算', symbolic: '符号回代验算', geometric: '几何意义验证', 'cross-check': '多法交叉验算', differentiate: '求导回代验算', 'trace-determinant': '迹与行列式验算', 'matrix-multiplication': '矩阵相乘验算', 'extreme-case': '极端情形验算', sanity: '合理性边界验算' }[s.verification.method]) || s.verification.method)}</span><br>
           ${md(s.verification.body)}
-        </div>
+        </div>` : ''}
       </div>
       <div class="ans-meta">
         <div class="ans-meta-row"><span class="ans-meta-k">出处</span><span class="ans-meta-v">${escapeHtml(s.provenance.source)}</span></div>
@@ -9417,7 +9271,8 @@ window.addEventListener('load', function () {
   renderNavTeacherPill();
   if (typeof updateNotebookNavBadge === 'function') updateNotebookNavBadge();
   const initHash = (location.hash || '').replace(/^#/, '');
-  if (initHash === 'solver' || initHash === 'notebook' || initHash === 'exam') {
+  if (initHash.startsWith('p-')) openProblem(initHash);
+  else if (initHash === 'solver' || initHash === 'notebook' || initHash === 'exam') {
     go(initHash);
   }
 

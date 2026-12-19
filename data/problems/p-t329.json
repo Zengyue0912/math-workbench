@@ -4,7 +4,7 @@
   "subject": "高数",
   "category": "多元函数极限、微分与极值",
   "subcategory": "隐函数组求导",
-  "question": "设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}",
+  "question": "设方程组 \\begin{cases} u+v=x \\\\ u^2+v^2=y \\end{cases} 确定 u=u(x,y),\\ v=v(x,y)，在 u\\ne v 时求 \\frac{\\partial u}{\\partial x} 与 \\frac{\\partial v}{\\partial x}",
   "answer": "u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}",
   "source": "同济《高等数学》第八版 · 第9章 多元函数微分法及其应用（P58-P125） · T329 校准母题",
   "mentor": {
@@ -26,14 +26,5 @@
   "bareGaps": [
     "对 y 求导时忘记 y 是另一自变量（关于 x 偏导为 0）",
     "解线性方程组时正负号出错"
-  ],
-  "bare": {
-    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}$$\n\n**【答案】**\n\n$$u_x=\\frac{v}{v-u},\\ v_x=\\frac{u}{u-v}$$",
-    "model": "裸 AI 对照",
-    "at": "2026-12-19",
-    "gaps": [
-      "对 y 求导时忘记 y 是另一自变量（关于 x 偏导为 0）",
-      "解线性方程组时正负号出错"
-    ]
-  }
+  ]
 }

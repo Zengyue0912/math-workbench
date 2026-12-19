@@ -64,7 +64,7 @@
     },
     {
       "title": "求差并验证高阶无穷小关系",
-      "body": "$$\\Delta y - dy = (\\Delta x)^2 = 0.01 = o(\\Delta x) \\quad (\\Delta x\\to 0)$$",
+      "body": "一般增量 $h$ 下误差为 $h^2$，当 $h\\to0$ 时有 $h^2=o(h)$。本题代入 $h=0.1$ 得误差 $0.01$。",
       "why": "可微的本质就是 $\\Delta y = A\\Delta x + o(\\Delta x)$，误差比 $\\Delta x$ 更高阶。"
     },
     {
@@ -74,8 +74,8 @@
     }
   ],
   "answer": {
-    "latex": "\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01 = o(\\Delta x)",
-    "text": "\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01 = o(\\Delta x)",
+    "latex": "\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01",
+    "text": "\\Delta y=0.21,\\ dy=0.2,\\ \\Delta y - dy = 0.01",
     "example": "设 y=x^2，求在 x=1 处当 \\Delta x=0.1 时的增量 \\Delta y、微分 dy 及二者之差"
   },
   "verification": {

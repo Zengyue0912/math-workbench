@@ -69,18 +69,18 @@
     },
     {
       "title": "电势能公式交叉验算",
-      "body": "点电荷电势差 $U(a)-U(\\infty) = \\frac{k}{a} - 0 = \\frac{k}{a}$，与微积分结果完全一致！",
-      "why": "易错提醒：$\frac{1}{r^2}$ 原函数是 $-\\frac{1}{r}$，切勿漏掉负号。"
+      "body": "系统电势能的减少量 $U(a)-U(\\infty) = \\frac{k}{a} - 0 = \\frac{k}{a}$，与微积分结果完全一致！",
+      "why": "易错提醒：$\\frac{1}{r^2}$ 原函数是 $-\\frac{1}{r}$，切勿漏掉负号。"
     }
   ],
   "answer": {
     "latex": "\\frac{k}{a}",
-    "text": "a 分之 k",
-    "example": "两电荷相距 r 时的斥力 F(r)=\\frac{k}{r^2}\\ (k>0)，求将一电荷从 r=a 移到 r=+\\infty 处斥力所作的功"
+    "text": "\\frac{k}{a}",
+    "example": "两电荷相距 r 时的斥力 F(r)=\\frac{k}{r^2}\\ (k>0)，求将一电荷从 r=a>0 移到 r=+\\infty 处斥力所作的功"
   },
   "verification": {
     "method": "symbolic",
-    "body": "点电荷电势差 $U(a)-U(\\infty) = \\frac{k}{a} - 0 = \\frac{k}{a}$，与微积分结果完全一致！"
+    "body": "系统电势能的减少量 $U(a)-U(\\infty) = \\frac{k}{a} - 0 = \\frac{k}{a}$，与微积分结果完全一致！"
   },
   "pitfalls": [
     "1/r² 的原函数漏写负号算成 -k/a",

@@ -5,7 +5,7 @@
   "category": "常微分方程与综合反求",
   "subcategory": "除法分离时遗漏的平衡解",
   "question": "求微分方程 y' = y^2 - 1 的全部解（含平衡解）",
-  "answer": "y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1",
+  "answer": "y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (1-Ce^{2x}\\ne0),\\quad y\\equiv-1\\quad(C=0\\text{ 时得 }y\\equiv1)",
   "source": "同济《高等数学》第八版 · 第7章 微分方程（P290-P355） · T374 校准母题",
   "mentor": {
     "name": "李文渊",
@@ -26,14 +26,5 @@
   "bareGaps": [
     "分离变量时直接除以 y²-1 丢掉平衡解 y=-1",
     "裂项系数 1/2 漏写"
-  ],
-  "bare": {
-    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1$$\n\n**【答案】**\n\n$$y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1$$",
-    "model": "裸 AI 对照",
-    "at": "2026-12-19",
-    "gaps": [
-      "分离变量时直接除以 y²-1 丢掉平衡解 y=-1",
-      "裂项系数 1/2 漏写"
-    ]
-  }
+  ]
 }

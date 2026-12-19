@@ -15,6 +15,11 @@
           "费马",
           "罗尔定理应用"
         ]
+      },
+      {
+        "t": "证明",
+        "w": 1,
+        "generic": true
       }
     ],
     "regex": []
@@ -69,5 +74,6 @@
   },
   "examples": [
     "设 f(x) 在 (a,b) 内可导，且 \\lim_{x\\to a^+}f(x)=\\lim_{x\\to b^-}f(x)=+\\infty，证明存在 \\xi\\in(a,b) 使 f'(\\xi)=0"
-  ]
+  ],
+  "difficulty": 3
 }

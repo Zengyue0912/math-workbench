@@ -1,7 +1,7 @@
 {
   "teacherId": "kira",
   "sopId": "calc-t117",
-  "text": "先认题型——「参数曲线的二阶导数」，直接看母题：\n\n$$设 x=t^2,\\ y=t^3，求 \\frac{d^2y}{dx^2}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先求一阶导 $\\frac{dy}{dx}$。\n\n$$\\frac{dy}{dx} = \\frac{y'(t)}{x'(t)} = \\frac{3t^2}{2t} = \\frac{3}{2}t \\quad (t\\neq 0)$$\n\n避坑核心：先化简一阶导再求二阶导。\n\n第 2 步：对 $t$ 求导后**务必再除以 $x'(t)$**！。\n\n$$\\frac{d^2y}{dx^2} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\cdot \\frac{1}{x'(t)} = \\frac{3}{2} \\cdot \\frac{1}{2t} = \\frac{3}{4t}$$\n\n避坑核心：参数二阶导第一死穴：忘记除以 $x'(t)$！绝不是 $\\frac{y''(t)}{x''(t)}$！\n\n第 3 步：消参显式验算。\n\n由 $y=x^{3/2}\\ (t>0)$ 直接求二阶导得 $\\frac{3}{4}x^{-1/2}=\\frac{3}{4t}$，完全一致！\n\n避坑核心：易错提醒：切忌把 $\\frac{d^2y}{dx^2}$ 错算成 $\\frac{y''(t)}{x''(t)}=3t$！\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\frac{3}{4t}}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:51:25.000Z",
-  "generator": "curated"
+  "text": "参数曲线的二阶导数\n\n$设 x=t^2,\\ y=t^3，t\\ne0，求 \\frac{d^2y}{dx^2}$\n\n第 1 步　先求一阶导 $\\frac{dy}{dx}$\n\n$$\\frac{dy}{dx} = \\frac{y'(t)}{x'(t)} = \\frac{3t^2}{2t} = \\frac{3}{2}t \\quad (t\\neq 0)$$\n\n先化简一阶导再求二阶导。\n\n第 2 步　对 $t$ 求导后**务必再除以 $x'(t)$**！\n\n$$\\frac{d^2y}{dx^2} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\cdot \\frac{1}{x'(t)} = \\frac{3}{2} \\cdot \\frac{1}{2t} = \\frac{3}{4t}$$\n\n参数二阶导第一死穴：忘记除以 $x'(t)$！绝不是 $\\frac{y''(t)}{x''(t)}$！\n\n第 3 步　消参显式验算\n\n由 $y=x^{3/2}\\ (t>0)$ 直接求二阶导得 $\\frac{3}{4}x^{-1/2}=\\frac{3}{4t}$，完全一致！\n\n易错提醒：切忌把 $\\frac{d^2y}{dx^2}$ 错算成 $\\frac{y''(t)}{x''(t)}=3t$！\n\n结论\n\n$\\frac{3}{4t}\\quad(t\\ne0)$",
+  "generatedAt": "2026-12-19T11:48:25.146534+00:00",
+  "generator": "sop-steps"
 }

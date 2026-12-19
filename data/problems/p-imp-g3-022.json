@@ -4,9 +4,9 @@
   "subject": "高数",
   "category": "数列极限",
   "subcategory": "非等距分割的积分和极限",
-  "question": "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{1}{\\sqrt{n^2+k}}$",
-  "answer": "1",
-  "source": "同济高数精调题库 · 非等距积分和极限",
+  "question": "求极限 $\\lim_{n\\to\\infty}\\sum_{k=1}^n\\frac{2k-1}{n^2}e^{k^2/n^2}$。",
+  "answer": "e-1",
+  "source": "T090 · 自编练习",
   "mentor": {
     "name": "李文渊",
     "title": "教授",

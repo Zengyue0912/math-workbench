@@ -4,8 +4,8 @@
   "subject": "高数",
   "category": "一元导数、微分与高阶求导",
   "subcategory": "参数曲线的二阶导数",
-  "question": "设 x=t^2,\\ y=t^3，求 \\frac{d^2y}{dx^2}",
-  "answer": "\\frac{3}{4t}",
+  "question": "设 x=t^2,\\ y=t^3，t\\ne0，求 \\frac{d^2y}{dx^2}",
+  "answer": "\\frac{3}{4t}\\quad(t\\ne0)",
   "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110） · T117 校准母题",
   "mentor": {
     "name": "李文渊",
@@ -28,8 +28,8 @@
     "对 t 求导后忘记再除以 x'(t)"
   ],
   "bare": {
-    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\frac{3}{4t}$$\n\n**【答案】**\n\n$$\\frac{3}{4t}$$",
-    "model": "裸 AI 对照",
+    "content": "**【解析】**\n\n同一参数点处，求一次关于 $x$ 的导数，就要除一次 $dx/dt$。\n\n$x^\\prime(t)=2t$，$y^\\prime(t)=3t^2$，因此 $dy/dx=3t/2$。\n\n将斜率对 $t$ 求导得 $3/2$，再除以 $2t$。零参数处不能这样约分。\n\n**【答案】**\n\n$\\frac{3}{4t}\\quad(t\\ne0)$",
+    "model": "常规解法",
     "at": "2026-12-19",
     "gaps": [
       "把参数二阶导错算成 y''(t)/x''(t)",

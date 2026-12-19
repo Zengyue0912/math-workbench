@@ -1,7 +1,7 @@
 {
   "teacherId": "kira",
   "sopId": "calc-t374",
-  "text": "先认题型——「除法分离时遗漏的平衡解」，直接看母题：\n\n$$求微分方程 y' = y^2 - 1 的全部解（含平衡解）$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：先找全部平衡解（令右边为零）。\n\n令 $y^2-1=0$ 得两条常数平衡解：$y\\equiv 1$ 与 $y\\equiv -1$。\n\n避坑核心：除法分离 $\\frac{dy}{y^2-1}=dx$ 前必先单独列出使分母为零的平衡解！\n\n第 2 步：当 $y\\neq\\pm 1$ 时裂项积分。\n\n$$\\frac{1}{2}\\ln\\left|\\frac{y-1}{y+1}\\right| = x + C_1 \\implies \\frac{y-1}{y+1} = C e^{2x} \\implies y = \\frac{1+Ce^{2x}}{1-Ce^{2x}}$$\n\n避坑核心：解出显式通解后，检查 $C=0$ 可包含 $y\\equiv 1$，但 $y\\equiv -1$ 对应 $C\\to\\infty$ 无法被有限 $C$ 包含！\n\n第 3 步：补写无法被通解吸收的平衡解 $y\\equiv -1$。\n\n全部解为 $y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (C\\in\\mathbb{R})$ 以及平衡解 $y\\equiv -1$。\n\n避坑核心：易错提醒：漏写无法被 $C$ 吸收的平衡解 $y\\equiv -1$ 是考研经典失分点！\n\n秒杀收口，最终答案：\n\n$$\\boxed{y = \\frac{1+Ce^{2x}}{1-Ce^{2x}} 与平衡解 y\\equiv 1,\\ y\\equiv -1}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:57:07.000Z",
-  "generator": "curated"
+  "text": "除法分离时遗漏的平衡解\n\n$求微分方程 y' = y^2 - 1 的全部解（含平衡解）$\n\n第 1 步　先找全部平衡解（令右边为零）\n\n令 $y^2-1=0$ 得两条常数平衡解：$y\\equiv 1$ 与 $y\\equiv -1$。\n\n除法分离 $\\frac{dy}{y^2-1}=dx$ 前必先单独列出使分母为零的平衡解！\n\n第 2 步　当 $y\\neq\\pm 1$ 时裂项积分\n\n$$\\frac{1}{2}\\ln\\left|\\frac{y-1}{y+1}\\right| = x + C_1 \\implies \\frac{y-1}{y+1} = C e^{2x} \\implies y = \\frac{1+Ce^{2x}}{1-Ce^{2x}}$$\n\n解出显式通解后，检查 $C=0$ 可包含 $y\\equiv 1$，但 $y\\equiv -1$ 对应 $C\\to\\infty$ 无法被有限 $C$ 包含！\n\n第 3 步　补写无法被通解吸收的平衡解 $y\\equiv -1$\n\n全部解为 $y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (C\\in\\mathbb{R})$ 以及平衡解 $y\\equiv -1$。只在 $1-Ce^{2x}\\ne0$ 的连通区间上取解。\n\n取 $C=0$ 得到常数解 1，另一个平衡解负一需要单列。\n\n结论\n\n$y=\\frac{1+Ce^{2x}}{1-Ce^{2x}}\\ (1-Ce^{2x}\\ne0),\\quad y\\equiv-1\\quad(C=0\\text{ 时得 }y\\equiv1)$",
+  "generatedAt": "2026-12-19T11:48:25.511190+00:00",
+  "generator": "sop-steps"
 }

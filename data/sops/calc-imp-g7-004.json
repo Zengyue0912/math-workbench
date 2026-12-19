@@ -19,7 +19,8 @@
         "w": 4,
         "alt": [
           "不定积分"
-        ]
+        ],
+        "generic": true
       }
     ],
     "regex": []
@@ -27,37 +28,31 @@
   "scope": "适用于「三角商满足齐次结构的代换」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
   "steps": [
     {
-      "title": "识别被积函数结构并定代换",
-      "body": "观察被积函数属于「三角商满足齐次结构的代换」，确定最优积分路径（凑微分、三角/根式代换或分部积分）。",
-      "why": "不定积分最怕选错代换陷入死循环，先定型再动笔。",
-      "key": false
+      "title": "利用齐次结构",
+      "body": "同时除以余弦平方后，正好出现正切的微分。",
+      "why": "将原函数求导时，复合函数要乘内层导数，常数项的导数为零。"
     },
     {
-      "title": "执行变量代换或分部拆解",
+      "title": "计算积分",
       "body": "分子分母同除以 $\\cos^2 x$，利用 $\\dfrac{dx}{\\cos^2 x}=d(\\tan x)$ 化为 $\\int\\dfrac{d(\\tan x)}{\\tan^2 x+2}=\\dfrac{1}{\\sqrt{2}}\\arctan\\dfrac{\\tan x}{\\sqrt{2}}+C$。",
-      "why": "消除根号或三角耦合后，积分立刻转化为基础公式。",
+      "why": "关于 $\\sin x,\\cos x$ 为偶次齐次式时，同除 $\\cos^2 x$ 凑 $d(\\tan x)$ 是最快路径。",
       "key": true
     },
     {
-      "title": "逐项积分并回代原变量 x",
-      "body": "套用基本积分公式求原函数，再利用直角三角形或反函数把中间变量 $u$ 全部回代为 $x$，加上任意常数 $C$。",
-      "why": "结果必须完全回到原变量 $x$ 且不能漏写 $+C$。",
-      "key": false
-    },
-    {
-      "title": "求导反向验算",
-      "body": "对结果 $F(x)$ 求导，核验 $F'(x)$ 与原被积函数 $f(x)$ 完全一致。",
-      "why": "求导验算是不定积分 100% 拿满分的终极保险。",
-      "key": false
+      "title": "核对结果",
+      "body": "$\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C$。",
+      "why": "整理后应回到原变量。"
     }
   ],
   "answer": {
     "latex": "\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C",
-    "note": "已按「三角商满足齐次结构的代换」标准 SOP 拆解并完成边界核验。"
+    "note": "已按「三角商满足齐次结构的代换」标准 SOP 拆解并完成边界核验。",
+    "example": "在 $\\cos x\\ne0$ 的任一连续区间上求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$",
+    "text": "\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C"
   },
   "verification": {
     "method": "sanity",
-    "body": "逐条核验前提条件、符号方向与最终结果量级。"
+    "body": "$\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C$。"
   },
   "pitfalls": [
     "关于 $\\sin x,\\cos x$ 为偶次齐次式时，同除 $\\cos^2 x$ 凑 $d(\\tan x)$ 是最快路径。"
@@ -83,5 +78,6 @@
   },
   "examples": [
     "求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$"
-  ]
+  ],
+  "difficulty": 3
 }

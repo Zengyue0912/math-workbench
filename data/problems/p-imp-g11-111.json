@@ -4,7 +4,7 @@
   "subject": "高数",
   "category": "二重积分",
   "subcategory": "直角坐标与极坐标累次式互化",
-  "question": "将直角坐标累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}}f(x^2+y^2)\\,dy$ 化为极坐标累次积分",
+  "question": "设 $f$ 在所涉区域上连续。将直角坐标累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}}f(x^2+y^2)\\,dy$ 化为极坐标累次积分",
   "answer": "\\int_0^{\\frac{\\pi}{2}}d\\theta\\int_0^1 f(r^2)\\,r\\,dr",
   "source": "同济高数精调题库 · 直角与极坐标累次式互化",
   "mentor": {

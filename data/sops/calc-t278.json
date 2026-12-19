@@ -75,8 +75,8 @@
   ],
   "answer": {
     "latex": "3\\pi a^2",
-    "text": "3 派 a 平方",
-    "example": "求摆线 x=a(t-\\sin t),\\ y=a(1-\\cos t)\\ (0\\le t\\le 2\\pi) 一拱与 x 轴围成的面积"
+    "text": "3\\pi a^2",
+    "example": "设 a>0，求摆线 x=a(t-\\sin t),\\ y=a(1-\\cos t)\\ (0\\le t\\le 2\\pi) 一拱与 x 轴围成的面积"
   },
   "verification": {
     "method": "symbolic",

@@ -80,8 +80,8 @@
   ],
   "answer": {
     "latex": "18\\rho g",
-    "text": "18 倍 rou g",
-    "example": "宽 4\\text{ m}、高 3\\text{ m} 的矩形闸门铅直沉入水中，上边与水面齐平，求闸门一侧所受水压力（水的密度 \\rho g）"
+    "text": "18\\rho g",
+    "example": "宽 4\\text{ m}、高 3\\text{ m} 的矩形闸门铅直沉入水中，上边与水面齐平，求闸门一侧所受水压力（水的密度为 \\rho，重力加速度为 g）"
   },
   "verification": {
     "method": "symbolic",

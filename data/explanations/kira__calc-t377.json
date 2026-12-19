@@ -1,7 +1,7 @@
 {
   "teacherId": "kira",
   "sopId": "calc-t377",
-  "text": "先认题型——「一阶齐次型方程」，直接看母题：\n\n$$求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：识别齐次特征 $y'=\\varphi(\\frac{y}{x})$，作标准换元 $u=\\frac{y}{x}$。\n\n令 $y = xu$，则 $y' = u + x\\frac{du}{dx}$。\n\n避坑核心：凡右端只含 $\\frac{y}{x}$ 的方程，一律令 $u=\\frac{y}{x}$ 瞬间化为可分离变量方程！\n\n第 2 步：代入消去 $u$ 并分离变量积分。\n\n$$u + x\\frac{du}{dx} = u + \\tan u \\implies \\cot u\\,du = \\frac{dx}{x}$$\n两边积分：$\\ln|\\sin u| = \\ln x + C_1 \\implies \\sin u = C x$。\n\n避坑核心：注意 $\\int\\cot u\\,du = \\int\\frac{d(\\sin u)}{\\sin u} = \\ln|\\sin u| + C$。\n\n第 3 步：回代 $u=\\frac{y}{x}$ 并验算。\n\n通解为 $\\sin\\frac{y}{x} = Cx$（$C\\in\\mathbb{R}$，含 $y=k\\pi x$）。求导验算完全吻合！\n\n避坑核心：易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\sin\\frac{y}{x} = C x}$$\n\n把易错点记牢，考场遇到直接拿分！",
-  "generatedAt": "2026-12-19T09:57:07.000Z",
-  "generator": "curated"
+  "text": "一阶齐次型方程\n\n$求齐次微分方程 \\frac{dy}{dx} = \\frac{y}{x} + \\tan\\frac{y}{x}\\ (x>0) 的通解$\n\n第 1 步　识别齐次特征 $y'=\\varphi(\\frac{y}{x})$，作标准换元 $u=\\frac{y}{x}$\n\n令 $y = xu$，则 $y' = u + x\\frac{du}{dx}$。\n\n凡右端只含 $\\frac{y}{x}$ 的方程，一律令 $u=\\frac{y}{x}$ 瞬间化为可分离变量方程！\n\n第 2 步　代入消去 $u$ 并分离变量积分\n\n$$u + x\\frac{du}{dx} = u + \\tan u \\implies \\cot u\\,du = \\frac{dx}{x}$$\n两边积分：$\\ln|\\sin u| = \\ln x + C_1 \\implies \\sin u = C x$。\n\n注意 $\\int\\cot u\\,du = \\int\\frac{d(\\sin u)}{\\sin u} = \\ln|\\sin u| + C$。\n\n第 3 步　回代 $u=\\frac{y}{x}$ 并验算\n\n由 $\\sin(y/x)=Cx$ 求导可还原原式。应限制 $|Cx|<1$，以避开正切无定义处。分离时除去的 $\\sin u=0$ 对应 $y=k\\pi x$，在 $C=0$ 中补回。\n\n易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！\n\n结论\n\n$\\sin(y/x)=Cx,\\quad x>0,\\quad |Cx|<1$",
+  "generatedAt": "2026-12-19T11:48:25.518878+00:00",
+  "generator": "sop-steps"
 }
