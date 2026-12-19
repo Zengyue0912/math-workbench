@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t019",
+  "text": "先认题型——「分式型分支连续定参」，直接看母题：\n\n$$设 f(x)=\\begin{cases} \\frac{\\sin(ax)}{x}, & x\\neq 0 \\\\ 3, & x=0 \\end{cases} 在 x=0 处连续，求 a$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：列出分式极限等于函数值条件。\n\n在 $x=0$ 连续 $\\iff \\lim_{x\\to 0}\\frac{\\sin(ax)}{x} = f(0) = 3$。\n\n避坑核心：先转化成极限方程，再求极限。\n\n第 2 步：用等价无穷小求左端极限。\n\n$$\\lim_{x\\to 0}\\frac{\\sin(ax)}{x} = \\lim_{x\\to 0}\\frac{ax}{x} = a$$\n\n避坑核心：无论 $a=0$ 或 $a\\neq 0$，极限恒等于 $a$。\n\n第 3 步：解得参数并验算。\n\n由 $a=3$ 回代 $\\lim_{x\\to 0}\\frac{\\sin 3x}{x}=3=f(0)$，准确无误。\n\n避坑核心：易错提醒：若分母变成 $x^2$，则须先让分子一阶系数为 $0$ 消除无穷大！\n\n秒杀收口，最终答案：\n\n$$\\boxed{a=3}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:51:25.000Z",
+  "generator": "curated"
+}

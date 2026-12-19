@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t113",
+  "text": "先认题型——「反函数的一阶与二阶导数」，直接看母题：\n\n$$设 y=f(x) 二阶可导且 f'(x)\\neq 0，求其反函数 x=\\varphi(y) 的一阶导与二阶导公式$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：一阶反函数导数：互为倒数。\n\n$$\\frac{dx}{dy} = \\frac{1}{y'}$$\n\n避坑核心：前提是 $f'(x)\\neq 0$。\n\n第 2 步：二阶反函数导数：对 $y$ 求导必须乘链式因子 $\\frac{dx}{dy}$！。\n\n$$\\frac{d^2x}{dy^2} = \\frac{d}{dx}\\left(\\frac{1}{y'}\\right)\\cdot\\frac{dx}{dy} = \\left(-\\frac{y''}{(y')^2}\\right)\\cdot\\frac{1}{y'} = -\\frac{y''}{(y')^3}$$\n\n避坑核心：全场最高频坑：忘记再乘一次 $\\frac{dx}{dy}=\\frac{1}{y'}$，错写成 $-\\frac{y''}{(y')^2}$ 或更离谱的 $\\frac{1}{y''}$！\n\n第 3 步：特例 $y=x^2\\ (x>0)$ 验算。\n\n$x=\\sqrt{y}$，直接算 $\\varphi''(y)=-\\frac{1}{4}y^{-3/2}$；套公式 $-\\frac{2}{(2x)^3}=-\\frac{1}{4x^3}=-\\frac{1}{4}y^{-3/2}$，完全一致！\n\n避坑核心：易错提醒：牢记分母是三次方 $[f'(x)]^3$ 且带负号！\n\n秒杀收口，最终答案：\n\n$$\\boxed{\\varphi'(y)=\\frac{1}{f'(x)},\\ \\varphi''(y)=-\\frac{f''(x)}{[f'(x)]^3}}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:51:25.000Z",
+  "generator": "curated"
+}

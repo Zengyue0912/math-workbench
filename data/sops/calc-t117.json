@@ -1,0 +1,89 @@
+{
+  "id": "calc-t117",
+  "version": 2,
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "参数曲线的二阶导数",
+  "difficulty": 2,
+  "scope": "T117 参数曲线的二阶导数。教材主节：第2章 导数与微分（P71-P110）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "参数曲线的二阶导数",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T117",
+          "参数曲线的二"
+        ]
+      },
+      {
+        "t": "一元导数、微分与高阶求导",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "参数曲线的二",
+    "exclude": [],
+    "named": [
+      "参数曲线的二阶导数",
+      "T117",
+      "T117 参数曲线的二阶导数"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T117 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先求一阶导 $\\frac{dy}{dx}$",
+      "body": "$$\\frac{dy}{dx} = \\frac{y'(t)}{x'(t)} = \\frac{3t^2}{2t} = \\frac{3}{2}t \\quad (t\\neq 0)$$",
+      "why": "先化简一阶导再求二阶导。"
+    },
+    {
+      "title": "对 $t$ 求导后**务必再除以 $x'(t)$**！",
+      "body": "$$\\frac{d^2y}{dx^2} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\cdot \\frac{1}{x'(t)} = \\frac{3}{2} \\cdot \\frac{1}{2t} = \\frac{3}{4t}$$",
+      "why": "参数二阶导第一死穴：忘记除以 $x'(t)$！绝不是 $\\frac{y''(t)}{x''(t)}$！"
+    },
+    {
+      "title": "消参显式验算",
+      "body": "由 $y=x^{3/2}\\ (t>0)$ 直接求二阶导得 $\\frac{3}{4}x^{-1/2}=\\frac{3}{4t}$，完全一致！",
+      "why": "易错提醒：切忌把 $\\frac{d^2y}{dx^2}$ 错算成 $\\frac{y''(t)}{x''(t)}=3t$！"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{3}{4t}",
+    "text": "\\frac{3}{4t}",
+    "example": "设 x=t^2,\\ y=t^3，求 \\frac{d^2y}{dx^2}"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "由 $y=x^{3/2}\\ (t>0)$ 直接求二阶导得 $\\frac{3}{4}x^{-1/2}=\\frac{3}{4t}$，完全一致！"
+  },
+  "pitfalls": [
+    "把参数二阶导错算成 y''(t)/x''(t)",
+    "对 t 求导后忘记再除以 x'(t)"
+  ]
+}

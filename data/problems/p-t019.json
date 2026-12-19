@@ -1,0 +1,39 @@
+{
+  "id": "p-t019",
+  "sopId": "calc-t019",
+  "subject": "高数",
+  "category": "函数、连续与间断",
+  "subcategory": "分式型分支连续定参",
+  "question": "设 f(x)=\\begin{cases} \\frac{\\sin(ax)}{x}, & x\\neq 0 \\\\ 3, & x=0 \\end{cases} 在 x=0 处连续，求 a",
+  "answer": "a=3",
+  "source": "同济《高等数学》第八版 · 第1章 函数与极限（P1-P67） · T019 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "分式型分支连续定参 · 典型母题",
+  "bareGaps": [
+    "分母趋零时未先验 0/0 型条件",
+    "极限与函数值未联立相等"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$a=3$$\n\n**【答案】**\n\n$$a=3$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "分母趋零时未先验 0/0 型条件",
+      "极限与函数值未联立相等"
+    ]
+  }
+}

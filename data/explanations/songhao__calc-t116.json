@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t116",
+  "text": "同学们好，我们一起来看看这道「常规参数点的一阶导数」的经典母题：\n\n$$设参数方程 x=t-\\sin t,\\ y=1-\\cos t，求 t=\\frac{\\pi}{2} 处的 \\frac{dy}{dx}$$\n\n\n第 1 步，分别求 $x'(t)$ 与 $y'(t)$。\n\n$x'(t) = 1 - \\cos t$，$y'(t) = \\sin t$。\n\n这里为什么要这样做呢？先确认在 $t=\\frac{\\pi}{2}$ 处 $x'(t)=1\\neq 0$。\n\n第 2 步，套参数一阶导公式 $\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}$。\n\n$$\\frac{dy}{dx} = \\frac{\\sin t}{1 - \\cos t}$$\n\n这里为什么要这样做呢？分子是 $y'(t)$、分母是 $x'(t)$，别颠倒！\n\n第 3 步，代入 $t=\\frac{\\pi}{2}$ 求值。\n\n$\\left.\\frac{dy}{dx}\\right|_{t=\\pi/2} = \\frac{1}{1-0} = 1$。\n\n这里为什么要这样做呢？易错提醒：切勿把 $\\frac{dy}{dx}$ 错写成 $\\frac{x'(t)}{y'(t)}$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{1}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:51:25.000Z",
+  "generator": "curated"
+}

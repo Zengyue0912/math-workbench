@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t120",
+  "text": "先认题型——「幂指函数的对数求导」，直接看母题：\n\n$$设 y=x^{\\sin x}\\ (x>0)，求 y'$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：方法一：两边取自然对数化乘积（对数求导法）。\n\n$\\ln y = \\sin x \\cdot \\ln x$，两边对 $x$ 求导：\n$$\\frac{y'}{y} = \\cos x\\ln x + \\frac{\\sin x}{x}$$\n\n避坑核心：底数和指数都含 $x$ 的幂指函数，严禁单独套幂函数或指数函数求导！\n\n第 2 步：乘回 $y=x^{\\sin x}$ 得出结果。\n\n$$y' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)$$\n\n避坑核心：也可以改写为 $y=e^{\\sin x\\ln x}$ 再用链式法则，两条路完全等价。\n\n第 3 步：特值 $x=1$ 验算。\n\n$y'(1) = 1\\cdot(0 + \\sin 1) = \\sin 1$，准确无误。\n\n避坑核心：易错提醒：切勿把 $(x^{\\sin x})'$ 错写成 $\\sin x\\cdot x^{\\sin x-1}$！\n\n秒杀收口，最终答案：\n\n$$\\boxed{x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:51:25.000Z",
+  "generator": "curated"
+}

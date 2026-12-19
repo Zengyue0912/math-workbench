@@ -1,0 +1,89 @@
+{
+  "id": "calc-t120",
+  "version": 2,
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "幂指函数的对数求导",
+  "difficulty": 2,
+  "scope": "T120 幂指函数的对数求导。教材主节：第2章 导数与微分（P71-P110）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "幂指函数的对数求导",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T120",
+          "幂指函数的对"
+        ]
+      },
+      {
+        "t": "一元导数、微分与高阶求导",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "幂指函数的对",
+    "exclude": [],
+    "named": [
+      "幂指函数的对数求导",
+      "T120",
+      "T120 幂指函数的对数求导"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T120 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "方法一：两边取自然对数化乘积（对数求导法）",
+      "body": "$\\ln y = \\sin x \\cdot \\ln x$，两边对 $x$ 求导：\n$$\\frac{y'}{y} = \\cos x\\ln x + \\frac{\\sin x}{x}$$",
+      "why": "底数和指数都含 $x$ 的幂指函数，严禁单独套幂函数或指数函数求导！"
+    },
+    {
+      "title": "乘回 $y=x^{\\sin x}$ 得出结果",
+      "body": "$$y' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)$$",
+      "why": "也可以改写为 $y=e^{\\sin x\\ln x}$ 再用链式法则，两条路完全等价。"
+    },
+    {
+      "title": "特值 $x=1$ 验算",
+      "body": "$y'(1) = 1\\cdot(0 + \\sin 1) = \\sin 1$，准确无误。",
+      "why": "易错提醒：切勿把 $(x^{\\sin x})'$ 错写成 $\\sin x\\cdot x^{\\sin x-1}$！"
+    }
+  ],
+  "answer": {
+    "latex": "x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)",
+    "text": "x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)",
+    "example": "设 y=x^{\\sin x}\\ (x>0)，求 y'"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$y'(1) = 1\\cdot(0 + \\sin 1) = \\sin 1$，准确无误。"
+  },
+  "pitfalls": [
+    "错把幂指函数当成幂函数直接套公式",
+    "对 ln y 求导时忘记左边是 y'/y"
+  ]
+}

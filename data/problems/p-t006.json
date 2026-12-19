@@ -1,0 +1,39 @@
+{
+  "id": "p-t006",
+  "sopId": "calc-t006",
+  "subject": "高数",
+  "category": "函数、连续与间断",
+  "subcategory": "反函数表达式与定义域",
+  "question": "求函数 y=\\frac{e^x-e^{-x}}{2} 的反函数",
+  "answer": "y=\\ln(x+\\sqrt{x^2+1})\\ (x\\in\\mathbb{R})",
+  "source": "同济《高等数学》第八版 · 第1章 函数与极限（P1-P67） · T006 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "反函数表达式与定义域 · 典型母题",
+  "bareGaps": [
+    "解二次方程未舍去负根 y-√(y²+1)",
+    "忘记互换 x 与 y 或漏写定义域"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$y=\\ln(x+\\sqrt{x^2+1})\\ (x\\in\\mathbb{R})$$\n\n**【答案】**\n\n$$y=\\ln(x+\\sqrt{x^2+1})\\ (x\\in\\mathbb{R})$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "解二次方程未舍去负根 y-√(y²+1)",
+      "忘记互换 x 与 y 或漏写定义域"
+    ]
+  }
+}

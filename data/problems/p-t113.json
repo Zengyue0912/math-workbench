@@ -1,0 +1,39 @@
+{
+  "id": "p-t113",
+  "sopId": "calc-t113",
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "反函数的一阶与二阶导数",
+  "question": "设 y=f(x) 二阶可导且 f'(x)\\neq 0，求其反函数 x=\\varphi(y) 的一阶导与二阶导公式",
+  "answer": "\\varphi'(y)=\\frac{1}{f'(x)},\\ \\varphi''(y)=-\\frac{f''(x)}{[f'(x)]^3}",
+  "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110） · T113 校准母题",
+  "mentor": {
+    "name": "李文渊",
+    "title": "教授",
+    "school": "同济大学",
+    "dept": "数学系"
+  },
+  "student": {
+    "name": "周航",
+    "role": "硕士研究生",
+    "school": "同济大学"
+  },
+  "rounds": 2,
+  "taught": "2026-12-19",
+  "finalized": "2026-12-19",
+  "finalizedAt": "2026-12-19",
+  "title": "反函数的一阶与二阶导数 · 典型母题",
+  "bareGaps": [
+    "误把反函数二阶导写成 1/f''(x)",
+    "对 y 求导时忘记再乘 dx/dy=1/f'(x) 导致分母漏成平方"
+  ],
+  "bare": {
+    "content": "**【解析】**\n\n直接按常规思路化简计算，结合核心公式可得：\n\n$$\\varphi'(y)=\\frac{1}{f'(x)},\\ \\varphi''(y)=-\\frac{f''(x)}{[f'(x)]^3}$$\n\n**【答案】**\n\n$$\\varphi'(y)=\\frac{1}{f'(x)},\\ \\varphi''(y)=-\\frac{f''(x)}{[f'(x)]^3}$$",
+    "model": "裸 AI 对照",
+    "at": "2026-12-19",
+    "gaps": [
+      "误把反函数二阶导写成 1/f''(x)",
+      "对 y 求导时忘记再乘 dx/dy=1/f'(x) 导致分母漏成平方"
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "calc-t115",
+  "version": 2,
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "隐函数的二阶导数",
+  "difficulty": 2,
+  "scope": "T115 隐函数的二阶导数。教材主节：第2章 导数与微分（P71-P110）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "隐函数的二阶导数",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T115",
+          "隐函数的二阶"
+        ]
+      },
+      {
+        "t": "一元导数、微分与高阶求导",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "隐函数的二阶",
+    "exclude": [],
+    "named": [
+      "隐函数的二阶导数",
+      "T115",
+      "T115 隐函数的二阶导数"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T115 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "先由一阶导方程求得 $y(0)=1,\\ y'(0)=-\\frac{1}{e}$",
+      "body": "一阶导方程为 $e^y y' + y + xy' = 0$，代 $x=0$ 得 $y(0)=1,\\ y'(0)=-\\frac{1}{e}$。",
+      "why": "求隐函数二阶导最忌把 $y'=-\\frac{y}{e^y+x}$ 用商法则硬求导，直接对一阶导方程再求导最省力！"
+    },
+    {
+      "title": "对一阶导方程两边再次对 $x$ 求导",
+      "body": "$$e^y (y')^2 + e^y y'' + y' + y' + x y'' = 0$$",
+      "why": "注意 $(e^y y')' = e^y(y')^2 + e^y y''$，$(xy')' = y' + xy''$，合并得 $2y'$。"
+    },
+    {
+      "title": "代入 $x=0,\\ y=1,\\ y'=-\\frac{1}{e}$ 一步解出 $y''(0)$",
+      "body": "$$e\\cdot\\frac{1}{e^2} + e\\cdot y''(0) - \\frac{2}{e} + 0 = 0 \\implies e y''(0) = \\frac{1}{e} \\implies y''(0) = \\frac{1}{e^2}$$",
+      "why": "易错提醒：直接对原一阶导方程求导再代数值，比化显式分式快 $3$ 倍且零笔误！"
+    }
+  ],
+  "answer": {
+    "latex": "\\frac{1}{e^2}",
+    "text": "\\frac{1}{e^2}",
+    "example": "设 e^y + xy - e = 0 确定 y=y(x)，求 y''(0)"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$$e\\cdot\\frac{1}{e^2} + e\\cdot y''(0) - \\frac{2}{e} + 0 = 0 \\implies e y''(0) = \\frac{1}{e} \\implies y''(0) = \\frac{1}{e^2}$$"
+  },
+  "pitfalls": [
+    "对 e^y y' 求导漏掉 e^y(y')² 项",
+    "强行化分式用商法则导致计算出错"
+  ]
+}

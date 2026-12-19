@@ -1,0 +1,89 @@
+{
+  "id": "calc-t116",
+  "version": 2,
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "常规参数点的一阶导数",
+  "difficulty": 2,
+  "scope": "T116 常规参数点的一阶导数。教材主节：第2章 导数与微分（P71-P110）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "常规参数点的一阶导数",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T116",
+          "常规参数点的"
+        ]
+      },
+      {
+        "t": "一元导数、微分与高阶求导",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "常规参数点的",
+    "exclude": [],
+    "named": [
+      "常规参数点的一阶导数",
+      "T116",
+      "T116 常规参数点的一阶导数"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T116 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "分别求 $x'(t)$ 与 $y'(t)$",
+      "body": "$x'(t) = 1 - \\cos t$，$y'(t) = \\sin t$。",
+      "why": "先确认在 $t=\\frac{\\pi}{2}$ 处 $x'(t)=1\\neq 0$。"
+    },
+    {
+      "title": "套参数一阶导公式 $\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}$",
+      "body": "$$\\frac{dy}{dx} = \\frac{\\sin t}{1 - \\cos t}$$",
+      "why": "分子是 $y'(t)$、分母是 $x'(t)$，别颠倒！"
+    },
+    {
+      "title": "代入 $t=\\frac{\\pi}{2}$ 求值",
+      "body": "$\\left.\\frac{dy}{dx}\\right|_{t=\\pi/2} = \\frac{1}{1-0} = 1$。",
+      "why": "易错提醒：切勿把 $\\frac{dy}{dx}$ 错写成 $\\frac{x'(t)}{y'(t)}$。"
+    }
+  ],
+  "answer": {
+    "latex": "1",
+    "text": "1",
+    "example": "设参数方程 x=t-\\sin t,\\ y=1-\\cos t，求 t=\\frac{\\pi}{2} 处的 \\frac{dy}{dx}"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$\\left.\\frac{dy}{dx}\\right|_{t=\\pi/2} = \\frac{1}{1-0} = 1$。"
+  },
+  "pitfalls": [
+    "分子分母颠倒写成 x'(t)/y'(t)",
+    "未检查 x'(t)≠0"
+  ]
+}

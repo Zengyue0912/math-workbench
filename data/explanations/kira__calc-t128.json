@@ -1,0 +1,7 @@
+{
+  "teacherId": "kira",
+  "sopId": "calc-t128",
+  "text": "先认题型——「高阶导数的循环公式」，直接看母题：\n\n$$求 y=\\sin(2x) 的 n 阶导数 y^{(n)}$$\n\n跟我按步骤拆解，不走弯路！\n\n第 1 步：写出前 $4$ 阶导数发现 $4$ 阶循环规律。\n\n$y'=2\\cos 2x=2\\sin(2x+\\frac{\\pi}{2})$，$y''=2^2\\sin(2x+\\pi)$，每次求导幅值乘 $2$、相位加 $\\frac{\\pi}{2}$。\n\n避坑核心：记住标准循环公式：$(\\sin ax)^{(n)}=a^n\\sin(ax+\\frac{n\\pi}{2})$，$(\\cos ax)^{(n)}=a^n\\cos(ax+\\frac{n\\pi}{2})$。\n\n第 2 步：归纳写出通用 $n$ 阶公式。\n\n$$y^{(n)} = 2^n \\sin\\left(2x + \\frac{n\\pi}{2}\\right)$$\n\n避坑核心：相位平移法把 $4$ 个分支合写成一行，最简洁优雅。\n\n第 3 步：代 $n=1,2$ 验算。\n\n$n=1\\Rightarrow 2\\cos 2x$；$n=2\\Rightarrow -4\\sin 2x$，完全吻合！\n\n避坑核心：易错提醒：切勿漏写每次链式求导吐出的系数 $2^n$。\n\n秒杀收口，最终答案：\n\n$$\\boxed{2^n\\sin\\left(2x+\\frac{n\\pi}{2}\\right)}$$\n\n把易错点记牢，考场遇到直接拿分！",
+  "generatedAt": "2026-12-19T09:51:25.000Z",
+  "generator": "curated"
+}

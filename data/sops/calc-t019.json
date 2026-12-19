@@ -1,0 +1,89 @@
+{
+  "id": "calc-t019",
+  "version": 2,
+  "subject": "高数",
+  "category": "函数、连续与间断",
+  "subcategory": "分式型分支连续定参",
+  "difficulty": 2,
+  "scope": "T019 分式型分支连续定参。教材主节：第1章 函数与极限（P1-P67）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "分式型分支连续定参",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T019",
+          "分式型分支连"
+        ]
+      },
+      {
+        "t": "函数、连续与间断",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "分式型分支连",
+    "exclude": [],
+    "named": [
+      "分式型分支连续定参",
+      "T019",
+      "T019 分式型分支连续定参"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第1章 函数与极限（P1-P67）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T019 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "列出分式极限等于函数值条件",
+      "body": "在 $x=0$ 连续 $\\iff \\lim_{x\\to 0}\\frac{\\sin(ax)}{x} = f(0) = 3$。",
+      "why": "先转化成极限方程，再求极限。"
+    },
+    {
+      "title": "用等价无穷小求左端极限",
+      "body": "$$\\lim_{x\\to 0}\\frac{\\sin(ax)}{x} = \\lim_{x\\to 0}\\frac{ax}{x} = a$$",
+      "why": "无论 $a=0$ 或 $a\\neq 0$，极限恒等于 $a$。"
+    },
+    {
+      "title": "解得参数并验算",
+      "body": "由 $a=3$ 回代 $\\lim_{x\\to 0}\\frac{\\sin 3x}{x}=3=f(0)$，准确无误。",
+      "why": "易错提醒：若分母变成 $x^2$，则须先让分子一阶系数为 $0$ 消除无穷大！"
+    }
+  ],
+  "answer": {
+    "latex": "a=3",
+    "text": "a=3",
+    "example": "设 f(x)=\\begin{cases} \\frac{\\sin(ax)}{x}, & x\\neq 0 \\\\ 3, & x=0 \\end{cases} 在 x=0 处连续，求 a"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "由 $a=3$ 回代 $\\lim_{x\\to 0}\\frac{\\sin 3x}{x}=3=f(0)$，准确无误。"
+  },
+  "pitfalls": [
+    "分母趋零时未先验 0/0 型条件",
+    "极限与函数值未联立相等"
+  ]
+}

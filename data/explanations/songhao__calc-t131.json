@@ -1,0 +1,7 @@
+{
+  "teacherId": "songhao",
+  "sopId": "calc-t131",
+  "text": "同学们好，我们一起来看看这道「多项式乘三角函数的n阶导数」的经典母题：\n\n$$求 y=x\\sin x 的 n 阶导数 y^{(n)}$$\n\n\n第 1 步，令 $v=x,\\ u=\\sin x$ 套莱布尼茨公式。\n\n$v=x,\\ v'=1,\\ v^{(k)}=0\\ (k\\ge 2)$；$u^{(k)}=\\sin(x+\\frac{k\\pi}{2})$。\n\n这里为什么要这样做呢？一次多项式作 $v$，只需写 $k=0,1$ 两项。\n\n第 2 步，代入莱布尼茨公式并整理。\n\n$$y^{(n)} = x\\sin\\left(x+\\frac{n\\pi}{2}\\right) + n\\sin\\left(x+\\frac{(n-1)\\pi}{2}\\right)$$\n\n这里为什么要这样做呢？也可用 $\\sin(x+\\frac{(n-1)\\pi}{2})=-\\cos(x+\\frac{n\\pi}{2})$ 改写。\n\n第 3 步，代 $n=1$ 验算。\n\n$y' = x\\cos x + \\sin x$，完全吻合！\n\n这里为什么要这样做呢？易错提醒：第二项的相位是 $\\frac{(n-1)\\pi}{2}$，别错写成 $\\frac{n\\pi}{2}$。\n\n所以这道题最终的结论就是：\n\n$$\\boxed{x\\sin\\left(x+\\frac{n\\pi}{2}\\right) + n\\sin\\left(x+\\frac{(n-1)\\pi}{2}\\right)}$$\n\n记住每一步的前提检查，这类题就能稳稳拿满分。",
+  "generatedAt": "2026-12-19T09:51:25.000Z",
+  "generator": "curated"
+}

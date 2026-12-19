@@ -1,0 +1,89 @@
+{
+  "id": "calc-t113",
+  "version": 2,
+  "subject": "高数",
+  "category": "一元导数、微分与高阶求导",
+  "subcategory": "反函数的一阶与二阶导数",
+  "difficulty": 2,
+  "scope": "T113 反函数的一阶与二阶导数。教材主节：第2章 导数与微分（P71-P110）。",
+  "trigger": {
+    "keywords": [
+      {
+        "t": "反函数的一阶与二阶导数",
+        "w": 5,
+        "required": false,
+        "alt": [
+          "T113",
+          "反函数的一阶"
+        ]
+      },
+      {
+        "t": "一元导数、微分与高阶求导",
+        "w": 2,
+        "required": false,
+        "generic": true,
+        "alt": [
+          "高数",
+          "考研"
+        ]
+      }
+    ],
+    "pattern": "反函数的一阶",
+    "exclude": [],
+    "named": [
+      "反函数的一阶与二阶导数",
+      "T113",
+      "T113 反函数的一阶与二阶导数"
+    ]
+  },
+  "provenance": {
+    "source": "同济《高等数学》第八版 · 第2章 导数与微分（P71-P110）",
+    "initial": "数学教研组定稿 · 2026-12-19",
+    "reviewers": [
+      {
+        "role": "审校",
+        "name": "李文渊",
+        "dept": "数学系",
+        "date": "2026-12-19"
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "date": "2026-12-19",
+        "author": "教研组",
+        "note": "按405题型总表补齐 T113 标准精讲与对照"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "一阶反函数导数：互为倒数",
+      "body": "$$\\frac{dx}{dy} = \\frac{1}{y'}$$",
+      "why": "前提是 $f'(x)\\neq 0$。"
+    },
+    {
+      "title": "二阶反函数导数：对 $y$ 求导必须乘链式因子 $\\frac{dx}{dy}$！",
+      "body": "$$\\frac{d^2x}{dy^2} = \\frac{d}{dx}\\left(\\frac{1}{y'}\\right)\\cdot\\frac{dx}{dy} = \\left(-\\frac{y''}{(y')^2}\\right)\\cdot\\frac{1}{y'} = -\\frac{y''}{(y')^3}$$",
+      "why": "全场最高频坑：忘记再乘一次 $\\frac{dx}{dy}=\\frac{1}{y'}$，错写成 $-\\frac{y''}{(y')^2}$ 或更离谱的 $\\frac{1}{y''}$！"
+    },
+    {
+      "title": "特例 $y=x^2\\ (x>0)$ 验算",
+      "body": "$x=\\sqrt{y}$，直接算 $\\varphi''(y)=-\\frac{1}{4}y^{-3/2}$；套公式 $-\\frac{2}{(2x)^3}=-\\frac{1}{4x^3}=-\\frac{1}{4}y^{-3/2}$，完全一致！",
+      "why": "易错提醒：牢记分母是三次方 $[f'(x)]^3$ 且带负号！"
+    }
+  ],
+  "answer": {
+    "latex": "\\varphi'(y)=\\frac{1}{f'(x)},\\ \\varphi''(y)=-\\frac{f''(x)}{[f'(x)]^3}",
+    "text": "\\varphi'(y)=\\frac{1}{f'(x)},\\ \\varphi''(y)=-\\frac{f''(x)}{[f'(x)]^3}",
+    "example": "设 y=f(x) 二阶可导且 f'(x)\\neq 0，求其反函数 x=\\varphi(y) 的一阶导与二阶导公式"
+  },
+  "verification": {
+    "method": "symbolic",
+    "body": "$x=\\sqrt{y}$，直接算 $\\varphi''(y)=-\\frac{1}{4}y^{-3/2}$；套公式 $-\\frac{2}{(2x)^3}=-\\frac{1}{4x^3}=-\\frac{1}{4}y^{-3/2}$，完全一致！"
+  },
+  "pitfalls": [
+    "误把反函数二阶导写成 1/f''(x)",
+    "对 y 求导时忘记再乘 dx/dy=1/f'(x) 导致分母漏成平方"
+  ]
+}
