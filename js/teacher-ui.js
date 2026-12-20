@@ -335,7 +335,7 @@
 
     // 优先使用与当前讲稿配套的音频，失败后回退到设备朗读。
     const sopId = sop?.id || '';
-    const audioUrl = sopId ? 'assets/audio/explain/' + teacherId + '__' + sopId + '.mp3?v=20261220' : '';
+    const audioUrl = sopId ? 'assets/audio/explain/' + teacherId + '__' + sopId + '.mp3?v=20261220edge' : '';
     if (audioUrl && typeof Audio !== 'undefined') {
       updateVoiceBarUI(barId, true, '正在加载合成讲解…');
       const a = new Audio(audioUrl);
