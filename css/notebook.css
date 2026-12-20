@@ -2626,3 +2626,29 @@ body #view-compare .recalling .cmp-grid {display:block;max-width:760px;margin:au
 body #view-compare .recalling .cmp-col.sop {display:block}
 body #view-compare .sop-guide .step-title span:first-child {text-wrap:pretty}
 body #view-compare .quick-list li>div .katex-display {margin:10px 0;overflow:auto hidden}
+
+/* 方案 A：收起态外露名师思维标签 + 破题锚点 + 全部展开切换 */
+body #view-compare .sop-anchor {
+  margin:6px 0 12px; padding:7px 12px; border-radius:8px;
+  background:#f7f5ee; border:1px solid #e4dcc8; border-left:3px solid #b88a32;
+  font-size:13px; line-height:1.55; color:#4b3f28;
+}
+body #view-compare .sop-anchor b {
+  color:#8f6517; font-weight:700; margin-right:6px; font-size:12px;
+}
+body #view-compare .sop-guide summary .why-tag {
+  display:inline-block; margin-left:8px; padding:1px 7px; border-radius:999px;
+  font-size:11.5px; font-weight:600; line-height:1.5; vertical-align:middle;
+  text-decoration:none; letter-spacing:0.01em;
+}
+body #view-compare .sop-guide summary:hover .why-tag { text-decoration:none; }
+body #view-compare .why-tag--goal { background:#e8f1fb; color:#1d5fa7; }
+body #view-compare .why-tag--cond { background:#e9f6ef; color:#1c7046; }
+body #view-compare .why-tag--prop { background:#f0ecfb; color:#5a3ca6; }
+body #view-compare .why-tag--pit  { background:#fbeee9; color:#a83820; }
+body #view-compare .why-tag--calc { background:#f1f3f5; color:#495057; }
+body #view-compare .sop-why-toggle {
+  margin-left:auto; background:transparent; border:none; cursor:pointer;
+  font-size:12.5px; font-weight:600; color:#5c6b78; padding:5px 2px;
+}
+body #view-compare .sop-why-toggle:hover { color:#245981; text-decoration:underline; }

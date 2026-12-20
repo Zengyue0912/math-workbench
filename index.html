@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261220b">
+<link rel="stylesheet" href="css/notebook.css?v=20261220c">
 </head>
 <body>
 
@@ -7937,6 +7937,29 @@ function renderStepKeyBadge(st) {
 }
 window.renderStepKeyBadge = renderStepKeyBadge;
 
+function splitWhyTag(why) {
+  const s = String(why || '').trim();
+  const m = s.match(/^【([^】]+)】\s*([\s\S]*)$/);
+  if (!m) return { tag: '', cls: '', rest: s };
+  const tag = m[1];
+  let cls = 'why-tag--calc';
+  if (/盯住目标|执果索因/.test(tag)) cls = 'why-tag--goal';
+  else if (/条件核验|由因导果/.test(tag)) cls = 'why-tag--cond';
+  else if (/性质优先/.test(tag)) cls = 'why-tag--prop';
+  else if (/反例避坑/.test(tag)) cls = 'why-tag--pit';
+  return { tag, cls, rest: m[2] };
+}
+function toggleAllWhyPanels(btn) {
+  const guide = btn.closest('.sop-guide');
+  if (!guide) return;
+  const panels = [...guide.querySelectorAll('details.why-panel')];
+  if (!panels.length) return;
+  const allOpen = panels.every(d => d.open);
+  panels.forEach(d => { d.open = !allOpen; });
+  btn.textContent = allOpen ? '全部展开' : '全部收起';
+}
+window.toggleAllWhyPanels = toggleAllWhyPanels;
+
 /* 渲染完整 SOP 详情（学科页和首页结果共用） */
 function renderSopDetail(s, opts) {
   opts = opts || {};
@@ -7944,17 +7967,22 @@ function renderSopDetail(s, opts) {
 
   const marked = s.steps.findIndex(st => st.key && st.why);
   const focus = marked >= 0 ? marked : Math.max(0, s.steps.findIndex(st => st.why && isKeySopStep(st)));
-  const stepsHtml = s.steps.map((st, i) => `
+  const stepsHtml = s.steps.map((st, i) => {
+    const wt = splitWhyTag(st.why);
+    const tagBadge = wt.tag ? `<span class="why-tag ${wt.cls}">${escapeHtml(wt.tag)}</span>` : '';
+    const whyBody = wt.tag ? (wt.rest || st.why) : st.why;
+    return `
     <div class="step ${i === s.steps.length - 1 ? 'is-verify' : ''}">
       <div class="step-num">${i + 1}</div>
       <div class="step-content">
         <div class="step-title"><span>${md(st.title)}</span>${renderStepKeyBadge(st)}</div>
         <div class="step-body">${md(st.body)}</div>
         ${opts.compare && st.why ? `<details class="why-panel" ${i===focus || s.steps.length===2 ? 'open' : ''}>
-          <summary>${i===focus ? '关键判断' : '为什么这样做'}</summary>
-          <div>${md(st.why)}</div></details>` : st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${md(st.why)}</div>` : ''}
+          <summary>${i===focus ? '关键判断' : '为什么这样做'}${tagBadge}</summary>
+          <div>${md(whyBody)}</div></details>` : st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${tagBadge}${md(whyBody)}</div>` : ''}
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   const pitfallsHtml = s.pitfalls && s.pitfalls.length ? `
     <div class="pitfalls">
@@ -7966,12 +7994,18 @@ function renderSopDetail(s, opts) {
 
   if (opts.compare) {
     const check = hasSeparateVerification(s);
+    const anchorHtml = s.thinkingAnchor ? `<div class="sop-anchor"><b>破题锚点</b>${md(s.thinkingAnchor)}</div>` : '';
+    const whyCount = s.steps.filter(st => st.why).length;
+    const allOpenInit = whyCount > 0 && s.steps.filter(st => st.why).length === s.steps.filter((st, i) => st.why && (i === focus || s.steps.length === 2)).length;
+    const toggleBtnHtml = whyCount > 1 ? `<button type="button" class="sop-why-toggle" onclick="toggleAllWhyPanels(this)">${allOpenInit ? '全部收起' : '全部展开'}</button>` : '';
     return `<div class="sop-guide">
+      ${anchorHtml}
       <div class="chain">${stepsHtml}</div>
       <button type="button" class="reveal-step" hidden></button><div class="sop-tools">
         ${check ? `<details><summary>验算过程</summary><div>${md(s.verification.body)}</div></details>` : ''}
         ${pitfallsHtml ? `<details><summary>易错点 · ${s.pitfalls.length}</summary>${pitfallsHtml}</details>` : ''}
         ${s.scope ? `<details><summary>适用范围与教材出处</summary><div>${md(s.scope)}</div></details>` : ''}
+        ${toggleBtnHtml}
       </div>
     </div>
     <div class="quick-result"><b>答案</b><div>${compareAnswer('$'+s.answer.latex+'$')}</div></div>`;
