@@ -66,29 +66,61 @@ def latex_to_spoken_zh(raw: str) -> str:
     return s
 
 
+def is_valid_edge_mp3(path: Path) -> bool:
+    try:
+        if not path.exists() or path.stat().st_size < 10240:
+            return False
+        with path.open("rb") as f:
+            head = f.read(3)
+        # Edge-TTS outputs raw MPEG frames (0xFF 0xF3 ...); ID3 header means legacy synth audio
+        return head != b"ID3"
+    except OSError:
+        return False
+
+
 async def synth_one(sem: asyncio.Semaphore, path: Path):
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
     tid = data.get("teacherId")
     sop_id = data.get("sopId")
     text = data.get("text", "")
     if tid not in VOICES or not sop_id or not text:
-        return None
+        return "skipped"
     out_file = OUT_DIR / f"{tid}__{sop_id}.mp3"
+    if is_valid_edge_mp3(out_file):
+        return "skipped"
     spoken = latex_to_spoken_zh(text)
+    if not spoken:
+        return "skipped"
     voice, rate = VOICES[tid]
-    async with sem:
-        comm = edge_tts.Communicate(spoken, voice=voice, rate=rate)
-        await comm.save(str(out_file))
-        print(f"OK {out_file.name} ({out_file.stat().st_size // 1024} KB)")
-        return out_file.name
+    tmp_file = OUT_DIR / f"{tid}__{sop_id}.part.mp3"
+    for attempt in range(4):
+        try:
+            async with sem:
+                comm = edge_tts.Communicate(spoken, voice=voice, rate=rate)
+                await comm.save(str(tmp_file))
+                if not tmp_file.exists() or tmp_file.stat().st_size < 10240:
+                    raise OSError("generated audio too small")
+                os.replace(tmp_file, out_file)
+                print(f"OK {out_file.name} ({out_file.stat().st_size // 1024} KB)", flush=True)
+                return "generated"
+        except Exception as e:
+            if tmp_file.exists():
+                tmp_file.unlink(missing_ok=True)
+            if attempt == 3:
+                print(f"FAIL {out_file.name}: {e}", flush=True)
+                return "failed"
+            await asyncio.sleep(2 ** (attempt + 1))
 
 
 async def main():
     files = sorted(EXP_DIR.glob("*.json"))
-    sem = asyncio.Semaphore(5)
+    sem = asyncio.Semaphore(6)
     results = await asyncio.gather(*(synth_one(sem, f) for f in files))
-    ok = [r for r in results if r]
-    print(f"Generated {len(ok)}/{len(files)} MP3 files.")
+    gen = results.count("generated")
+    skp = results.count("skipped")
+    fail = results.count("failed")
+    print(f"DONE: generated={gen}, skipped={skp}, failed={fail}, total={len(files)}", flush=True)
+    raise SystemExit(1 if fail else 0)
 
 
 if __name__ == "__main__":

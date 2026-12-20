@@ -12,6 +12,13 @@
 
 (function () {
   const SUBSCRIBED_KEY = 'sop_subscribed_teachers';
+
+  function renderInlineTitle(raw) {
+    const s = String(raw || '');
+    if (!s.includes('$') && !s.includes('\\(')) return escapeHtml(s);
+    if (typeof md !== 'function') return escapeHtml(s);
+    return md(s).replace(/^<p>([\s\S]*)<\/p>\s*$/i, '$1');
+  }
   const ACTIVE_KEY = 'sop_active_teacher';
   const LEGACY_KEY = 'sop_subscribed_teacher';
   let activeTeacherId = null;
@@ -335,7 +342,7 @@
 
     // 优先使用与当前讲稿配套的音频，失败后回退到设备朗读。
     const sopId = sop?.id || '';
-    const audioUrl = sopId ? 'assets/audio/explain/' + teacherId + '__' + sopId + '.mp3?v=20261220edge' : '';
+    const audioUrl = sopId ? 'assets/audio/explain/' + teacherId + '__' + sopId + '.mp3?v=20261220edge2' : '';
     if (audioUrl && typeof Audio !== 'undefined') {
       updateVoiceBarUI(barId, true, '正在加载合成讲解…');
       const a = new Audio(audioUrl);
@@ -1148,7 +1155,7 @@
             <div class="wb-step-card ${isOk ? 'is-understood' : ''}" data-step-idx="${i}" onclick="seekExplainToStep(${i})">
               <div class="wb-step-top">
                 <span class="wb-step-num">${i + 1}</span>
-                <span class="wb-step-title">${escapeHtml(st.title)}${typeof window.renderStepKeyBadge === 'function' ? ' ' + window.renderStepKeyBadge(st) : ''}</span>
+                <span class="wb-step-title">${renderInlineTitle(st.title)}${typeof window.renderStepKeyBadge === 'function' ? ' ' + window.renderStepKeyBadge(st) : ''}</span>
                 <div class="wb-step-btns">
                   <button type="button" class="wb-step-ok ${isOk ? 'on' : ''}"
                           onclick="event.stopPropagation(); toggleStepUnderstood('${escapeHtml(s.id)}', ${i}, this)">
@@ -1350,7 +1357,7 @@
         </div>
         <div class="te-stuck-btns">
           ${whySteps.slice(0, 5).map(({ st, idx }) => `
-            <button type="button" class="te-stuck-btn" onclick="askStuckStep(${idx}, this)">第 ${idx + 1} 步 · ${escapeHtml(st.title)}</button>
+            <button type="button" class="te-stuck-btn" onclick="askStuckStep(${idx}, this)">第 ${idx + 1} 步 · ${renderInlineTitle(st.title)}</button>
           `).join('')}
         </div>
         <div class="te-followup-row">
@@ -1381,7 +1388,7 @@
     box.style.display = 'block';
     box.innerHTML = `
       <div class="te-stuck-ans-top">
-        <span class="te-stuck-ans-title">打断细讲 · 第 ${stepIdx + 1} 步（${escapeHtml(st.title)}）</span>
+        <span class="te-stuck-ans-title">打断细讲 · 第 ${stepIdx + 1} 步（${renderInlineTitle(st.title)}）</span>
         <button type="button" class="te-stuck-resume" onclick="resumeExplainSpeech()">▶ 继续听讲</button>
       </div>
       <div class="te-stuck-ans-body">${typeof md === 'function' ? md(content) : escapeHtml(content)}</div>`;
@@ -1463,7 +1470,7 @@
                 <div class="te-src-step-card">
                   <div class="te-src-step-head">
                     <span class="te-src-num">${i + 1}</span>
-                    <span class="te-src-step-title">${escapeHtml(st.title)}${typeof window.renderStepKeyBadge === 'function' ? ' ' + window.renderStepKeyBadge(st) : ''}</span>
+                    <span class="te-src-step-title">${renderInlineTitle(st.title)}${typeof window.renderStepKeyBadge === 'function' ? ' ' + window.renderStepKeyBadge(st) : ''}</span>
                   </div>
                   ${st.why ? `<div class="te-src-step-why"><b>为什么：</b>${md(st.why)}</div>` : ''}
                   ${st.body ? `
