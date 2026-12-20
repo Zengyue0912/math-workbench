@@ -32,9 +32,9 @@ check('DESIGN.md 设计系统规范文档存在', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'DESIGN.md')), '缺少 DESIGN.md');
 });
 
-check('11 条 SOP × 2 位老师的 22 条 MP3 语音与 22 份精讲 JSON 全部齐备', () => {
+check('全部 SOP 的双语音 MP3 与精讲 JSON 齐备', () => {
   const sops = fs.readdirSync(path.join(ROOT, 'data', 'sops')).filter(f => f.endsWith('.json'));
-  assert.ok(sops.length >= 11, `SOP 数量不足: ${sops.length}`);
+  assert.ok(sops.length >= 416, `SOP 数量不足: ${sops.length}`);
   for (const sf of sops) {
     const id = sf.replace(/\.json$/, '');
     for (const tid of ['songhao', 'kira']) {

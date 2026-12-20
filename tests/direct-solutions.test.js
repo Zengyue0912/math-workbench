@@ -4,11 +4,10 @@ const katex = require('../vendor/katex/katex.min.js');
 global.window = {};
 require('../data/classic-problems.js');
 require('../data/direct-solutions.js');
-require('../data/practice-pairs.js');
-const { CLASSIC_PROBLEMS, DIRECT_SOLUTIONS, PRACTICE_PAIRS } = window;
+const { CLASSIC_PROBLEMS, DIRECT_SOLUTIONS } = window;
 const ids = new Set(CLASSIC_PROBLEMS.map(p => p.id));
 assert.deepEqual(new Set(Object.keys(DIRECT_SOLUTIONS)), ids);
-const questions = new Set();
+
 function check(text, id) {
   assert.ok(typeof text === 'string' && text.trim(), id);
   const rest = text.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g, (_, block, inline) => {
@@ -18,18 +17,10 @@ function check(text, id) {
   assert.ok(!rest.includes('$'), id);
 }
 for (const [id, rows] of Object.entries(DIRECT_SOLUTIONS)) {
-  assert.ok(rows.length >= 4, id);
+  assert.ok(rows.length >= 5, id);
   rows.forEach(row => check(row, id));
 }
-assert.equal(Object.keys(PRACTICE_PAIRS).length, 405);
-for (const [id, pairs] of Object.entries(PRACTICE_PAIRS)) {
-  assert.ok(ids.has(id), id);
-  assert.equal(pairs.length, 2, id);
-  for (const [q, a] of pairs) {
-    check(q, id);
-    check(a, id);
-    assert.ok(!questions.has(q.trim()), id);
-    questions.add(q.trim());
-  }
-}
-console.log(ids.size, 'solutions,', questions.size, 'practice questions verified');
+const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+assert.ok(!/practice-pairs|PRACTICE_PAIRS|pair-set/.test(html));
+assert.ok(ids.size >= 414);
+console.log(ids.size, 'solutions verified');

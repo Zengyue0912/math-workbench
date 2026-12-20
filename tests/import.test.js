@@ -35,7 +35,7 @@ async function req(method, p, body, headers) {
 }
 
 /** 一条合法的最小 SOP（所有必填字段齐全） */
-function makeSop(id, subcategory = '夹逼定理', subject = '高数') {
+function makeSop(id, subcategory = '积分夹逼型求和极限', subject = '高数') {
   return {
     id,
     version: 1,
@@ -87,6 +87,7 @@ function makeSop(id, subcategory = '夹逼定理', subject = '高数') {
     console.error('服务没起？先运行 node server.js');
     process.exit(1);
   }
+  if (!status?.sops) throw new Error('未找到工作台服务，请使用 node tests/run-import.js');
   const baseSops = status.sops;
   const baseProbs = status.problems;
 
@@ -100,7 +101,7 @@ function makeSop(id, subcategory = '夹逼定理', subject = '高数') {
 
   let parsed = null;
   try {
-    parsed = readZip(exp.buf);
+    parsed = readZip(exp.buf, { maxEntries: 2 * 512 + 1 });
     ok('导出的 zip 能被自己解析', parsed.files.size > 0, parsed.files.size + ' 个文件');
     ok('含 manifest.json', parsed.files.has('manifest.json'));
     const sopCount = [...parsed.files.keys()].filter(k => k.startsWith('sops/')).length;
@@ -114,9 +115,9 @@ function makeSop(id, subcategory = '夹逼定理', subject = '高数') {
   /* ── 2. 重新导入自己的包（全冲突）── */
   console.log('\n[2] 重新导入自己的包');
   const again = await req('POST', '/api/import?onConflict=skip', exp.buf, { 'Content-Type': 'application/zip' });
-  ok('skip 策略下成功返回', again.status === 200 && again.json.ok, JSON.stringify(again.json).slice(0, 120));
-  ok('导入 0 条（全跳过）', again.json && again.json.imported.sops === 0, JSON.stringify(again.json && again.json.imported));
-  ok('跳过的条目被报告（SOP+题共 ' + (baseSops + baseProbs) + '）', again.json && again.json.skipped.length === baseSops + baseProbs, `${again.json && again.json.skipped.length}`);
+  ok('skip 策略下成功返回', again.status === 200 && again.json.ok, JSON.stringify(again.json).slice(0, 370));
+  ok('导入 0 条（全跳过）', again.json && again.json.imported?.sops === 0, JSON.stringify(again.json && again.json.imported));
+  ok('跳过的条目被报告（SOP+题共 ' + (baseSops + baseProbs) + '）', again.json && again.json.skipped?.length === baseSops + baseProbs, `${again.json && again.json.skipped?.length}`);
 
   const conflict = await req('POST', '/api/import?onConflict=error', exp.buf, { 'Content-Type': 'application/zip' });
   ok('error 策略下应报冲突', conflict.status === 400 && /已存在/.test(JSON.stringify(conflict.json)));
@@ -130,7 +131,7 @@ function makeSop(id, subcategory = '夹逼定理', subject = '高数') {
   ]);
   const imp = await req('POST', '/api/import?onConflict=error', pack, { 'Content-Type': 'application/zip' });
   ok('导入成功', imp.status === 200 && imp.json.ok, JSON.stringify(imp.json).slice(0, 200));
-  ok('报告导入 1 条', imp.json && imp.json.imported.sops === 1);
+  ok('报告导入 1 条', imp.json && imp.json.imported?.sops === 1);
   ok('返回了备份路径', imp.json && !!imp.json.backup, imp.json && imp.json.backup);
 
   const st2 = (await req('GET', '/api/status')).json;

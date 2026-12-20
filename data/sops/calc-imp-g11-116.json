@@ -23,7 +23,8 @@
         "generic": true
       }
     ],
-    "regex": []
+    "regex": [],
+    "pattern": "参数决定区域是否为空的积分"
   },
   "scope": "T369 参数决定区域是否为空的积分",
   "steps": [

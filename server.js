@@ -42,7 +42,7 @@ const HOST = process.env.HOST || (process.env.PORT ? '0.0.0.0' : '127.0.0.1');
 const ENABLE_ADMIN = process.env.ENABLE_ADMIN === '1';
 
 const MAX_UPLOAD = 5 * 1024 * 1024;      // zip 本体 ≤5MB
-const MAX_SOPS = 200;                     // 单包 SOP 条数上限
+const MAX_SOPS = 512;                     // 单包 SOP 条数上限
 const MAX_JSON_BYTES = 512 * 1024;        // 单个 JSON 解压后 ≤512KB
 const MAX_JSON_DEPTH = 64;                // JSON 嵌套深度上限
 const COMPRESS_NAME = process.env.PACK_NAME || 'sop-pack';
@@ -233,7 +233,7 @@ function doImport(buf, onConflict, res) {
   /* ── 1. 解压 ── */
   let zip;
   try {
-    zip = readZip(buf, { maxEntries: 500, maxFileBytes: 1024 * 1024, maxTotalBytes: 10 * 1024 * 1024 });
+    zip = readZip(buf, { maxEntries: 2 * MAX_SOPS + 1, maxFileBytes: 1024 * 1024, maxTotalBytes: 10 * 1024 * 1024 });
   } catch (e) {
     if (e instanceof ZipError) {
       return json(res, 400, { ok: false, stage: 'unzip', error: e.message, code: e.code });

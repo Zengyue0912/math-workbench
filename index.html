@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261219h">
+<link rel="stylesheet" href="css/notebook.css?v=20261220b">
 </head>
 <body>
 
@@ -6962,18 +6962,17 @@
 <script src="js/teachers.js"></script>
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
-<script src="js/teacher-ui.js?v=20261219h"></script>
-<script src="js/sop-library.js?v=20261219h"></script>
-<script src="data/classic-problems.js?v=20261219h"></script>
-<script src="data/practice-pairs.js?v=20261219h"></script>
-<script src="data/direct-solutions.js?v=20261219h"></script>
+<script src="js/teacher-ui.js?v=20261220b"></script>
+<script src="js/sop-library.js?v=20261220b"></script>
+<script src="data/classic-problems.js?v=20261220b"></script>
+<script src="data/direct-solutions.js?v=20261220b"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
 <script src="js/study-hub.js"></script>
 <script src="js/exam-hub.js"></script>
 <script src="js/ai-tutor-chat.js"></script>
-<script src="js/sop-semantic.js?v=20261219h"></script>
+<script src="js/sop-semantic.js?v=20261220b"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
 <script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
 <script>
@@ -7766,7 +7765,7 @@ function solveFromProblem(problemId) {
   setTimeout(() => { solve({ forcedSopId: p.sopId }); }, 60);
 }
 
-let quickObserver;
+
 function openProblem(problemId) {
   const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
   if (!p) return;
@@ -7811,43 +7810,34 @@ function openProblem(problemId) {
       <div class="cmp-meta-item"><b>精调 ${p.rounds} 轮</b>定稿 ${escapeHtml(p.taught)}</div>
       <div class="cmp-meta-item"><b>参考答案 ${md('$' + p.answer + '$')}</b>${escapeHtml(p.source)}</div>
     </div></details>
-    ${sibHtml}
-    ${window.PRACTICE_PAIRS?.[p.id] ? '<details class="pair-set"><summary>同题型练习 · 变式与易错题</summary>' +
-      window.PRACTICE_PAIRS[p.id].map(([q,a],i) => '<article><b>'+(i?'02　易错题':'01　变式题')+'</b><div>'+md(q)+'</div><details><summary>查看解答</summary><div>'+md(a)+'</div></details></article>').join('')+'</details>' : ''}`;
+    ${sibHtml}`;
 
   const direct = window.DIRECT_SOLUTIONS?.[p.id];
   const source = direct ? '独立编写' : '待补充';
   const label = '常规解法 · 无 SOP';
-  function renderQuick() {
-    if (!direct) return '<p>本题常规解法待补充。</p>';
-    const rows = direct.slice(1,-1).map(row => '<li><div>' + md(row) + '</div></li>').join('');
-    return '<div class="quick-idea"><b>思路</b>' + md(direct[0]) + '</div>' +
-      '<ol class="quick-list">' + rows + '</ol><div class="quick-result"><b>答案</b><div>' +
-      md(direct.at(-1)) + '</div></div>';
-  }
-  const bareBlock = '<div class="cmp-col bare"><div class="cmp-col-head"><span class="cmp-col-title">' +
-    label + '</span><span class="cmp-col-sub">' + escapeHtml(source) + '</span></div>' +
-    '<div class="bare-body">' + renderQuick() + '</div></div>';
-  const hasVerify = hasSeparateVerification(sop);
-  /* ── 右栏：SOP（顶部增值徽章 + 精简聚焦推导 + 细则按需展开） ── */
-  const sopWhyCnt = sop ? sop.steps.filter(s => s.why).length : 0;
-  const sopPitCnt = sop ? (sop.pitfalls || []).length : 0;
-  const sopHighlightsHtml = sop ? `
-    <div class="cmp-sop-highlights">
-      <span class="cmp-sop-hl-pill">✓ ${sop.steps.length} 步推导</span>
-      ${sopWhyCnt ? `<span class="cmp-sop-hl-pill is-blue">✓ ${sopWhyCnt} 处原理说明</span>` : ''}
-      ${sopPitCnt ? `<span class="cmp-sop-hl-pill">✓ ${sopPitCnt} 个易错点</span>` : ''}
-      ${hasVerify ? `<span class="cmp-sop-hl-pill is-blue">✓ 验算</span>` : ''}
-    </div>` : '';
-
+  // 同一行放两边的结论。正文仍可独立换行和展开。
+  const rows = direct?.slice(1,-1) || [];
+  const bareBlock = `
+    <div class="cmp-col bare">
+      <div class="cmp-col-head">
+        <span class="cmp-col-title">${label}</span>
+        <span class="cmp-col-sub">${source}</span>
+      </div>
+      <div class="bare-body">
+        ${direct ? `<div class="quick-idea"><b>解题思路</b>${md(direct[0])}</div>
+        <ol class="quick-list">${rows.map(row => '<li><div>'+directStep(row)+'</div></li>').join('')}</ol>`
+        : '<p>本题常规解法待补充。</p>'}
+      </div>
+      <div class="quick-result"><b>答案</b><div>${direct ? compareAnswer(direct.at(-1)) : ''}</div></div>
+    </div>`;
+  const guide = sop && comparisonGuide(sop);
   const sopBlock = sop ? `
     <div class="cmp-col sop">
       <div class="cmp-col-head">
         <span class="cmp-col-title"><span class="cmp-sop-dot"></span>SOP 分步精讲</span>
-        <span class="cmp-col-sub">v${sop.version} · ${sop.steps.length} 步</span>
+        <span class="cmp-col-sub">${guide.steps.length} 步</span><button type="button" class="rehearse" aria-pressed="false">逐步自测</button>
       </div>
-      ${sopHighlightsHtml}
-      ${renderSopDetail(sop, {compare:true})}
+      ${renderSopDetail(guide, {compare:true})}
     </div>` : `
     <div class="cmp-col sop">
       <div class="cmp-col-head"><span class="cmp-col-title"><span class="cmp-sop-dot"></span>SOP 分步精讲</span></div>
@@ -7858,30 +7848,74 @@ function openProblem(problemId) {
     '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>';
 
   go('compare');
-  // 只让一屏能读完的短解随页面滚动，长解跟随文档自然滚动。
-  const quick = document.querySelector('#cmpBodyInner .bare');
-  if (window.ResizeObserver) {
-    quickObserver?.disconnect();
-    quickObserver = new ResizeObserver(() => {
-      quick.classList.toggle('fits-screen', quick.offsetHeight <= innerHeight - 108);
-    });
-    quickObserver.observe(quick);
-    quickObserver.observe(document.documentElement);
-  }
-  // 1. 右侧适用范围超过 88px（超过约 3 行）时才收起并挂展开按钮，短文本直接清爽完整显示
-  const cmpScope = document.querySelector('#cmpBodyInner .cmp-col.sop .sop-scope');
-  if (cmpScope && cmpScope.scrollHeight > 88) {
-    const tgl = document.createElement('button');
-    tgl.type = 'button';
-    tgl.className = 'sop-scope-toggle';
-    tgl.textContent = '展开完整适用范围与边界 ▾';
-    tgl.onclick = function () {
-      const exp = cmpScope.classList.toggle('is-expanded');
-      tgl.textContent = exp ? '收起适用范围 ▴' : '展开完整适用范围与边界 ▾';
+  const comparison = document.getElementById('cmpBodyInner');
+  comparison.classList.remove('recalling');
+  const rehearse = comparison.querySelector('.rehearse');
+  if (rehearse) {
+    const steps = [...comparison.querySelectorAll('.sop-guide .step')];
+    const next = comparison.querySelector('.reveal-step');
+    let shown = steps.length;
+    function reveal(n, active) {
+      shown = n;
+      comparison.classList.toggle('recalling', active);
+      rehearse.setAttribute('aria-pressed', String(active));
+      rehearse.textContent = active ? '退出自测' : '逐步自测';
+      steps.forEach((el, index) => {
+        el.hidden = index > n;
+        el.classList.toggle('to-solve', index === n);
+      });
+      next.hidden = !active;
+      if (active) next.textContent = '查看第 ' + (n+1) + ' 步推导';
+      fitFormulasSoon(comparison);
+    }
+    rehearse.onclick = () => {
+      const active = rehearse.getAttribute('aria-pressed') !== 'true';
+      reveal(active ? 0 : steps.length, active);
+      if (active) comparison.querySelector('.sop').scrollIntoView({block:'start'});
     };
-    cmpScope.insertAdjacentElement('afterend', tgl);
+    next.onclick = () => reveal(shown+1, shown+1 < steps.length);
   }
+  comparison.querySelectorAll('details').forEach(panel => {
+    panel.ontoggle = () => { if (panel.open) fitFormulasSoon(panel); };
+  });
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
+}
+
+function comparisonGuide(s) {
+  // 只在对照页合并重复的结论、验算和提醒，原始讲稿与元数据不变。
+  const key = t => (t || '').replace(/[\s$。]/g,'');
+  const answer = key(s.answer.latex);
+  const steps = s.steps.filter((st,i) => !(i===s.steps.length-1 && i>1 &&
+    /^(核对结果|写出结论)$/.test(st.title) && key(st.body)===answer)).map(st => ({...st, title:st.title.replace(/(?:与|并)?收口/g,'').replace('秒杀','').replace('锁定精准答案','确定最值') || '整理结论'}));
+  const seen = new Set([answer,...steps.flatMap(st => [key(st.body),key(st.why)])]);
+  const pitfalls = (s.pitfalls || []).filter(t => !seen.has(key(t)));
+  return {...s,steps,pitfalls, verification:seen.has(key(s.verification?.body)) ? null : s.verification};
+}
+
+// 将中文结论与公式分开排版，保留矩阵和分段式。
+function compareAnswer(raw) {
+  if (!/^\$[^$]+\$$/.test(raw) || !/[\u4e00-\u9fff]/.test(raw) || /\\begin|\\boxed/.test(raw)) return md(raw);
+  const tex = raw.slice(1,-1).replace(/\\ /g,' ').replace(/\\text\{([^{}]*)\}/g,'$1');
+  const parts = tex.split(/([\u4e00-\u9fff，。；：（）⇒、]+)/);
+  if (parts.some(x => (x.match(/{/g)||[]).length !== (x.match(/}/g)||[]).length)) return md(raw);
+  return parts.map((s,i) => {
+    if (i%2) return escapeHtml(s);
+    const f = s.trim().replace(/^(?:\\quad|\\,|,)\s*|\s*(?:\\quad|\\,|,)$/g,'');
+    return f ? ' '+md('$'+f+'$')+' ' : '';
+  }).join('');
+}
+
+function directStep(row) {
+  // 计算式单列，保留相邻的行内条件。
+  if (row.includes('$$')) return md(row);
+  const formatted = row.replace(/\$([^$]+)\$([。，]?)(?=([^$]*)(?:\$|$))/g,
+    (all, formula, mark, tail, offset) => {
+      if (!/[=<>]|\\(?:le|ge|sim|to|in|int)\b/.test(formula) || formula.length < 8 ||
+          (mark !== '。' && (mark !== '，' || !/^(?:所以|故|因此|因而|得|其中|即|于是|可|再|将|解得|取|与|恰|当|由|这|则|代|两|用|乘|除|右|左|令|在|说明)/.test(tail))) ||
+          /(?:由|因|若|当|从|取|令|有)\s*$/.test(row.slice(0,offset).trim().split(/[。，]/).pop()) && row.slice(0,offset).trim().split(/[。，]/).pop().length<3) return all;
+      return '$$'+formula+'$$';
+    });
+  return md(formatted);
 }
 
 function hasSeparateVerification(s) {
@@ -7908,13 +7942,17 @@ function renderSopDetail(s, opts) {
   opts = opts || {};
   const showQuestion = opts.question;
 
+  const marked = s.steps.findIndex(st => st.key && st.why);
+  const focus = marked >= 0 ? marked : Math.max(0, s.steps.findIndex(st => st.why && isKeySopStep(st)));
   const stepsHtml = s.steps.map((st, i) => `
     <div class="step ${i === s.steps.length - 1 ? 'is-verify' : ''}">
       <div class="step-num">${i + 1}</div>
       <div class="step-content">
         <div class="step-title"><span>${md(st.title)}</span>${renderStepKeyBadge(st)}</div>
         <div class="step-body">${md(st.body)}</div>
-        ${st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${md(st.why)}</div>` : ''}
+        ${opts.compare && st.why ? `<details class="why-panel" ${i===focus || s.steps.length===2 ? 'open' : ''}>
+          <summary>${i===focus ? '关键判断' : '为什么这样做'}</summary>
+          <div>${md(st.why)}</div></details>` : st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${md(st.why)}</div>` : ''}
       </div>
     </div>`).join('');
 
@@ -7925,6 +7963,19 @@ function renderSopDetail(s, opts) {
         ${s.pitfalls.map(p => `<li><span>${md(p)}</span></li>`).join('')}
       </ul>
     </div>` : '';
+
+  if (opts.compare) {
+    const check = hasSeparateVerification(s);
+    return `<div class="sop-guide">
+      <div class="chain">${stepsHtml}</div>
+      <button type="button" class="reveal-step" hidden></button><div class="sop-tools">
+        ${check ? `<details><summary>验算过程</summary><div>${md(s.verification.body)}</div></details>` : ''}
+        ${pitfallsHtml ? `<details><summary>易错点 · ${s.pitfalls.length}</summary>${pitfallsHtml}</details>` : ''}
+        ${s.scope ? `<details><summary>适用范围与教材出处</summary><div>${md(s.scope)}</div></details>` : ''}
+      </div>
+    </div>
+    <div class="quick-result"><b>答案</b><div>${compareAnswer('$'+s.answer.latex+'$')}</div></div>`;
+  }
 
   const nextHtml = s.next && s.next.length ? s.next.map(n => {
     const t = SOP_LIBRARY.find(x => x.id === n.sopId);

@@ -3,7 +3,7 @@
  * 专项回归测试：
  *   1. SymPy 符号/数值验算引擎（POST /api/verify）及安全注入拦截
  *   2. 双轨长尾题目推演接口（POST /api/explain/generalize）
- *   3. 同源母题变式题库完整性（data/variants.js 覆盖全部 11 条 SOP）
+ *   3. 同源母题变式题库完整性（data/variants.js 覆盖原有 11 条选择题 SOP）
  */
 const assert = require('assert');
 const fs = require('fs');
@@ -156,16 +156,21 @@ function postJson(port, urlPath, body) {
     assert.ok(r.json.explain.includes('9') && r.json.explain.includes('2'));
   });
 
-  await test('data/variants.js: 覆盖全部 11 条 SOP，每类至少 2 题且每题恰好 1 个正确项', async () => {
+  await test('data/variants.js: 覆盖原有 11 条选择题 SOP，每类至少 2 题且每题恰好 1 个正确项', async () => {
     const sb = { window: {} };
     vm.createContext(sb);
     vm.runInContext(fs.readFileSync(path.join(ROOT, 'data/variants.js'), 'utf8'), sb);
     const map = sb.window.SOP_VARIANTS;
     assert.ok(map && typeof map === 'object');
     const sopFiles = fs.readdirSync(path.join(ROOT, 'data/sops')).filter(f => f.endsWith('.json'));
-    assert.strictEqual(sopFiles.length, 11);
-    for (const f of sopFiles) {
-      const id = f.replace(/\.json$/, '');
+    // 选择题集和高数对照题是两个独立数据集，逐项核对归属及全库覆盖。
+    const ids = new Set(sopFiles.map(f => f.slice(0,-5)));
+    const { CLASSIC_PROBLEMS } = require('../data/classic-problems.js');
+    const covered = new Set(CLASSIC_PROBLEMS.map(p => p.sopId));
+    assert.equal(Object.keys(map).length, 11);
+    for (const id of Object.keys(map)) {
+      assert.ok(ids.has(id), id);
+      covered.add(id);
       const list = map[id];
       assert.ok(Array.isArray(list) && list.length >= 2, `${id} 缺少变式题`);
       for (const v of list) {
@@ -174,6 +179,7 @@ function postJson(port, urlPath, body) {
         assert.strictEqual(correctCount, 1, `${v.id} 必须恰好有 1 个正确答案`);
       }
     }
+    assert.deepEqual(covered, ids);
   });
 
   server.close();

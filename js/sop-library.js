@@ -1,7 +1,12 @@
 /**
  * SOP 解题包 · 内容库
+ *
  * ⚠ 构建产物，请勿直接编辑。
- * 生成时间：2026-12-19T10:08:59.000Z
+ *   数据源：data/sops/*.json
+ *   重建：node scripts/build-sops.mjs
+ *   导入包：node server.js 后从页面导入
+ *
+ * 生成时间：2026-12-20T09:28:16.077Z
  * 条目数：416
  */
 
@@ -279,7 +284,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "圆心不在原点的圆域积分"
     },
     "scope": "T361 圆心不在原点的圆域积分",
     "steps": [
@@ -363,7 +369,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "扇形与花瓣区域的极坐标积分"
     },
     "scope": "适用于「扇形与花瓣」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -445,7 +452,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "直线与圆共同围域的极坐标积分"
     },
     "scope": "适用于「直线与圆共同围域」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -529,7 +537,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "直角坐标与极坐标累次式互化"
     },
     "scope": "适用于「直角与极坐标累次式互化」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -612,7 +621,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "简单平面换元的二重积分"
     },
     "scope": "适用于「简单平面换元」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -694,7 +704,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "二重积分的估值与大小排序"
     },
     "scope": "适用于「重积分的估值与大小排序」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -776,7 +787,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "二重积分定义的局部平均极限"
     },
     "scope": "适用于「二重积分定义求极限」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -858,7 +870,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "参数改变两边界交点的积分"
     },
     "scope": "适用于「参数改变两边界交点」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -940,7 +953,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "参数决定区域是否为空的积分"
     },
     "scope": "T369 参数决定区域是否为空的积分",
     "steps": [
@@ -1024,7 +1038,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "参数改变绝对值零线位置的积分"
     },
     "scope": "适用于「参数改变绝对值零线位置的积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1106,7 +1121,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含绝对值的二重积分"
     },
     "scope": "适用于「含绝对值的二重积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1188,7 +1204,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "关于x轴对称且对y为奇的积分"
     },
     "scope": "适用于「关于x轴对称且对y为奇的积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1270,7 +1287,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "关于y轴对称且对x为奇的积分"
     },
     "scope": "适用于「关于y轴对称且对x为奇的积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1352,7 +1370,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "双轴对称区域中奇偶项拆分"
     },
     "scope": "适用于「双轴对称区域中奇偶项拆分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1434,7 +1453,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "半圆或半椭圆的单轴对称简化"
     },
     "scope": "适用于「半圆或半椭圆的单轴对称简化」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1516,7 +1536,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "关于y=x对称的二重积分"
     },
     "scope": "适用于「关于y=x对称的二重积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1598,7 +1619,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "圆心在原点的整圆盘积分"
     },
     "scope": "适用于「圆心在原点的整圆盘积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1680,7 +1702,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "同心圆环积分"
     },
     "scope": "适用于「同心圆环积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1762,7 +1785,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "圆盘与象限共同限制的积分"
     },
     "scope": "适用于「圆盘与象限共同限制的积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1844,7 +1868,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "径向被积函数的圆域积分"
     },
     "scope": "适用于「径向被积函数的圆域积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -1926,7 +1951,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "参数改变内外圆相对位置的积分"
     },
     "scope": "适用于「参数改变内外圆相对位置的积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2007,7 +2033,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "X型区域列二重积分"
     },
     "scope": "适用于「X型区域列二重积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2088,7 +2115,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "Y型区域列二重积分"
     },
     "scope": "适用于「Y型区域列二重积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2169,7 +2197,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "三角形区域换序"
     },
     "scope": "适用于「三角形区域换序」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2251,7 +2280,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "内层无初等原函数的二重积分"
     },
     "scope": "适用于「内层无初等原函数二重积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2332,7 +2362,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "分段被积函数的二重积分"
     },
     "scope": "适用于「分段被积函数的二重积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2413,7 +2444,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "圆弧围域换序"
     },
     "scope": "适用于「圆弧围域换序」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2495,7 +2527,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "多块累次积分合并与换序"
     },
     "scope": "适用于「多块累次积分合并与换序」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2577,7 +2610,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "抛物线与直线围域换序"
     },
     "scope": "适用于「抛物线与直线围域换序」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2659,7 +2693,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "指数或对数曲线围域换序"
     },
     "scope": "适用于「指数或对数曲线围域换序」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2741,7 +2776,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "矩形区域可分离乘积积分"
     },
     "scope": "适用于「矩形区域可分离乘积积分」题型，对应教材：同济《高等数学》第八版 下册 · 第10章 重积分。",
     "steps": [
@@ -2823,7 +2859,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "多项式比值在无穷远的极限"
     },
     "scope": "适用于「多项式比值在无穷远的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -2905,7 +2942,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "两个平方根相减的极限"
     },
     "scope": "适用于「两个平方根相减的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -2987,7 +3025,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "三个以上根式组合抵消的极限"
     },
     "scope": "适用于「三个以上根式组合抵消的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3069,7 +3108,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "高次根差的极限"
     },
     "scope": "适用于「高次根差的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3151,7 +3191,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "无穷远根式与线性项相减的极限"
     },
     "scope": "适用于「无穷远根式与线性项相减的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3233,7 +3274,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "三角基本极限"
     },
     "scope": "适用于「三角基本极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3315,7 +3357,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "指数对数基本极限"
     },
     "scope": "适用于「指数对数基本极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3397,7 +3440,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "乘除结构的等价无穷小替换"
     },
     "scope": "适用于「乘除结构的等价无穷小替换」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3479,7 +3523,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "一阶项抵消需二阶展开的极限"
     },
     "scope": "适用于「一阶项抵消需二阶展开的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3561,7 +3606,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "奇函数组合需三阶展开的极限"
     },
     "scope": "适用于「奇函数组合需三阶展开的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3643,7 +3689,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "偶函数组合需四阶展开的极限"
     },
     "scope": "适用于「偶函数组合需四阶展开的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3725,7 +3772,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "嵌套初等函数抵消的极限"
     },
     "scope": "适用于「嵌套初等函数抵消的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3807,7 +3855,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "0/0型的洛必达计算"
     },
     "scope": "适用于「0比0型的洛必达计算」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3889,7 +3938,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "无穷比无穷型的洛必达计算"
     },
     "scope": "适用于「无穷比无穷型的洛必达计算」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -3971,7 +4021,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "0乘无穷型极限"
     },
     "scope": "适用于「0乘无穷型极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4053,7 +4104,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "无穷减无穷型极限"
     },
     "scope": "适用于「无穷减无穷型函数极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4135,7 +4187,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "底数线性趋1的幂极限"
     },
     "scope": "适用于「底数线性趋1的幂极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4217,7 +4270,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "底数一阶抵消后趋1的幂极限"
     },
     "scope": "适用于「底数一阶抵消后趋1的幂」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4299,7 +4353,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "变指数含对数因子的幂极限"
     },
     "scope": "适用于「变指数含对数因子的幂极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4381,7 +4436,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含参数底数的幂极限定参"
     },
     "scope": "适用于「含参底数幂极限定参」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4463,7 +4519,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "0的0次幂与无穷的0次幂型"
     },
     "scope": "适用于「0⁰与∞⁰型极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4545,7 +4602,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含绝对值的双侧极限"
     },
     "scope": "适用于「含绝对值双侧极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4627,7 +4685,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "小量乘正弦倒数自变量的极限"
     },
     "scope": "适用于「小量乘正弦倒数极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4709,7 +4768,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "无衰减振幅振荡函数的极限不存在"
     },
     "scope": "适用于「无衰减振幅振荡极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4791,7 +4851,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "奇异三角分母导致的极限失效"
     },
     "scope": "适用于「奇异三角分母导致的极限失效不存在」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4873,7 +4934,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "单侧指数衰减压制振荡的极限"
     },
     "scope": "适用于「单侧指数衰减压制振荡的极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -4955,7 +5017,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含变上限积分的局部极限"
     },
     "scope": "适用于「含变上限积分的局部极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5037,7 +5100,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含抽象可导函数的差商极限"
     },
     "scope": "适用于「含抽象可导函数的差商极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5119,7 +5183,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "函数值差与自变量差的复合极限"
     },
     "scope": "适用于「函数值差与自变量差的复合极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5201,7 +5266,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "有限点处的泰勒展开极限"
     },
     "scope": "适用于「有限点处的泰勒展开极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5283,7 +5349,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "无穷远极限的倒数换元"
     },
     "scope": "适用于「无穷远极限的倒数换元」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5365,7 +5432,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "分母一次趋零的有限极限定参"
     },
     "scope": "适用于「分母一次趋零的有限极限定参」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5447,7 +5515,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "分母二次趋零的有限极限定参"
     },
     "scope": "适用于「分母二次趋零的有限极限定参」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5529,7 +5598,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "分母高次趋零的多参数匹配"
     },
     "scope": "适用于「分母高次趋零的多参数匹配」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5611,7 +5681,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "左右表达式不同的含参双侧极限"
     },
     "scope": "适用于「左右表达式不同的含参双侧极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5693,7 +5764,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "利用极限条件反求展开系数"
     },
     "scope": "适用于「利用极限条件反求展开系数」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5775,7 +5847,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "无穷小阶数与等价关系判定"
     },
     "scope": "适用于「无穷小阶数与等价关系判定」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5857,7 +5930,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "由高阶无穷小条件求多项式参数"
     },
     "scope": "适用于「由高阶无穷小条件求多项式参数」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -5939,7 +6013,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "局部保号性与局部不等式"
     },
     "scope": "适用于「局部保号性与局部不等式」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -6021,7 +6096,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "复合极限失效条件辨析"
     },
     "scope": "适用于「复合极限失效条件辨析」题型，对应教材：同济《高等数学》第八版 上册 · 第1章 函数与极限。",
     "steps": [
@@ -6102,7 +6178,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "有理分式裂项求和极限"
     },
     "scope": "适用于「有理分式裂项求和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6183,7 +6260,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "非等距分割的积分和极限"
     },
     "scope": "T090 非等距分割的积分和极限",
     "steps": [
@@ -6266,7 +6344,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "根式差望远镜求和极限"
     },
     "scope": "适用于「根式差望远镜求和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6347,7 +6426,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "对数有限和的极限"
     },
     "scope": "适用于「对数有限和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6428,7 +6508,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "错位相减型加权有限和极限"
     },
     "scope": "适用于「错位相减型加权有限和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6509,7 +6590,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "有限乘积的极限"
     },
     "scope": "适用于「有限乘积极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6590,7 +6672,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "标准等距右端点黎曼和极限"
     },
     "scope": "适用于「标准等距右端点黎曼和」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6671,7 +6754,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "左端点或中点采样的和极限"
     },
     "scope": "适用于「左端点或中点采样的和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6752,7 +6836,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "平移缩放区间的黎曼和极限"
     },
     "scope": "适用于「平移缩放区间黎曼和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6833,7 +6918,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "带多项式权重的黎曼和极限"
     },
     "scope": "适用于「带多项式权重黎曼和极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6914,7 +7000,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含n次根的数列极限"
     },
     "scope": "适用于「含n次根的数列极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -6995,7 +7082,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含交错因子的数列极限"
     },
     "scope": "适用于「含交错因子的数列极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -7076,7 +7164,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "幂指数数列极限"
     },
     "scope": "适用于「幂指数数列极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -7157,7 +7246,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "数列中的指数与幂增长比较"
     },
     "scope": "适用于「数列中的指数与幂增长比较」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -7238,7 +7328,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "有理式数列极限"
     },
     "scope": "适用于「有理式数列极限」题型，对应教材：同济《高等数学》第八版 上册 · 第1章第2节 数列的极限。",
     "steps": [
@@ -7319,7 +7410,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "由导数恒零证明函数恒等"
     },
     "scope": "T201 由导数恒零证明函数恒等",
     "steps": [
@@ -7402,7 +7494,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含参数辅助函数证明等式"
     },
     "scope": "T202 含参数辅助函数证明等式",
     "steps": [
@@ -7485,7 +7578,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "利用反证法证明导数取值"
     },
     "scope": "适用于「反证证导数取值」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -7566,7 +7660,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "罗尔定理直接证明导数为零"
     },
     "scope": "适用于「罗尔定理直接证明导数为零」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -7647,7 +7742,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "减去割线构造辅助函数"
     },
     "scope": "适用于「减去割线构造辅助函数」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -7728,7 +7824,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "目标为f'\\+af零点的存在性"
     },
     "scope": "适用于「目标为f+af零点的存在性」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -7809,7 +7906,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "变系数f'\\+p\\(x\\)f的存在性"
     },
     "scope": "适用于「变系数f+p(x)f的存在性」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -7890,7 +7988,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "指数因子配合导数不等式"
     },
     "scope": "适用于「指数因子配合导数不等式」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -7971,7 +8070,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "指数因子下端点不等值的证明"
     },
     "scope": "适用于「指数因子下端点不等值的证明」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8052,7 +8152,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "幂因子构造辅助函数"
     },
     "scope": "适用于「幂因子构造辅助函数」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8133,7 +8234,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "商函数构造辅助函数"
     },
     "scope": "适用于「商函数构造辅助函数」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8214,7 +8316,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "柯西中值定理证明导数比关系"
     },
     "scope": "适用于「柯西中值定理证明导数比关系」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8295,7 +8398,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "三个函数零点推出二阶导零点"
     },
     "scope": "适用于「三个函数零点推出二阶导零点」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8376,7 +8480,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "函数零点配合端点导数条件"
     },
     "scope": "适用于「函数零点配合端点导数条件」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8457,7 +8562,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "四个零点推出三阶导零点"
     },
     "scope": "适用于「四个零点推出三阶导零点」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8538,7 +8644,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "目标含f''与低阶项的高阶辅助构造"
     },
     "scope": "适用于「目标含f'与低阶项的高阶辅助构造」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8621,7 +8728,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "多点零值与高阶导数"
     },
     "scope": "适用于「多点零值与高阶导数」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8702,7 +8810,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "导数有上下界的双边增量估计"
     },
     "scope": "适用于「导数有上下界的双边增量估计」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8783,7 +8892,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "导数绝对值有界的差值估计"
     },
     "scope": "适用于「导数绝对值有界的差值估计」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8864,7 +8974,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "导数无界但局部可估的差值"
     },
     "scope": "适用于「导数无界但局部可估的差值」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -8945,7 +9056,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "利用差商比较证明对数型不等式"
     },
     "scope": "适用于「利用差商比较证明对数型不等式」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -9026,7 +9138,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "由导数界证明唯一根"
     },
     "scope": "适用于「由导数界证明唯一根」题型，对应教材：同济《高等数学》第八版 上册 · 第3章 微分中值定理与导数的应用。",
     "steps": [
@@ -9107,7 +9220,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "sin与cos混合有理式的半角代换"
     },
     "scope": "适用于「sin与cos混合有理式的半角代换」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9189,7 +9303,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "只对sin呈特定对称的三角有理式"
     },
     "scope": "适用于「只对sin呈特定对称的三角有理式」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9271,7 +9386,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "只对cos呈特定对称的三角有理式"
     },
     "scope": "适用于「只对cos呈特定对称的三角有理式」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9353,7 +9469,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "三角商满足齐次结构的代换"
     },
     "scope": "适用于「三角商满足齐次结构的代换」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9437,7 +9554,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "平方根a平方减x平方型积分"
     },
     "scope": "适用于「根号a平方减x平方型积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9519,7 +9637,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "平方根x平方加减a平方型积分"
     },
     "scope": "适用于「根号x平方加减a平方型积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9601,7 +9720,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "一次式分式根号的有理化"
     },
     "scope": "适用于「一次式分式根号的有理化」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9683,7 +9803,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "分数幂混合积分"
     },
     "scope": "适用于「分数幂混合积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9765,7 +9886,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "有理假分式积分"
     },
     "scope": "适用于「有理假分式积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9847,7 +9969,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含互异一次因子的有理积分"
     },
     "scope": "适用于「含互异一次因子的有理积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -9928,7 +10051,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "一次分子配二次分母的积分"
     },
     "scope": "适用于「一次分子配二次分母积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10009,7 +10133,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "一次因子与二次因子混合分解"
     },
     "scope": "适用于「一次因子与二次因子混合分解」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10090,7 +10215,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "不可约二次分母的高次幂积分"
     },
     "scope": "适用于「不可约二次分母的高次幂积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10171,7 +10297,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "二次分母配方后的反正切积分"
     },
     "scope": "适用于「二次分母配方反正切积分题型」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10252,7 +10379,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "单独对数函数的积分"
     },
     "scope": "适用于「单独对数函数的积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10333,7 +10461,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含重一次因子的有理积分"
     },
     "scope": "适用于「含重一次因子有理积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10414,7 +10543,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "多项式乘复合指数且有凑微分的积分"
     },
     "scope": "适用于「多项式乘复合指数的凑微分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10495,7 +10625,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "一次多项式乘指数的积分"
     },
     "scope": "适用于「多项式乘指数的积分」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10576,7 +10707,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "多项式指数定积分的端点简化"
     },
     "scope": "适用于「多项式指数定积分的端点简化」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10665,7 +10797,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "高次多项式乘指数的反复分部"
     },
     "scope": "适用于「高次多项式乘指数的反复分部」题型，对应教材：同济《高等数学》第八版 上册 · 第4章 不定积分。",
     "steps": [
@@ -10746,7 +10879,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "以水平薄条作柱壳的体积"
     },
     "scope": "适用于「以水平薄条作柱壳的体积」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -10827,7 +10961,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "分段光滑曲线的弧长"
     },
     "scope": "适用于「分段光滑曲线的弧长」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -10908,7 +11043,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "区域跨越水平旋转轴的体积"
     },
     "scope": "适用于「区域跨越水平旋转轴的体积」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -10989,7 +11125,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "参数曲线弧长"
     },
     "scope": "适用于「参数曲线弧长」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -11070,7 +11207,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含参曲线弧长条件反求参数"
     },
     "scope": "适用于「含参曲线弧长条件反求参数」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -11159,7 +11297,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "已知平行截面面积的体积"
     },
     "scope": "适用于「已知平行截面面积的体积」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -11240,7 +11379,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "显式x关于y的曲线弧长"
     },
     "scope": "适用于「显式x关于y的曲线弧长」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -11321,7 +11461,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "显式y关于x的曲线弧长"
     },
     "scope": "适用于「显式y关于x的曲线弧长」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -11402,7 +11543,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "绕平移水平轴的旋转体积"
     },
     "scope": "适用于「绕平移水平轴的旋转体积」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -11483,7 +11625,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "绕竖直轴的旋转体积"
     },
     "scope": "适用于「绕竖直轴的旋转体积」题型，对应教材：同济《高等数学》第八版 上册 · 第6章 定积分的应用。",
     "steps": [
@@ -22694,7 +22837,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "零点定理与中值定理联合"
     },
     "scope": "T191 零点定理与中值定理专题 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第1节 微分中值定理（P128-P134）。",
     "steps": [
@@ -22786,7 +22930,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "展开到二阶的局部上界或下界"
     },
     "scope": "T192 展开到二阶的局部上界或下界 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P138-P143）。",
     "steps": [
@@ -22877,7 +23022,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "展开到三阶的奇次余项估计"
     },
     "scope": "T193 展开到三阶的奇次余项估计 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P140-P144）。",
     "steps": [
@@ -22961,7 +23107,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "带拉格朗日余项的区间不等式"
     },
     "scope": "T194 带拉格朗日余项的区间不等式 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P141）。",
     "steps": [
@@ -23040,7 +23187,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "参数消去低阶项的泰勒不等式"
     },
     "scope": "T195 参数消去低阶项的泰勒不等式 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P142）。",
     "steps": [
@@ -23120,7 +23268,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "泰勒公式估计函数值误差"
     },
     "scope": "T196 泰勒公式估计函数值误差 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第3节 泰勒公式（P140-P143）。",
     "steps": [
@@ -23200,7 +23349,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "由二阶导数符号证明弦线不等式"
     },
     "scope": "T197 由二阶导数符号证明弦线不等式 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第4节 函数的单调性与曲线的凹凸性（P146-P148）。",
     "steps": [
@@ -23279,7 +23429,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "导数单调性推出差商比较"
     },
     "scope": "T198 导数单调性推出差商比较 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第4节（P146-P148）。",
     "steps": [
@@ -23358,7 +23509,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "含两个不同中间点的存在性"
     },
     "scope": "T199 含两个不同中间点的存在性 · 教材主节锁定：同济《高等数学》第八版 上册 · 第3章第1节 微分中值定理（P131-P134）。",
     "steps": [
@@ -23438,7 +23590,8 @@ const SOP_LIBRARY = [
           "generic": true
         }
       ],
-      "regex": []
+      "regex": [],
+      "pattern": "由边界极限构造内部极值"
     },
     "scope": "T200 由边界极限构造内部极值 · 教材主节锁定：同济《高等数学》第八版 上册 · 第1章第10节 & 第3章第1节。",
     "steps": [
@@ -24104,19 +24257,19 @@ const SOP_LIBRARY = [
     },
     "steps": [
       {
-        "title": "识别 $\\sec^2 x\\,dx = d(\\tan x)$ 黄金凑微分结构",
-        "body": "因 $\\sec x$ 为偶次幂 $\\sec^2 x$，正好整体凑成 $d(\\tan x)$：\n$$\\int \\tan^3 x\\sec^2 x\\,dx = \\int \\tan^3 x\\,d(\\tan x)$$",
-        "why": "口诀：$\\sec$ 偶次留 $\\sec^2$ 凑 $d(\\tan x)$；$\\tan$ 奇次留 $\\sec\\tan$ 凑 $d(\\sec x)$！"
+        "title": "选换元时先看剩下的因子",
+        "body": "在 $\\cos x\\ne0$ 的区间，$d(\\tan x)=\\sec^2 x\\,dx$。取 $u=\\tan x$，剩下的 $\\tan^3x$ 正好是 $u^3$。",
+        "why": "也可以令 $v=\\sec x$，但要留出 $\\sec x\\tan x\\,dx$，余下的 $\\tan^2x$ 还要用恒等式改写。第一种换元少一次变形。"
       },
       {
-        "title": "按幂函数直接积分",
-        "body": "$$= \\frac{1}{4}\\tan^4 x + C$$",
-        "why": "一步到位，无需再拆成 $\\sin/\\cos$。"
+        "title": "按幂函数积分并还原",
+        "body": "$$\\int u^3\\,du=\\frac{u^4}{4}+C$$代回得 $F(x)=\\frac14\\tan^4x+C$。",
+        "why": "指数由 $3$ 增到 $4$，系数要除以 $4$。若漏掉这个系数，求导后会是原式的四倍。"
       },
       {
-        "title": "用第二条路线 $d(\\sec x)$ 交叉验算",
-        "body": "若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！",
-        "why": "易错提醒：两条路线答案相差常数，均正确。"
+        "title": "换一种方法核对常数差",
+        "body": "令 $v=\\sec x$，则另一种原函数为 $$G(x)=\\int(v^2-1)v\\,dv=\\frac{v^4}{4}-\\frac{v^2}{2}$$这里取积分常数为零。用 $v^2=1+\\tan^2 x$ 展开，得到 $G(x)=\\frac14\\tan^4 x-\\frac14$。",
+        "why": "两种原函数相差常数，在同一连续区间上导数相同。不能只看答案的外形判断对错。"
       }
     ],
     "answer": {
@@ -24125,12 +24278,12 @@ const SOP_LIBRARY = [
       "example": "计算不定积分 \\int \\tan^3 x \\sec^2 x dx"
     },
     "verification": {
-      "method": "symbolic",
-      "body": "若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！"
+      "method": "differentiate",
+      "body": "链式法则给出 $F'(x)=\\frac14\\cdot4\\tan^3 x\\cdot\\sec^2x$，与被积函数相同。"
     },
     "pitfalls": [
-      "未识别 sec²x dx = d(tan x) 而强行化 sin/cos 绕大弯",
-      "漏写 +C"
+      "把 $\\sec^2 x$ 换入 $du$ 后又保留一份，会重复计算。",
+      "积分常数可以吸收 $-1/4$，但不能吸收依赖 $x$ 的项。"
     ]
   },
 
@@ -37230,5 +37383,7 @@ const SOP_LIBRARY = [
 
 ];
 
+/* 供其它脚本使用
+   注意：顶层 const 不会自动挂到 window，必须显式赋值 */
 window.SOP_LIBRARY = SOP_LIBRARY;
 window.SAMPLE_QUESTIONS = SOP_LIBRARY.map(s => s.subcategory);

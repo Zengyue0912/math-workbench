@@ -217,7 +217,7 @@
       explainAudioEl.playbackRate = explainPlaybackRate;
       explainAudioEl.play().catch(() => {});
       const dur = explainAudioEl.duration ? ` / ${fmtSec(explainAudioEl.duration)}` : '';
-      updateVoiceBarUI(explainSpeechBarId, true, `正在语音讲解 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
+      updateVoiceBarUI(explainSpeechBarId, true, `合成语音讲解 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
     } else if (window.__lastSolved) {
       const cur = getActiveTeacher();
       if (cur) toggleExplainSpeech('singleVoiceBar', cur.id);
@@ -307,7 +307,7 @@
           explainAudioEl.playbackRate = explainPlaybackRate;
           explainAudioEl.play().catch(() => {});
           const dur = explainAudioEl.duration ? ` / ${fmtSec(explainAudioEl.duration)}` : '';
-          updateVoiceBarUI(barId, true, `正在语音讲解 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
+          updateVoiceBarUI(barId, true, `合成语音讲解 · ${fmtSec(explainAudioEl.currentTime)}${dur}`);
         } else {
           explainAudioEl.pause();
           explainPausedByUser = true;
@@ -333,14 +333,11 @@
     const mySession = ++explainSpeechSession;
     explainSpeechBarId = barId;
 
-    // 优先播放预生成的真人级神经语音 MP3（assets/audio/explain/{teacherId}__{sopId}.mp3）
+    // 优先使用与当前讲稿配套的音频，失败后回退到设备朗读。
     const sopId = sop?.id || '';
-    const mapped = window.EXPLAIN_AUDIO_MAP && window.EXPLAIN_AUDIO_MAP[`${teacherId}__${sopId}`];
-    // 已修订讲稿的旧录音可能含有旧答案，改用当前讲稿朗读。
-    const revisedLesson = ["calc-imp-g11-108", "calc-imp-g11-109", "calc-imp-g11-110", "calc-imp-g11-111", "calc-imp-g11-112", "calc-imp-g11-113", "calc-imp-g11-114", "calc-imp-g11-115", "calc-imp-g11-116", "calc-imp-g11-117", "calc-imp-g11-118", "calc-imp-g11-119", "calc-imp-g11-120", "calc-imp-g11-121", "calc-imp-g11-122", "calc-imp-g11-123", "calc-imp-g11-124", "calc-imp-g11-125", "calc-imp-g11-126", "calc-imp-g11-127", "calc-imp-g11-128", "calc-imp-g11-129", "calc-imp-g11-130", "calc-imp-g11-131", "calc-imp-g11-132", "calc-imp-g11-133", "calc-imp-g11-134", "calc-imp-g11-135", "calc-imp-g11-136", "calc-imp-g11-137", "calc-imp-g11-138", "calc-imp-g2-046", "calc-imp-g2-047", "calc-imp-g2-048", "calc-imp-g2-049", "calc-imp-g2-050", "calc-imp-g2-051", "calc-imp-g2-052", "calc-imp-g2-053", "calc-imp-g2-054", "calc-imp-g2-055", "calc-imp-g2-056", "calc-imp-g2-057", "calc-imp-g2-058", "calc-imp-g2-059", "calc-imp-g2-060", "calc-imp-g2-061", "calc-imp-g2-062", "calc-imp-g2-063", "calc-imp-g2-064", "calc-imp-g2-065", "calc-imp-g2-066", "calc-imp-g2-067", "calc-imp-g2-068", "calc-imp-g2-069", "calc-imp-g2-070", "calc-imp-g2-071", "calc-imp-g2-072", "calc-imp-g2-073", "calc-imp-g2-074", "calc-imp-g2-075", "calc-imp-g2-076", "calc-imp-g2-077", "calc-imp-g2-078", "calc-imp-g2-079", "calc-imp-g2-080", "calc-imp-g2-081", "calc-imp-g2-082", "calc-imp-g2-083", "calc-imp-g2-084", "calc-imp-g2-085", "calc-imp-g3-021", "calc-imp-g3-022", "calc-imp-g3-023", "calc-imp-g3-024", "calc-imp-g3-025", "calc-imp-g3-026", "calc-imp-g3-027", "calc-imp-g3-028", "calc-imp-g3-029", "calc-imp-g3-030", "calc-imp-g3-031", "calc-imp-g3-032", "calc-imp-g3-033", "calc-imp-g3-034", "calc-imp-g3-035", "calc-imp-g6-086", "calc-imp-g6-087", "calc-imp-g6-088", "calc-imp-g6-089", "calc-imp-g6-090", "calc-imp-g6-091", "calc-imp-g6-092", "calc-imp-g6-093", "calc-imp-g6-094", "calc-imp-g6-095", "calc-imp-g6-096", "calc-imp-g6-097", "calc-imp-g6-098", "calc-imp-g6-099", "calc-imp-g6-100", "calc-imp-g6-101", "calc-imp-g6-102", "calc-imp-g6-103", "calc-imp-g6-104", "calc-imp-g6-105", "calc-imp-g6-106", "calc-imp-g6-107", "calc-imp-g7-001", "calc-imp-g7-002", "calc-imp-g7-003", "calc-imp-g7-004", "calc-imp-g7-005", "calc-imp-g7-006", "calc-imp-g7-007", "calc-imp-g7-008", "calc-imp-g7-009", "calc-imp-g7-010", "calc-imp-g7-011", "calc-imp-g7-012", "calc-imp-g7-013", "calc-imp-g7-014", "calc-imp-g7-015", "calc-imp-g7-016", "calc-imp-g7-017", "calc-imp-g7-018", "calc-imp-g7-019", "calc-imp-g7-020", "calc-imp-g9-036", "calc-imp-g9-037", "calc-imp-g9-038", "calc-imp-g9-039", "calc-imp-g9-040", "calc-imp-g9-041", "calc-imp-g9-042", "calc-imp-g9-043", "calc-imp-g9-044", "calc-imp-g9-045", "calc-t010", "calc-t030", "calc-t102", "calc-t117", "calc-t137", "calc-t147", "calc-t191", "calc-t192", "calc-t193", "calc-t194", "calc-t195", "calc-t196", "calc-t197", "calc-t198", "calc-t199", "calc-t200", "calc-t235", "calc-t236", "calc-t242", "calc-t244", "calc-t246", "calc-t247", "calc-t248", "calc-t254", "calc-t257", "calc-t261", "calc-t262", "calc-t263", "calc-t264", "calc-t265", "calc-t266", "calc-t267", "calc-t268", "calc-t269", "calc-t270", "calc-t271", "calc-t274", "calc-t275", "calc-t278", "calc-t295", "calc-t297", "calc-t299", "calc-t310", "calc-t311", "calc-t315", "calc-t324", "calc-t326", "calc-t327", "calc-t328", "calc-t329", "calc-t374", "calc-t377", "calc-t383", "calc-t402"].includes(sopId);
-    const audioUrl = revisedLesson ? '' : mapped || (sopId ? `assets/audio/explain/${teacherId}__${sopId}.mp3` : '');
+    const audioUrl = sopId ? 'assets/audio/explain/' + teacherId + '__' + sopId + '.mp3?v=20261220' : '';
     if (audioUrl && typeof Audio !== 'undefined') {
-      updateVoiceBarUI(barId, true, '正在加载老师语音…');
+      updateVoiceBarUI(barId, true, '正在加载合成讲解…');
       const a = new Audio(audioUrl);
       a.playbackRate = explainPlaybackRate;
       explainAudioEl = a;
@@ -368,7 +365,7 @@
         if (mySession !== explainSpeechSession) return;
         const hasDur = Number.isFinite(a.duration) && a.duration > 0;
         const dur = hasDur ? ` / ${fmtSec(a.duration)}` : '';
-        updateVoiceBarUI(barId, !a.paused, `正在语音讲解 · ${fmtSec(a.currentTime)}${dur}`);
+        updateVoiceBarUI(barId, !a.paused, `合成语音讲解 · ${fmtSec(a.currentTime)}${dur}`);
         if (hasDur) syncBoardToTime(barId, a.currentTime, a.duration);
       };
       a.onended = () => { if (mySession === explainSpeechSession) stopExplainSpeech(); };
@@ -409,7 +406,7 @@
       }
       const curIdx = idx++;
       const seg = segments[curIdx];
-      updateVoiceBarUI(barId, true, `正在语音讲解 · 第 ${curIdx + 1} / ${segments.length} 句`);
+      updateVoiceBarUI(barId, true, `合成语音讲解 · 第 ${curIdx + 1} / ${segments.length} 句`);
       syncBoardToTime(barId, curIdx + 0.5, segments.length);
       const u = new SpeechSynthesisUtterance(seg);
       u.lang = 'zh-CN';

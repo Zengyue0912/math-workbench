@@ -22,7 +22,8 @@
         "generic": true
       }
     ],
-    "regex": []
+    "regex": [],
+    "pattern": "非等距分割的积分和极限"
   },
   "scope": "T090 非等距分割的积分和极限",
   "steps": [

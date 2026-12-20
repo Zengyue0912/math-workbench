@@ -58,19 +58,19 @@
   },
   "steps": [
     {
-      "title": "识别 $\\sec^2 x\\,dx = d(\\tan x)$ 黄金凑微分结构",
-      "body": "因 $\\sec x$ 为偶次幂 $\\sec^2 x$，正好整体凑成 $d(\\tan x)$：\n$$\\int \\tan^3 x\\sec^2 x\\,dx = \\int \\tan^3 x\\,d(\\tan x)$$",
-      "why": "口诀：$\\sec$ 偶次留 $\\sec^2$ 凑 $d(\\tan x)$；$\\tan$ 奇次留 $\\sec\\tan$ 凑 $d(\\sec x)$！"
+      "title": "选换元时先看剩下的因子",
+      "body": "在 $\\cos x\\ne0$ 的区间，$d(\\tan x)=\\sec^2 x\\,dx$。取 $u=\\tan x$，剩下的 $\\tan^3x$ 正好是 $u^3$。",
+      "why": "也可以令 $v=\\sec x$，但要留出 $\\sec x\\tan x\\,dx$，余下的 $\\tan^2x$ 还要用恒等式改写。第一种换元少一次变形。"
     },
     {
-      "title": "按幂函数直接积分",
-      "body": "$$= \\frac{1}{4}\\tan^4 x + C$$",
-      "why": "一步到位，无需再拆成 $\\sin/\\cos$。"
+      "title": "按幂函数积分并还原",
+      "body": "$$\\int u^3\\,du=\\frac{u^4}{4}+C$$代回得 $F(x)=\\frac14\\tan^4x+C$。",
+      "why": "指数由 $3$ 增到 $4$，系数要除以 $4$。若漏掉这个系数，求导后会是原式的四倍。"
     },
     {
-      "title": "用第二条路线 $d(\\sec x)$ 交叉验算",
-      "body": "若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！",
-      "why": "易错提醒：两条路线答案相差常数，均正确。"
+      "title": "换一种方法核对常数差",
+      "body": "令 $v=\\sec x$，则另一种原函数为 $$G(x)=\\int(v^2-1)v\\,dv=\\frac{v^4}{4}-\\frac{v^2}{2}$$这里取积分常数为零。用 $v^2=1+\\tan^2 x$ 展开，得到 $G(x)=\\frac14\\tan^4 x-\\frac14$。",
+      "why": "两种原函数相差常数，在同一连续区间上导数相同。不能只看答案的外形判断对错。"
     }
   ],
   "answer": {
@@ -79,11 +79,11 @@
     "example": "计算不定积分 \\int \\tan^3 x \\sec^2 x dx"
   },
   "verification": {
-    "method": "symbolic",
-    "body": "若留 $\\sec x\\tan x\\,dx = d(\\sec x)$，得 $\\int(\\sec^2 x-1)\\sec x\\,d(\\sec x) = \\frac{1}{4}\\sec^4 x - \\frac{1}{2}\\sec^2 x + C_1$，与 $\\frac{1}{4}\\tan^4 x + C$ 仅差常数 $\\frac{1}{4}$，完全等价！"
+    "method": "differentiate",
+    "body": "链式法则给出 $F'(x)=\\frac14\\cdot4\\tan^3 x\\cdot\\sec^2x$，与被积函数相同。"
   },
   "pitfalls": [
-    "未识别 sec²x dx = d(tan x) 而强行化 sin/cos 绕大弯",
-    "漏写 +C"
+    "把 $\\sec^2 x$ 换入 $du$ 后又保留一份，会重复计算。",
+    "积分常数可以吸收 $-1/4$，但不能吸收依赖 $x$ 的项。"
   ]
 }

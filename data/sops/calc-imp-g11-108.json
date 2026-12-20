@@ -23,7 +23,8 @@
         "generic": true
       }
     ],
-    "regex": []
+    "regex": [],
+    "pattern": "圆心不在原点的圆域积分"
   },
   "scope": "T361 圆心不在原点的圆域积分",
   "steps": [

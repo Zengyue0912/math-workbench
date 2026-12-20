@@ -22,7 +22,8 @@
         "generic": true
       }
     ],
-    "regex": []
+    "regex": [],
+    "pattern": "由导数恒零证明函数恒等"
   },
   "scope": "T201 由导数恒零证明函数恒等",
   "steps": [

@@ -22,7 +22,8 @@
         "generic": true
       }
     ],
-    "regex": []
+    "regex": [],
+    "pattern": "含参数辅助函数证明等式"
   },
   "scope": "T202 含参数辅助函数证明等式",
   "steps": [

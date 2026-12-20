@@ -2541,23 +2541,88 @@ body #view-compare .quick-list li > div { padding-block: 1px; }
   body #view-compare .quick-meta .cmp-meta { grid-template-columns: 1fr; }
 }
 
-@media(min-width: 1025px) {
-  body #view-compare .cmp-col.bare.fits-screen { position: sticky; top: 84px; }
-}
-
-.pair-set {margin:12px 0 0; text-align:left; font-size:15px; line-height:1.85; color:#282721; background:#fffcf5; border:1px solid #ddd7c9; border-radius:8px; padding:7px 16px; overflow-wrap:anywhere}
-.pair-set summary {cursor:pointer; color:#284da1; font-size:14px; font-weight:600; padding:4px 0}
-.pair-set article {border-top:1px solid #e7e2d6; padding:10px 0 6px}
-.pair-set article>b {color:#974321; font-size:13px}
-.pair-set article div {overflow-x:auto; padding:4px 0}
-.pair-set article details div {background:#f3f5ee; padding:8px 12px; border-radius:6px}
-
-/* pair layout */
 #view-compare .quick-result .katex {font-size:1.2em}
 #view-compare .quick-result .katex .mfrac {font-size:1.12em}
-#view-compare .quick-list li>div, .pair-set article div {text-wrap:pretty}
+#view-compare .quick-list li>div {text-wrap:pretty}
 @media(max-width:600px){
   body:has(#view-compare.active) .tutor-fab {position:relative;display:flex;bottom:auto;right:auto;margin:16px auto 28px;width:fit-content}
-  #view-compare .pair-set {padding:6px 12px}
-  #view-compare .pair-set summary {padding-block:8px}
 }
+
+/* 共享标题、正文、答案的行轨道。窄屏自然堆叠。 */
+body #view-compare .cmp-grid {
+  gap: 0 22px;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+body #view-compare .cmp-grid > .cmp-col {
+  min-width: 0;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+body #view-compare .cmp-col .cmp-col-head {padding:14px 22px; min-height:58px}
+body #view-compare .cmp-col.sop .cmp-col-sub {color:#525a65!important}
+body #view-compare .bare-body {
+  display:flex; flex-direction:column; padding:22px 24px; gap:18px; min-width:0;
+  font-size:16px;line-height:1.98;
+}
+body #view-compare .quick-idea {margin:0;border-bottom:1px solid #dddace;padding-bottom:18px}
+body #view-compare .quick-list {display:flex;flex-direction:column;gap:20px;flex:1;justify-content:space-evenly}
+body #view-compare .quick-list li {margin:0;line-height:2;color:#303841}
+body #view-compare .quick-list li::before {margin-top:4px}
+body #view-compare .quick-result {
+  min-width:0; margin:0; padding:16px 22px 20px; border-top:1px solid #dcdcd5;
+  background:#f4f2e9; font-size:16px; line-height:1.85;
+}
+body #view-compare .cmp-col.sop .quick-result {background:#eff6f1;border-color:#d5e4db}
+body #view-compare .cmp-col.sop .quick-result b {color:#196144}
+body #view-compare .sop-guide {min-width:0; padding:4px 22px 16px;overflow-wrap:anywhere}
+body #view-compare .cmp-col.sop .chain {padding:0;margin:0;border:0}
+body #view-compare .cmp-col.sop .step {margin:0;padding:14px 0!important}
+body #view-compare .cmp-col.sop .step-title {margin:0 0 6px;line-height:1.6}
+body #view-compare .cmp-col.sop .step-body {font-size:15px!important;line-height:1.8!important}
+body #view-compare .sop-guide details {font-size:14px;line-height:1.8}
+body #view-compare .sop-guide summary {font-size:13px;font-weight:700;color:#245981;cursor:pointer;padding:5px 0}
+body #view-compare .sop-guide summary:hover {text-decoration:underline}
+body #view-compare .sop-guide details>div,body #view-compare .quick-idea {overflow-x:auto}
+body #view-compare .sop-guide details.why-panel[open] {margin-top:9px;padding:5px 13px 11px;background:#f0f5f8;border-left:3px solid #386587;border-radius:4px}
+body #view-compare .sop-tools {border-top:1px solid #dcdcd6;padding-top:8px;display:flex;gap:0 18px;flex-wrap:wrap}
+body #view-compare .sop-tools details {min-width:0;max-width:100%}
+body #view-compare .sop-tools details[open] {flex-basis:100%}
+body #view-compare .sop-tools details .pitfall-title {display:none}
+body #view-compare .sop-tools .pitfalls {margin:0;padding:8px 12px}
+body #view-compare .sop-tools .pitfall-list {margin:0}
+body #view-compare .sop-tools details:has(.pitfalls) summary {color:#923722}
+@media(max-width: 900px) {
+  body #view-compare .cmp-grid {display:flex;flex-direction:column;gap:18px}
+  body #view-compare .cmp-grid > .cmp-col {display:block}
+  body #view-compare .bare-body {font-size:15px;line-height:1.9;padding:16px}
+  body #view-compare .quick-list {gap:14px}
+  body #view-compare .sop-guide {padding:0 16px 12px}
+  body #view-compare .quick-result {padding:12px 16px}
+  body #view-compare .cmp-col .cmp-col-head {padding:12px 16px}
+}
+
+body #view-compare .cmp-col.sop .step:not(:last-child)::before {left:11px!important;bottom:0!important}
+body #view-compare .cmp-col.sop .step.is-verify .katex {font-size:1.13em!important}
+body #view-compare .cmp-col.sop .step-body {text-wrap:pretty}
+body:has(#view-compare.active) .tutor-fab {position:relative;display:flex;bottom:auto;right:auto;margin:16px auto 28px;width:fit-content}
+body #view-compare .cmp-grid {scroll-margin-top:78px}
+
+body #view-compare .cmp-col.sop {scroll-margin-top:78px}
+body #view-compare .rehearse, body #view-compare .reveal-step {
+  border:1px solid #adc7d8; background:#f2f7fa; color:#214f72; font-size:13px;
+  border-radius:6px; font-weight:650; padding:5px 10px; cursor:pointer;
+}
+body #view-compare .rehearse:hover, body #view-compare .reveal-step:hover {background:#dfecf4}
+body #view-compare .reveal-step {margin:4px 0 18px; padding:10px 18px}
+body #view-compare .recalling .step[hidden],
+body #view-compare .recalling .to-solve .step-body,
+body #view-compare .recalling .to-solve .why-panel,
+body #view-compare .recalling .sop-tools,
+body #view-compare .recalling .quick-result,
+body #view-compare .recalling .bare {display:none!important}
+body #view-compare .recalling .cmp-grid {display:block;max-width:760px;margin:auto}
+body #view-compare .recalling .cmp-col.sop {display:block}
+body #view-compare .sop-guide .step-title span:first-child {text-wrap:pretty}
+body #view-compare .quick-list li>div .katex-display {margin:10px 0;overflow:auto hidden}
