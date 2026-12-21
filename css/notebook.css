@@ -909,13 +909,15 @@ body .nb-kicker { color: var(--chalk-yellow) !important; }
 }
 @media (max-width: 640px) {
   .lab-wrap { padding: 0 16px; }
-  .lab-band { padding: 56px 0; }
-  body .lab-hero { padding: 36px 0 64px !important; }
+  .lab-band { padding: 48px 0; }
+  body .lab-hero { padding: 20px 0 44px !important; }
+  .lab-hero-grid { gap: 22px; }
   .lab-hero::before { left: 8px; }
   .lab-hero-copy { padding-left: 14px; }
-  .lab-sheet-meta { font-size: 11px; }
-  .lab-sheet-meta > span { padding: 4px 8px; }
-  .lab-checklist { grid-template-columns: minmax(0, 1fr); }
+  .lab-sheet-meta { font-size: 11px; margin-bottom: 10px; }
+  .lab-sheet-meta > span { padding: 4px 10px; }
+  .lab-checklist { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+  .lab-cta-row { margin-top: 16px; }
   .lab-margin-note { font-size: 16px; padding-left: 46px; }
   .lab-deco-coffee { width: 200px; right: -80px; top: -50px; }
   body .lab-index-card { padding: 16px 16px 20px !important; transform: none; }

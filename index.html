@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221m">
+<link rel="stylesheet" href="css/notebook.css?v=20261221n">
 </head>
 <body>
 
@@ -6551,10 +6551,8 @@
     <div class="lab-wrap">
       <div class="lab-hero-grid">
         <div class="lab-hero-copy">
-          <div class="lab-sheet-meta" aria-label="演算纸页眉">
-            <span>No.<b id="labSheetNo">031</b></span>
-            <span>考研数学 · 精讲演算纸</span>
-            <span>DATE<b id="labSheetDate"></b></span>
+          <div class="lab-sheet-meta" aria-label="课程范围">
+            <span>高等数学 · 12 大类 · 405 小类</span>
           </div>
           <h1 class="lab-hero-title">紧扣<span class="lab-pen">教材定理<svg class="lab-pen-svg" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 38 3, 72 13, 108 7 S 170 4, 197 9"/></svg></span>，<br>拆透每一步<mark class="lab-hl">得分点</mark></h1>
           <ul class="lab-checklist" aria-label="平台能力">
@@ -7114,12 +7112,14 @@ function renderNavTeacherPill() {
   if (!pill) return;
   const teacher = typeof getActiveTeacher === 'function' ? getActiveTeacher() : null;
   if (!teacher) {
-    pill.title = '未订阅老师 · 去选';
+    pill.title = '选择讲解老师';
     pill.setAttribute('aria-label', pill.title);
-    pill.innerHTML = `<span class="nav-pill-ava" aria-hidden="true">?</span><span class="nav-pill-txt">未订阅老师 · 去选</span>`;
+    pill.innerHTML = `<span class="nav-pill-ava" aria-hidden="true">?</span><span class="nav-pill-txt">选择讲解老师</span>`;
     pill.onclick = () => {
       go('home');
-      document.getElementById('subjectMap')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        (document.getElementById('labTutorsHost') || document.getElementById('subjectMap'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
     };
     return;
   }
@@ -8412,7 +8412,7 @@ async function solve(opts) {
         <div class="lt-card">
           <div class="lt-title" style="font-size:16px;">最相近的已审校母题参考</div>
           <p class="lt-desc" style="margin-bottom:12px;">
-            考研真题和模拟卷常在经典母题上改系数或套壳，点右侧按钮可直接核对完整 SOP 思维链：
+            考研真题和模拟卷常在经典母题上改系数或套壳，点右侧按钮可直接核对完整解题步骤：
           </p>
           ${nearestHtml}
           <div style="margin-top:14px;">
@@ -9266,7 +9266,7 @@ async function runHeroTryQuick() {
     renderHeroTryCard();
   } finally {
     const b = document.querySelector('#heroTryCard .lab-try-run');
-    if (b) { b.disabled = false; b.textContent = '试跑 SOP'; }
+    if (b) { b.disabled = false; b.textContent = '拆解题目'; }
   }
 }
 
@@ -9309,14 +9309,14 @@ function renderHeroTryCard() {
     } else {
       sopPreviewHtml = `
         <div class="lab-try-miss" role="status">
-          <b>这道题暂未收录，不硬编。</b>
-          只讲经过教授审校的母题；进入完整工作台可以看相近推荐。
+          <b>暂未找到匹配题目</b>
+          可尝试换个关键词输入，或进入工作台查看相近题型。
         </div>`;
     }
   } else if (_heroTryLiveResult && _heroTryLiveResult.error) {
     sopPreviewHtml = `<div class="lab-try-miss" role="status"><b>拆解失败</b>${escapeHtml(_heroTryLiveResult.error)}</div>`;
   } else if (defaultSop) {
-    sopPreviewHtml = stepsHtml(`SOP 思维链 · 共 ${defaultSop.steps.length} 步`, `已审校 v${defaultSop.version}`, defaultSop.steps);
+    sopPreviewHtml = stepsHtml(`解题步骤 · 共 ${defaultSop.steps.length} 步`, '已审校', defaultSop.steps);
   }
 
   const liveMissed = !!(_heroTryLiveResult && (!_heroTryLiveResult.res || !_heroTryLiveResult.res.sop));
@@ -9327,11 +9327,11 @@ function renderHeroTryCard() {
     </div>
     <div class="lab-try-input-row">
       <input class="lab-try-input" id="heroTryInput" type="text"
-             name="hero_try_problem" autocomplete="off" spellcheck="false" aria-label="在首页试跑 SOP"
+             name="hero_try_problem" autocomplete="off" spellcheck="false" aria-label="输入题目进行拆解"
              value="${_heroTryLiveResult ? escapeHtml(_heroTryLiveResult.query) : ''}"
-             placeholder="写一道题，如 lim(x→0)(1+2x)^(1/x)…"
+             placeholder="输入题目或选择下方例题"
              onkeydown="if(event.key==='Enter')runHeroTryQuick()">
-      <button type="button" class="lab-try-run" onclick="runHeroTryQuick()">试跑 SOP</button>
+      <button type="button" class="lab-try-run" onclick="runHeroTryQuick()">拆解题目</button>
     </div>
     <div class="lab-try-tabs" role="group" aria-label="示例题">
       ${HERO_TRY_SAMPLES.map((item, i) => `
@@ -9341,8 +9341,8 @@ function renderHeroTryCard() {
     ${_heroTryLiveResult ? '' : `<div class="lab-try-formula" id="heroTryFormula"></div>`}
     <div aria-live="polite">${sopPreviewHtml}</div>
     <div class="lab-try-actions">
-      <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">进入工作台听 AI 讲解 →</button>
-      <button type="button" class="lab-btn-line" ${liveMissed ? 'disabled title="当前输入未命中母题，暂无对应对照"' : `onclick="openHeroTryCompare('${cur.problemId}')"`}>${liveMissed ? '暂无对应对照' : (liveVariant ? '看同类母题对照' : '看精调对照')}</button>
+      <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">查看分步讲解 →</button>
+      <button type="button" class="lab-btn-line" ${liveMissed ? 'disabled title="当前输入未命中母题，暂无对应对照"' : `onclick="openHeroTryCompare('${cur.problemId}')"`}>${liveMissed ? '暂无对应对照' : (liveVariant ? '看同类母题对照' : '对比两种解法')}</button>
     </div>`;
 
   if (!_heroTryLiveResult) {
