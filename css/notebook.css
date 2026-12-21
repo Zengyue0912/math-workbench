@@ -2656,37 +2656,162 @@ body #view-compare .sop-guide .step-body .katex-display::-webkit-scrollbar-thumb
   background:rgba(92,107,120,0.28); border-radius:999px;
 }
 
-/* 对照页：底部极简横向“无 SOP vs 有 SOP”能力对照条 */
-body #view-compare .cmp-diff-strip {
-  margin-top:16px; padding:14px 18px;
-  background:#fcfbf7; border:1px solid #dfd9cb; border-radius:12px;
-  display:flex; flex-direction:column; gap:10px;
+/* 对照页：底部对称双列胶囊“无 SOP vs 有 SOP”能力对比表 */
+body #view-compare .cmp-summary {
+  margin-top: 22px;
+  background: #FFFDF8 !important;
+  border: 1px solid #17191E !important;
+  border-radius: 6px !important;
+  padding: 22px 24px;
+  box-shadow: 4px 5px 0 rgba(23, 25, 30, 0.14) !important;
 }
-body #view-compare .cmp-diff-head {
-  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
-  font-size:13px; font-weight:700; color:#17191e;
+body #view-compare .cmp-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
-body #view-compare .cmp-diff-head span {
-  font-size:12px; font-weight:500; color:#5c6b78;
+body #view-compare .cmp-summary-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #17191E;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
-body #view-compare .cmp-diff-grid {
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:8px;
+body #view-compare .cmp-summary-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #196144;
+  background: #E7F4EC;
+  border: 1px solid #9DCDB2;
+  padding: 3px 11px;
+  border-radius: 999px;
 }
-body #view-compare .cmp-diff-cell {
-  padding:8px 10px; border-radius:8px;
-  background:#f4f2eb; border:1px solid #e6e2d6;
-  display:flex; flex-direction:column; gap:4px;
+body #view-compare .cmp-summary-badge b {
+  font-weight: 800;
 }
-body #view-compare .cmp-diff-k {
-  font-size:12px; color:#52606d; font-weight:600;
+body #view-compare .cmp-stat-head {
+  display: grid !important;
+  grid-template-columns: 108px minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 14px !important;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #52606D !important;
+  background: #F4F0E6 !important;
+  border: 1px solid #DFD9CB !important;
+  border-radius: 8px !important;
+  margin-bottom: 6px !important;
+  align-items: center !important;
 }
-body #view-compare .cmp-diff-v {
-  display:flex; align-items:center; gap:6px; font-size:12px;
+body #view-compare .cmp-stat-head-bad {
+  color: #9A3429 !important;
 }
-body #view-compare .cmp-diff-no { color:#94a3b8; }
-body #view-compare .cmp-diff-vs { color:#cbd5e1; font-size:10px; }
-body #view-compare .cmp-diff-yes { color:#1c7046; font-weight:700; }
-body #view-compare .cmp-diff-yes.is-na { color:#94a3b8; font-weight:500; }
+body #view-compare .cmp-stat-head-good {
+  color: #196144 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+body #view-compare .cmp-stat-head-good .cmp-sop-dot {
+  background: #196144 !important;
+}
+body #view-compare .cmp-stat {
+  display: grid !important;
+  grid-template-columns: 108px minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 14px !important;
+  padding: 9px 14px !important;
+  border-top: 1px solid #ECE7DA !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  align-items: stretch !important;
+}
+body #view-compare .cmp-stat:first-of-type {
+  border-top: none !important;
+}
+body #view-compare .cmp-stat-k {
+  color: #17191E !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body #view-compare .cmp-stat-bad {
+  color: #5B626B !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  background: #FBF3F2 !important;
+  border: 1px solid #EBCAC6 !important;
+  padding: 9px 13px !important;
+  border-radius: 8px !important;
+}
+body #view-compare .cmp-stat-bad::before {
+  content: '✕' !important;
+  color: #C23B2B !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  flex-shrink: 0 !important;
+}
+body #view-compare .cmp-stat-good {
+  color: #123D2B !important;
+  font-weight: 650 !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  background: #EBF6EF !important;
+  border: 1px solid #9DCDB2 !important;
+  padding: 9px 13px !important;
+  border-radius: 8px !important;
+}
+body #view-compare .cmp-stat-good::before {
+  content: '✓' !important;
+  color: #196144 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  flex-shrink: 0 !important;
+}
+body #view-compare .cmp-stat-good.is-na {
+  color: #64748B !important;
+  font-weight: 500 !important;
+  background: #F5F6F8 !important;
+  border-color: #DCE2E8 !important;
+}
+body #view-compare .cmp-stat-good.is-na::before {
+  content: '—' !important;
+  color: #94A3B8 !important;
+}
+@media (max-width: 720px) {
+  body #view-compare .cmp-summary {
+    padding: 16px 14px;
+  }
+  body #view-compare .cmp-stat-head {
+    display: none !important;
+  }
+  body #view-compare .cmp-stat {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 12px 2px !important;
+  }
+  body #view-compare .cmp-stat-bad::after,
+  body #view-compare .cmp-stat-good::after {
+    content: attr(data-label);
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9A3429;
+    flex-shrink: 0;
+    padding-left: 8px;
+  }
+  body #view-compare .cmp-stat-good:not(.is-na)::after {
+    color: #196144;
+  }
+  body #view-compare .cmp-stat-good.is-na::after {
+    color: #94A3B8;
+  }
+}
 
 /* 对照页：黑栏左右下角极简三角形切题按钮 */
 body #view-compare .cmp-head { position: relative; }

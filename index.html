@@ -7860,18 +7860,54 @@ function openProblem(problemId) {
     const hasAnchor = !!(sop.thinkingAnchor && sop.thinkingAnchor.trim());
     const tagN = (sop.steps || []).filter(st => /^【[^】]+】/.test((st.why || '').trim())).length;
     const items = [
-      { k: '破题锚点', yes: hasAnchor ? '✓ 已配' : '—', ok: hasAnchor },
-      { k: '思维标签', yes: tagN ? `✓ ${tagN} 处` : '—', ok: tagN > 0 },
-      { k: '易错避坑', yes: pitN ? `✓ ${pitN} 条` : '—', ok: pitN > 0 },
-      { k: '验算复核', yes: hasVerif ? '✓ 独立验算' : '—', ok: hasVerif },
-      { k: '矢量图解', yes: hasDiag ? '✓ 高清图' : '本题免图', ok: hasDiag },
+      {
+        k: '破题锚点',
+        no: '直接开始推导，无切入提示',
+        yes: hasAnchor ? '已配破题切入锚点' : '本题未单列锚点',
+        ok: hasAnchor,
+      },
+      {
+        k: '思维标签',
+        no: '无步骤意图与方法标注',
+        yes: tagN ? `已标注 ${tagN} 处关键思维标签` : '未单独标注标签',
+        ok: tagN > 0,
+      },
+      {
+        k: '易错避坑',
+        no: '无高频易错点与避坑提示',
+        yes: pitN ? `附 ${pitN} 条易错避坑提醒` : '未附避坑提醒',
+        ok: pitN > 0,
+      },
+      {
+        k: '验算复核',
+        no: '止步于答案，缺少独立验算',
+        yes: hasVerif ? '附独立验算复核步骤' : '未单列验算步骤',
+        ok: hasVerif,
+      },
+      {
+        k: '矢量图解',
+        no: '纯文字与公式，无几何图示',
+        yes: hasDiag ? '配高清矢量示意图' : '本题无需配图',
+        ok: hasDiag,
+      },
     ];
-    return `<div class="cmp-diff-strip">
-      <div class="cmp-diff-head">本题对照一览<span>左：无 SOP 常规解法 ｜ 右：SOP 分步精讲</span></div>
-      <div class="cmp-diff-grid">${items.map(it =>
-        `<div class="cmp-diff-cell"><span class="cmp-diff-k">${it.k}</span><span class="cmp-diff-v"><span class="cmp-diff-no">无</span><span class="cmp-diff-vs">→</span><span class="cmp-diff-yes ${it.ok ? '' : 'is-na'}">${it.yes}</span></span></div>`
-      ).join('')}</div>
-    </div>`;
+    const hitCount = items.filter(it => it.ok).length;
+    return `<section class="cmp-summary" aria-label="本题对照一览">
+      <div class="cmp-summary-head">
+        <div class="cmp-summary-title">本题对照一览</div>
+        <span class="cmp-summary-badge">已配备 <b>${hitCount}</b> / ${items.length} 项</span>
+      </div>
+      <div class="cmp-stat-head">
+        <span>对比维度</span>
+        <span class="cmp-stat-head-bad">常规解法 · 无 SOP</span>
+        <span class="cmp-stat-head-good"><span class="cmp-sop-dot"></span>SOP 分步精讲</span>
+      </div>
+      ${items.map(it => `<div class="cmp-stat">
+        <div class="cmp-stat-k">${it.k}</div>
+        <div class="cmp-stat-bad" data-label="无 SOP">${it.no}</div>
+        <div class="cmp-stat-good ${it.ok ? '' : 'is-na'}" data-label="SOP 精讲">${it.yes}</div>
+      </div>`).join('')}
+    </section>`;
   })() : '';
 
   document.getElementById('cmpBodyInner').innerHTML =
