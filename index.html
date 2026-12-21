@@ -7813,7 +7813,7 @@ function openProblem(problemId) {
     ${sibHtml}`;
 
   const direct = window.DIRECT_SOLUTIONS?.[p.id];
-  const source = direct ? '独立编写' : '待补充';
+  const source = direct ? '' : '待补充';
   const label = '常规解法 · 无 SOP';
   // 同一行放两边的结论。正文仍可独立换行和展开。
   const rows = direct?.slice(1,-1) || [];
@@ -7821,7 +7821,7 @@ function openProblem(problemId) {
     <div class="cmp-col bare">
       <div class="cmp-col-head">
         <span class="cmp-col-title">${label}</span>
-        <span class="cmp-col-sub">${source}</span>
+        ${source ? `<span class="cmp-col-sub">${source}</span>` : ''}
       </div>
       <div class="bare-body">
         ${direct ? `<div class="quick-idea"><b>解题思路</b>${md(direct[0])}</div>
