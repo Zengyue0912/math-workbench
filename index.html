@@ -6507,6 +6507,7 @@
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
 <link rel="stylesheet" href="css/notebook.css?v=20261221q">
+<link rel="stylesheet" href="css/reading.css?v=1">
 </head>
 <body>
 
@@ -6966,8 +6967,8 @@
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
-<script src="js/study-hub.js?v=20261221a"></script>
-<script src="js/exam-hub.js"></script>
+<script src="js/study-hub.js?v=20261221b"></script>
+<script src="js/exam-hub.js?v=20261221b"></script>
 <script src="js/ai-tutor-chat.js"></script>
 <script src="js/sop-semantic.js?v=20261221a"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
@@ -7390,6 +7391,7 @@ function openSubject(key, opts) {
     key: s.key,
     activeCatIdx: targetCatIdx,
     activeSubName: (opts && opts.subcategory) || (prev ? prev.activeSubName : null),
+    expanded: !!prev?.expanded,
     onlyReady: prev ? !!prev.onlyReady : false,
     query: (opts && opts.keepQuery && prev) ? prev.query : '',
   };
@@ -7483,7 +7485,7 @@ function renderSubjectExplorer() {
   }
 
   const subTilesHtml = displaySubs.length ? `
-    <div class="sub-card-grid">
+    <div id="topicGrid" class="sub-card-grid ${st.expanded ? 'is-expanded' : ''}">
       ${displaySubs.map((d, di) => {
         const isSel = selectedEntry && d.sub === selectedEntry.sub;
         const badgeHtml = d.ready
@@ -7510,22 +7512,12 @@ function renderSubjectExplorer() {
   if (selectedEntry) {
     const probs = selectedEntry.probs;
     const sops = selectedEntry.sops;
-    const firstProb = probs[0];
-    const creditParts = [];
-    if (firstProb && firstProb.student) {
-      creditParts.push(`精调：${escapeHtml(firstProb.student.school)} · ${escapeHtml(firstProb.student.name)}`);
-    }
-    if (firstProb && firstProb.mentor) {
-      creditParts.push(`<b>✓ ${escapeHtml(firstProb.mentor.school)} ${escapeHtml(firstProb.mentor.name)}${escapeHtml(firstProb.mentor.title)}审校</b>`);
-    }
-    const sopId = (firstProb && firstProb.sopId) || (sops[0] && sops[0].id) || '';
-
+    const sopId = probs[0]?.sopId || sops[0]?.id || '';
     detailHtml = `
       <section class="sub-detail-panel is-enter" id="subDetailPanel">
         <div class="sub-detail-head">
           <div>
-            <h3 class="sub-detail-title">${probs.length ? `例题 ${String(probs.length > 1 ? 1 : 1).padStart(2, '0')}　${escapeHtml(selectedEntry.sub)}` : `${escapeHtml(selectedEntry.sub)} · 方法档案`}</h3>
-            ${creditParts.length ? `<div class="sub-detail-credit">${creditParts.map(x => `<span>${x}</span>`).join('<span>·</span>')}</div>` : ''}
+            <h3 class="sub-detail-title">${probs.length ? `例题 ${probs.length === 1 ? "01" : "共 " + probs.length + " 道"}　${escapeHtml(selectedEntry.sub)}` : `${escapeHtml(selectedEntry.sub)} · 方法档案`}</h3>
           </div>
           ${sopId ? `<button type="button" class="sub-detail-sop-btn" onclick="openSop('${escapeHtml(sopId)}')">查看方法档案</button>` : ''}
         </div>
@@ -7538,11 +7530,18 @@ function renderSubjectExplorer() {
               <div class="sub-clean-row ${isShort ? 'is-short' : ''}" onclick="openProblem('${escapeHtml(p.id)}')">
                 ${probs.length > 1 ? `<span class="sub-clean-idx">例 ${String(idx + 1).padStart(2, '0')}</span>` : ''}
                 <div class="sub-clean-body">
-                  <div class="sub-clean-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
-                  ${p.source ? `<div class="sub-clean-src">${escapeHtml(p.source)}</div>` : ''}
-                </div>
+                  <div class="sub-clean-q">${window.ReadingUI.problemText(p)}</div>
+                  ${window.ReadingUI.topicFigure(p.sopId)}
+              </div>
                 <div class="sub-clean-acts">
-                  <button type="button" class="sub-clean-btn is-primary" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">分步讲解</button>
+                  <details class="source-note" onclick="event.stopPropagation()">
+                  <summary>题目来源</summary>
+                  <div>${escapeHtml(p.source || '暂无来源记录')}
+                    ${p.student ? `<p>精调　${escapeHtml(p.student.school)} · ${escapeHtml(p.student.name)}</p>` : ''}
+                    ${p.mentor ? `<p>审校　${escapeHtml(p.mentor.school)} · ${escapeHtml(p.mentor.name)}${escapeHtml(p.mentor.title)}</p>` : ''}
+                  </div>
+                </details>
+                <button type="button" class="sub-clean-btn is-primary" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">分步讲解</button>
                   <button type="button" class="sub-clean-btn is-outline" onclick="event.stopPropagation(); openProblem('${escapeHtml(p.id)}')">对比解法</button>
                 </div>
               </div>`;
@@ -7595,7 +7594,10 @@ function renderSubjectExplorer() {
               ${!q ? `<span class="subj-chapter-no">${String(st.activeCatIdx + 1).padStart(2, '0')}</span>` : ''}
               <h2 class="subj-main-title">${escapeHtml(mainTitle)}</h2>
             </div>
-            <span class="subj-main-stat">${q ? escapeHtml(mainStat) : `${displaySubs.length} 个题型`}</span>
+            <div class="topic-tools">
+              <span class="subj-main-stat">${q ? escapeHtml(mainStat) : `${displaySubs.length} 个题型`}</span>
+              ${displaySubs.length > 6 ? `<button type="button" aria-controls="topicGrid" aria-expanded="${!!st.expanded}" onclick="toggleTopics(this)">${st.expanded ? '紧凑浏览' : '展开全部题型'}</button>` : ''}
+            </div>
           </div>
           ${subTilesHtml}
         </section>
@@ -7614,12 +7616,27 @@ function selectSubjectCat(idx) {
   renderSubjectExplorer();
 }
 
+function toggleTopics(button) {
+  const state = window.__subjUiState;
+  const grid = document.getElementById('topicGrid');
+  state.expanded = !state.expanded;
+  grid.classList.toggle('is-expanded', state.expanded);
+  button.textContent = state.expanded ? '紧凑浏览' : '展开全部题型';
+  button.setAttribute('aria-expanded', state.expanded);
+  if (!state.expanded) grid.querySelector('.is-selected')?.scrollIntoView({block:'nearest'});
+}
 function selectSubjectSub(subName) {
+  const oldPosition = document.getElementById('topicGrid')?.scrollTop || 0;
   if (!window.__subjUiState) return;
   window.__subjUiState.activeSubName = subName;
   renderSubjectExplorer();
+  const grid = document.getElementById('topicGrid');
+  if (grid) {
+    grid.scrollTop = oldPosition;
+    grid.querySelector('.is-selected')?.focus({ preventScroll:true });
+  }
   const panel = document.getElementById('subDetailPanel');
-  if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (panel) panel.scrollIntoView({ block: 'nearest' });
 }
 
 function setSubjectOnlyReady(flag) {
@@ -7842,7 +7859,7 @@ function openProblem(problemId) {
       </div>
     </div>
     <div class="cmp-kicker">经典题对照 · 常规解法与 SOP 精讲</div>
-    <div class="cmp-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
+    <div class="cmp-q">${window.ReadingUI.problemText(p)}</div>
     <details class="quick-meta"><summary>查看题目来源与参考答案</summary><div class="cmp-meta">
       <div class="cmp-meta-item"><b>${escapeHtml(p.mentor.name)} · ${escapeHtml(p.mentor.title)}</b>${escapeHtml(p.mentor.school)} ${escapeHtml(p.mentor.dept)}</div>
       <div class="cmp-meta-item"><b>${escapeHtml(p.student.name)} · ${escapeHtml(p.student.role)}</b>${escapeHtml(p.student.school)}</div>
@@ -7983,6 +8000,7 @@ function openProblem(problemId) {
   go('compare');
   try { history.replaceState(null, '', '#compare/' + encodeURIComponent(p.id)); } catch (_) {}
   const comparison = document.getElementById('cmpBodyInner');
+  window.ReadingUI.setupComparison(comparison, p, guide);
   comparison.classList.remove('recalling');
   const rehearse = comparison.querySelector('.rehearse');
   if (rehearse) {
@@ -8032,6 +8050,7 @@ function jumpCompareTarget(kind) {
     if (sopTab) setCompareMobileTab(sopTab, 'sop');
   }
   let el = null;
+  if (kind === 'diagram') root.querySelector('[data-mode="figure"]')?.click();
   if (kind === 'anchor') el = root.querySelector('.sop-anchor');
   else if (kind === 'why') el = root.querySelector('.sop-guide details.why-panel');
   else if (kind === 'pitfall') el = root.querySelector('.sop-tools details:has(.pitfalls)');
@@ -8192,6 +8211,7 @@ function renderSopDetail(s, opts) {
   const stepsHtml = s.steps.map((st, i) => {
     const wt = splitWhyTag(st.why);
     const tagBadge = wt.tag ? `<span class="why-tag ${wt.cls}"${wt.tip ? ` title="${escapeHtml(wt.tip)}"` : ''}>${escapeHtml(wt.tag)}</span>` : '';
+    const prompt = window.ReadingUI.stepQuestion(s.id, i);
     const whyBody = wt.tag ? (wt.rest || st.why) : st.why;
     return `
     <div class="step ${i === s.steps.length - 1 ? 'is-verify' : ''}">
@@ -8201,7 +8221,7 @@ function renderSopDetail(s, opts) {
         <div class="step-body">${md(st.body)}</div>
         ${opts.compare && i === 0 && window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[s.id] ? `<div class="sop-diagram-card">${window.SOP_DIAGRAMS[s.id].svg}<div class="sop-diagram-cap">${escapeHtml(window.SOP_DIAGRAMS[s.id].caption)}</div></div>` : ''}
         ${opts.compare && st.why ? `<details class="why-panel" ${i===focus || s.steps.length===2 ? 'open' : ''}>
-          <summary>${i===focus ? '关键判断' : '为什么这样做'}${tagBadge}</summary>
+          <summary>${prompt ? escapeHtml(prompt) : (i===focus ? '关键判断' : '为什么这样做')}${prompt ? '' : tagBadge}</summary>
           <div>${md(whyBody)}</div></details>` : st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${tagBadge}${md(whyBody)}</div>` : ''}
       </div>
     </div>`;
@@ -9605,7 +9625,10 @@ window.addEventListener('load', function () {
   renderNavTeacherPill();
   if (typeof updateNotebookNavBadge === 'function') updateNotebookNavBadge();
   const initHash = (location.hash || '').replace(/^#/, '');
-  if (initHash.startsWith('compare/')) {
+  if (initHash === 'subject') {
+    openSubject('calculus');
+    document.getElementById('catList')?.scrollIntoView({ block:'start' });
+  } else if (initHash.startsWith('compare/')) {
     const pid = decodeURIComponent(initHash.slice('compare/'.length));
     if (CLASSIC_PROBLEMS.some(x => x.id === pid)) openProblem(pid);
   } else if (initHash.startsWith('p-')) openProblem(initHash);
@@ -9628,6 +9651,7 @@ window.addEventListener('load', function () {
   });
 });
 </script>
+<script src="js/reading.js?v=1"></script>
 <script src="js/notebook-lab.js?v=20261210"></script>
 
 </body>

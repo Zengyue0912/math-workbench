@@ -10,6 +10,8 @@
 
   let examMode = 'browse'; // 'browse' | 'mock' | 'report'
   let filterSubj = '全部学科';
+  let filterPaper = '全部';
+  let openExam = '';
   let filterDiff = '全部难度';
   const drillAnswers = {}; // 单题精刷已作答记录 { [examId]: optIdx }
 
@@ -95,6 +97,7 @@
     const papers = getPaperList();
     const history = readHistory();
     const filtered = list.filter(item => {
+      if (filterPaper !== '全部' && !item.year.includes(filterPaper)) return false;
       if (filterSubj !== '全部学科' && item.subject !== filterSubj) return false;
       if (filterDiff !== '全部难度' && item.difficulty !== filterDiff) return false;
       return true;
@@ -104,31 +107,20 @@
 
     host.innerHTML = `
       <div class="ex-wrap">
-        <div class="ex-hero">
-          <div class="ex-hero-main">
-            <span class="ex-kicker">真题实战 · 教研 SOP 联动</span>
-            <h1 class="ex-h1" style="margin-bottom:18px;">考研数学历年真题与限时微模考</h1>
-            <div class="ex-kpi-row">
-              <div class="ex-kpi"><b>${list.length} 道</b><span>高频真题精选</span></div>
-              <div class="ex-kpi"><b>${papers.length} 套</b><span>标准微模考卷</span></div>
-              <div class="ex-kpi is-accent"><b>${latestRec ? latestRec.score + '/' + latestRec.totalScore : '待首测'}</b><span>最近模考成绩</span></div>
+        <header class="desk-head">
+          <div><h1>历年真题与限时模考</h1>
+            <p>${list.length} 道精选真题　·　${papers.length} 套训练卷</p>
+          </div>
+          ${latestRec ? `<span>最近成绩　<b>${latestRec.score} / ${latestRec.totalScore}</b></span>` : ''}
+        </header>
+        <section class="paper-pair" aria-label="限时模考">
+          ${papers.map((p,i)=>`<article>
+            <div><h2>${esc(['高频专项卷','综合训练卷'][i] || p.title)}</h2>
+              <p>${ICO.clock} ${p.durationMin} 分钟　·　${p.questionIds.length} 题</p>
             </div>
-          </div>
-
-          <div class="ex-papers-col">
-            ${papers.map((p, idx) => `
-              <div class="ex-paper-card ${idx === 0 ? 'is-featured' : ''}">
-                <div class="ex-paper-top">
-                  <span class="ex-paper-badge">${ICO.clock}<span>限时 ${p.durationMin} 分钟 · ${p.questionIds.length} 题</span></span>
-                  ${idx === 0 ? '<span class="ex-paper-hot">推荐摸底</span>' : ''}
-                </div>
-                <div class="ex-paper-title">${esc(p.title)}</div>
-                <button type="button" class="ex-paper-start" onclick="startMockExam('${esc(p.id)}')">
-                  ${ICO.play}<span>开始限时模考 →</span>
-                </button>
-              </div>`).join('')}
-          </div>
-        </div>
+            <button type="button" class="desk-main" onclick="startMockExam('${esc(p.id)}')">开始模考 →</button>
+          </article>`).join('')}
+        </section>
 
         ${history.length ? `
           <div class="ex-history-bar">
@@ -145,9 +137,12 @@
 
         <div class="ex-sec-head">
           <div>
-            <h2 class="ex-sec-title">历年高频真题 · 单题精刷</h2>
+            <h2 class="ex-sec-title">单题练习</h2>
           </div>
           <div class="ex-filters">
+            <select aria-label="选择考试科目" onchange="setExamFilter('paper',this.value)">
+              ${['全部','数一','数二','数三'].map((v,i)=>`<option value="${v}" ${filterPaper === v ? 'selected' : ''}>${['全部卷别','数学一','数学二','数学三'][i]}</option>`).join('')}
+            </select>
             <div class="ex-filter-group">
               ${['全部学科', '高数', '线性代数', '概率论'].map(s => `
                 <button type="button" class="nb-chip ${filterSubj === s ? 'on' : ''}" onclick="setExamFilter('subject', '${s}')">${s}</button>`).join('')}
@@ -160,7 +155,7 @@
         </div>
 
         <div class="ex-grid">
-          ${filtered.map(q => renderSingleExamCard(q)).join('')}
+          ${filtered.length ? filtered.map(q => renderSingleExamCard(q)).join('') : '<p class="desk-muted">当前筛选下暂无题目，请切换卷别、学科或难度。</p>'}
         </div>
       </div>`;
   }
@@ -179,6 +174,11 @@
           <span class="ex-diff is-${q.difficulty === '压轴' ? 'hard' : (q.difficulty === '中档' ? 'mid' : 'easy')}">${esc(q.difficulty)}</span>
         </div>
         <div class="ex-q">${renderMath(q.question)}</div>
+        <div class="drill-tools">
+          <span>${(q.tags || []).map(esc).join('　·　')}</span>
+          <button class="drill-toggle" aria-expanded="${openExam===q.id}" aria-controls="drill-${esc(q.id)}" onclick="toggleSingleExam('${esc(q.id)}')">${openExam===q.id ? '收起' : hasPicked ? '查看作答' : '开始作答 →'}</button>
+        </div>
+        <section class="drill-paper" id="drill-${esc(q.id)}" ${openExam===q.id ? '' : 'hidden'}>
         <div class="ex-opts">
           ${q.options.map((op, oi) => {
             let cls = 'ex-opt';
@@ -188,7 +188,7 @@
               if (oi === picked) cls += ' is-selected';
             }
             return `
-              <button type="button" class="${cls}" onclick="answerSingleExam('${esc(q.id)}', ${oi})">
+              <button type="button" class="${cls}" ${hasPicked ? 'disabled' : ''} onclick="answerSingleExam('${esc(q.id)}', ${oi})">
                 <span class="ex-opt-key">${esc(op.key)}</span>
                 <span class="ex-opt-body">${renderMath('$' + op.latex + '$')}</span>
               </button>`;
@@ -198,14 +198,14 @@
           <div class="ex-fb ${chosenOpt.correct ? 'is-ok' : 'is-err'}">
             <div class="ex-fb-head">
               ${chosenOpt.correct
-                ? `<span>✓ 回答正确！这道真题已稳稳掌握</span>`
+                ? `<span>✓ 回答正确</span>`
                 : `<span>✗ 答案应为 ${esc(correctOpt ? correctOpt.key : '')}</span><span class="ex-cause-pill">错因：${esc(chosenOpt.causeTag || '掉进易错坑')}</span>`}
             </div>
-            ${!chosenOpt.correct && chosenOpt.pitfall ? `<div class="ex-fb-pit"><b>踩坑剖析：</b>${renderMath(chosenOpt.pitfall)}</div>` : ''}
+            ${!chosenOpt.correct && chosenOpt.pitfall ? `<div class="ex-fb-pit"><b>错因分析：</b>${renderMath(chosenOpt.pitfall)}</div>` : ''}
             <div class="ex-fb-exp"><b>标准解析：</b>${renderMath(q.explanation)}</div>
             <div class="ex-fb-actions">
               <button type="button" class="ex-act-primary" onclick="jumpToSopStep('${esc(q.sopId)}', ${typeof q.relatedStepIdx === 'number' ? q.relatedStepIdx : 0})">
-                ${ICO.book}<span>回母题 SOP 听双师讲解 →</span>
+                ${ICO.book}<span>查看母题讲解 →</span>
               </button>
               ${!chosenOpt.correct ? `
                 <button type="button" class="ex-act-ghost" onclick="saveExamToNotebook('${esc(q.id)}', '${esc(chosenOpt.causeTag || '掉进易错坑')}', this)">
@@ -214,13 +214,58 @@
             </div>
           </div>` : `
           <div class="ex-card-foot">
-            <div class="ex-tags">${(q.tags || []).map(t => `<span>#${esc(t)}</span>`).join('')}</div>
-            <button type="button" class="ex-link-sop" onclick="jumpToSopStep('${esc(q.sopId)}', ${typeof q.relatedStepIdx === 'number' ? q.relatedStepIdx : 0})">看母题 SOP →</button>
+            <button type="button" class="ex-link-sop" onclick="jumpToSopStep('${esc(q.sopId)}', ${typeof q.relatedStepIdx === 'number' ? q.relatedStepIdx : 0})">查看母题讲解 →</button>
           </div>`}
+        ${hasPicked ? `<button class="drill-reset" onclick="resetSingleExam('${esc(q.id)}')">再练一次</button>` : ''}
+        </section>
       </article>`;
   }
 
+  window.openExamPractice = function(id) {
+    if (examMode === 'mock') {
+      go('exam');
+      return;
+    }
+    filterPaper = '全部';
+    filterSubj = '全部学科';
+    filterDiff = '全部难度';
+    examMode = 'browse';
+    openExam = '';
+    delete drillAnswers[id];
+    go('exam');
+    window.toggleSingleExam(id);
+  };
+
+  window.toggleSingleExam = function(id) {
+    const old = document.getElementById('exCard-' + openExam);
+    if (old) {
+      old.querySelector('.drill-paper').hidden = true;
+      old.querySelector('.drill-toggle').setAttribute('aria-expanded','false');
+      old.querySelector('.drill-toggle').textContent = typeof drillAnswers[openExam] === 'number' ? '查看作答' : '开始作答 →';
+    }
+    openExam = openExam === id ? '' : id;
+    if (!openExam) return;
+    const card = document.getElementById('exCard-' + id);
+    card.querySelector('.drill-paper').hidden = false;
+    const toggle = card.querySelector('.drill-toggle');
+    toggle.setAttribute('aria-expanded','true');
+    toggle.textContent = '收起';
+    if (typeof fitFormulasSoon === 'function') fitFormulasSoon(card);
+    card.scrollIntoView({block:'nearest'});
+  };
+
+  window.resetSingleExam = function(id) {
+    delete drillAnswers[id];
+    const card = document.getElementById('exCard-' + id);
+    card.outerHTML = renderSingleExamCard(getExamList().find(q=>q.id===id));
+    const next = document.getElementById('exCard-' + id);
+    if (typeof fitFormulasSoon === 'function') fitFormulasSoon(next);
+    next.querySelector('.ex-opt').focus();
+  };
+
   function setExamFilter(kind, val) {
+    openExam = '';
+    if (kind === 'paper') filterPaper = val;
     if (kind === 'subject') filterSubj = val;
     if (kind === 'diff') filterDiff = val;
     renderExamView();
@@ -228,16 +273,17 @@
 
   function answerSingleExam(examId, optIdx) {
     const q = getExamList().find(x => x.id === examId);
-    if (!q) return;
+    if (!q || typeof drillAnswers[examId] === 'number') return;
     drillAnswers[examId] = optIdx;
     const opt = q.options[optIdx];
     if (typeof window.recordVariantAttempt === 'function') {
-      window.recordVariantAttempt(q.sopId, !!(opt && opt.correct));
+      window.recordVariantAttempt(q.sopId, !!opt?.correct, false, opt?.causeTag);
     }
     const card = document.getElementById('exCard-' + examId);
     if (card) {
       card.outerHTML = renderSingleExamCard(q);
       const updated = document.getElementById('exCard-' + examId);
+      updated?.querySelector('.ex-fb')?.scrollIntoView({block:'nearest'});
       if (updated && typeof fitFormulasSoon === 'function') fitFormulasSoon(updated);
     }
   }
@@ -432,7 +478,7 @@
         wrongItems.push({ q, idx, chosenOpt });
       }
       if (typeof window.recordVariantAttempt === 'function') {
-        window.recordVariantAttempt(q.sopId, ok);
+        if (chosenOpt) window.recordVariantAttempt(q.sopId, ok, false, chosenOpt.causeTag);
       }
     });
 
@@ -466,7 +512,7 @@
           <div class="ex-rep-left">
             <span class="ex-kicker">${rep.isTimeout ? '时间到 · 自动交卷' : '模考完成 · 智能诊断'}</span>
             <h1 class="ex-h1">${esc(st.paper.title)}</h1>
-            <p class="ex-sub">答对 ${rep.rightCount} / ${st.questions.length} 题，正确率 ${acc}%，用时 ${fmtTime(rep.usedSec)}。系统已自动更新你的薄弱 SOP 掌握度。</p>
+            <p class="ex-sub">答对 ${rep.rightCount} / ${st.questions.length} 题，正确率 ${acc}%，用时 ${fmtTime(rep.usedSec)}。已作答题目计入知识矩阵。</p>
             <div class="ex-rep-actions">
               ${rep.wrongItems.length ? `
                 <button type="button" class="nb-btn-primary" id="btnBatchSaveWrong" onclick="batchSaveMockWrongs(this)">

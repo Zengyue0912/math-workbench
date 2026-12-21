@@ -84,10 +84,16 @@
     saveStats(stats);
   }
 
-  function recordVariantAttempt(sopId, isCorrect) {
+  function recordVariantAttempt(sopId, isCorrect, retry = false, cause = '') {
     if (!sopId) return;
     const stats = readStats();
     const cur = stats[sopId] || { visits: 1, right: 0, wrong: 0, lastAt: '' };
+    if (retry) {
+      cur.retries = (cur.retries || 0) + 1;
+      if (isCorrect) cur.passed = (cur.passed || 0) + 1;
+    }
+    if (!isCorrect && cause) cur.lastCause = cause;
+    cur.lastAttempt = new Date().toISOString();
     if (isCorrect) cur.right += 1;
     else cur.wrong += 1;
     cur.lastAt = new Date().toISOString();
@@ -118,6 +124,7 @@
     }
     const item = {
       id,
+      variantId: variantId || '',
       sopId: sopId || '',
       subject: sop ? sop.subject : '高数',
       subcategory: sop ? sop.subcategory : '长尾自选题',
@@ -159,7 +166,7 @@
       btnEl.innerHTML = ICO.starFill + '<span>已入错题本</span>';
     }
     if (typeof showToast === 'function') {
-      showToast(res.added ? '已收录到「我的错题本」，可在顶栏随时复盘。' : '该题已在错题本中，已置为待重刷。');
+      showToast(res.added ? '已收录到「我的错题本」，可在顶栏随时复盘。' : '该题已在错题本中，已置为待复习。');
     }
   }
 
@@ -211,6 +218,7 @@
     const correctOpt = v.options.find(o => o.correct);
     const allBtns = itemEl.querySelectorAll('.vd-opt');
     allBtns.forEach((b, i) => {
+      b.disabled = true;
       b.classList.remove('is-selected', 'is-right', 'is-wrong');
       if (v.options[i].correct) b.classList.add('is-right');
     });
@@ -218,7 +226,7 @@
       btnEl.classList.add('is-selected', chosen.correct ? 'is-right' : 'is-wrong');
     }
 
-    recordVariantAttempt(sopId, !!chosen.correct);
+    recordVariantAttempt(sopId, !!chosen.correct, false, chosen.causeTag);
     fb.style.display = 'block';
 
     if (chosen.correct) {
@@ -266,88 +274,137 @@
   let nbFilterCause = '全部';
   let nbRedrillState = null;
 
+  const studyLevels = ['尚未练习','需要复习','正在巩固','基本掌握','多次正确'];
+
   function computeSopMasteryList() {
     const stats = readStats();
-    const nb = readNotebook();
-    let stepChecks = {};
-    try { stepChecks = JSON.parse(localStorage.getItem('jtyx_step_checks_v1') || '{}') || {}; } catch (_) {}
-
-    return (window.SOP_LIBRARY || []).map(s => {
-      const st = stats[s.id] || { visits: 0, right: 0, wrong: 0 };
-      const pendingErr = nb.filter(x => x.sopId === s.id && x.status !== 'mastered').length;
-      const doneSteps = stepChecks[s.id] ? Object.keys(stepChecks[s.id]).length : 0;
-      const stepBonus = s.steps && s.steps.length ? Math.round((doneSteps / s.steps.length) * 20) : 0;
-
-      let score = 0;
-      let level = 'lv0'; // 未涉足
-      let label = '未开始';
-      const touched = st.visits > 0 || st.right > 0 || st.wrong > 0 || pendingErr > 0 || doneSteps > 0;
-      if (touched) {
-        score = 44 + Math.min(18, st.visits * 6) + Math.min(30, st.right * 16) + stepBonus - Math.min(28, st.wrong * 12) - pendingErr * 14;
-        score = Math.max(18, Math.min(99, score));
-        if (score >= 78 && pendingErr === 0) { level = 'lv3'; label = '已掌握'; }
-        else if (score >= 52) { level = 'lv2'; label = '巩固中'; }
-        else { level = 'lv1'; label = '薄弱待补'; }
+    const notebook = readNotebook();
+    return (window.SOP_LIBRARY || []).map(sop => {
+      const st = stats[sop.id] || {};
+      const right = st.right || 0, wrong = st.wrong || 0;
+      const attempts = right + wrong;
+      const entries = notebook.filter(x => x.sopId === sop.id);
+      const pending = entries.find(x => x.status !== 'mastered');
+      let state = 0;
+      if (pending || wrong > right) state = 1;
+      else if (attempts) {
+        if (right >= 3 && right / attempts >= .8) state = 4;
+        else if (right >= 2 && right / attempts >= .65) state = 3;
+        else state = 2;
       }
-      return { sop: s, score, level, label, pendingErr, st };
+      return {sop,st,state,right,wrong,attempts,entry:pending || entries[0]};
     });
   }
 
-  function renderHeatmapSection() {
-    const items = computeSopMasteryList();
-    if (!items.length) return '';
-    return `
-      <section class="nb-heatmap-card" aria-label="${items.length} 条 SOP 掌握热力图">
-        <div class="nb-hm-head">
-          <div>
-            <div class="nb-hm-title">${items.length} 条 SOP 掌握热力图</div>
-          </div>
-          <div class="nb-hm-legend">
-            <span><i class="lv0"></i>未开始</span>
-            <span><i class="lv1"></i>薄弱待补</span>
-            <span><i class="lv2"></i>巩固中</span>
-            <span><i class="lv3"></i>已掌握</span>
-          </div>
-        </div>
-        <div class="nb-hm-grid">
-          ${items.map(it => {
-            const code = /-t(\d+)$/i.test(it.sop.id) ? it.sop.id.replace(/^.*-t(\d+)$/i, 'T$1') : it.sop.id.toUpperCase();
-            return `
-            <button type="button" class="nb-hm-cell is-${it.level}" onclick="solveFromSop('${esc(it.sop.id)}')"
-                    title="${esc(it.sop.subject)} · ${esc(it.sop.subcategory)}（${esc(it.label)}）">
-              <span class="nb-hm-subj">${esc(it.sop.subject)}</span>
-              <span class="nb-hm-code">${esc(code)}</span>
-              <span class="nb-hm-name">${esc(it.sop.subcategory)}</span>
-              <span class="nb-hm-meta">${it.level === 'lv0' ? '点击首学' : `${it.score}分 · ${it.label}`}${it.pendingErr ? ` · ${it.pendingErr}错` : ''}</span>
-            </button>`;
-          }).join('')}
-        </div>
-      </section>`;
+  function renderHeatmapSection(items) {
+    const order = typeof SUBJECTS === 'undefined' ? [] : SUBJECTS.find(s=>s.name==='高数')?.categories || [];
+    const groups = new Map(order.map(category => [category.name, []]));
+    for (const item of items) {
+      const label = item.sop.subject === '高数' ? item.sop.category : item.sop.subject;
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(item);
+    }
+    for (const [name,group] of groups) {
+      if (!group.length) groups.delete(name);
+      const chapter = order.find(c=>c.name===name);
+      if (chapter) group.sort((a,b)=>chapter.subs.indexOf(a.sop.subcategory)-chapter.subs.indexOf(b.sop.subcategory));
+    }
+    const totals = items.reduce((r,it) => {
+      r.right += it.right;
+      r.attempts += it.attempts;
+      r.passed += it.st.passed || 0;
+      r.retries += it.st.retries || 0;
+      return r;
+    }, {right:0,attempts:0,passed:0,retries:0});
+    return `<section class="knowledge-sheet">
+      <div class="sheet-heading"><h2>知识掌握情况</h2>
+        <span>已练 ${items.filter(x=>x.attempts).length} / ${items.length} 个知识点</span>
+      </div>
+      ${totals.attempts ? `<p>已作答 ${totals.attempts} 次　·　正确 ${totals.right} 次　·　正确率 ${Math.round(100*totals.right/totals.attempts)}%${totals.retries ? `　·　重练通过率 ${Math.round(100*totals.passed/totals.retries)}%（${totals.passed}/${totals.retries}）` : ''}</p>` :
+        '<p>完成练习后，这里会显示你的作答次数和正确率。</p>'}
+      <div class="matrix-legend">${studyLevels.map((label,i)=>`<span><i class="level-${i}"></i>${label}</span>`).join('')}</div>
+      <div class="matrix-layout"><div>
+      ${[...groups].map(([name,group])=> {
+        const tried = group.reduce((n,x)=>n+x.attempts,0);
+        const correct = group.reduce((n,x)=>n+x.right,0);
+        return `<div class="matrix-line">
+          <span class="matrix-title">${esc(name)}<small>${tried ? Math.round(correct*100/tried)+'%' : '—'}</small>${tried ? `<progress value="${correct}" max="${tried}" aria-label="${esc(name)}作答正确率"></progress>` : ''}</span>
+          <div class="matrix-dots">${group.map(item=>`<button type="button" class="matrix-point level-${item.state}" data-point="${items.indexOf(item)}" aria-label="${esc(item.sop.subcategory)} · ${studyLevels[item.state]}" aria-pressed="false"></button>`).join('')}</div>
+        </div>`;
+      }).join('')}
+      </div><aside id="pointInfo" aria-live="polite"></aside></div>
+      <details class="level-help"><summary>如何计算掌握情况？</summary>各章百分比为实际作答正确率。待复习或错误多于正确时显示“需要复习”。其余已练项目中，答对至少 3 次且正确率达 80% 显示“多次正确”，答对至少 2 次且正确率达 65% 显示“基本掌握”，其余显示“正在巩固”。重练通过率从本版开始记录。</details>
+    </section>`;
   }
 
-  function startNotebookRedrill() {
-    const pending = readNotebook().filter(x => x.status !== 'mastered');
-    if (!pending.length) {
-      if (typeof showToast === 'function') showToast('当前没有待重刷的错题，先去刷真题或变式吧！');
-      return;
+  function bindMatrix(host,items) {
+    const buttons = [...host.querySelectorAll('.matrix-point')];
+    const info = host.querySelector('#pointInfo');
+    let current;
+    let pinned = false;
+    function inspect(button) {
+      if (!button || current === button) return;
+      current?.setAttribute('aria-pressed','false');
+      current = button;
+      button.setAttribute('aria-pressed','true');
+      const item = items[Number(button.dataset.point)];
+      const {sop,st,entry,attempts,right,wrong,state} = item;
+      const at = st.lastAttempt || st.lastAt;
+      const cause = entry?.cause || st.lastCause;
+      const exam = (window.REAL_EXAMS || []).find(q => q.sopId === sop.id);
+      const savedQuestion = entry && resolvePractice(entry);
+      info.innerHTML = `<small>${esc(sop.subject)}　/　${studyLevels[state]}</small>
+        <h3>${esc(sop.subcategory)}</h3>
+        <p>${attempts ? `作答 ${attempts} 次　·　错误 ${wrong} 次<br>正确率 ${Math.round(right*100/attempts)}%` : '暂无作答记录'}</p>
+        ${at ? `<p>${st.lastAttempt ? '最近练习' : '最近学习'}　${esc(at.slice(0,10))}</p>` : ''}
+        ${cause ? `<p>错因　${esc(cause)}</p>` : ''}
+        ${savedQuestion || exam ? `<button class="desk-main">${savedQuestion ? '重新练习' : '练一道真题'}</button>` : ''}
+        <button class="desk-link">查看讲解 →</button>`;
+      info.querySelector('.desk-link').onclick = () => solveFromSop(sop.id);
+      const retry = info.querySelector('.desk-main');
+      if (retry) retry.onclick = () => savedQuestion ? startNotebookRedrill(entry.id) : window.openExamPractice(exam.id);
     }
+    buttons.forEach((button,index)=>{
+      button.tabIndex = index ? -1 : 0;
+      button.onkeydown = event => {
+        const delta = {ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[event.key];
+        if (!delta) return;
+        event.preventDefault();
+        buttons[index+delta]?.focus();
+      };
+      button.onclick = () => {
+        pinned = true;
+        inspect(button);
+        if (matchMedia('(max-width: 900px)').matches) info.scrollIntoView({block:'nearest'});
+      };
+      button.onpointerenter = event => { if (!pinned && event.pointerType === 'mouse') inspect(button); };
+      button.onfocus = () => {
+        if (current) current.tabIndex = -1;
+        buttons.find(b=>b.tabIndex === 0)?.setAttribute('tabindex','-1');
+        button.tabIndex = 0;
+        inspect(button);
+      };
+    });
+    host.querySelector('.matrix-layout').onpointerleave = () => { pinned = false; };
+    inspect(buttons.find(b=>b.classList.contains('level-1')) || buttons[0]);
+  }
+
+  function resolvePractice(item) {
+    const id = item.variantId || (item.id.startsWith('var:') ? item.id.slice(4) : '');
+    const variants = window.SOP_VARIANTS?.[item.sopId] || [];
+    const exams = (window.REAL_EXAMS || []).filter(x=>x.sopId===item.sopId);
+    return [...variants,...exams].find(q => id ? q.id === id : q.question === item.question);
+  }
+
+  function startNotebookRedrill(id) {
     const questions = [];
-    const seen = new Set();
-    pending.forEach(item => {
-      const variants = (window.SOP_VARIANTS && window.SOP_VARIANTS[item.sopId]) || [];
-      const exams = (window.REAL_EXAMS || []).filter(e => e.sopId === item.sopId);
-      const pool = [...variants, ...exams];
-      const match = pool.find(q => q.id === item.variantId) || pool[0];
-      if (match && !seen.has(match.id)) {
-        seen.add(match.id);
-        questions.push({ nbId: item.id, sopId: item.sopId, q: match });
-      }
-    });
-    if (!questions.length) {
-      if (typeof showToast === 'function') showToast('暂未匹配到可重刷变式题，请点击单条错题回工作台重听。');
-      return;
+    for (const item of readNotebook()) {
+      if (id ? item.id !== id : item.status === 'mastered') continue;
+      const q = resolvePractice(item);
+      if (q) questions.push({nbId:item.id,sopId:item.sopId,q});
     }
-    nbRedrillState = { questions, idx: 0, picked: null, solved: 0 };
+    if (!questions.length) return;
+    nbRedrillState = {questions,idx:0,picked:null,solved:0};
     renderNotebookView();
   }
 
@@ -357,7 +414,7 @@
     const opt = cur.q.options[optIdx];
     nbRedrillState.picked = optIdx;
     const ok = !!(opt && opt.correct);
-    recordVariantAttempt(cur.sopId, ok);
+    recordVariantAttempt(cur.sopId, ok, true, opt?.causeTag);
     if (ok) {
       nbRedrillState.solved += 1;
       const list = readNotebook();
@@ -390,87 +447,18 @@
     renderNotebookView();
   }
 
-  function computeRadarDimensions() {
-    const stats = readStats();
-    const nb = readNotebook();
-    const dims = [
-      { label: '极限展开', sopIds: ['calc-lim-taylor', 'calc-1inf-power', 'calc-equiv-tan-sin', 'calc-lim-lhopital'] },
-      { label: '微积分计算', sopIds: ['calc-implicit-diff', 'calc-parts'] },
-      { label: '数列与证明', sopIds: ['calc-seq-monotone'] },
-      { label: '线性代数', sopIds: ['linalg-eigen', 'linalg-inverse'] },
-      { label: '概率统计', sopIds: ['prob-bayes', 'prob-expectation'] },
-      { label: '防坑掌握度', sopIds: null },
-    ];
-
-    return dims.map(d => {
-      if (d.sopIds === null) {
-        let totalR = 0, totalW = 0;
-        Object.values(stats).forEach(st => { totalR += (st.right || 0); totalW += (st.wrong || 0); });
-        const pendingNb = nb.filter(x => x.status !== 'mastered').length;
-        const score = totalR + totalW > 0
-          ? Math.max(25, Math.min(100, Math.round((totalR / (totalR + totalW)) * 100) - pendingNb * 4))
-          : Math.max(45, 72 - pendingNb * 8);
-        return { label: d.label, score, focusSopId: (nb[0] && nb[0].sopId) || 'calc-lim-taylor' };
-      }
-      let scoreSum = 0;
-      let weakestSop = d.sopIds[0];
-      let weakestScore = 999;
-      d.sopIds.forEach(id => {
-        const st = stats[id] || { visits: 0, right: 0, wrong: 0 };
-        const hasPendingErr = nb.some(x => x.sopId === id && x.status !== 'mastered');
-        let s = 42; // 初始基线
-        if (st.visits > 0) s += Math.min(20, st.visits * 8);
-        if (st.right > 0) s += Math.min(35, st.right * 18);
-        if (st.wrong > 0) s -= Math.min(24, st.wrong * 10);
-        if (hasPendingErr) s -= 15;
-        s = Math.max(20, Math.min(98, s));
-        scoreSum += s;
-        if (s < weakestScore) { weakestScore = s; weakestSop = id; }
-      });
-      return {
-        label: d.label,
-        score: Math.round(scoreSum / d.sopIds.length),
-        focusSopId: weakestSop,
-      };
-    });
-  }
-
-  function renderRadarSvg(dims) {
-    const cx = 140, cy = 122, R = 82;
-    const n = dims.length;
-    const pt = (i, r) => {
-      const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
-      return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
-    };
-    const polyOf = ratio => dims.map((_, i) => pt(i, R * ratio).map(v => v.toFixed(1)).join(',')).join(' ');
-    const dataPoly = dims.map((d, i) => pt(i, R * (d.score / 100)).map(v => v.toFixed(1)).join(',')).join(' ');
-
-    return `
-      <svg viewBox="0 0 280 244" class="nb-radar-svg" role="img" aria-label="考研数学六维掌握度雷达图">
-        ${[0.33, 0.66, 1.0].map(r => `<polygon points="${polyOf(r)}" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="${r < 1 ? '3 3' : 'none'}"/>`).join('')}
-        ${dims.map((_, i) => {
-          const [x, y] = pt(i, R);
-          return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-width="1"/>`;
-        }).join('')}
-        <polygon points="${dataPoly}" fill="rgba(255,107,0,0.22)" stroke="#FF6B00" stroke-width="2.2"/>
-        ${dims.map((d, i) => {
-          const [dx, dy] = pt(i, R * (d.score / 100));
-          const [lx, ly] = pt(i, R + 22);
-          return `
-            <circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.6" fill="#FF6B00"/>
-            <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#162B54">${esc(d.label)}</text>`;
-        }).join('')}
-      </svg>`;
-  }
-
   function renderNotebookView() {
     const host = document.getElementById('notebookRoot');
     if (!host) return;
     const all = readNotebook();
-    const dims = computeRadarDimensions();
-    const weakest = dims.slice().sort((a, b) => a.score - b.score)[0];
-    const weakSop = findSop(weakest.focusSopId);
-
+    const items = computeSopMasteryList();
+    const now = new Date();
+    const weekStart = new Date(now.getFullYear(),now.getMonth(),now.getDate() - (now.getDay()+6)%7);
+    const weekCount = all.filter(x=>new Date(x.createdAt) >= weekStart).length;
+    const practiceCount = all.filter(x=>x.status !== 'mastered' && resolvePractice(x)).length;
+    all.sort((a,b)=>Number(a.status === 'mastered') - Number(b.status === 'mastered')
+      || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    if (!all.some(x=>x.cause === nbFilterCause)) nbFilterCause = '全部';
     const filtered = all.filter(item => {
       if (nbFilterSubject !== '全部' && item.subject !== nbFilterSubject) return false;
       if (nbFilterStatus === 'review' && item.status === 'mastered') return false;
@@ -496,7 +484,7 @@
         <section class="nb-redrill-card" id="nbRedrillCard">
           <div class="nb-redrill-head">
             <div>
-              <span class="vd-kicker">智能错题组卷再练 · 做对自动标为已攻克</span>
+              <span class="vd-kicker">答对后自动标为已掌握</span>
               <div class="nb-hm-title">错题专练第 ${nbRedrillState.idx + 1} / ${nbRedrillState.questions.length} 题</div>
             </div>
             <button type="button" class="nb-act-del" onclick="closeNotebookRedrill()">退出专练</button>
@@ -518,14 +506,14 @@
           </div>
           ${hasPicked ? `
             <div class="vd-feedback ${chosen.correct ? 'is-ok' : 'is-err'}" style="margin-top:12px;">
-              <div class="vd-fb-title">${chosen.correct ? '✓ 重刷通过！已自动从待重刷移至「已攻克」' : '✗ 还是有偏差，建议回看 SOP 再巩固'}</div>
+              <div class="vd-fb-title">${chosen.correct ? '✓ 重刷通过！已自动从待复习移至「已掌握」' : '请核对下方解析'}</div>
               ${!chosen.correct && chosen.pitfall ? `<div class="vd-fb-pit"><b>踩坑点：</b>${renderMath(chosen.pitfall)}</div>` : ''}
               <div class="vd-fb-body">${renderMath(q.explanation)}</div>
               <div class="vd-fb-actions">
                 <button type="button" class="vd-fb-btn is-primary" onclick="nextNotebookRedrill()">
                   ${nbRedrillState.idx < nbRedrillState.questions.length - 1 ? '下一道错题 →' : '完成本次专练 ✓'}
                 </button>
-                <button type="button" class="vd-fb-btn" onclick="solveFromSop('${esc(cur.sopId)}')">去听双师精讲 →</button>
+                <button type="button" class="vd-fb-btn" onclick="solveFromSop('${esc(cur.sopId)}')">查看讲解 →</button>
               </div>
             </div>` : ''}
         </section>`;
@@ -533,45 +521,26 @@
 
     host.innerHTML = `
       <div class="nb-wrap">
-        <div class="nb-hero">
-          <div class="nb-hero-left">
-            <span class="nb-kicker">学情沉淀 · 错因归集 · 闭环再练</span>
-            <h1 class="nb-h1" style="margin-bottom:16px;">我的考研数学错题本</h1>
-            <div class="nb-stat-pills">
-              <div class="nb-stat-pill"><b>${all.length}</b><span>累计收录</span></div>
-              <div class="nb-stat-pill is-warn"><b>${pendingCount}</b><span>待重刷</span></div>
-              <div class="nb-stat-pill is-ok"><b>${masteredCount}</b><span>已攻克</span></div>
-            </div>
-            <div class="nb-hero-actions">
-              <button type="button" class="nb-btn-primary" onclick="startNotebookRedrill()">一键组卷再练 (${pendingCount}) →</button>
-              <button type="button" class="nb-btn-ghost" onclick="printNotebookSheet()">${ICO.printer}<span>打印 A4 卷</span></button>
-              <button type="button" class="nb-btn-ghost" onclick="exportNotebookMarkdown()">${ICO.download}<span>导出 MD</span></button>
-              <button type="button" class="nb-btn-ghost" onclick="go('exam')">去刷真题模考 →</button>
-            </div>
+        <header class="desk-head">
+          <div><h1>我的错题本</h1><p>待复习 <b>${pendingCount}</b>　·　已掌握 <b>${masteredCount}</b>　·　本周新增 <b>${weekCount}</b></p></div>
+          <div class="review-actions">
+            ${all.length ? `<button class="desk-link" onclick="printNotebookSheet()">${ICO.printer} 打印</button>
+              <button class="desk-link" onclick="exportNotebookMarkdown()">${ICO.download} 导出</button>` : ''}
+            ${practiceCount ? `<button class="desk-main" onclick="startNotebookRedrill()">开始复习 · ${practiceCount} 题 →</button>` :
+              `<button class="desk-main" onclick="go('exam')">${items.some(x=>x.attempts) ? '继续练习' : '开始首次测评'} →</button>`}
           </div>
-
-          <div class="nb-radar-card">
-            <div class="nb-radar-top">
-              <span class="nb-radar-title">个人薄弱 SOP 六维雷达</span>
-              <span class="nb-radar-hint">随刷题与模考实时更新</span>
-            </div>
-            ${renderRadarSvg(dims)}
-            <div class="nb-weak-bar">
-              <span>当前建议优先强化：<b>${esc(weakest.label)}</b>（${weakest.score}分）</span>
-              ${weakSop ? `<button type="button" class="nb-weak-go" onclick="solveFromSop('${esc(weakSop.id)}')">练「${esc(weakSop.subcategory)}」→</button>` : ''}
-            </div>
-          </div>
-        </div>
-
+        </header>
         ${redrillHtml}
-        ${renderHeatmapSection()}
-
+        <section class="review-stack">
+        <div class="sheet-heading"><h2>${pendingCount ? '优先复习' : '错题记录'}</h2><button class="desk-link" onclick="document.querySelector('.knowledge-sheet').scrollIntoView()">查看知识矩阵 ↓</button></div>
+        ${pendingCount > practiceCount ? `<p class="desk-muted">其中 ${pendingCount-practiceCount} 道为自选题，可逐题回看讲解并标记掌握情况。</p>` : ''}
+        ${all.length ? `
         ${causeEntries.length ? `
           <div class="nb-cause-bar">
             <span class="nb-cause-label">按错因筛选：</span>
             <button type="button" class="nb-chip ${nbFilterCause === '全部' ? 'on' : ''}" onclick="setNotebookFilter('cause', '全部')">全部错因</button>
             ${causeEntries.map(([c, cnt]) => `
-              <button type="button" class="nb-chip ${nbFilterCause === c ? 'on' : ''}" onclick="setNotebookFilter('cause', '${esc(c)}')">${esc(c)} (${cnt})</button>`).join('')}
+              <button type="button" class="nb-chip ${nbFilterCause === c ? 'on' : ''}" data-cause="${esc(c)}" onclick="setNotebookFilter('cause', this.dataset.cause)">${esc(c)} (${cnt})</button>`).join('')}
           </div>` : ''}
 
         <div class="nb-toolbar">
@@ -582,11 +551,12 @@
           </div>
           <div class="nb-filter-group" role="group" aria-label="按状态筛选">
             <button type="button" class="nb-chip ${nbFilterStatus === 'all' ? 'on' : ''}" onclick="setNotebookFilter('status', 'all')">全部状态</button>
-            <button type="button" class="nb-chip ${nbFilterStatus === 'review' ? 'on' : ''}" onclick="setNotebookFilter('status', 'review')">待重刷 (${pendingCount})</button>
-            <button type="button" class="nb-chip ${nbFilterStatus === 'mastered' ? 'on' : ''}" onclick="setNotebookFilter('status', 'mastered')">已攻克 (${masteredCount})</button>
+            <button type="button" class="nb-chip ${nbFilterStatus === 'review' ? 'on' : ''}" onclick="setNotebookFilter('status', 'review')">待复习 (${pendingCount})</button>
+            <button type="button" class="nb-chip ${nbFilterStatus === 'mastered' ? 'on' : ''}" onclick="setNotebookFilter('status', 'mastered')">已掌握 (${masteredCount})</button>
           </div>
         </div>
 
+        ` : ''}
         ${filtered.length ? `
           <div class="nb-list">
             ${filtered.map(item => `
@@ -594,8 +564,8 @@
                 <div class="nb-item-top">
                   <span class="nb-tag-sub">${esc(item.subject)}</span>
                   <span class="nb-tag-sop">${esc(item.subcategory)}</span>
-                  <select class="nb-cause-select" aria-label="错因归类" onchange="updateNotebookCause('${esc(item.id)}', this.value)">
-                    ${CAUSE_TAGS.map(c => `<option value="${esc(c)}" ${item.cause === c ? 'selected' : ''}>错因：${esc(c)}</option>`).join('')}
+                  <select class="nb-cause-select" aria-label="错因归类" data-item="${esc(item.id)}" onchange="updateNotebookCause(this.dataset.item, this.value)">
+                    ${[...new Set([item.cause,...CAUSE_TAGS])].filter(Boolean).map(c => `<option value="${esc(c)}" ${item.cause === c ? 'selected' : ''}>错因：${esc(c)}</option>`).join('')}
                   </select>
                   <span class="nb-item-date">${esc((item.updatedAt || '').slice(0, 10))}</span>
                 </div>
@@ -603,25 +573,27 @@
                 <div class="nb-item-note-row">
                   <input type="text" class="nb-note-input" value="${esc(item.note || '')}"
                          placeholder="记一句复盘提醒（例如：分母是 x³，sin x 必须展到 3 阶）"
-                         onchange="updateNotebookNote('${esc(item.id)}', this.value)" />
+                         data-item="${esc(item.id)}" onchange="updateNotebookNote(this.dataset.item, this.value)" />
                 </div>
                 <div class="nb-item-actions">
-                  ${item.sopId ? `<button type="button" class="nb-act-primary" onclick="solveFromSop('${esc(item.sopId)}')">回工作台重听讲解 →</button>` : ''}
-                  <button type="button" class="nb-act-btn" onclick="toggleNotebookMastered('${esc(item.id)}')">
-                    ${item.status === 'mastered' ? '↺ 标回待重刷' : '✓ 标记已攻克'}
+                  ${resolvePractice(item) ? `<button class="desk-main" data-retry="${esc(item.id)}" onclick="startNotebookRedrill(this.dataset.retry)">重新练习</button>` : ''}
+                  ${item.sopId ? `<button type="button" class="nb-act-primary" onclick="solveFromSop('${esc(item.sopId)}')">回看讲解 →</button>` : ''}
+                  <button type="button" class="nb-act-btn" data-item="${esc(item.id)}" onclick="toggleNotebookMastered(this.dataset.item)">
+                    ${item.status === 'mastered' ? '↺ 标回待复习' : '✓ 标记已掌握'}
                   </button>
-                  <button type="button" class="nb-act-del" onclick="removeNotebookItem('${esc(item.id)}')">移除</button>
+                  <button type="button" class="nb-act-del" data-item="${esc(item.id)}" onclick="removeNotebookItem(this.dataset.item)">移除</button>
                 </div>
               </article>`).join('')}
           </div>` : `
           <div class="nb-empty">
-            <div class="nb-empty-ico">${ICO.book}</div>
-            <div class="nb-empty-title">${all.length ? '当前筛选条件下没有错题' : '错题本还是空的'}</div>
-            <p class="nb-empty-desc">在解题精讲页点击「收录错题本」，或在同源变式小测做错时一键加入，就会自动归档到这里。</p>
-            <button type="button" class="nb-btn-primary" onclick="go('solver')">去刷一道母题试试 →</button>
+            <div class="nb-empty-title">${all.length ? '当前筛选下没有错题' : '还没有收录错题'}</div>
+            <p class="nb-empty-desc">${all.length ? '切换筛选条件，查看其他题目。' : '在随堂练习或模考报告中收录错题，回到这里查看错因和重练。'}</p>
           </div>`}
+        </section>
+        ${renderHeatmapSection(items)}
       </div>`;
-
+    bindMatrix(host, items);
+    host.querySelector('#nbRedrillCard')?.scrollIntoView({block:'nearest'});
     if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
   }
 
@@ -639,6 +611,7 @@
     it.cause = val;
     it.updatedAt = new Date().toISOString();
     saveNotebook(list);
+    renderNotebookView();
   }
 
   function updateNotebookNote(id, val) {
@@ -675,7 +648,7 @@
       '',
     ];
     list.forEach((it, idx) => {
-      lines.push(`## ${idx + 1}. [${it.subject} · ${it.subcategory}] ${it.status === 'mastered' ? '（已攻克）' : '（待重刷）'}`);
+      lines.push(`## ${idx + 1}. [${it.subject} · ${it.subcategory}] ${it.status === 'mastered' ? '（已掌握）' : '（待复习）'}`);
       lines.push(`- **题面**：${it.question}`);
       lines.push(`- **错因标签**：${it.cause}`);
       if (it.note) lines.push(`- **复盘笔记**：${it.note}`);
@@ -835,8 +808,8 @@
   function getStudyOverview() {
     const nb = readNotebook();
     const mastery = computeSopMasteryList();
-    const masteredSops = mastery.filter(m => m.level === 'lv3').length;
-    const touchedSops = mastery.filter(m => m.level !== 'lv0').length;
+    const masteredSops = mastery.filter(m => m.state >= 3).length;
+    const touchedSops = mastery.filter(m => m.state || m.st.visits).length;
     return {
       notebookTotal: nb.length,
       notebookPending: nb.filter(x => x.status !== 'mastered').length,

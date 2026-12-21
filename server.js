@@ -1250,7 +1250,7 @@ async function handleGeneralize(req, res) {
 const STATIC_ALLOW = [
   /^index\.html$/,
   /^js\/[A-Za-z0-9_.-]+\.js$/,
-  /^data\/(classic-problems|bare-answers|variants|real-exams|sympy-snapshots)\.js$/,
+  /^data\/(classic-problems|direct-solutions|bare-answers|variants|real-exams|sympy-snapshots)\.js$/,
   /^css\/[A-Za-z0-9_.-]+\.css$/,
   /^vendor\//,
   /^assets\/(avatars|audio|audio\/explain|notebook)\/[A-Za-z0-9_.-]+\.(svg|png|jpg|webp|mp3|wav|ogg)$/,
