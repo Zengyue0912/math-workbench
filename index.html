@@ -7513,11 +7513,13 @@ function renderSubjectExplorer() {
     const probs = selectedEntry.probs;
     const sops = selectedEntry.sops;
     const sopId = probs[0]?.sopId || sops[0]?.id || '';
+    const selectedNo = Math.max(1, displaySubs.findIndex(d => d.sub === selectedEntry.sub) + 1);
+    const exNo = String(selectedNo).padStart(2, '0');
     detailHtml = `
       <section class="sub-detail-panel is-enter" id="subDetailPanel">
         <div class="sub-detail-head">
           <div>
-            <h3 class="sub-detail-title">${probs.length ? `例题 ${probs.length === 1 ? "01" : "共 " + probs.length + " 道"}　${escapeHtml(selectedEntry.sub)}` : `${escapeHtml(selectedEntry.sub)} · 方法档案`}</h3>
+            <h3 class="sub-detail-title">${probs.length ? `例题 ${exNo}　${escapeHtml(selectedEntry.sub)}${probs.length > 1 ? `（共 ${probs.length} 道）` : ''}` : `${escapeHtml(selectedEntry.sub)} · 方法档案`}</h3>
           </div>
           ${sopId ? `<button type="button" class="sub-detail-sop-btn" onclick="openSop('${escapeHtml(sopId)}')">查看方法档案</button>` : ''}
         </div>
