@@ -6963,7 +6963,7 @@
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261220edge2"></script>
-<script src="js/sop-library.js?v=20261221g"></script>
+<script src="js/sop-library.js?v=20261221h"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
@@ -7432,16 +7432,24 @@ function renderSubjectExplorer() {
   let mainStat = '';
 
   if (q) {
+    let globalSubNo = 0;
     s.categories.forEach((c, ci) => {
       c.subs.forEach(sub => {
+        globalSubNo += 1;
+        const topicCode = `t${String(globalSubNo).padStart(3, '0')}`;
         const probs = problemsOfSub(sub);
         const sops = sopsOfSub(sub);
         const ready = probs.length > 0 || sops.length > 0;
         if (st.onlyReady && !ready) return;
         const blob = [
-          c.name, sub,
-          ...probs.map(p => (p.question || '') + ' ' + (p.source || '')),
-          ...sops.map(sp => (sp.subcategory || '') + ' ' + (sp.scope || '')),
+          topicCode, c.name, sub,
+          ...probs.map(p => [p.id || '', p.question || '', p.source || '', p.sopId || ''].join(' ')),
+          ...sops.map(sp => {
+            const kw = Array.isArray(sp.trigger?.keywords)
+              ? sp.trigger.keywords.flatMap(k => [k.t || '', ...(k.alt || [])]).join(' ')
+              : '';
+            return [sp.id || '', sp.subcategory || '', sp.scope || '', kw].join(' ');
+          }),
         ].join(' ').toLowerCase();
         if (blob.includes(q)) {
           displaySubs.push({ sub, catName: c.name, catIdx: ci, probs, sops, ready });
@@ -7560,10 +7568,11 @@ function renderSubjectExplorer() {
                oninput="setSubjectSearch(this.value)" />
         ${st.query ? `<button type="button" class="subj-search-clear" aria-label="清空搜索" onclick="setSubjectSearch('')">×</button>` : ''}
       </div>
+      ${readySubCount < totalSubCount ? `
       <div class="subj-filter-tabs" role="tablist" aria-label="筛选小类状态">
         <button type="button" class="subj-ftab ${!st.onlyReady ? 'on' : ''}" onclick="setSubjectOnlyReady(false)">全部小类 (${totalSubCount})</button>
         <button type="button" class="subj-ftab ${st.onlyReady ? 'on' : ''}" onclick="setSubjectOnlyReady(true)">仅看已精调 (${readySubCount})</button>
-      </div>
+      </div>` : ''}
     </div>
 
     <div class="subj-split">
@@ -7616,12 +7625,15 @@ function setSubjectOnlyReady(flag) {
 
 function setSubjectSearch(val) {
   if (!window.__subjUiState) return;
+  const oldInp = document.getElementById('subjSearchInp');
+  const pos = (oldInp && typeof oldInp.selectionStart === 'number') ? oldInp.selectionStart : String(val || '').length;
   window.__subjUiState.query = val;
   renderSubjectExplorer();
   const inp = document.getElementById('subjSearchInp');
   if (inp) {
     inp.focus();
-    inp.setSelectionRange(inp.value.length, inp.value.length);
+    const safePos = Math.min(pos, inp.value.length);
+    inp.setSelectionRange(safePos, safePos);
   }
 }
 
@@ -7788,13 +7800,22 @@ function openProblem(problemId) {
                 onclick="openProblem('${s.id}')">${s.id === p.id ? '当前：' : ''}第 ${siblings.indexOf(s) + 1} 题</button>`).join('')}
     </div>` : '';
 
-  const catProbs = CLASSIC_PROBLEMS.filter(x => x.subject === p.subject && x.category === p.category);
+  const subjObj = SUBJECTS.find(x => x.name === p.subject);
+  const catObj = subjObj && subjObj.categories.find(c => c.name === p.category);
+  const subOrder = new Map((catObj ? catObj.subs : []).map((name, idx) => [name, idx]));
+  const catProbs = CLASSIC_PROBLEMS
+    .filter(x => x.subject === p.subject && x.category === p.category)
+    .sort((a, b) => {
+      const ia = subOrder.has(a.subcategory) ? subOrder.get(a.subcategory) : 9999;
+      const ib = subOrder.has(b.subcategory) ? subOrder.get(b.subcategory) : 9999;
+      return ia - ib;
+    });
   const curIdx = catProbs.findIndex(x => x.id === p.id);
   const prevP = curIdx > 0 ? catProbs[curIdx - 1] : null;
   const nextP = (curIdx >= 0 && curIdx < catProbs.length - 1) ? catProbs[curIdx + 1] : null;
   const triBtnsHtml = catProbs.length > 1 ? `
-    <button type="button" class="cmp-tri-btn is-prev" aria-label="上一题" ${prevP ? `title="${escapeHtml(prevP.subcategory)}" onclick="openProblem('${escapeHtml(prevP.id)}')"` : 'disabled'}>◀</button>
-    <button type="button" class="cmp-tri-btn is-next" aria-label="下一题" ${nextP ? `title="${escapeHtml(nextP.subcategory)}" onclick="openProblem('${escapeHtml(nextP.id)}')"` : 'disabled'}>▶</button>` : '';
+    <button type="button" class="cmp-tri-btn is-prev" aria-label="上一题" ${prevP ? `title="上一题：${escapeHtml(prevP.subcategory)}" onclick="openProblem('${escapeHtml(prevP.id)}')"` : 'disabled'}>◀</button>
+    <button type="button" class="cmp-tri-btn is-next" aria-label="下一题" ${nextP ? `title="下一题：${escapeHtml(nextP.subcategory)}" onclick="openProblem('${escapeHtml(nextP.id)}')"` : 'disabled'}>▶</button>` : '';
 
   document.getElementById('cmpHeadInner').innerHTML = `
     <div class="cmp-topbar">
@@ -7927,6 +7948,7 @@ function openProblem(problemId) {
     '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml;
 
   go('compare');
+  try { history.replaceState(null, '', '#compare/' + encodeURIComponent(p.id)); } catch (_) {}
   const comparison = document.getElementById('cmpBodyInner');
   comparison.classList.remove('recalling');
   const rehearse = comparison.querySelector('.rehearse');
@@ -9460,7 +9482,10 @@ window.addEventListener('load', function () {
   renderNavTeacherPill();
   if (typeof updateNotebookNavBadge === 'function') updateNotebookNavBadge();
   const initHash = (location.hash || '').replace(/^#/, '');
-  if (initHash.startsWith('p-')) openProblem(initHash);
+  if (initHash.startsWith('compare/')) {
+    const pid = decodeURIComponent(initHash.slice('compare/'.length));
+    if (CLASSIC_PROBLEMS.some(x => x.id === pid)) openProblem(pid);
+  } else if (initHash.startsWith('p-')) openProblem(initHash);
   else if (initHash === 'solver' || initHash === 'notebook' || initHash === 'exam') {
     go(initHash);
   }

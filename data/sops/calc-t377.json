@@ -92,7 +92,7 @@
     "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
     "求出关于 u 的解后忘记回代 u=y/x"
   ],
-  "thinkingAnchor": "先识别齐次特征 作标准换元，再代入消去 并分离变量积分。",
+  "thinkingAnchor": "先识别齐次特征 $y'=\\varphi(\\frac{y}{x})$，作标准换元 $u=\\frac{y}{x}$，再代入消去 $u$ 并分离变量积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

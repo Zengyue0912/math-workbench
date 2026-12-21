@@ -120,7 +120,7 @@
       "reason": "同一类题的另一条路径（泰勒展开），可用来交叉验证"
     }
   ],
-  "thinkingAnchor": "先把 tan 拆开露出公因式 ，再约掉分母的 sin。",
+  "thinkingAnchor": "先把 tan x 改写为 sin x / cos x 提取公因式，再约去 sin x 并将剩余因子化简。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",
