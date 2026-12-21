@@ -7943,14 +7943,14 @@ function splitWhyTag(why) {
   if (!m) return { tag: '', tip: '', cls: '', rest: s };
   const rawTag = m[1];
   const PLAIN_MAP = {
-    '盯住目标': { label: '看目标', tip: '先明确题目要我们求什么、证什么', cls: 'why-tag--goal' },
-    '由因导果': { label: '顺推', tip: '从已知条件出发，一步步往结论推', cls: 'why-tag--cond' },
-    '执果索因': { label: '倒推', tip: '从目标结构反推需要凑的变形或辅助函数', cls: 'why-tag--goal' },
-    '条件核验': { label: '查前提', tip: '先检查定理或公式成立的前提条件，避免误用', cls: 'why-tag--cond' },
-    '性质优先': { label: '巧用性质', tip: '优先用奇偶、周期、对称等性质化简计算', cls: 'why-tag--prop' },
-    '反例避坑': { label: '避坑', tip: '高频失分点提醒，防止错用结论或漏解', cls: 'why-tag--pit' },
-    '分步稳算': { label: '稳步算', tip: '按规范一步步计算，减少跳步和符号错', cls: 'why-tag--calc' },
-    '验算收口': { label: '验算', tip: '用特值、反向求导或另一种方法核对结果', cls: 'why-tag--calc' }
+    '盯住目标': { label: '看目标', tip: '先明确题目要我们求什么、证什么｜张宇·三向解题法', cls: 'why-tag--goal' },
+    '由因导果': { label: '顺推', tip: '从已知条件出发，一步步往结论推｜张宇·三向解题法', cls: 'why-tag--cond' },
+    '执果索因': { label: '倒推', tip: '从目标结构反推需要的变形或辅助函数｜张宇·三向解题法', cls: 'why-tag--goal' },
+    '条件核验': { label: '查前提', tip: '先检查定理或公式成立的前提条件｜武忠祥·条件核验', cls: 'why-tag--cond' },
+    '性质优先': { label: '巧用性质', tip: '优先用奇偶、周期、对称等性质化简｜武忠祥·题型巧算', cls: 'why-tag--prop' },
+    '反例避坑': { label: '避坑', tip: '高频失分点提醒，防错用结论或漏解｜武忠祥·反例辨析', cls: 'why-tag--pit' },
+    '分步稳算': { label: '稳步算', tip: '按规范一步步计算，减少跳步与符号错｜汤家凤·基本功', cls: 'why-tag--calc' },
+    '验算收口': { label: '验算', tip: '用特值、反求导或换路核对结果｜汤家凤·双向验算', cls: 'why-tag--calc' }
   };
   const info = PLAIN_MAP[rawTag] || { label: rawTag, tip: '', cls: 'why-tag--calc' };
   return { tag: info.label, tip: info.tip, cls: info.cls, rest: m[2] };
@@ -8027,7 +8027,7 @@ function renderSopDetail(s, opts) {
       <button type="button" class="reveal-step" hidden></button><div class="sop-tools">
         ${check ? `<details><summary>验算过程</summary><div>${md(s.verification.body)}</div></details>` : ''}
         ${pitfallsHtml ? `<details><summary>易错点 · ${s.pitfalls.length}</summary>${pitfallsHtml}</details>` : ''}
-        ${s.scope ? `<details><summary>适用范围与教材出处</summary><div>${md(s.scope)}</div></details>` : ''}
+        ${s.scope ? `<details><summary>适用范围与教材出处</summary><div>${md(s.scope)}${Array.isArray(s.methodSources) && s.methodSources.length ? `<div style="margin-top:6px;font-size:12.5px;color:#5c6b78;">思维参考：${escapeHtml(s.methodSources.join(' / '))}</div>` : ''}</div></details>` : ''}
         ${toggleBtnHtml}
       </div>
     </div>
