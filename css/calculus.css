@@ -181,13 +181,13 @@
     gap: 5px 12px !important; mask-image: none; padding: 0 !important;
   }
   & #topicGrid .sub-tile {
-    grid-template-columns: 24px minmax(0,1fr) !important;
-    min-height: 48px !important; padding: 10px 11px !important; gap: 7px !important;
+    grid-template-columns: 22px minmax(0,1fr) !important;
+    min-height: 48px !important; padding: 10px 8px !important; gap: 5px !important;
     border: 1px solid transparent !important; border-bottom-color: var(--faint) !important;
     background: transparent !important; border-radius: 0 !important;
   }
   & #topicGrid .sub-tile-name {
-    font-size: 14px !important; font-weight: 500 !important; display: block;
+    font-size: 13.5px !important; font-weight: 500 !important; display: block;
     overflow: visible; overflow-wrap: anywhere;
   }
   & #topicGrid .sub-tile-cat { color: var(--secondary); font-size: 12px; }

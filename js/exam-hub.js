@@ -182,7 +182,7 @@
         </div>
         <div class="ex-q">${renderMath(q.question)}</div>
         <div class="drill-tools">
-          <span>${(q.tags || []).map(esc).join('　·　')}</span>
+          <span>${(q.tags || []).map(t => esc(t).replace(/\^([^\s·]+)/g, '<sup>$1</sup>')).join('　·　')}</span>
           <button class="drill-toggle" aria-expanded="${openExam===q.id}" aria-controls="drill-${esc(q.id)}" onclick="toggleSingleExam('${esc(q.id)}')">${openExam===q.id ? '收起' : hasPicked ? '查看作答' : '开始作答 →'}</button>
         </div>
         <section class="drill-paper" id="drill-${esc(q.id)}" ${openExam===q.id ? '' : 'hidden'}>

@@ -416,7 +416,7 @@ body #notebookRoot {
   & .nb-item.is-mastered {opacity:1}
   & .nb-item-top {gap:9px 8px}
   & .nb-item-date {color:var(--muted)}
-  & .nb-item-q {font-size:16px; color:var(--ink); overflow:auto; padding-block:6px}
+  & .nb-item-q {font-size:16px; color:var(--ink); overflow-x:auto; overflow-y:hidden; padding-block:6px}
   & .nb-tag-sub {background:#fff1ac!important; color:var(--study-green)!important; border-radius:4px}
   & .nb-item-actions {border-top:1px dashed var(--rule); padding-top:12px; margin-top:auto}
   & .nb-note-input {background:#faf8ef; border-radius:6px; color:var(--ink)}

@@ -789,11 +789,24 @@ body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
   body #view-compare #cmpBodyInner .cmp-col.sop .quick-result {
     margin-top: auto !important;
     flex-shrink: 0 !important;
+    min-height: 116px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
   }
   body #view-compare #cmpBodyInner.figure-mode .figure-pane .sop-diagram-card {
     position: sticky !important;
     top: 86px !important;
-    margin: auto 0 !important;
-    padding: 28px 28px !important;
+    margin: 0 !important;
+    padding: 24px 28px !important;
   }
+}
+
+/* 对照表「步骤内含验算」与其他绿勾行保持一致字重、间距与配色 */
+body #view-compare .cmp-ok-txt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--study-green);
 }
