@@ -108,13 +108,19 @@
     host.innerHTML = `
       <div class="ex-wrap">
         <header class="desk-head">
-          <div><h1>历年真题与限时模考</h1>
-            <p>${list.length} 道精选真题　·　${papers.length} 套训练卷</p>
+          <div><h1 class="study-title">真题<em>模考</em><i lang="en">Exam</i></h1>
+            <p>${list.length} 道精选真题　·　${papers.length} 套限时训练卷</p>
           </div>
-          ${latestRec ? `<span>最近成绩　<b>${latestRec.score} / ${latestRec.totalScore}</b></span>` : ''}
+          ${latestRec ? `<span class="recent-grade">上次模考 <b>${latestRec.score}</b> / ${latestRec.totalScore} 分</span>` : ''}
         </header>
         <section class="paper-pair" aria-label="限时模考">
           ${papers.map((p,i)=>`<article>
+            <span class="paper-cover" aria-hidden="true"><b>${String.fromCharCode(65 + i)}</b>
+              <svg width="48" height="19" viewBox="0 0 48 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6">
+                <path d="M1 3h27M1 9h23M1 15h14" opacity=".42"/>
+                <path d="M29 9l5 6L46 2" stroke-width="2.8"/>
+              </svg>
+            </span>
             <div><h2>${esc(['高频专项卷','综合训练卷'][i] || p.title)}</h2>
               <p>${ICO.clock} ${p.durationMin} 分钟　·　${p.questionIds.length} 题</p>
             </div>
@@ -137,25 +143,25 @@
 
         <div class="ex-sec-head">
           <div>
-            <h2 class="ex-sec-title">单题练习</h2>
+            <h2 class="ex-sec-title">单题练习 <small aria-live="polite">${filtered.length} 题</small></h2>
           </div>
           <div class="ex-filters">
-            <select aria-label="选择考试科目" onchange="setExamFilter('paper',this.value)">
+            <select aria-label="选择卷别" onchange="setExamFilter('paper',this.value)">
               ${['全部','数一','数二','数三'].map((v,i)=>`<option value="${v}" ${filterPaper === v ? 'selected' : ''}>${['全部卷别','数学一','数学二','数学三'][i]}</option>`).join('')}
             </select>
             <div class="ex-filter-group">
               ${['全部学科', '高数', '线性代数', '概率论'].map(s => `
-                <button type="button" class="nb-chip ${filterSubj === s ? 'on' : ''}" onclick="setExamFilter('subject', '${s}')">${s}</button>`).join('')}
+                <button type="button" aria-pressed="${filterSubj === s}" class="nb-chip ${filterSubj === s ? 'on' : ''}" onclick="setExamFilter('subject', '${s}')">${s}</button>`).join('')}
             </div>
             <div class="ex-filter-group">
               ${['全部难度', '基础', '中档', '压轴'].map(d => `
-                <button type="button" class="nb-chip ${filterDiff === d ? 'on' : ''}" onclick="setExamFilter('diff', '${d}')">${d}</button>`).join('')}
+                <button type="button" aria-pressed="${filterDiff === d}" class="nb-chip ${filterDiff === d ? 'on' : ''}" onclick="setExamFilter('diff', '${d}')">${d}</button>`).join('')}
             </div>
           </div>
         </div>
 
         <div class="ex-grid">
-          ${filtered.length ? filtered.map(q => renderSingleExamCard(q)).join('') : '<p class="desk-muted">当前筛选下暂无题目，请切换卷别、学科或难度。</p>'}
+          ${filtered.length ? filtered.map(q => renderSingleExamCard(q)).join('') : '<div class="filter-empty">没有符合条件的题目。<button type="button" class="desk-link" onclick="setExamFilter(\'reset\')">清除筛选</button></div>'}
         </div>
       </div>`;
   }
@@ -171,6 +177,7 @@
         <div class="ex-card-top">
           <span class="ex-year">${esc(q.year)}</span>
           <span class="ex-subj">${esc(q.subject)}</span>
+          ${hasPicked ? `<span class="drill-state ${chosenOpt.correct ? 'correct' : ''}">${chosenOpt.correct ? '✓ 答对' : '待订正'}</span>` : ''}
           <span class="ex-diff is-${q.difficulty === '压轴' ? 'hard' : (q.difficulty === '中档' ? 'mid' : 'easy')}">${esc(q.difficulty)}</span>
         </div>
         <div class="ex-q">${renderMath(q.question)}</div>
@@ -265,6 +272,11 @@
 
   function setExamFilter(kind, val) {
     openExam = '';
+    if (kind === 'reset') {
+      filterPaper = '全部';
+      filterSubj = '全部学科';
+      filterDiff = '全部难度';
+    }
     if (kind === 'paper') filterPaper = val;
     if (kind === 'subject') filterSubj = val;
     if (kind === 'diff') filterDiff = val;
@@ -401,6 +413,7 @@
 
           <aside class="ex-mock-sheet" aria-label="模考答题卡">
             <div class="ex-sheet-title">答题卡</div>
+            <progress class="paper-progress" aria-label="模考答题进度" value="${answeredCount}" max="${st.questions.length}"></progress>
             <div class="ex-sheet-grid">
               ${st.questions.map((_, i) => {
                 const done = typeof st.answers[i] === 'number';
@@ -538,7 +551,7 @@
           </div>
         </div>
 
-        <h2 class="ex-sec-title" style="margin:24px 0 14px;">逐题解析与母题 SOP 定位</h2>
+        <h2 class="ex-sec-title" style="margin:24px 0 14px;">逐题解析与母题讲解</h2>
         <div class="ex-rep-list">
           ${st.questions.map((q, idx) => {
             const picked = st.answers[idx];

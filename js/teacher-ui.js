@@ -148,7 +148,7 @@
         pill.textContent = `同步板书 · 第 ${stepIdx + 1} 步 ${sop.steps[stepIdx].title}`;
         pill.className = 'te-voice-step-pill is-active';
       } else {
-        pill.textContent = '同步板书 · 点击右侧步骤可跳转';
+        pill.textContent = '同步板书 · 点击步骤可跳转';
         pill.className = 'te-voice-step-pill';
       }
     }
@@ -466,7 +466,7 @@
           <div class="te-voice-track">
             <input type="range" class="te-voice-seek" min="0" max="1000" value="0" aria-label="语音播放进度"
                    oninput="scrubExplainAudio('${barId}', this.value)" />
-            ${barId === 'singleVoiceBar' ? `<span class="te-voice-step-pill" id="teVoiceStepPill">同步板书 · 点击右侧步骤可跳转</span>` : ''}
+            ${barId === 'singleVoiceBar' ? `<span class="te-voice-step-pill" id="teVoiceStepPill">同步板书 · 点击步骤可跳转</span>` : ''}
           </div>` : ''}
       </div>`;
   }
@@ -1010,27 +1010,23 @@
 
     const activeId = readTeacherId();
     const focusedId = focusedTeacherId(host);
-    host.innerHTML = `
-      <div class="solver-tutor-grid" role="radiogroup" aria-label="选择讲解老师">
-        ${TEACHERS.map(t => {
-          const on = t.id === activeId;
-          return `
-            <button type="button" class="solver-tutor-card ${on ? 'on' : ''}"
-                    data-teacher-id="${t.id}" role="radio" aria-checked="${on}"
-                    onclick="setActiveTeacher('${t.id}')">
-              <span class="solver-tutor-ava">${renderAvatarContent(t, false)}</span>
-              <span class="solver-tutor-info">
-                <span class="solver-tutor-name">${escapeHtml(t.name)}</span>
-                <span class="solver-tutor-tag">${escapeHtml(t.tagline)}</span>
-              </span>
-              <span class="solver-tutor-state">${on ? '正在讲' : '让 ' + escapeHtml((t.name || '').replace(/^AI\s+/i, '')) + ' 讲'}</span>
-            </button>`;
-        }).join('')}
+    host.innerHTML = TEACHERS.map(t => {
+      const on = t.id === activeId;
+      return `<div class="tutor-option" style="--accent:${t.accent};--tint:${t.accentSoft}">
+        <button type="button" class="tutor-choice" aria-pressed="${on}" data-teacher-id="${t.id}"
+                onclick="setActiveTeacher('${t.id}')" title="${escapeHtml(t.tagline)}">
+          <span class="mascot-wrap" aria-hidden="true">${renderAvatarContent(t, false)}</span>
+          <strong>${escapeHtml(t.name)}</strong>
+          <small>${escapeHtml(t.school.split(' · ')[0])}</small>
+          <span class="choice-check" aria-hidden="true">${on ? '✓' : ''}</span>
+        </button>
+        <button type="button" class="tutor-audio" title="试听 ${escapeHtml(t.name)}"
+                aria-label="试听 ${escapeHtml(t.name)}" onclick="playTeacherGreeting('${t.id}')">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 6Q25 12 19 18"/></svg>
+        </button>
       </div>`;
+    }).join('');
     restoreTeacherFocus(host, focusedId);
-    if (typeof window.syncSolverTeacherHint === 'function') {
-      window.syncSolverTeacherHint(activeId);
-    }
   }
 
   function clearTeacher() {
@@ -1149,10 +1145,10 @@
 
         <div class="wb-board-head">
           <div>
-            <div class="wb-board-kicker">右侧同步推导白板 · 随语音自动高亮</div>
+            <div class="wb-board-kicker">分步板书 · 随语音高亮</div>
             <div class="wb-board-title">${escapeHtml(s.subcategory)} · 共 ${s.steps.length} 步</div>
           </div>
-          <span class="wb-board-hint">点卡片可跳播</span>
+          <span class="wb-board-hint">点击步骤跳播</span>
         </div>
 
         <div class="wb-confirm-bar" id="wbConfirmBar">

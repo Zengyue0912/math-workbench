@@ -151,7 +151,7 @@
   function renderNotebookActionBtn(sopId, question) {
     const saved = isSavedInNotebook(sopId, question);
     const safeSop = esc(sopId || '');
-    const safeQ = encodeURIComponent(question || '');
+    const safeQ = encodeURIComponent(question || '').replace(/'/g, '%27');
     return `
       <button type="button" class="nb-save-btn ${saved ? 'is-saved' : ''}" id="nbQuickSaveBtn"
               onclick="toggleQuickNotebook('${safeSop}', decodeURIComponent('${safeQ}'), this)">
@@ -235,8 +235,8 @@
         <div class="vd-fb-title">✓ 回答正确！这道同源变式已稳稳拿下</div>
         <div class="vd-fb-body">${renderMath(v.explanation)}</div>`;
     } else {
-      const safeQ = encodeURIComponent(v.question);
-      const safeNote = encodeURIComponent(chosen.pitfall || v.explanation);
+      const safeQ = encodeURIComponent(v.question).replace(/'/g, '%27');
+      const safeNote = encodeURIComponent(chosen.pitfall || v.explanation).replace(/'/g, '%27');
       const causeTag = chosen.causeTag || inferCauseTag(chosen.pitfall);
       fb.className = 'vd-feedback is-err';
       fb.innerHTML = `
@@ -316,9 +316,10 @@
       r.retries += it.st.retries || 0;
       return r;
     }, {right:0,attempts:0,passed:0,retries:0});
+    const studied = items.filter(x=>x.attempts).length;
     return `<section class="knowledge-sheet">
       <div class="sheet-heading"><h2>知识掌握情况</h2>
-        <span>已练 ${items.filter(x=>x.attempts).length} / ${items.length} 个知识点</span>
+        <span class="matrix-count"><progress aria-label="知识点练习进度" value="${studied}" max="${items.length}"></progress>已练 ${studied} / ${items.length} 个知识点</span>
       </div>
       ${totals.attempts ? `<p>已作答 ${totals.attempts} 次　·　正确 ${totals.right} 次　·　正确率 ${Math.round(100*totals.right/totals.attempts)}%${totals.retries ? `　·　重练通过率 ${Math.round(100*totals.passed/totals.retries)}%（${totals.passed}/${totals.retries}）` : ''}</p>` :
         '<p>完成练习后，这里会显示你的作答次数和正确率。</p>'}
@@ -459,6 +460,10 @@
     all.sort((a,b)=>Number(a.status === 'mastered') - Number(b.status === 'mastered')
       || String(b.updatedAt).localeCompare(String(a.updatedAt)));
     if (!all.some(x=>x.cause === nbFilterCause)) nbFilterCause = '全部';
+    if (!all.length) {
+      nbFilterStatus = 'all';
+      nbFilterSubject = '全部';
+    }
     const filtered = all.filter(item => {
       if (nbFilterSubject !== '全部' && item.subject !== nbFilterSubject) return false;
       if (nbFilterStatus === 'review' && item.status === 'mastered') return false;
@@ -522,18 +527,25 @@
     host.innerHTML = `
       <div class="nb-wrap">
         <header class="desk-head">
-          <div><h1>我的错题本</h1><p>待复习 <b>${pendingCount}</b>　·　已掌握 <b>${masteredCount}</b>　·　本周新增 <b>${weekCount}</b></p></div>
+          <div>
+            <h1 class="study-title">错题<em>本</em><i lang="en">Review</i></h1>
+            <div class="review-stats">
+              <button aria-pressed="${nbFilterStatus === 'review'}" onclick="setNotebookFilter('quick','review')"><b>${pendingCount}</b>待复习</button>
+              <button aria-pressed="${nbFilterStatus === 'mastered'}" onclick="setNotebookFilter('quick','mastered')"><b>${masteredCount}</b>已掌握</button>
+              <span><b>${weekCount}</b>本周新增</span>
+            </div>
+          </div>
           <div class="review-actions">
             ${all.length ? `<button class="desk-link" onclick="printNotebookSheet()">${ICO.printer} 打印</button>
               <button class="desk-link" onclick="exportNotebookMarkdown()">${ICO.download} 导出</button>` : ''}
             ${practiceCount ? `<button class="desk-main" onclick="startNotebookRedrill()">开始复习 · ${practiceCount} 题 →</button>` :
-              `<button class="desk-main" onclick="go('exam')">${items.some(x=>x.attempts) ? '继续练习' : '开始首次测评'} →</button>`}
+              `<button class="desk-main" onclick="go('exam')">${items.some(x=>x.attempts) ? '继续练习' : '去做真题'} →</button>`}
           </div>
         </header>
         ${redrillHtml}
         <section class="review-stack">
-        <div class="sheet-heading"><h2>${pendingCount ? '优先复习' : '错题记录'}</h2><button class="desk-link" onclick="document.querySelector('.knowledge-sheet').scrollIntoView()">查看知识矩阵 ↓</button></div>
-        ${pendingCount > practiceCount ? `<p class="desk-muted">其中 ${pendingCount-practiceCount} 道为自选题，可逐题回看讲解并标记掌握情况。</p>` : ''}
+        <div class="sheet-heading"><h2>错题记录${all.length ? ` <small aria-live="polite">${filtered.length} 题</small>` : ''}</h2><button class="desk-link" onclick="document.querySelector('.knowledge-sheet').scrollIntoView()">查看知识矩阵 ↓</button></div>
+        ${pendingCount > practiceCount ? `<p class="desk-muted">其中 ${pendingCount-practiceCount} 道自选题，可回看讲解并手动标记掌握。</p>` : ''}
         ${all.length ? `
         ${causeEntries.length ? `
           <div class="nb-cause-bar">
@@ -567,13 +579,18 @@
                   <select class="nb-cause-select" aria-label="错因归类" data-item="${esc(item.id)}" onchange="updateNotebookCause(this.dataset.item, this.value)">
                     ${[...new Set([item.cause,...CAUSE_TAGS])].filter(Boolean).map(c => `<option value="${esc(c)}" ${item.cause === c ? 'selected' : ''}>错因：${esc(c)}</option>`).join('')}
                   </select>
+                  <span class="entry-status">${item.status === 'mastered' ? '✓ 已掌握' : '待复习'}</span>
                   <span class="nb-item-date">${esc((item.updatedAt || '').slice(0, 10))}</span>
                 </div>
                 <div class="nb-item-q">${renderMath(item.question)}</div>
                 <div class="nb-item-note-row">
-                  <input type="text" class="nb-note-input" value="${esc(item.note || '')}"
-                         placeholder="记一句复盘提醒（例如：分母是 x³，sin x 必须展到 3 阶）"
-                         data-item="${esc(item.id)}" onchange="updateNotebookNote(this.dataset.item, this.value)" />
+                  <details class="review-note">
+                    <summary>复盘笔记</summary>
+                    <textarea class="nb-note-input" rows="3" aria-label="复盘笔记"
+                              placeholder="记一句下次做题时要注意的地方"
+                              data-item="${esc(item.id)}">${esc(item.note || '')}</textarea>
+                  </details>
+                  <div class="note-preview">${renderMath(item.note || '')}</div>
                 </div>
                 <div class="nb-item-actions">
                   ${resolvePractice(item) ? `<button class="desk-main" data-retry="${esc(item.id)}" onclick="startNotebookRedrill(this.dataset.retry)">重新练习</button>` : ''}
@@ -586,18 +603,52 @@
               </article>`).join('')}
           </div>` : `
           <div class="nb-empty">
-            <div class="nb-empty-title">${all.length ? '当前筛选下没有错题' : '还没有收录错题'}</div>
-            <p class="nb-empty-desc">${all.length ? '切换筛选条件，查看其他题目。' : '在随堂练习或模考报告中收录错题，回到这里查看错因和重练。'}</p>
+            <div class="empty-notes" aria-hidden="true">
+              <svg viewBox="0 0 118 88" width="118" height="88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g transform="rotate(-8 58 44)">
+                  <rect x="24" y="10" width="65" height="74" rx="4" fill="#f5ce4c" stroke="#b6942b"/>
+                  <path d="M85 21h11v12H85" fill="#d65b48"/>
+                  <path d="M85 37h11v12H85" fill="#5373ca"/>
+                  <rect x="24" y="6" width="63" height="74" rx="4" fill="#fffef9" stroke="#bcb6a6"/>
+                  <path d="M35 7v72" stroke="#e0ac9b"/>
+                  <path d="M19 16h9m-9 13h9m-9 13h9m-9 13h9m-9 13h9" stroke="#353c39" stroke-width="3"/>
+                  <path d="M41 19h36M41 32h36M41 45h36M41 58h36M41 71h36" stroke="#d3dce0"/>
+                  <path d="M45 42q6 3 11 13 6-14 23-29" stroke="#cf3b2a" stroke-width="4"/>
+                </g>
+                <path d="M99 16l6-9m-3 16 10-2" stroke="#2447c9" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div><div class="nb-empty-title">${all.length ? '当前筛选下没有错题' : '还没有收录错题'}</div>
+            <p class="nb-empty-desc">${all.length ? '切换筛选条件，查看其他题目。' : '在讲解、练习或模考报告中收录错题，就能在这里复习。'}</p>
+            ${all.length ? `<button class="desk-link" onclick="setNotebookFilter('quick','all')">清除筛选</button>` : ''}
+            </div>
           </div>`}
         </section>
         ${renderHeatmapSection(items)}
       </div>`;
+    host.querySelectorAll('.review-note').forEach(note => {
+      const field = note.querySelector('textarea');
+      const preview = note.nextElementSibling;
+      note.ontoggle = () => {
+        if (note.open) field.focus({ preventScroll: true });
+        else fitFormulasSoon(preview);
+      };
+      field.onchange = () => {
+        updateNotebookNote(field.dataset.item, field.value);
+        preview.innerHTML = renderMath(field.value);
+      };
+    });
     bindMatrix(host, items);
     host.querySelector('#nbRedrillCard')?.scrollIntoView({block:'nearest'});
     if (typeof fitFormulasSoon === 'function') fitFormulasSoon(host);
   }
 
   function setNotebookFilter(kind, val) {
+    if (kind === 'quick') {
+      nbFilterSubject = '全部';
+      nbFilterCause = '全部';
+      nbFilterStatus = nbFilterStatus === val ? 'all' : val;
+    }
     if (kind === 'subject') nbFilterSubject = val;
     if (kind === 'status') nbFilterStatus = val;
     if (kind === 'cause') nbFilterCause = val;

@@ -6509,6 +6509,7 @@
 <link rel="stylesheet" href="css/notebook.css?v=20261221q">
 <link rel="stylesheet" href="css/reading.css?v=20261221h">
 <link rel="stylesheet" href="css/calculus.css?v=20261221a">
+<link rel="stylesheet" href="css/study-desk.css?v=20261221a">
 </head>
 <body>
 
@@ -6722,82 +6723,106 @@
      ══════════════════════════════════════════════════════════ -->
 <div class="view" id="view-solver">
 
-  <section class="solver-hero">
-    <div class="wrap">
-      <h1 class="solver-title">每一道题，都<span class="solver-chalk-em">讲得明白</span></h1>
+  <section class="solve-desk" aria-labelledby="solveTitle">
+    <header class="desk-head">
+      <div>
+        <h1 class="study-title" id="solveTitle">拍照<em>解题</em><i lang="en">Solve</i></h1>
+        <p>对照图片输入题目，或直接写下数学式。</p>
+      </div>
+      <div class="tutor-picker">
+        <h2>讲解老师</h2>
+        <div id="solverTeacher"></div>
+      </div>
+    </header>
 
-      <!-- 44px 高清卡通头像 · 醒目 2 列双师切换卡 -->
-      <div class="solver-tutor-wrap" id="solverTeacher"></div>
-
-      <div class="solver-box" id="dropzone">
-        <input type="file" class="dz-input" id="fileInput" accept="image/*" aria-label="上传题目照片" onchange="onFileChosen(this)">
-
-        <div class="ocr-confirm-box" id="ocrConfirmBox">
-          <div class="ocr-thumb-wrap"><img id="ocrThumbImg" width="84" height="64" decoding="async" alt="题目截图预览"></div>
-          <div class="ocr-confirm-main">
-            <div class="ocr-confirm-head">
-              <span class="ocr-confirm-title" id="ocrConfirmTitle">已载入题目图片 · 请核对或微调识别文本</span>
-              <button type="button" class="ocr-confirm-close" onclick="clearOcrBox()">移除图片 ×</button>
-            </div>
-            <input type="text" class="ocr-confirm-input" id="ocrConfirmInput"
-                   name="ocr_problem" autocomplete="off" spellcheck="false" aria-label="核对识别出的数学题文本"
-                   placeholder="核对识别出的数学式（如把 x^2 改为 x^3），确认无误后点击右侧开始精讲…"
-                   onkeydown="if(event.key==='Enter')applyOcrAndSolve()">
-            <div class="ocr-confirm-actions">
-              <button type="button" class="ocr-confirm-go" onclick="applyOcrAndSolve()">确认文本并开始精讲 →</button>
-              <span id="ocrConfirmMeta"></span>
-            </div>
+    <div class="solve-sheet" id="dropzone">
+      <div class="photo-board">
+        <input type="file" hidden id="fileInput" accept="image/*" aria-label="上传题目照片">
+        <button type="button" class="photo-pick" id="photoPick" aria-label="拍照或上传图片">
+          <span class="photo-art" aria-hidden="true">
+            <span class="capture-paper">
+              <span id="paperFormula"></span>
+              <svg viewBox="0 0 184 104" fill="none" stroke-linecap="round">
+                <path d="M20 82Q89 77 161 83" stroke="#2447c9" stroke-width="1.4"/>
+                <path d="M119 47c-27-4-32 27-8 26 26-1 20-26 0-25" stroke="#d23a2a" stroke-width="2"/>
+              </svg>
+            </span>
+            <svg class="capture-focus" viewBox="0 0 236 138" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+              <path d="M4 25V10q0-6 6-6h16m184 0h16q6 0 6 6v15M4 113v15q0 6 6 6h16m184 0h16q6 0 6-6v-15"/>
+            </svg>
+            <span class="camera-mark">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/><path d="M18.5 10h.1"/>
+              </svg>
+            </span>
+          </span>
+          <span class="photo-prompt">
+            <strong>拍照或上传图片</strong>
+            <span>拖入图片，或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴截图</span>
+          </span>
+        </button>
+        <div id="photoLoaded" hidden>
+          <button type="button" id="photoZoom" aria-label="放大题目图片">
+            <img id="photoImage" alt="题目原图"><span>放大查看</span>
+          </button>
+          <div class="photo-controls">
+            <button type="button" id="photoChange">换一张</button>
+            <button type="button" id="photoClear">移除图片</button>
           </div>
         </div>
-
-        <div class="solver-input-row">
-          <input type="text" class="text-input" id="problemInput"
-                 name="math_problem" autocomplete="off" spellcheck="false" aria-label="输入数学题"
-                 placeholder="发一道题，或粘贴截图。Milo 会先举个例子，再陪你一步一步来。"
-                 oninput="renderPreview(this.value)"
-                 onkeydown="if(event.key==='Enter')solve()">
-          <button class="btn-solve" onclick="solve()">开始精讲</button>
-        </div>
-
-        <div class="preview-strip" id="previewStrip">
-          <div class="preview-label">公式实时预览</div>
-          <div class="preview-render" id="previewRender"></div>
-          <div class="preview-note">写公式时，用 $ 包起来，就能直接看到数学符号。</div>
-        </div>
-
-        <div class="solver-toolbar">
-          <div class="solver-upload-group">
-            <label for="fileInput" class="solver-upload-btn" style="cursor:pointer;">
-              <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>上传题目照片</span>
-            </label>
-            <button type="button" class="solver-upload-btn" onclick="toggleQrPopover(event)">
-              <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>手机传图同步</span>
-            </button>
-            <span class="solver-paste-hint">支持粘贴截图、拖拽图片。</span>
-            <div class="qr-popover" id="qrPopover" onclick="event.stopPropagation()">
-              <div class="qr-popover-title">用手机拍题，同步到这里。</div>
-              <div class="qr-popover-sub">把链接发到手机微信，打开就能拍照或选图。</div>
-              <div class="qr-popover-url" id="qrPopoverUrl"></div>
-              <button type="button" class="qr-copy-btn" onclick="copyMobileSolverUrl()">复制链接</button>
-            </div>
+        <div class="phone-link">
+          <button type="button" id="phoneBtn" aria-expanded="false" aria-controls="phonePanel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            在手机上打开
+          </button>
+          <div id="phonePanel" hidden>
+            <b>把解题链接发到手机</b>
+            <p>在手机上拍照、输入和查看讲解。图片只留在当前设备。</p>
+            <input type="text" readonly id="phoneUrl" aria-label="手机访问链接">
+            <button type="button" id="phoneCopy">复制链接</button>
           </div>
-          <span class="judge-badge" id="judgeBadge"></span>
         </div>
+        <dialog id="photoDialog" aria-label="查看题目原图">
+          <form method="dialog"><button aria-label="关闭原图">关闭 ×</button></form>
+          <div><img alt="题目原图，点击切换原始尺寸"></div>
+        </dialog>
       </div>
 
-      <!-- 无框分组示例题库 -->
-      <div class="samples-plain">
-        <div class="samples-head">
-          <div class="sample-tabs" id="sampleTabs">
-            <button type="button" class="sample-tab active" data-group="calc" onclick="switchSampleGroup('calc')">高数核心母题</button>
-            <button type="button" class="sample-tab" data-group="other" onclick="switchSampleGroup('other')">线代 · 概率</button>
-            <button type="button" class="sample-tab is-miss-tab" data-group="miss" onclick="switchSampleGroup('miss')">超纲 / 边界防错题</button>
-          </div>
-          <span style="font-size:14px;color:#6E6E73;">点一道题，先看它怎么讲。</span>
+      <div class="solve-editor">
+        <div class="editor-top">
+          <label for="problemInput">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m4 15 12-12q1-1 2 0l2 2q1 1 0 2L8 19l-5 1 1-5Zm10-10 4 4M12 20h9"/></svg>
+            输入题目
+          </label>
+          <button type="button" id="eraseProblem" disabled>清空</button>
         </div>
-        <div class="sample-chips" id="sampleChips"></div>
+        <div class="writing-pad">
+          <textarea id="problemInput" rows="3" name="math_problem" autocomplete="off" spellcheck="false"
+            placeholder="输入文字或 LaTeX 公式…" aria-describedby="editorHint"></textarea>
+          <div id="formulaKeys" role="group" aria-label="常用数学符号"></div>
+        </div>
+        <div id="previewStrip" hidden>
+          <span>公式预览</span><div id="previewRender"></div>
+        </div>
+        <div class="editor-actions">
+          <span id="editorHint" role="status"></span>
+          <button type="button" class="btn-solve" onclick="solve()">开始精讲</button>
+        </div>
       </div>
     </div>
+
+    <section class="sample-book" aria-labelledby="sampleTitle">
+      <div class="sample-heading">
+        <h2 id="sampleTitle">例题试讲</h2>
+        <div id="sampleTabs" role="group" aria-label="例题分组">
+          <button type="button" aria-pressed="true" data-group="calc">高等数学</button>
+          <button type="button" aria-pressed="false" data-group="other">线代与概率</button>
+          <button type="button" aria-pressed="false" data-group="miss">边界题</button>
+        </div>
+        <span id="judgeBadge"></span>
+      </div>
+      <div class="sample-chips" id="sampleChips"></div>
+    </section>
   </section>
 
   <!-- 解题结果区 -->
@@ -6960,7 +6985,7 @@
 <script src="js/teachers.js"></script>
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
-<script src="js/teacher-ui.js?v=20261221g"></script>
+<script src="js/teacher-ui.js?v=20261221s"></script>
 <script src="js/calculus.js?v=20261221a"></script>
 <script src="js/sop-library.js?v=20261221m"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
@@ -6969,8 +6994,8 @@
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
-<script src="js/study-hub.js?v=20261221b"></script>
-<script src="js/exam-hub.js?v=20261221b"></script>
+<script src="js/study-hub.js?v=20261221s"></script>
+<script src="js/exam-hub.js?v=20261221s"></script>
 <script src="js/ai-tutor-chat.js"></script>
 <script src="js/sop-semantic.js?v=20261221a"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
@@ -6981,27 +7006,6 @@
    ══════════════════════════════════════════════════════════ */
 
 /* 学科结构已抽到 js/subjects.js —— 数据不埋在视图里，测试才能校验它与 SOP 的对应关系 */
-
-/* 测试用的示例题（真真假假混着，用来验证"未收录"路径） */
-/* 首页示例。
-   前 11 条都能命中（绿勾），后 2 条故意留未收录（灰），让用户一眼看到
-   "这个系统会说不会" —— 这是产品可信度的来源，不是缺陷。 */
-const SAMPLE_QUESTIONS = [
-  'lim(x→0)(sin x - x)/x³',            // 泰勒展开
-  'lim(x→0) (tan x - sin x)/sin³x',    // 等价无穷小（教材 1-7）
-  'lim(x→0) (1+2x)^(1/x)',             // 1 的无穷次方（教材 1-6）
-  '递推数列 x1=√2, x(n+1)=√(2+xn)',    // 单调有界（教材 1-6）
-  'lim(x→1) lnx/(x-1)',                 // 洛必达
-  'x²+y²=1，求 dy/dx',                  // 隐函数
-  '求矩阵的逆矩阵 A^-1',                 // 初等变换求逆
-  '求 A 的特征值和特征向量',             // 特征值
-  '已知检出阳性，求实际患病的概率',       // 贝叶斯
-  '求 ∫x·lnx dx（分部积分）',            // 分部积分
-  '求 E(X) 和 D(X)',                    // 期望与方差
-  // ── 以下未收录，用于对照 ──
-  'lim(x→0) tan3x/(2x)',                // 只有 tan，不是 tan-sin 型
-  'lnx除以x求导',                        // 导数题，库里暂时没有
-];
 
 /* ══════════════════════════════════════════════════════════
    工具函数
@@ -7228,62 +7232,6 @@ function fitCover(el) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   渲染：示例题目 chips
-   ══════════════════════════════════════════════════════════ */
-
-let currentSampleGroup = 'calc';
-
-function switchSampleGroup(group) {
-  currentSampleGroup = group;
-  document.querySelectorAll('#sampleTabs .sample-tab').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.group === group);
-  });
-  renderSampleChips();
-}
-
-const SAMPLE_CHIP_TEX = {
-  'lim(x→0)(sin x - x)/x³': '\\lim_{x\\to 0}\\frac{\\sin x - x}{x^{3}}',
-  'lim(x→0) (tan x - sin x)/sin³x': '\\lim_{x\\to 0}\\frac{\\tan x - \\sin x}{\\sin^{3} x}',
-  'lim(x→0) (1+2x)^(1/x)': '\\lim_{x\\to 0}(1+2x)^{\\frac{1}{x}}',
-  'lim(x→1) lnx/(x-1)': '\\lim_{x\\to 1}\\frac{\\ln x}{x-1}',
-  'x²+y²=1，求 dy/dx': 'x^{2}+y^{2}=1,\\ \\text{求}\\ \\frac{dy}{dx}',
-  '求 ∫ x · lnx dx（分部积分）': '\\int x\\ln x\\,dx\\ \\text{（分部积分）}',
-  'lim(x→0) tan3x/(2x)': '\\lim_{x\\to 0}\\frac{\\tan 3x}{2x}',
-  'lim(x→0) (1-cos2x)/(x sinx)': '\\lim_{x\\to 0}\\frac{1-\\cos 2x}{x\\sin x}'
-};
-
-function renderSampleChips() {
-  const box = document.getElementById('sampleChips');
-  if (!box) return;
-  const items = SAMPLE_QUESTIONS.map(q => {
-    const r = matchSop(q, SOP_LIBRARY);
-    const subj = r.matched ? r.matched.subject : 'miss';
-    const grp = !r.matched ? 'miss' : (subj === '高数' ? 'calc' : 'other');
-    return { q, r, grp };
-  }).filter(x => x.grp === currentSampleGroup);
-
-  box.innerHTML = items.map(({ q, r }) => {
-    const cls = r.matched ? 'chip chip-hit' : 'chip chip-miss';
-    const title = r.matched ? r.matched.subcategory
-                            : '超纲 / 边界防错（最高匹配度 ' + Math.round(r.best.score * 100) + '%）';
-    const tex = SAMPLE_CHIP_TEX[q];
-    let labelHtml = escapeHtml(q);
-    if (tex && typeof katex !== 'undefined') {
-      try { labelHtml = katex.renderToString(tex, { throwOnError: false, displayMode: false }); }
-      catch {}
-    }
-    return `<button class="${cls}" title="${escapeHtml(title)}" onclick="useSample(${JSON.stringify(q).replace(/"/g, '&quot;')})">${labelHtml}</button>`;
-  }).join('');
-}
-
-function useSample(q) {
-  const input = document.getElementById('problemInput');
-  input.value = q;
-  renderPreview(q);
-  solve();
-}
-
-/* ══════════════════════════════════════════════════════════
    视图路由
    ══════════════════════════════════════════════════════════ */
 
@@ -7314,15 +7262,6 @@ function go(view) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   history.replaceState(null, '', view === 'home' ? '#' : '#' + view);
 }
-
-window.syncSolverTeacherHint = function (activeId) {
-  const inp = document.getElementById('problemInput');
-  if (activeId === 'kira') {
-    if (inp) inp.placeholder = '发一道题，或粘贴截图。Clara 会先认清它的类型。';
-  } else {
-    if (inp) inp.placeholder = '发一道题，或粘贴截图。Milo 会先举个例子，再陪你一步一步来。';
-  }
-};
 
 /* ══════════════════════════════════════════════════════════
    学科详情页（AI 老师订阅 + 学科精调体系展示页）
@@ -7708,8 +7647,7 @@ function solveFromSop(sopId) {
     || s.sample
     || (prob && prob.question)
     || s.subcategory;
-  const input = document.getElementById('problemInput');
-  if (input) input.value = queryText;
+  SolverDesk.setQuestion(queryText, s.id);
   go('solver');
   setTimeout(() => { solve({ forcedSopId: s.id }); }, 60);
 }
@@ -7824,11 +7762,10 @@ function solveFromProblem(problemId) {
     || (sop && sop.examples && sop.examples[0])
     || (sop && sop.sample)
     || '';
-  if (queryText && !queryText.includes('$') && /\\begin\{|\\frac|\\lim|\\int|\\iint/.test(queryText)) {
+  if (queryText && !queryText.includes('$') && /\\begin\{|\\frac|\\lim|\\int|\\iint|\\text\{|\\(?:left|tfrac)/.test(queryText)) {
     queryText = '$' + queryText + '$';
   }
-  const input = document.getElementById('problemInput');
-  if (input) input.value = queryText;
+  SolverDesk.setQuestion(queryText, p.sopId);
   go('solver');
   setTimeout(() => { solve({ forcedSopId: p.sopId }); }, 60);
 }
@@ -8395,8 +8332,8 @@ const AI_JUDGE = AI_ONLINE
 
 /* 给用户看当前收录情况 —— 短、准、暖 */
 function judgeBadge() {
-  const sopN = (window.SOP_LIBRARY && window.SOP_LIBRARY.length) || 11;
-  return { text: '已收录 ' + sopN + ' 类母题。', cls: 'live' };
+  const sopN = window.SOP_LIBRARY.length;
+  return { text: '已收录 ' + sopN + ' 类母题', cls: 'live' };
 }
 
 const TIER_UI = {
@@ -8442,16 +8379,11 @@ async function solve(opts) {
   const input = document.getElementById('problemInput');
   const raw = input.value.trim();
   const shell = document.getElementById('resultShell');
-  const forcedSopId = opts && typeof opts === 'object' ? opts.forcedSopId : null;
-
-  if (!raw) {
-    shell.style.display = 'block';
-    shell.innerHTML = `<div class="res-card" style="border:none;border-radius:20px;box-shadow:0 4px 20px rgba(0,0,0,0.04);"><div class="no-match" style="padding:32px 24px;"><div class="nm-title" style="font-size:18px;">先发一道题，我再开始讲。</div><p class="nm-desc" style="margin:8px auto 0;color:#6E6E73;">在上方输入题目、粘贴截图，或点下方任意一道例题试试。</p></div></div>`;
-    input.focus();
-    return;
-  }
+  const forcedSopId = opts?.forcedSopId || SolverDesk.selectedSop();
+  if (!raw) return SolverDesk.empty();
 
   const btn = document.querySelector('.btn-solve');
+  if (btn?.disabled) return;
   const btnText = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = '正在定位母题…'; }
 
@@ -8512,7 +8444,7 @@ async function solve(opts) {
 
     shell.innerHTML = `
       <div class="solution-head">
-        <div class="res-question-label">这道题</div>
+        <div class="res-question-label">题目<button class="desk-link" onclick="document.getElementById('problemInput').focus()">修改题目 ↑</button></div>
         <div class="res-question-body">${md(raw)}</div>
         <div class="solution-meta">
           <span class="tag ${tagCls}">${tagLabel}</span>
@@ -8549,24 +8481,24 @@ async function solve(opts) {
         }).join('')
       : `<div class="lt-nearest-card"><div><div class="lt-nearest-name">未匹配到高关联母题</div><div class="lt-nearest-sub">可直接查看左侧 SymPy 符号计算结果，或换标准数学表达再试</div></div></div>`;
 
-    const safeQ = encodeURIComponent(raw);
+    const safeQ = encodeURIComponent(raw).replace(/'/g, '%27');
     shell.innerHTML = `
       <div class="solution-head">
         <div class="res-question-label">你的题目</div>
         <div class="res-question-body">${md(raw)}</div>
         <div class="solution-meta">
-          <span class="tag-track2">长尾题智能推演（非教授审校母题）</span>
-          <span>不编造伪审校过程，已启用 SymPy 符号演算与相近母题框架</span>
+          <span class="tag-track2">暂未匹配到母题</span>
+          <span>以下为辅助推演，未经人工审校。</span>
         </div>
         ${renderTrace(res.trace)}
       </div>
 
       <div class="lt-grid">
         <div class="lt-card">
-          <div class="lt-badge-bar"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>SymPy 实时符号演算 + 实时推演辅助版</span></div>
-          <div class="lt-title">暂未收录进教授审校母题库，但不会让你空手而归</div>
+          <div class="lt-badge-bar"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>辅助演算</span></div>
+          <div class="lt-title">先试试符号演算</div>
           <p class="lt-desc">
-            已明确标注为<b>非人工审校的长尾辅助模式</b>：系统会先尝试调用后端 Python SymPy 符号引擎给出确定性计算结果，再按最相近母题思路帮你拆解。
+            能提取出数学式时，会尝试计算结果。也可以参考相近题型的讲解。
           </p>
           <div class="sympy-card" style="margin-bottom:14px;">
             <div class="sympy-card-head">
@@ -8587,9 +8519,9 @@ async function solve(opts) {
         </div>
 
         <div class="lt-card">
-          <div class="lt-title" style="font-size:16px;">最相近的已审校母题参考</div>
+          <div class="lt-title" style="font-size:16px;">相近题型</div>
           <p class="lt-desc" style="margin-bottom:12px;">
-            考研真题和模拟卷常在经典母题上改系数或套壳，点右侧按钮可直接核对完整解题步骤：
+            对照原题的已知条件，再决定能否用同一种方法。
           </p>
           ${nearestHtml}
           <div style="margin-top:14px;">
@@ -8603,7 +8535,9 @@ async function solve(opts) {
   }
 
   fitFormulasSoon(shell);
-  setTimeout(() => shell.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  setTimeout(() => {
+    if (shell.offsetWidth) shell.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
+  }, 60);
 }
 
 async function autoVerifyLongTail(question) {
@@ -8663,127 +8597,11 @@ async function runLongTailGeneralize() {
   }
 }
 
-/* ══════════════════════════════════════════════════════════
-   文本输入：实时 LaTeX 预览
-   ══════════════════════════════════════════════════════════ */
-
-function renderPreview(raw) {
-  const strip = document.getElementById('previewStrip');
-  const box = document.getElementById('previewRender');
-
-  if (!raw || !raw.trim()) {
-    strip.classList.remove('show');
-    box.innerHTML = '';
-    return;
-  }
-  strip.classList.add('show');
-  box.innerHTML = md(raw);
-}
-
-/* ══════════════════════════════════════════════════════════
-   上传 / Ctrl+V 粘贴截图 / 可编辑 OCR 确认 / 手机传图气泡
-   ══════════════════════════════════════════════════════════ */
-
-function onFileChosen(input) {
-  if (!input.files || !input.files.length) return;
-  const f = input.files[0];
-  const box = document.getElementById('ocrConfirmBox');
-  const img = document.getElementById('ocrThumbImg');
-  const ocrInp = document.getElementById('ocrConfirmInput');
-  const meta = document.getElementById('ocrConfirmMeta');
-  if (!box || !img || !ocrInp) return;
-
-  const reader = new FileReader();
-  reader.onload = function (ev) {
-    img.src = ev.target.result;
-    box.classList.add('show');
-    const currentText = (document.getElementById('problemInput') && document.getElementById('problemInput').value.trim()) || '';
-    if (!ocrInp.value.trim()) {
-      ocrInp.value = currentText || 'lim(x→0)(sin x - x)/x³';
-    }
-    if (meta) meta.textContent = `已读取 ${f.name || '截图'}（${Math.max(1, Math.round(f.size / 1024))} KB），请核对幂次与符号`;
-    ocrInp.focus();
-  };
-  reader.readAsDataURL(f);
-}
-
-function clearOcrBox() {
-  const box = document.getElementById('ocrConfirmBox');
-  const fi = document.getElementById('fileInput');
-  if (box) box.classList.remove('show');
-  if (fi) fi.value = '';
-}
-
-function applyOcrAndSolve() {
-  const ocrInp = document.getElementById('ocrConfirmInput');
-  const mainInp = document.getElementById('problemInput');
-  if (!ocrInp || !mainInp) return;
-  const val = ocrInp.value.trim();
-  if (!val) { ocrInp.focus(); return; }
-  mainInp.value = val;
-  renderPreview(val);
-  solve();
-}
-
-function toggleQrPopover(ev) {
-  if (ev) ev.stopPropagation();
-  const pop = document.getElementById('qrPopover');
-  const urlEl = document.getElementById('qrPopoverUrl');
-  if (!pop || !urlEl) return;
-  const targetUrl = location.origin + '/#solver';
-  urlEl.textContent = targetUrl;
-  pop.classList.toggle('show');
-}
-
-function copyMobileSolverUrl() {
-  const url = location.origin + '/#solver';
-  const btn = document.querySelector('.qr-copy-btn');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => {
-      if (btn) { btn.textContent = '✓ 已复制，发到手机微信即可打开'; setTimeout(() => { btn.textContent = '复制手机端访问链接'; }, 2000); }
-    }).catch(() => {});
-  }
-}
-
-document.addEventListener('click', () => {
-  const pop = document.getElementById('qrPopover');
-  if (pop) pop.classList.remove('show');
-});
-
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   closeLoginModal();
   closeFooterDoc();
   if (typeof closeImport === 'function') closeImport();
-  const pop = document.getElementById('qrPopover');
-  if (pop) pop.classList.remove('show');
-});
-
-document.addEventListener('paste', e => {
-  const solverView = document.getElementById('view-solver');
-  if (!solverView || !solverView.classList.contains('active')) return;
-  const items = e.clipboardData && e.clipboardData.items;
-  if (!items) return;
-  for (let i = 0; i < items.length; i++) {
-    if (items[i].type && items[i].type.indexOf('image/') === 0) {
-      const file = items[i].getAsFile();
-      if (file) {
-        e.preventDefault();
-        onFileChosen({ files: [file] });
-      }
-      break;
-    }
-  }
-});
-
-const dz = document.getElementById('dropzone');
-['dragenter', 'dragover'].forEach(ev =>
-  dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
-['dragleave', 'drop'].forEach(ev =>
-  dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
-dz.addEventListener('drop', e => {
-  const f = e.dataTransfer.files && e.dataTransfer.files[0];
-  if (f && f.type.indexOf('image/') === 0) onFileChosen({ files: [f] });
 });
 
 /* ══════════════════════════════════════════════════════════
@@ -9449,8 +9267,7 @@ async function runHeroTryQuick() {
 
 function solveFromHeroTry() {
   if (_heroTryLiveResult && _heroTryLiveResult.query) {
-    const input = document.getElementById('problemInput');
-    if (input) input.value = _heroTryLiveResult.query;
+    SolverDesk.setQuestion(_heroTryLiveResult.query);
     go('solver');
     setTimeout(() => { solve(); }, 60);
     return;
@@ -9666,7 +9483,6 @@ window.addEventListener('load', function () {
   renderHomeCockpit();
   renderPlazaMascots();
   renderSubjectCards();
-  renderSampleChips();
 
   const badge = document.getElementById('judgeBadge');
   if (badge) {
@@ -9706,6 +9522,7 @@ window.addEventListener('load', function () {
   });
 });
 </script>
+<script defer src="js/solver-desk.js?v=20261221a"></script>
 <script src="js/reading.js?v=20261221b"></script>
 <script src="js/notebook-lab.js?v=20261210"></script>
 
