@@ -396,3 +396,380 @@ body #view-exam #examRoot .nb-chip.on, body #view-notebook #notebookRoot .nb-chi
 .dual-explain-grid .dual-col-card .te-body {
   flex: 1 1 auto !important;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-21 学科页（#view-subject）精致化打磨
+   原则：降噪、统色系、修排版、去单侧粗色条、重塑例题讲义感
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1. 布局与防寡字换行：左栏适度加宽，消除长类目单字成行 */
+body #view-subject .subj-split {
+  grid-template-columns: 316px minmax(0, 1fr) !important;
+  gap: 24px !important;
+}
+
+/* 2. 左侧目录栏：去生硬分割线，改圆角条目与柔和羊皮纸选中态 */
+body #view-subject .subj-sidebar {
+  padding: 12px 10px !important;
+  border-color: var(--study-edge) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(28, 35, 33, 0.03) !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 87, 79, 0.24) transparent;
+}
+body #view-subject .subj-side-head {
+  padding: 4px 12px 12px !important;
+  margin-bottom: 8px !important;
+  font-size: 12.5px !important;
+  letter-spacing: 0.02em !important;
+  color: var(--study-muted) !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.08) !important;
+  font-variant-numeric: tabular-nums;
+}
+body #view-subject .subj-cat-btn {
+  grid-template-columns: 24px minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  min-height: 42px !important;
+  padding: 8px 12px !important;
+  margin-bottom: 2px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+body #view-subject .subj-cat-btn:last-child {
+  margin-bottom: 0 !important;
+}
+body #view-subject .subj-cat-btn:hover {
+  background: #F6F2E8 !important;
+}
+body #view-subject .subj-cat-btn.active {
+  background: #FBF3D0 !important;
+  border-color: rgba(200, 173, 78, 0.5) !important;
+  box-shadow: none !important;
+}
+body #view-subject .subj-cat-num {
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+}
+body #view-subject .subj-cat-btn.active .subj-cat-num {
+  color: var(--study-red) !important;
+}
+body #view-subject .subj-cat-name {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+body #view-subject .subj-cat-cnt {
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+  color: #8A867C !important;
+}
+body #view-subject .subj-cat-btn.active .subj-cat-cnt {
+  color: var(--study-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* 3. 搜索框焦点色统一为深墨绿 */
+body #view-subject .subj-search-box {
+  border-color: var(--study-edge) !important;
+}
+body #view-subject .subj-search-box:focus-within {
+  border-color: var(--study-green) !important;
+  box-shadow: 0 0 0 3px rgba(24, 66, 57, 0.12) !important;
+}
+
+/* 4. 右侧题型矩阵：去冗余箭头、弱化未选中边框、美化滚动条与渐隐底边 */
+body #view-subject .subj-main-card {
+  border-color: var(--study-edge) !important;
+  border-radius: 12px !important;
+  padding: 24px 26px 22px !important;
+  box-shadow: 0 2px 12px rgba(28, 35, 33, 0.035) !important;
+}
+body #view-subject .subj-main-head.is-chapter {
+  align-items: center !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.09) !important;
+}
+body #view-subject .subj-chapter-no {
+  font-variant-numeric: tabular-nums !important;
+  color: var(--study-red) !important;
+}
+body #view-subject .topic-tools {
+  gap: 10px !important;
+}
+body #view-subject .subj-main-stat {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: #F3EFE4 !important;
+  color: var(--study-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+body #view-subject .topic-tools button {
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: var(--study-green) !important;
+  transition: background-color 140ms ease, color 140ms ease !important;
+}
+body #view-subject .topic-tools button:hover {
+  background: #EEF4F1 !important;
+  text-decoration: none !important;
+}
+body #view-subject #topicGrid {
+  gap: 9px !important;
+  padding: 2px 8px 18px 2px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 87, 79, 0.24) transparent;
+}
+body #view-subject #topicGrid:not(.is-expanded) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent 100%);
+}
+body #view-subject #topicGrid.is-expanded {
+  padding-bottom: 4px !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+body #view-subject #topicGrid::-webkit-scrollbar,
+body #view-subject .subj-sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+body #view-subject #topicGrid::-webkit-scrollbar-track,
+body #view-subject .subj-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+body #view-subject #topicGrid::-webkit-scrollbar-thumb,
+body #view-subject .subj-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(90, 87, 79, 0.24);
+  border-radius: 999px;
+}
+body #view-subject #topicGrid::-webkit-scrollbar-thumb:hover,
+body #view-subject .subj-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 66, 57, 0.45);
+}
+
+/* 题型小卡片：去冗余右箭头、统一高度与柔和选中态 */
+body #view-subject .sub-tile {
+  grid-template-columns: 22px minmax(0, 1fr) !important;
+  gap: 8px !important;
+  min-height: 52px !important;
+  padding: 11px 13px !important;
+  background: #FAF8F2 !important;
+  border: 1px solid rgba(23, 25, 30, 0.065) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease !important;
+}
+body #view-subject .sub-tile:has(.sub-tile-badge) {
+  grid-template-columns: 22px minmax(0, 1fr) auto !important;
+}
+body #view-subject .sub-tile-arrow {
+  display: none !important;
+}
+body #view-subject .sub-tile:hover {
+  background: #FFFDF8 !important;
+  border-color: rgba(24, 66, 57, 0.28) !important;
+  box-shadow: 0 2px 8px rgba(24, 66, 57, 0.06) !important;
+}
+body #view-subject .sub-tile.is-selected {
+  background: #FBF4D5 !important;
+  border: 1.5px solid #C8AD4E !important;
+  box-shadow: 0 2px 10px rgba(184, 150, 42, 0.14) !important;
+}
+body #view-subject .sub-tile-no {
+  font-variant-numeric: tabular-nums !important;
+  font-size: 12px !important;
+  color: #8A867C !important;
+}
+body #view-subject .sub-tile.is-selected .sub-tile-no {
+  color: var(--study-red) !important;
+  font-weight: 700 !important;
+}
+body #view-subject .sub-tile-name {
+  font-size: 13.8px !important;
+  line-height: 1.42 !important;
+  font-weight: 500 !important;
+  color: var(--study-ink) !important;
+}
+body #view-subject .sub-tile.is-selected .sub-tile-name {
+  font-weight: 650 !important;
+}
+
+/* 5. 例题卡片：柔化顶边、统一墨绿次按钮、放大公式、通栏操作底栏 */
+body #view-subject #subDetailPanel {
+  margin-top: 18px !important;
+  border: 1px solid var(--study-edge) !important;
+  border-top: 2px solid rgba(24, 66, 57, 0.72) !important;
+  border-radius: 12px !important;
+  padding: 22px 26px 24px !important;
+  box-shadow: 0 4px 16px rgba(28, 35, 33, 0.04) !important;
+}
+body #view-subject #subDetailPanel .sub-detail-head {
+  align-items: center !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid rgba(23, 25, 30, 0.08) !important;
+}
+body #view-subject #subDetailPanel .sub-detail-title {
+  font-size: 18.5px !important;
+  letter-spacing: -0.01em !important;
+}
+body #view-subject #subDetailPanel .sub-detail-sop-btn {
+  background: #F4F8F6 !important;
+  border: 1px solid rgba(24, 66, 57, 0.26) !important;
+  border-radius: 8px !important;
+  color: var(--study-green) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+}
+body #view-subject #subDetailPanel .sub-detail-sop-btn:hover {
+  background: var(--study-green) !important;
+  border-color: var(--study-green) !important;
+  color: #FFFDF8 !important;
+}
+body #view-subject #subDetailPanel .sub-clean-row {
+  grid-template-columns: minmax(0, 1fr) !important;
+  background: #FAF8F2 !important;
+  border: 1px solid rgba(23, 25, 30, 0.075) !important;
+  border-radius: 10px !important;
+  padding: 26px 28px 18px !important;
+  gap: 16px !important;
+}
+body #view-subject #subDetailPanel .sub-clean-q {
+  font-size: 18px !important;
+  line-height: 2 !important;
+  padding: 8px 0 12px !important;
+  color: var(--study-ink) !important;
+}
+body #view-subject #subDetailPanel .sub-clean-q .katex {
+  font-size: 1.18em !important;
+}
+body #view-subject #subDetailPanel .sub-clean-acts {
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  border-top: 1px solid rgba(23, 25, 30, 0.09) !important;
+  padding-top: 14px !important;
+  margin-top: 2px !important;
+}
+body #view-subject #subDetailPanel .source-note {
+  margin-right: auto !important;
+  font-size: 13px !important;
+  color: var(--study-muted) !important;
+}
+body #view-subject #subDetailPanel .source-note summary {
+  padding: 4px 2px;
+  transition: color 140ms ease;
+}
+body #view-subject #subDetailPanel .source-note summary:hover {
+  color: var(--study-green);
+}
+body #view-subject #subDetailPanel .sub-clean-btn {
+  border-radius: 8px !important;
+  padding: 8px 18px !important;
+  font-size: 13.5px !important;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease !important;
+}
+body #view-subject #subDetailPanel .sub-clean-btn.is-primary:hover {
+  background: var(--study-green-deep) !important;
+  border-color: var(--study-green-deep) !important;
+}
+body #view-subject #subDetailPanel .sub-clean-btn.is-outline {
+  background: #FFFDF8 !important;
+  border-color: var(--study-edge-strong) !important;
+  color: var(--study-ink) !important;
+}
+body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
+  background: #F3EFE4 !important;
+  border-color: var(--study-green) !important;
+  color: var(--study-green) !important;
+}
+
+@media (max-width: 1120px) {
+  body #view-subject .subj-split {
+    grid-template-columns: 276px minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 980px) {
+  body #view-subject .subj-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* ── 图解学习双栏对齐（方案 B：合二为一，摊开的精装双栏讲义） ── */
+@media (min-width: 901px) {
+  body #view-compare #cmpBodyInner.figure-mode .cmp-grid {
+    gap: 0 !important;
+    align-items: stretch !important;
+    background: var(--ed-paper) !important;
+    border: 1px solid var(--ed-line) !important;
+    border-top: 3px solid var(--study-green) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 16px rgba(32, 36, 43, 0.05) !important;
+    overflow: clip !important;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .figure-pane {
+    position: relative !important;
+    top: auto !important;
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-right: 1px solid var(--ed-line-soft) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: #FCFBF5 !important;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .figure-pane > h2 {
+    margin: 0 !important;
+    padding: 14px 22px !important;
+    min-height: 55px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-family: inherit !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    color: var(--ed-ink) !important;
+    background: #F6F4EC !important;
+    border-bottom: 1px solid var(--ed-line-soft) !important;
+    flex-shrink: 0 !important;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .figure-pane > h2::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--study-green);
+    flex-shrink: 0;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .cmp-col.sop {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .cmp-col.sop .cmp-col-head {
+    min-height: 55px !important;
+    background: #F6F4EC !important;
+    border-bottom: 1px solid var(--ed-line-soft) !important;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .figure-pane .sop-diagram-card {
+    position: sticky !important;
+    top: 86px !important;
+    margin: auto 0 !important;
+    padding: 28px 28px !important;
+  }
+}
