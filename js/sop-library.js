@@ -11,7 +11,6 @@
  */
 
 const SOP_LIBRARY = [
-
   {
     "id": "calc-1inf-power",
     "version": 2,
@@ -155,7 +154,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-equiv-tan-sin",
     "version": 2,
@@ -285,7 +283,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-108",
     "subject": "高数",
@@ -382,7 +379,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-109",
     "subject": "高数",
@@ -478,7 +474,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-110",
     "subject": "高数",
@@ -576,7 +571,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-111",
     "subject": "高数",
@@ -673,7 +667,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-112",
     "subject": "高数",
@@ -769,7 +762,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-113",
     "subject": "高数",
@@ -865,7 +857,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-114",
     "subject": "高数",
@@ -961,7 +952,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-115",
     "subject": "高数",
@@ -1057,7 +1047,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-116",
     "subject": "高数",
@@ -1154,7 +1143,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-117",
     "subject": "高数",
@@ -1250,7 +1238,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-118",
     "subject": "高数",
@@ -1346,7 +1333,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-119",
     "subject": "高数",
@@ -1442,7 +1428,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-120",
     "subject": "高数",
@@ -1538,7 +1523,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-121",
     "subject": "高数",
@@ -1634,7 +1618,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-122",
     "subject": "高数",
@@ -1730,7 +1713,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-123",
     "subject": "高数",
@@ -1826,7 +1808,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-124",
     "subject": "高数",
@@ -1922,7 +1903,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-125",
     "subject": "高数",
@@ -2018,7 +1998,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-126",
     "subject": "高数",
@@ -2114,7 +2093,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-127",
     "subject": "高数",
@@ -2210,7 +2188,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-128",
     "subject": "高数",
@@ -2306,7 +2283,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-129",
     "subject": "高数",
@@ -2401,7 +2377,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-130",
     "subject": "高数",
@@ -2496,7 +2471,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-131",
     "subject": "高数",
@@ -2592,7 +2566,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-132",
     "subject": "高数",
@@ -2687,7 +2660,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-133",
     "subject": "高数",
@@ -2782,7 +2754,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-134",
     "subject": "高数",
@@ -2878,7 +2849,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-135",
     "subject": "高数",
@@ -2974,7 +2944,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-136",
     "subject": "高数",
@@ -3070,7 +3039,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-137",
     "subject": "高数",
@@ -3166,7 +3134,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g11-138",
     "subject": "高数",
@@ -3261,7 +3228,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-046",
     "subject": "高数",
@@ -3357,7 +3323,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-047",
     "subject": "高数",
@@ -3453,7 +3418,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-048",
     "subject": "高数",
@@ -3549,7 +3513,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-049",
     "subject": "高数",
@@ -3645,7 +3608,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-050",
     "subject": "高数",
@@ -3741,7 +3703,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-051",
     "subject": "高数",
@@ -3837,7 +3798,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-052",
     "subject": "高数",
@@ -3933,7 +3893,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-053",
     "subject": "高数",
@@ -4029,7 +3988,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-054",
     "subject": "高数",
@@ -4125,7 +4083,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-055",
     "subject": "高数",
@@ -4221,7 +4178,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-056",
     "subject": "高数",
@@ -4317,7 +4273,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-057",
     "subject": "高数",
@@ -4413,7 +4368,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-058",
     "subject": "高数",
@@ -4509,7 +4463,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-059",
     "subject": "高数",
@@ -4605,7 +4558,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-060",
     "subject": "高数",
@@ -4701,7 +4653,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-061",
     "subject": "高数",
@@ -4797,7 +4748,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-062",
     "subject": "高数",
@@ -4893,7 +4843,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-063",
     "subject": "高数",
@@ -4989,7 +4938,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-064",
     "subject": "高数",
@@ -5085,7 +5033,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-065",
     "subject": "高数",
@@ -5181,7 +5128,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-066",
     "subject": "高数",
@@ -5277,7 +5223,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-067",
     "subject": "高数",
@@ -5373,7 +5318,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-068",
     "subject": "高数",
@@ -5469,7 +5413,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-069",
     "subject": "高数",
@@ -5565,7 +5508,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-070",
     "subject": "高数",
@@ -5661,7 +5603,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-071",
     "subject": "高数",
@@ -5757,7 +5698,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-072",
     "subject": "高数",
@@ -5853,7 +5793,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-073",
     "subject": "高数",
@@ -5949,7 +5888,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-074",
     "subject": "高数",
@@ -6045,7 +5983,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-075",
     "subject": "高数",
@@ -6141,7 +6078,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-076",
     "subject": "高数",
@@ -6237,7 +6173,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-077",
     "subject": "高数",
@@ -6333,7 +6268,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-078",
     "subject": "高数",
@@ -6429,7 +6363,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-079",
     "subject": "高数",
@@ -6525,7 +6458,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-080",
     "subject": "高数",
@@ -6621,7 +6553,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-081",
     "subject": "高数",
@@ -6717,7 +6648,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-082",
     "subject": "高数",
@@ -6813,7 +6743,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-083",
     "subject": "高数",
@@ -6909,7 +6838,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-084",
     "subject": "高数",
@@ -7005,7 +6933,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g2-085",
     "subject": "高数",
@@ -7101,7 +7028,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-021",
     "subject": "高数",
@@ -7196,7 +7122,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-022",
     "subject": "高数",
@@ -7292,7 +7217,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-023",
     "subject": "高数",
@@ -7387,7 +7311,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-024",
     "subject": "高数",
@@ -7482,7 +7405,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-025",
     "subject": "高数",
@@ -7577,7 +7499,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-026",
     "subject": "高数",
@@ -7672,7 +7593,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-027",
     "subject": "高数",
@@ -7767,7 +7687,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-028",
     "subject": "高数",
@@ -7862,7 +7781,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-029",
     "subject": "高数",
@@ -7957,7 +7875,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-030",
     "subject": "高数",
@@ -8052,7 +7969,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-031",
     "subject": "高数",
@@ -8147,7 +8063,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-032",
     "subject": "高数",
@@ -8242,7 +8157,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-033",
     "subject": "高数",
@@ -8337,7 +8251,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-034",
     "subject": "高数",
@@ -8432,7 +8345,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g3-035",
     "subject": "高数",
@@ -8527,7 +8439,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-086",
     "subject": "高数",
@@ -8623,7 +8534,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-087",
     "subject": "高数",
@@ -8719,7 +8629,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-088",
     "subject": "高数",
@@ -8813,7 +8722,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-089",
     "subject": "高数",
@@ -8908,7 +8816,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-090",
     "subject": "高数",
@@ -9003,7 +8910,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-091",
     "subject": "高数",
@@ -9098,7 +9004,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-092",
     "subject": "高数",
@@ -9193,7 +9098,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-093",
     "subject": "高数",
@@ -9288,7 +9192,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-094",
     "subject": "高数",
@@ -9383,7 +9286,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-095",
     "subject": "高数",
@@ -9478,7 +9380,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-096",
     "subject": "高数",
@@ -9573,7 +9474,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-097",
     "subject": "高数",
@@ -9668,7 +9568,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-098",
     "subject": "高数",
@@ -9763,7 +9662,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-099",
     "subject": "高数",
@@ -9858,7 +9756,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-100",
     "subject": "高数",
@@ -9953,7 +9850,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-101",
     "subject": "高数",
@@ -10050,7 +9946,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-102",
     "subject": "高数",
@@ -10145,7 +10040,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-103",
     "subject": "高数",
@@ -10240,7 +10134,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-104",
     "subject": "高数",
@@ -10335,7 +10228,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-105",
     "subject": "高数",
@@ -10430,7 +10322,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-106",
     "subject": "高数",
@@ -10525,7 +10416,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g6-107",
     "subject": "高数",
@@ -10620,7 +10510,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-001",
     "subject": "高数",
@@ -10716,7 +10605,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-002",
     "subject": "高数",
@@ -10812,7 +10700,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-003",
     "subject": "高数",
@@ -10908,7 +10795,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-004",
     "subject": "高数",
@@ -11006,7 +10892,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-005",
     "subject": "高数",
@@ -11102,7 +10987,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-006",
     "subject": "高数",
@@ -11198,7 +11082,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-007",
     "subject": "高数",
@@ -11294,7 +11177,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-008",
     "subject": "高数",
@@ -11390,7 +11272,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-009",
     "subject": "高数",
@@ -11486,7 +11367,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-010",
     "subject": "高数",
@@ -11582,7 +11462,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-011",
     "subject": "高数",
@@ -11677,7 +11556,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-012",
     "subject": "高数",
@@ -11772,7 +11650,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-013",
     "subject": "高数",
@@ -11867,7 +11744,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-014",
     "subject": "高数",
@@ -11962,7 +11838,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-015",
     "subject": "高数",
@@ -12057,7 +11932,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-016",
     "subject": "高数",
@@ -12152,7 +12026,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-017",
     "subject": "高数",
@@ -12247,7 +12120,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-018",
     "subject": "高数",
@@ -12342,7 +12214,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-019",
     "subject": "高数",
@@ -12445,7 +12316,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g7-020",
     "subject": "高数",
@@ -12540,7 +12410,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-036",
     "subject": "高数",
@@ -12635,7 +12504,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-037",
     "subject": "高数",
@@ -12730,7 +12598,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-038",
     "subject": "高数",
@@ -12825,7 +12692,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-039",
     "subject": "高数",
@@ -12920,7 +12786,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-040",
     "subject": "高数",
@@ -13023,7 +12888,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-041",
     "subject": "高数",
@@ -13118,7 +12982,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-042",
     "subject": "高数",
@@ -13213,7 +13076,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-043",
     "subject": "高数",
@@ -13308,7 +13170,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-044",
     "subject": "高数",
@@ -13403,7 +13264,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-imp-g9-045",
     "subject": "高数",
@@ -13498,7 +13358,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-implicit-diff",
     "version": 3,
@@ -13638,7 +13497,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-lim-lhopital",
     "version": 3,
@@ -13782,7 +13640,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-lim-taylor",
     "version": 4,
@@ -13932,7 +13789,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-parts",
     "version": 3,
@@ -14060,7 +13916,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-seq-monotone",
     "version": 2,
@@ -14196,10 +14051,9 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t001",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "根式与分式复合的定义域",
@@ -14258,6 +14112,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 4 个细分变体与命门要点"
         }
       ]
     },
@@ -14297,12 +14157,17 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "并列型取交：先锁后解再取交，缺一项即错",
+      "对数脱壳取交",
+      "周期点剔除",
+      "幂级数收敛域"
+    ]
   },
-
   {
     "id": "calc-t002",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "对数嵌套函数的定义域",
@@ -14361,6 +14226,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -14400,12 +14271,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "基础嵌套型",
+      "代数式嵌套型",
+      "根号对数混合",
+      "多对数并列取交",
+      "抽象逆向求域"
+    ]
   },
-
   {
     "id": "calc-t003",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "反三角函数复合的定义域",
@@ -14464,6 +14341,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 7 个细分变体与命门要点"
         }
       ]
     },
@@ -14503,12 +14386,20 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "反三角套多项式",
+      "分式嵌套型",
+      "根号反三角混合",
+      "多反三角退化单点",
+      "反三角套对数",
+      "抽象逆向求域",
+      "反三角套指数"
+    ]
   },
-
   {
     "id": "calc-t004",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "分段内层复合函数的定义域",
@@ -14567,6 +14458,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -14606,12 +14503,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "分段套对数",
+      "分段套反三角根号",
+      "分段套对数根号",
+      "抽象分段互求",
+      "分段分式真数"
+    ]
   },
-
   {
     "id": "calc-t005",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由复合关系反求函数表达式",
@@ -14670,6 +14573,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -14709,12 +14618,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "基础换元法",
+      "配凑法对勾值域",
+      "根式换元",
+      "方程组法",
+      "反解内层"
+    ]
   },
-
   {
     "id": "calc-t006",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "反函数表达式与定义域",
@@ -14773,6 +14688,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 6 个细分变体与命门要点"
         }
       ]
     },
@@ -14812,12 +14733,19 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "分式反函数",
+      "根式函数反函数",
+      "指数对数型反函数",
+      "分段函数反函数",
+      "抽象反函数定义域",
+      "三角反解限制区间"
+    ]
   },
-
   {
     "id": "calc-t007",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由和差函数关系判断奇偶性",
@@ -14876,6 +14804,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -14915,12 +14849,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "基础代数型双式反解判奇偶",
+      "直接判定型奇偶",
+      "奇偶分解定理证明",
+      "含参数型求参",
+      "复合和差结合型"
+    ]
   },
-
   {
     "id": "calc-t008",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由乘法型函数方程判断奇偶性",
@@ -14979,6 +14919,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15018,12 +14964,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "常数乘积型构造分式判奇",
+      "函数型构造分式判奇偶",
+      "矛盾判定型证明不存在",
+      "指数分离型构造g",
+      "分段绝对值型求解析式"
+    ]
   },
-
   {
     "id": "calc-t009",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由中心对称关系判断平移后的奇性",
@@ -15082,6 +15034,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15121,12 +15079,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "中心式判平移奇",
+      "反推中心求值",
+      "双重对称推周期",
+      "含参平移型求参",
+      "抽象函数导数结合"
+    ]
   },
-
   {
     "id": "calc-t010",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由轴对称关系判断平移后的偶性",
@@ -15185,6 +15149,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 6 个细分变体与命门要点"
         }
       ]
     },
@@ -15224,12 +15194,19 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "平移偶反推轴",
+      "反推轴",
+      "反推轴求解析式",
+      "反推轴比大小",
+      "三角平移偶求参",
+      "轴心结合求周期"
+    ]
   },
-
   {
     "id": "calc-t011",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "复合函数奇偶性",
@@ -15288,6 +15265,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 4 个细分变体与命门要点"
         }
       ]
     },
@@ -15327,12 +15310,17 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "纯复合型：内偶则偶，其余一律代换",
+      "含绝对值／平方外套：外套吃负号，恒偶——不看内层",
+      "分段函数判奇偶：对称段的式子必须互为镜像，不是\"长得像\"",
+      "由f(x)±f(−x)反求（边界题）：把 x 换成 −x 得第二式，与原式联立解 f"
+    ]
   },
-
   {
     "id": "calc-t012",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由平移或对称关系求周期",
@@ -15391,6 +15379,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 6 个细分变体与命门要点"
         }
       ]
     },
@@ -15430,12 +15424,19 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "单关系式推T：代两次，让 a 自己消掉",
+      "双对称叠加求T：先算距离 d=|a−c|，再看同型还是心配轴",
+      "大数求值：用 T 做除法取余，把自变量折进已知区间",
+      "最小性证明：设 q 为任一周期，证 q≥T",
+      "判不是周期函数：造点列或取特殊 x，让 f(x+T)=f(x) 不成立",
+      "解析式直读周期：先化到\"单个三角 + 一个角频率\"，再套 T=2π/|ω"
+    ]
   },
-
   {
     "id": "calc-t013",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "复合函数单调性",
@@ -15494,6 +15495,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15533,12 +15540,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "分式／根式作差定号：提出 (x₂−x₁) 后，剩下的因子逐个定号",
+      "复合单调：先求内层值域 U，再判外层在 U 上",
+      "含参讨论：按参数分情形，边界值 a=0 单列",
+      "用单调解不等式／比大小：单调只给\"去 f\"的许可，定义域一步不能省",
+      "借奇偶性搬单调：先把 (−l,0) 上的点搬到 (0,l)，再用已知结论"
+    ]
   },
-
   {
     "id": "calc-t014",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "有限区间开端点附近的有界性",
@@ -15597,6 +15610,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15636,12 +15655,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "分母在端点归零：只算两端单侧极限，右端对右、左端对左",
+      "对数／根式在端点：先问端点处有没有定义，再问极限",
+      "半开区间单端：闭的那一端不必算，开的那一端必须算",
+      "内部有渐近点（与SOP1-15的边界）：内部点当端点算，漏一个就翻盘",
+      "区间择一（坏点全扫）：先排坏点，再逐区间比对；坏点靠上去是 ∞ 才排除"
+    ]
   },
-
   {
     "id": "calc-t015",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "无界区间函数的有界性",
@@ -15700,6 +15725,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15739,12 +15770,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "多项式／分式抓主部：远端只看最高次，中间段交给有界性定理",
+      "内部铅直渐近：先清内点，再谈远端；内点一旦为 ∞ 就直接结案",
+      "指数／对数型远端：两个方向分别算，一端 ∞ 一端 0 是常态",
+      "含｜x｜／[x]的拼接：先把 |x| / \\[x\\] 换成显式分段，再逐段判",
+      "条件型证明（不给解析式）：分段取界，最后取 max"
+    ]
   },
-
   {
     "id": "calc-t016",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "振荡函数乘增长因子的有界性",
@@ -15803,6 +15840,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15842,12 +15885,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "纯振荡（A≡1）：A 恒为 1，界就是 1，一步完事",
+      "振荡×多项式：包络有界就收工，无界才造点列",
+      "振荡×指数／对数：看包络的远端，振荡本身不决定有界",
+      "振荡×衰减：包络 →0 即得\"有界且极限 0\"，不必造点列",
+      "无界但非无穷大：两列点：一列撑破界（证无界），一列归零（否掉无穷大）"
+    ]
   },
-
   {
     "id": "calc-t017",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "由极限存在推导局部有界性",
@@ -15906,6 +15955,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -15945,12 +16000,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "直接证局部有界：ε 取 1，界写成 |A|+1",
+      "作中转引理：只借\"邻域内 |f|≤M\"，不借结论本身",
+      "局部保号：取 ε=A/2，不是 1",
+      "局部拼整体（边界题）：拼不起来——局部有界的 δ 随点变，没有统一界",
+      "必要充分辨析：两个方向各判一次，反例只造在需要否定的那一侧"
+    ]
   },
-
   {
     "id": "calc-t018",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "多项式两分支连续定参",
@@ -16009,6 +16070,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 6 个细分变体与命门要点"
         }
       ]
     },
@@ -16048,12 +16115,19 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "单连接点双参数：左段代值 = 右段代值，一方程一堂课",
+      "点值单列（三段）：三行都要写：左极限、右极限、点值",
+      "问在R上连续：每个分段点各一个方程，点数 = 方程数",
+      "定值vs范围（边界题）：先问\"a 取什么值才有定义\"，再问\"什么值才连续\"",
+      "一侧非整式（先算极限再对齐）：非整式侧先取极限，再与整式侧对齐；顺序不许反",
+      "可导定参（连续加导数对齐）：可导 = 连续 + 左右导数相等，两件事两个方程，顺序不能颠倒"
+    ]
   },
-
   {
     "id": "calc-t019",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "分式型分支连续定参",
@@ -16112,6 +16186,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 7 个细分变体与命门要点"
         }
       ]
     },
@@ -16151,12 +16231,20 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "单参数一次约分：极限存在 ⟹ 分子在 x₀ 为 0，这一步先写",
+      "重根k≥2：约到分母在 x₀ 不为 0 才停",
+      "三角／指数型分子：只有乘除因子可等价替换，加减项里换必错",
+      "解出两值须分类：两个解都要回代，一个连续、一个不连续",
+      "超越分子（超纲处置）：一阶不够不等于无解，也不等于可以硬凑——先确认缺的是二阶项，再按课程进度决定交付方式",
+      "对数型分子（合成ln(1+u)）：先把两个 ln 合成一个，再让它变成 ln(1+u)",
+      "分子有理化（根式分子）：根式加减结构先乘共轭，把\"加减\"变成\"乘除\"，参数就从最低次项系数里出来"
+    ]
   },
-
   {
     "id": "calc-t020",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "指数幂型分支连续定参",
@@ -16215,6 +16303,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 5 个细分变体与命门要点"
         }
       ]
     },
@@ -16254,9 +16348,15 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "a^{1／(x−x₀)}三档底数：先按 a\\>1、a=1、0\\<a\\<1 分档，再分左右",
+      "e^{1／(x−x₀)}单参数：左 0、右 +∞；跳跃就无解，别凑参数",
+      "1^∞幂指：化 e^{lim v·ln u} 或 e^{lim (u−1)v}，不是 1",
+      "指数同号（边界题）：两侧同向 ∞，类型是无界而非跳跃",
+      "指数方程定参（换元u=e^a）：换元 u=e^{a}，解代数方程，只留 u>0 的根"
+    ]
   },
-
   {
     "id": "calc-t021",
     "version": 3,
@@ -16359,7 +16459,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t022",
     "version": 3,
@@ -16462,7 +16561,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t023",
     "version": 3,
@@ -16565,7 +16663,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t024",
     "version": 3,
@@ -16668,7 +16765,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t025",
     "version": 3,
@@ -16771,7 +16867,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t026",
     "version": 3,
@@ -16874,7 +16969,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t027",
     "version": 3,
@@ -16977,7 +17071,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t028",
     "version": 3,
@@ -17080,7 +17173,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t029",
     "version": 3,
@@ -17183,7 +17275,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t030",
     "version": 3,
@@ -17286,10 +17377,9 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第一组SOP2.0"
   },
-
   {
     "id": "calc-t031",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "复合函数连续性的条件辨析",
@@ -17348,6 +17438,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 6 个细分变体与命门要点"
         }
       ]
     },
@@ -17387,12 +17483,19 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "复合连续性判定",
+      "复合极限交换",
+      "分段点连续性核验",
+      "间断点查找与分类",
+      "含参定参",
+      "真假辨析／判断题"
+    ]
   },
-
   {
     "id": "calc-t032",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "闭区间连续函数的最值存在性",
@@ -17451,6 +17554,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 8 个细分变体与命门要点"
         }
       ]
     },
@@ -17490,12 +17599,21 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "最值存在性证明",
+      "有界性证明",
+      "求具体最值",
+      "含参反解最值／求参数",
+      "开／无穷区间退闭子区间求最值",
+      "最值存在性判定",
+      "最值应用题",
+      "平均值／加权平均存在性"
+    ]
   },
-
   {
     "id": "calc-t033",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "利用介值定理证明取值",
@@ -17554,6 +17672,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 7 个细分变体与命门要点"
         }
       ]
     },
@@ -17593,12 +17717,20 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "单段取值证明",
+      "多区间计数「至少几个根」",
+      "值域型",
+      "开区间位置论证",
+      "两点加权型",
+      "端点相等退化",
+      "最值与根数混合"
+    ]
   },
-
   {
     "id": "calc-t034",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "利用零点定理证明方程有根",
@@ -17657,6 +17789,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 7 个细分变体与命门要点"
         }
       ]
     },
@@ -17696,12 +17834,20 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "题给区间有根",
+      "移项构造有根",
+      "奇次方程自建区间有根",
+      "三角方程自建区间有根",
+      "含参有根求参数范围",
+      "唯一性／恰有一根",
+      "恰有 $k$ 根并定位"
+    ]
   },
-
   {
     "id": "calc-t035",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "函数、连续与间断",
     "subcategory": "函数方程约束下的连续与取值",
@@ -17760,6 +17906,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第一组SOP2.0归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第一组SOP2.0包补齐 8 个细分变体与命门要点"
         }
       ]
     },
@@ -17799,9 +17951,18 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第一组SOP2.0"
+    "sourceGroup": "第一组SOP2.0",
+    "subVariants": [
+      "不动点型",
+      "等步长裂项型",
+      "Lipschitz 型",
+      "周期型",
+      "直接求值",
+      "端点为零分支",
+      "连续解解析式",
+      "附加项配凑"
+    ]
   },
-
   {
     "id": "calc-t091",
     "version": 3,
@@ -17908,7 +18069,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t092",
     "version": 3,
@@ -18015,7 +18175,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t093",
     "version": 3,
@@ -18122,7 +18281,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t094",
     "version": 3,
@@ -18229,7 +18387,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t095",
     "version": 3,
@@ -18336,7 +18493,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t096",
     "version": 3,
@@ -18443,7 +18599,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t097",
     "version": 3,
@@ -18550,7 +18705,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t098",
     "version": 3,
@@ -18657,7 +18811,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t099",
     "version": 3,
@@ -18764,7 +18917,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t100",
     "version": 3,
@@ -18867,7 +19019,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t101",
     "version": 3,
@@ -18970,7 +19121,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t102",
     "version": 3,
@@ -19073,7 +19223,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t103",
     "version": 3,
@@ -19176,7 +19325,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t104",
     "version": 3,
@@ -19279,7 +19427,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t105",
     "version": 3,
@@ -19382,7 +19529,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t106",
     "version": 3,
@@ -19485,7 +19631,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t107",
     "version": 3,
@@ -19588,7 +19733,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t108",
     "version": 3,
@@ -19691,7 +19835,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t109",
     "version": 3,
@@ -19794,7 +19937,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t110",
     "version": 3,
@@ -19897,7 +20039,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t111",
     "version": 3,
@@ -20000,7 +20141,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t112",
     "version": 3,
@@ -20103,7 +20243,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t113",
     "version": 3,
@@ -20206,7 +20345,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t114",
     "version": 3,
@@ -20309,7 +20447,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t115",
     "version": 3,
@@ -20412,7 +20549,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t116",
     "version": 3,
@@ -20515,7 +20651,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t117",
     "version": 3,
@@ -20618,7 +20753,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t118",
     "version": 3,
@@ -20721,7 +20855,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t119",
     "version": 3,
@@ -20824,7 +20957,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t120",
     "version": 3,
@@ -20927,7 +21059,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t121",
     "version": 3,
@@ -21030,7 +21161,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t122",
     "version": 3,
@@ -21133,7 +21263,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t123",
     "version": 3,
@@ -21236,7 +21365,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t124",
     "version": 3,
@@ -21339,7 +21467,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t125",
     "version": 3,
@@ -21442,7 +21569,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t126",
     "version": 3,
@@ -21545,7 +21671,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t127",
     "version": 3,
@@ -21648,7 +21773,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t128",
     "version": 3,
@@ -21751,7 +21875,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t129",
     "version": 3,
@@ -21854,7 +21977,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t130",
     "version": 3,
@@ -21957,7 +22079,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t131",
     "version": 3,
@@ -22060,7 +22181,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t132",
     "version": 3,
@@ -22163,7 +22283,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t133",
     "version": 3,
@@ -22266,7 +22385,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t134",
     "version": 3,
@@ -22369,7 +22487,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t135",
     "version": 3,
@@ -22472,7 +22589,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t136",
     "version": 3,
@@ -22575,7 +22691,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t137",
     "version": 3,
@@ -22678,7 +22793,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t138",
     "version": 3,
@@ -22781,7 +22895,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t139",
     "version": 3,
@@ -22884,7 +22997,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第四组SOP2.0"
   },
-
   {
     "id": "calc-t140",
     "version": 3,
@@ -22988,7 +23100,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t141",
     "version": 3,
@@ -23091,7 +23202,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t142",
     "version": 3,
@@ -23195,7 +23305,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t143",
     "version": 3,
@@ -23299,7 +23408,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t144",
     "version": 3,
@@ -23402,7 +23510,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t145",
     "version": 3,
@@ -23505,7 +23612,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t146",
     "version": 3,
@@ -23608,7 +23714,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t147",
     "version": 3,
@@ -23711,7 +23816,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t148",
     "version": 3,
@@ -23814,7 +23918,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t149",
     "version": 3,
@@ -23917,7 +24020,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t150",
     "version": 3,
@@ -24020,7 +24122,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t151",
     "version": 3,
@@ -24123,7 +24224,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t152",
     "version": 3,
@@ -24226,7 +24326,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t153",
     "version": 3,
@@ -24329,7 +24428,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t154",
     "version": 3,
@@ -24432,7 +24530,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t155",
     "version": 3,
@@ -24535,7 +24632,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t156",
     "version": 3,
@@ -24638,7 +24734,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t157",
     "version": 3,
@@ -24741,7 +24836,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t158",
     "version": 3,
@@ -24844,7 +24938,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t159",
     "version": 3,
@@ -24947,7 +25040,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t160",
     "version": 3,
@@ -25050,7 +25142,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t161",
     "version": 3,
@@ -25153,7 +25244,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t162",
     "version": 3,
@@ -25256,7 +25346,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t163",
     "version": 3,
@@ -25359,7 +25448,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t164",
     "version": 3,
@@ -25462,7 +25550,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t165",
     "version": 3,
@@ -25565,7 +25652,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t166",
     "version": 3,
@@ -25668,7 +25754,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t167",
     "version": 3,
@@ -25771,7 +25856,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t168",
     "version": 3,
@@ -25874,7 +25958,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t169",
     "version": 3,
@@ -25977,7 +26060,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t170",
     "version": 3,
@@ -26080,7 +26162,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t171",
     "version": 3,
@@ -26183,7 +26264,6 @@ const SOP_LIBRARY = [
     ],
     "sourceGroup": "第五组SOP2.0"
   },
-
   {
     "id": "calc-t191",
     "subject": "高数",
@@ -26288,7 +26368,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t192",
     "subject": "高数",
@@ -26393,7 +26472,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t193",
     "subject": "高数",
@@ -26497,7 +26575,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t194",
     "subject": "高数",
@@ -26589,7 +26666,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t195",
     "subject": "高数",
@@ -26681,7 +26757,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t196",
     "subject": "高数",
@@ -26774,7 +26849,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t197",
     "subject": "高数",
@@ -26867,7 +26941,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t198",
     "subject": "高数",
@@ -26959,7 +27032,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t199",
     "subject": "高数",
@@ -27051,7 +27123,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t200",
     "subject": "高数",
@@ -27149,7 +27220,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t204",
     "version": 3,
@@ -27256,7 +27326,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t205",
     "version": 3,
@@ -27363,7 +27432,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t206",
     "version": 3,
@@ -27465,7 +27533,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t207",
     "version": 3,
@@ -27567,7 +27634,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t208",
     "version": 3,
@@ -27669,7 +27735,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t209",
     "version": 3,
@@ -27771,7 +27836,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t210",
     "version": 3,
@@ -27873,7 +27937,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t231",
     "version": 3,
@@ -27980,7 +28043,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t232",
     "version": 3,
@@ -28082,7 +28144,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t233",
     "version": 3,
@@ -28184,7 +28245,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t234",
     "version": 3,
@@ -28291,7 +28351,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t235",
     "version": 3,
@@ -28393,7 +28452,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t236",
     "version": 3,
@@ -28512,7 +28570,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t237",
     "version": 3,
@@ -28624,7 +28681,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t238",
     "version": 3,
@@ -28740,7 +28796,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t239",
     "version": 3,
@@ -28852,7 +28907,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t240",
     "version": 3,
@@ -28965,7 +29019,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t241",
     "version": 3,
@@ -29077,7 +29130,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t242",
     "version": 3,
@@ -29187,7 +29239,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t243",
     "version": 3,
@@ -29300,7 +29351,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t244",
     "version": 3,
@@ -29410,7 +29460,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t245",
     "version": 3,
@@ -29520,7 +29569,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t246",
     "version": 3,
@@ -29629,7 +29677,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t247",
     "version": 3,
@@ -29739,7 +29786,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t248",
     "version": 3,
@@ -29849,7 +29895,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t249",
     "version": 3,
@@ -29962,7 +30007,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t250",
     "version": 3,
@@ -30072,7 +30116,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t251",
     "version": 3,
@@ -30182,7 +30225,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t252",
     "version": 3,
@@ -30292,7 +30334,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t253",
     "version": 3,
@@ -30402,7 +30443,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t254",
     "version": 3,
@@ -30520,7 +30560,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t255",
     "version": 3,
@@ -30632,7 +30671,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t256",
     "version": 3,
@@ -30744,7 +30782,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t257",
     "version": 3,
@@ -30854,7 +30891,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t258",
     "version": 3,
@@ -30969,7 +31005,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t259",
     "version": 3,
@@ -31079,7 +31114,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t260",
     "version": 3,
@@ -31189,7 +31223,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t261",
     "version": 3,
@@ -31312,7 +31345,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t262",
     "version": 3,
@@ -31425,7 +31457,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t263",
     "version": 3,
@@ -31544,7 +31575,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t264",
     "version": 3,
@@ -31671,7 +31701,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t265",
     "version": 3,
@@ -31792,7 +31821,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t266",
     "version": 3,
@@ -31910,7 +31938,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t267",
     "version": 3,
@@ -32020,7 +32047,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t268",
     "version": 3,
@@ -32142,7 +32168,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t269",
     "version": 3,
@@ -32258,7 +32283,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t270",
     "version": 3,
@@ -32371,7 +32395,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t271",
     "version": 3,
@@ -32489,7 +32512,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t272",
     "version": 3,
@@ -32607,7 +32629,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t273",
     "version": 3,
@@ -32725,7 +32746,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t274",
     "version": 3,
@@ -32843,7 +32863,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t275",
     "version": 3,
@@ -32961,7 +32980,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t276",
     "version": 3,
@@ -33068,7 +33086,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t277",
     "version": 3,
@@ -33175,7 +33192,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t278",
     "version": 3,
@@ -33277,7 +33293,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t279",
     "version": 3,
@@ -33379,7 +33394,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t280",
     "version": 3,
@@ -33481,7 +33495,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t291",
     "version": 3,
@@ -33583,7 +33596,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t292",
     "version": 3,
@@ -33685,7 +33697,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t293",
     "version": 3,
@@ -33787,7 +33798,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t294",
     "version": 3,
@@ -33889,7 +33899,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t295",
     "version": 3,
@@ -33991,7 +34000,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t296",
     "version": 3,
@@ -34093,7 +34101,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t297",
     "version": 3,
@@ -34200,7 +34207,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t298",
     "version": 3,
@@ -34302,7 +34308,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t299",
     "version": 3,
@@ -34409,7 +34414,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t300",
     "version": 3,
@@ -34511,7 +34515,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t301",
     "version": 3,
@@ -34613,7 +34616,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t302",
     "version": 3,
@@ -34715,7 +34717,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t303",
     "version": 3,
@@ -34817,7 +34818,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t304",
     "version": 3,
@@ -34919,7 +34919,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t305",
     "version": 3,
@@ -35021,7 +35020,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t306",
     "version": 3,
@@ -35123,7 +35121,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t307",
     "version": 3,
@@ -35225,7 +35222,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t308",
     "version": 3,
@@ -35327,7 +35323,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t309",
     "version": 3,
@@ -35429,7 +35424,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t310",
     "version": 3,
@@ -35531,7 +35525,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t311",
     "version": 3,
@@ -35633,7 +35626,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t312",
     "version": 3,
@@ -35735,10 +35727,9 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t313",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "用偏导连续证明可微",
@@ -35797,6 +35788,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -35835,12 +35832,20 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "题目解析与题型路由",
+      "目标数学化与条件清单",
+      "偏导计算",
+      "偏导连续与条件汇合",
+      "定理2应用与全微分",
+      "定理2证明展开"
     ]
   },
-
   {
     "id": "calc-t314",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "显式二元函数的高阶偏导",
@@ -35899,6 +35904,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -35937,12 +35948,20 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "题目规范化",
+      "显式范围判定",
+      "定义域与参数抽取",
+      "建立题卡",
+      "点型与任务分类",
+      "路线选择"
     ]
   },
-
   {
     "id": "calc-t315",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "混合偏导交换的条件",
@@ -36001,6 +36020,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36039,12 +36064,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t316",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "多元复合的一阶偏导",
@@ -36103,6 +36128,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36141,12 +36172,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t317",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "中间变量线性时的纯二阶偏导",
@@ -36205,6 +36236,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36243,9 +36280,9 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t318",
     "version": 3,
@@ -36347,7 +36384,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t319",
     "version": 3,
@@ -36449,7 +36485,6 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t320",
     "version": 3,
@@ -36551,10 +36586,9 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t321",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "多元复合的混合二阶偏导",
@@ -36613,6 +36647,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36651,12 +36691,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t322",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "中间变量含原自变量的复合求导",
@@ -36715,6 +36755,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36753,12 +36799,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t323",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "多元函数沿单参数曲线求导",
@@ -36817,6 +36863,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36855,12 +36907,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t324",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "单方程隐函数的一阶偏导",
@@ -36919,6 +36971,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -36957,12 +37015,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t325",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "二元隐关系确定一元函数的二阶导",
@@ -37021,6 +37079,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37059,12 +37123,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t326",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "三元隐关系确定z的纯二阶偏导",
@@ -37123,6 +37187,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37161,12 +37231,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t327",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "三元隐关系确定z的混合偏导",
@@ -37225,6 +37295,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37263,12 +37339,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t328",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "隐式方程指定点的二阶偏导",
@@ -37327,6 +37403,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37365,12 +37447,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t329",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "隐函数组求导",
@@ -37429,6 +37511,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37467,12 +37555,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t330",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "全微分的计算",
@@ -37531,6 +37619,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37569,12 +37663,15 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "讲解渲染"
     ]
   },
-
   {
     "id": "calc-t331",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "由给定全微分恢复函数",
@@ -37633,6 +37730,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37671,12 +37774,20 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "统一接口与交接协议",
+      "题面识别与保真",
+      "题意与约束拆分",
+      "知识读取与要点映射",
+      "合法性判定",
+      "方法路线与骨架规划"
     ]
   },
-
   {
     "id": "calc-t332",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "二元函数驻点与非退化极值",
@@ -37735,6 +37846,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37773,12 +37890,20 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "接题与口径",
+      "候选点采集",
+      "非退化判定",
+      "退化判定",
+      "边界最值",
+      "条件极值"
     ]
   },
-
   {
     "id": "calc-t333",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "二阶判别失效时的极值",
@@ -37837,6 +37962,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37875,12 +38006,20 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "接题与口径",
+      "候选点采集",
+      "非退化判定",
+      "退化判定",
+      "边界最值",
+      "条件极值"
     ]
   },
-
   {
     "id": "calc-t334",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "矩形闭区域上的最值",
@@ -37939,6 +38078,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -37977,12 +38122,20 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "接题与口径",
+      "候选点采集",
+      "非退化判定",
+      "退化判定",
+      "边界最值",
+      "条件极值"
     ]
   },
-
   {
     "id": "calc-t335",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "圆盘闭区域上的最值",
@@ -38041,6 +38194,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -38079,12 +38238,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t336",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "三角形闭区域上的最值",
@@ -38143,6 +38302,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -38181,12 +38346,17 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "题面转录与区域结构化",
+      "目标参数风险识别",
+      "路线判定"
     ]
   },
-
   {
     "id": "calc-t337",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "分段边界闭区域上的最值",
@@ -38245,6 +38415,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -38283,12 +38459,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t338",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "条件极值的消元法",
@@ -38347,6 +38523,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -38385,12 +38567,12 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
-    ]
+    ],
+    "sourceGroup": "第十组SOP2.0"
   },
-
   {
     "id": "calc-t339",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "多元函数极限、微分与极值",
     "subcategory": "条件极值的拉格朗日乘数法",
@@ -38449,6 +38631,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "全量接入名师思维标签、破题锚点与大类专属特征"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "接入第十组SOP2.0归属标记与细化讲题子流程"
         }
       ]
     },
@@ -38487,9 +38675,17 @@ const SOP_LIBRARY = [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
+    ],
+    "sourceGroup": "第十组SOP2.0",
+    "subVariants": [
+      "受理与判型",
+      "投影与卡单",
+      "骨架",
+      "求解",
+      "判定",
+      "校验"
     ]
   },
-
   {
     "id": "calc-t340",
     "version": 3,
@@ -38617,10 +38813,9 @@ const SOP_LIBRARY = [
       "汤家凤·基本功与双向验算"
     ]
   },
-
   {
     "id": "calc-t372",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "方程阶数、通解与特解的辨析",
@@ -38679,6 +38874,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -38718,12 +38919,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "阶数通解特解辨析：题面只问「阶数／解／通解／特解／初值／任意常数个数」，或给一个含任意常数的式子问「是不是通解」，不要求解方程"
+    ]
   },
-
   {
     "id": "calc-t373",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "乘积型可分离方程",
@@ -38782,6 +38985,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -38821,12 +39030,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "乘积型可分离方程：一阶方程可写成 y'=g(x)h(y)（含 dy/dx=f(x)g(y)、M(x)N(y)dx+P(x)Q(y)dy=0），两边可分别只含一个变量"
+    ]
   },
-
   {
     "id": "calc-t374",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "除法分离时遗漏的平衡解",
@@ -38885,6 +39096,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -38924,12 +39141,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "除法分离遗漏平衡解：可分离方程中 h(y) 有零点（如 y、y²、y−a、√y、y(1−y)），题面常追问「全部解」「是否漏解」「解是否唯一」"
+    ]
   },
-
   {
     "id": "calc-t375",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "含初值的隐式分离解",
@@ -38988,6 +39207,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39027,12 +39252,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "含初值的隐式分离解：可分离方程给了 y(x0)=y0，且分离后得到隐式关系（含 ln、反三角、二次式），或初值恰落在平衡解上"
+    ]
   },
-
   {
     "id": "calc-t376",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "分离解的有效区间",
@@ -39091,6 +39318,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39130,12 +39363,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "分离解的有效区间：解里含 ln、√、分母，或题面显式问「解在哪个区间有效」「最大存在区间」「爆破点」；初值点靠近奇点"
+    ]
   },
-
   {
     "id": "calc-t377",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "一阶齐次型方程",
@@ -39194,6 +39429,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39233,12 +39474,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "一阶齐次型方程：一阶方程可写成 y'=φ(y/x)（右端是 y/x 的函数，或分子分母同为 x、y 的同次齐次多项式）"
+    ]
   },
-
   {
     "id": "calc-t378",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "一阶线性方程的一般解",
@@ -39297,6 +39540,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39336,12 +39585,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "一阶线性方程的一般解：一阶方程可写成标准形 y'+P(x)y=Q(x)，求通解；Q(x) 常为多项式、指数、三角或它们的乘积"
+    ]
   },
-
   {
     "id": "calc-t379",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "一阶线性方程初值问题",
@@ -39400,6 +39651,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39439,12 +39696,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "一阶线性方程初值问题：在 y'+P(x)y=Q(x) 之外另给 y(x0)=y0；或初值以「过点」「在 x0 处取值」「曲线与某线相交」等文字给出"
+    ]
   },
-
   {
     "id": "calc-t380",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "将自变量与因变量互换的方程",
@@ -39503,6 +39762,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39542,12 +39807,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "自变量因变量互换：以 y 为未知函数时不是线性、不可分离（如 y'=1/(xy+y³)、dx/dy 出现在题面），但把 x 看作 y 的函数后成为一阶线性或可分离"
+    ]
   },
-
   {
     "id": "calc-t381",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "可降阶的y的n阶导等于f(x)",
@@ -39606,6 +39873,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39645,12 +39918,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "n阶导等于fx逐次积分：方程形如 y^(n)=f(x)，右端只含自变量 x，不含 y 及其低阶导数；常给 n 个初值 y(x0), y'(x0), …, y^(n−1)(x0)"
+    ]
   },
-
   {
     "id": "calc-t382",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "不显含y的二阶方程",
@@ -39709,6 +39984,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39748,12 +40029,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "不显含y的二阶方程：方程形如 y''=f(x,y')（或 F(x,y',y'')=0），**不显含 y**；题面常给 y'(x0) 或 y(x0), y'(x0)"
+    ]
   },
-
   {
     "id": "calc-t383",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "不显含x的二阶方程",
@@ -39812,6 +40095,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39851,12 +40140,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "不显含x的二阶方程：方程形如 y''=f(y,y')（或 F(y,y',y'')=0），**不显含 x**；题面常给 y(x0)=y0, y'(x0)=p0"
+    ]
   },
-
   {
     "id": "calc-t384",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "二阶齐次常系数方程的互异实根",
@@ -39915,6 +40206,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -39954,12 +40251,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "二阶齐次互异实根：y''+p y'+q y=0 且特征方程 r²+pr+q=0 有两个**互异实根** r1≠r2；常给初值或「在某点取得极值」等文字条件"
+    ]
   },
-
   {
     "id": "calc-t385",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "二阶齐次常系数方程的重实根",
@@ -40018,6 +40317,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40057,12 +40362,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "二阶齐次重实根：y''+p y'+q y=0 且 p²−4q=0，特征方程有二重实根 r=−p/2；或题面给形如 (C1+C2x)e^(rx) 的式子问反求"
+    ]
   },
-
   {
     "id": "calc-t386",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "二阶齐次常系数方程的共轭复根",
@@ -40121,6 +40428,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40160,12 +40473,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "二阶齐次共轭复根：y''+p y'+q y=0 且 p²−4q<0，根为 α±βi（α=−p/2，β=√(4q−p²)/2）；或题面给 e^(αx)(C1cosβx+C2sinβx)"
+    ]
   },
-
   {
     "id": "calc-t387",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "多项式自由项的非齐次方程",
@@ -40224,6 +40539,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40263,12 +40584,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "多项式自由项非齐次方程：y''+p y'+q y = P_m(x)（自由项为多项式），等价于 α=0 的 P_m(x)e^(αx) 型；常以「特解形式」选择题出现"
+    ]
   },
-
   {
     "id": "calc-t388",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "指数对应非特征根的特解",
@@ -40327,6 +40650,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40366,12 +40695,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "指数非特征根的特解：自由项为 P_m(x)e^(αx) 且 **α 不是特征根**（k=0）；常与 T389/T390 一起构成「共振三档」辨析题"
+    ]
   },
-
   {
     "id": "calc-t389",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "指数对应单特征根的特解",
@@ -40430,6 +40761,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40469,12 +40806,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "指数单特征根特解：自由项为 P_m(x)e^(αx)，且 α 是特征方程的**单根**（k=1）；或由给定特解形态反过来确定方程系数"
+    ]
   },
-
   {
     "id": "calc-t390",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "指数对应二重特征根的特解",
@@ -40533,6 +40872,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40572,12 +40917,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "指数二重特征根特解：自由项为 P_m(x)e^(αx)，且 α 是特征方程的**二重根**（k=2），典型如 y''−2y'+y=e^x、=x e^x"
+    ]
   },
-
   {
     "id": "calc-t391",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "多项式系数缺项时的特解设置",
@@ -40636,6 +40983,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40675,12 +41028,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "多项式缺项时特解设置：自由项多项式**缺低次项**（如 x²、x³+1、x⁴ 只有最高次），或题面以选择题问「特解应设成什么形式」"
+    ]
   },
-
   {
     "id": "calc-t392",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "正弦余弦自由项",
@@ -40739,6 +41094,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40778,12 +41139,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "正弦余弦自由项：自由项含 sinβx、cosβx 或 e^(αx)(P cosβx+Q sinβx)；常以「特解形式」选择题出现"
+    ]
   },
-
   {
     "id": "calc-t393",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "多项自由项的叠加求解",
@@ -40842,6 +41205,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40881,12 +41250,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "多项自由项叠加求解：自由项是**两项以上相加**，如 P_m(x)+e^(αx)+sinβx；2004 数一 y''+y=x²+1+sin x 是典型"
+    ]
   },
-
   {
     "id": "calc-t394",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "由若干解的差恢复齐次解",
@@ -40945,6 +41316,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -40984,12 +41361,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "由若干解的差恢复齐次解：题面给同一非齐次线性方程的 2–3 个**特解**（或解的线性组合），求通解或反求方程；不含变上限积分"
+    ]
   },
-
   {
     "id": "calc-t395",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "由已知通解反求常系数方程",
@@ -41048,6 +41427,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41087,12 +41472,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "由已知通解反求常系数方程：题面给一个**通解**（含若干独立任意常数），求它满足的常系数线性齐次方程；或给通解让选对应方程"
+    ]
   },
-
   {
     "id": "calc-t396",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "由函数与导数关系反求函数",
@@ -41151,6 +41538,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41190,12 +41583,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "由函数与导数关系反求函数：题面给 f(x) 与其导数／切线／面积之间的几何关系，求 f(x)；典型 2015 数一/三「任一点切线围成面积恒定」"
+    ]
   },
-
   {
     "id": "calc-t397",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "积分上限为自变量的反求方程",
@@ -41254,6 +41649,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41293,12 +41694,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "积分上限为自变量的反求方程：f(x) 出现在 ∫₀ˣ f(t)dt（或 ∫ₐˣ）里，题面给一个含变上限积分的等式，求 f(x)"
+    ]
   },
-
   {
     "id": "calc-t398",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "积分中含自变量权重的反求方程",
@@ -41357,6 +41760,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41396,12 +41805,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "含自变量权重的积分反求：被积函数含自变量 x 作权重，典型 ∫₀ˣ (x−t)f(t)dt、∫₀ˣ x f(t)dt，求 f(x)"
+    ]
   },
-
   {
     "id": "calc-t399",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "二重嵌套一元积分的反求方程",
@@ -41460,6 +41871,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41499,12 +41916,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "二重嵌套积分的反求方程：题面出现两层积分 ∫₀ˣ[∫₀ᵗ f(u)du]dt 或 f 与其二重积分的关系式，求 f(x)"
+    ]
   },
-
   {
     "id": "calc-t400",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "含未知常数积分值的反求方程",
@@ -41563,6 +41982,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41602,12 +42027,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "含未知常数积分值的反求：等式里出现定积分值作**未知常数**（如 f(x)=g(x)+A∫₀¹f(t)dt、∫₀¹ f = A 未给数值），求 f(x)"
+    ]
   },
-
   {
     "id": "calc-t401",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "由切线或法线性质求曲线",
@@ -41666,6 +42093,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41705,12 +42138,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "由切线法线性质求曲线：题面给切线／法线的斜率、截距、交点、所围面积等几何性质，求曲线 y=y(x)"
+    ]
   },
-
   {
     "id": "calc-t402",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "由面积、体积变化关系求函数",
@@ -41769,6 +42204,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41808,12 +42249,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "由面积体积变化关系求函数：题面给面积 S(x)=∫₀ˣ y(t)dt、旋转体体积 V(x)=π∫₀ˣ y²(t)dt 之间的变化关系或比值，求 y(x)"
+    ]
   },
-
   {
     "id": "calc-t403",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "增长与衰减模型",
@@ -41872,6 +42315,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -41911,12 +42360,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "增长与衰减模型：牛顿冷却定律、人口增长、放射性衰减等「变化率与当前量（或温差）成正比」的文字题；常给两个时刻的量求第三个时刻"
+    ]
   },
-
   {
     "id": "calc-t404",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "运动与阻力模型",
@@ -41975,6 +42426,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -42014,12 +42471,14 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "运动与阻力模型：题面给质量、重力、阻力 −kv 或 −kv²、初速，求速度 v(t)、位移 s(t)、停止时间或极限速度"
+    ]
   },
-
   {
     "id": "calc-t405",
-    "version": 3,
+    "version": 4,
     "subject": "高数",
     "category": "常微分方程与综合反求",
     "subcategory": "微分方程解的渐近行为",
@@ -42078,6 +42537,12 @@ const SOP_LIBRARY = [
           "date": "2026-12-21",
           "author": "教研组",
           "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
+        },
+        {
+          "v": 4,
+          "date": "2026-12-21",
+          "author": "教研组",
+          "note": "从第12组最新融合版补齐适用判别与易错提示"
         }
       ]
     },
@@ -42117,9 +42582,11 @@ const SOP_LIBRARY = [
       "武忠祥·题型归类与条件核验",
       "汤家凤·基本功与双向验算"
     ],
-    "sourceGroup": "第十二组SOP"
+    "sourceGroup": "第十二组SOP",
+    "subVariants": [
+      "微分方程解的渐近行为：题面问 x→∞ 时解的极限、主导项、参数分界（如 a 取何值时解趋于 0）、稳定性或爆破点；或要求对已求出的解做最终检验"
+    ]
   },
-
   {
     "id": "linalg-eigen",
     "version": 2,
@@ -42224,7 +42691,6 @@ const SOP_LIBRARY = [
       }
     ]
   },
-
   {
     "id": "linalg-inverse",
     "version": 2,
@@ -42332,7 +42798,6 @@ const SOP_LIBRARY = [
       }
     ]
   },
-
   {
     "id": "prob-bayes",
     "version": 3,
@@ -42488,7 +42953,6 @@ const SOP_LIBRARY = [
       }
     ]
   },
-
   {
     "id": "prob-expectation",
     "version": 2,
@@ -42608,8 +43072,7 @@ const SOP_LIBRARY = [
         "reason": "期望方差之后常接中心极限定理"
       }
     ]
-  },
-
+  }
 ];
 
 /* 供其它脚本使用

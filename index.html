@@ -6507,7 +6507,7 @@
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
 <link rel="stylesheet" href="css/notebook.css?v=20261221q">
-<link rel="stylesheet" href="css/reading.css?v=20261221b">
+<link rel="stylesheet" href="css/reading.css?v=20261221c">
 </head>
 <body>
 
@@ -6960,7 +6960,7 @@
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261221b"></script>
-<script src="js/sop-library.js?v=20261221k"></script>
+<script src="js/sop-library.js?v=20261221l"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
@@ -7912,7 +7912,8 @@ function openProblem(problemId) {
 
     const pitN = (guide.pitfalls || []).length;
     const hasVerif = !!hasSeparateVerification(guide);
-    const hasDiag = !!(window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[guide.id]);
+    const stepHasVerif = !!(guide.verification && guide.verification.body && guide.verification.body.trim()) || (guide.steps || []).some(st => /验算|验证|代回|回代|复核|核对/.test((st.title || '') + (st.body || '')));
+    const hasDiag = !!(window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[guide.id]) || !!(window.ReadingUI && window.ReadingUI.hasInteractive && window.ReadingUI.hasInteractive(guide.id));
     const hasAnchor = !!(guide.thinkingAnchor && guide.thinkingAnchor.trim());
     const tagN = (guide.steps || []).filter(st => /^【[^】]+】/.test((st.why || '').trim())).length;
 
@@ -7941,8 +7942,8 @@ function openProblem(problemId) {
       {
         k: '验算复核',
         no: directHasVerif ? '正文简要检查' : '未单列验算',
-        yes: hasVerif ? '提供独立验算' : '未单列验算',
-        ok: hasVerif,
+        yes: hasVerif ? '提供独立验算' : (stepHasVerif ? '步骤内含验算' : '未单列验算'),
+        ok: hasVerif || stepHasVerif,
         jump: hasVerif ? 'verify' : '',
       },
       {
@@ -7980,7 +7981,9 @@ function openProblem(problemId) {
             <td class="cmp-td-yes ${it.ok ? '' : 'is-na'}" data-label="SOP 分步精讲">
               ${it.jump
                 ? `<button type="button" class="cmp-jump-btn" onclick="jumpCompareTarget('${it.jump}')"><span class="cmp-ok-mark" aria-hidden="true">✓</span><span>${it.yes}</span></button>`
-                : `<span class="cmp-na-txt">${it.yes}</span>`}
+                : (it.ok
+                    ? `<span class="cmp-ok-txt"><span class="cmp-ok-mark" aria-hidden="true">✓</span><span>${it.yes}</span></span>`
+                    : `<span class="cmp-na-txt">${it.yes}</span>`)}
             </td>
           </tr>`).join('')}
         </tbody>
@@ -8265,6 +8268,7 @@ function renderSopDetail(s, opts) {
       <button type="button" class="reveal-step" hidden></button><div class="sop-tools">
         ${check ? `<details><summary>验算过程</summary><div>${md(s.verification.body)}</div></details>` : ''}
         ${pitfallsHtml ? `<details><summary>易错点 · ${s.pitfalls.length}</summary>${pitfallsHtml}</details>` : ''}
+        ${Array.isArray(s.subVariants) && s.subVariants.length ? `<details><summary>细分变体 · ${s.subVariants.length}</summary><ul style="margin:6px 0 2px;padding-left:18px;line-height:1.8;">${s.subVariants.map(v => `<li>${md(v)}</li>`).join('')}</ul></details>` : ''}
         ${s.scope ? `<details><summary>适用范围与教材出处</summary><div>${md(s.scope)}${Array.isArray(s.methodSources) && s.methodSources.length ? `<div style="margin-top:6px;font-size:12.5px;color:#5c6b78;">思维参考：${escapeHtml(s.methodSources.join(' / '))}</div>` : ''}</div></details>` : ''}
         ${toggleBtnHtml}
       </div>
@@ -9652,7 +9656,7 @@ window.addEventListener('load', function () {
   });
 });
 </script>
-<script src="js/reading.js?v=1"></script>
+<script src="js/reading.js?v=20261221b"></script>
 <script src="js/notebook-lab.js?v=20261210"></script>
 
 </body>

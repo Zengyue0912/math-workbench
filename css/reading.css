@@ -247,7 +247,10 @@ body:has(:is(#view-exam,#view-notebook).active) {
 }
 .figure-pane h2 {font:700 20px var(--study-serif);margin:0 0 12px;color:var(--study-ink);padding-bottom:8px;border-bottom:1px solid var(--study-edge)}
 #view-compare .figure-pane .sop-diagram-card {padding:0!important;margin:0!important;border:0!important;background:none!important;max-width:none!important}
-#view-compare .figure-pane svg {display:block;width:100%!important;max-width:100%!important;height:auto!important;margin:auto}
+#view-compare .figure-pane svg.cut-plot,
+#view-compare .figure-pane .sop-diagram-card > svg {display:block;width:100%!important;max-width:100%!important;height:auto!important;margin:auto}
+#view-compare .figure-pane .katex svg {display:block;width:100%!important;max-width:none!important;height:inherit!important;margin:0}
+#view-compare .figure-pane .slice-formula .katex {font-size:1.05em}
 #view-compare .figure-pane svg.cut-plot {max-height:clamp(205px,35vh,345px)!important;touch-action:pan-y}
 #view-compare .figure-pane .sop-diagram-cap {font-size:14.5px!important;line-height:1.8;margin-top:14px;color:var(--study-muted)}
 .cut-switch {margin:0 auto 8px}
