@@ -85,7 +85,7 @@
     "求极限 $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^2+4x}-\\sqrt{x^2-x}\\right)$"
   ],
   "difficulty": 1,
-  "thinkingAnchor": "先定未定式类型；「两个平方根相减的极限」关键在于先构造平方差，再代入并化简。",
+  "thinkingAnchor": "先构造平方差，再代入并化简。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

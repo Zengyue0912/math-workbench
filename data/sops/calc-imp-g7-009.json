@@ -85,7 +85,7 @@
     "求不定积分 $\\int \\dfrac{x^3}{x^2+1}\\,dx$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先辨凑微分与核心型；「有理假分式积分」关键在于先先做多项式除法，再计算积分。",
+  "thinkingAnchor": "先做多项式除法，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

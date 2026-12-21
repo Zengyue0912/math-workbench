@@ -84,7 +84,7 @@
     "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{1}{k(k+1)}$"
   ],
   "difficulty": 1,
-  "thinkingAnchor": "先判离散或递推结构；「有理分式裂项求和极限」关键在于先寻找相邻差，再代入并化简。",
+  "thinkingAnchor": "先寻找相邻差，再代入并化简。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

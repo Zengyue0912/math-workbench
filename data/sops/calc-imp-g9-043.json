@@ -84,7 +84,7 @@
     "求曲线 $y=\\ln(\\cos x)$ 在 $x\\in\\left[0,\\dfrac{\\pi}{4}\\right]$ 上的弧长"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先画草图定微元；「显式y关于x的曲线弧长」关键在于先化简弧长根式，再计算积分。",
+  "thinkingAnchor": "先化简弧长根式，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

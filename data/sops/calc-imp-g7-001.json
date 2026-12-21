@@ -85,7 +85,7 @@
     "求不定积分 $\\int \\dfrac{1}{1+\\sin x+\\cos x}\\,dx$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先辨凑微分与核心型；「sin与cos混合有理式的半角代换」关键在于先正切半角换元，再计算积分。",
+  "thinkingAnchor": "先正切半角换元，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

@@ -87,7 +87,7 @@
     "求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$"
   ],
   "difficulty": 3,
-  "thinkingAnchor": "先辨凑微分与核心型；「三角商满足齐次结构的代换」关键在于先利用齐次结构，再计算积分。",
+  "thinkingAnchor": "先利用齐次结构，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

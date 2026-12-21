@@ -85,7 +85,7 @@
     "求极限 $\\lim\\limits_{x\\to 1}\\dfrac{\\ln x-(x-1)}{(x-1)^2}$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先定未定式类型；「有限点处的泰勒展开极限」关键在于先平移到原点，再代入并化简。",
+  "thinkingAnchor": "先平移到原点，再代入并化简。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

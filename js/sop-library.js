@@ -6,7 +6,7 @@
  *   重建：node scripts/build-sops.mjs
  *   导入包：node server.js 后从页面导入
  *
- * 生成时间：2026-12-21T08:27:50.203Z
+ * 生成时间：2026-12-21T08:31:24.552Z
  * 条目数：416
  */
 
@@ -145,7 +145,7 @@ const SOP_LIBRARY = [
         "reason": "取对数后也可以用洛必达，作为交叉验证"
       }
     ],
-    "thinkingAnchor": "先定未定式类型；「底数线性趋1的幂极限」关键在于先先判断型 是不是 1^∞，再取对数 把幂变成乘积。",
+    "thinkingAnchor": "先判断型是不是 1^∞，再取对数把幂变成乘积。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -275,7 +275,7 @@ const SOP_LIBRARY = [
         "reason": "同一类题的另一条路径（泰勒展开），可用来交叉验证"
       }
     ],
-    "thinkingAnchor": "先定未定式类型；「奇函数组合需三阶展开的极限」关键在于先先把 tan 拆开 露出公因式 ，再约掉分母的 sin。",
+    "thinkingAnchor": "先把 tan 拆开露出公因式 ，再约掉分母的 sin。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -372,7 +372,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D \\sqrt{x^2+y^2}\\,d\\sigma$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 4\\}$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「圆心不在原点的圆域积分」关键在于先寻找非负径向上界，再把面积元纳入积分。",
+    "thinkingAnchor": "先寻找非负径向上界，再把面积元纳入积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -467,7 +467,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D (x^2+y^2)\\,d\\sigma$，其中 $D$ 由极坐标 $0\\le r\\le 2\\cos\\theta,\\,-\\dfrac{\\pi}{4}\\le\\theta\\le\\dfrac{\\pi}{4}$ 围成"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「扇形与花瓣区域的极坐标积分」关键在于先限定极角，再计算积分。",
+    "thinkingAnchor": "先限定极角，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -564,7 +564,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D x\\,d\\sigma$，其中 $D$ 由圆 $x^2+y^2=2x$ 与直线 $y=x$ 在第一象限围成（$y\\le x$ 部分）"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「直线与圆共同围域的极坐标积分」关键在于先取直线下方扇区，再计算积分。",
+    "thinkingAnchor": "先取直线下方扇区，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -660,7 +660,7 @@ const SOP_LIBRARY = [
       "将直角坐标累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}}f(x^2+y^2)\\,dy$ 化为极坐标累次积分"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「直角坐标与极坐标累次式互化」关键在于先写出角度与径向界，再整理条件。",
+    "thinkingAnchor": "先写出角度与径向界，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -755,7 +755,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D (x+y)\\,d\\sigma$，其中 $D$ 由直线 $x+y=1,\\,x+y=2,\\,x-y=0,\\,x-y=1$ 围成"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「简单平面换元的二重积分」关键在于先顺着两组平行线换元，再计算积分。",
+    "thinkingAnchor": "先顺着两组平行线换元，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -850,7 +850,7 @@ const SOP_LIBRARY = [
       "比较 $I_1=\\iint\\limits_D (x+y)\\,d\\sigma$ 与 $I_2=\\iint\\limits_D (x+y)^2\\,d\\sigma$ 的大小，其中 $D=\\{(x,y)\\mid 0\\le x\\le \\frac{1}{2},\\,0\\le y\\le \\frac{1}{2}\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「二重积分的估值与大小排序」关键在于先在内部比较，再整理条件。",
+    "thinkingAnchor": "先在内部比较，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -945,7 +945,7 @@ const SOP_LIBRARY = [
       "利用二重积分定义求极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n^2}\\sum\\limits_{i=1}^{n}\\sum\\limits_{j=1}^{n}\\dfrac{i+j}{n}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「二重积分定义的局部平均极限」关键在于先还原单位正方形，再整理条件。",
+    "thinkingAnchor": "先还原单位正方形，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1040,7 +1040,7 @@ const SOP_LIBRARY = [
       "设 $a>0$，计算 $I(a)=\\iint\\limits_D 1\\,d\\sigma$，其中 $D$ 由 $y=x^2$ 与 $y=ax$ 围成"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「参数改变两边界交点的积分」关键在于先确定交点与高低关系，再计算积分。",
+    "thinkingAnchor": "先确定交点与高低关系，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1137,7 +1137,7 @@ const SOP_LIBRARY = [
       "设 $D_a=\\{(x,y)\\mid x^2+y^2\\le 1,\\,x+y\\ge a\\}$，确定使 $D_a$ 非空（面积大于 $0$）的参数 $a$ 的范围"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「参数决定区域是否为空的积分」关键在于先旋转坐标，再检查相切。",
+    "thinkingAnchor": "先旋转坐标，再检查相切。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1232,7 +1232,7 @@ const SOP_LIBRARY = [
       "设 $0<a<1$，计算 $\\iint\\limits_{[0,1]^2}|x-a|\\,dx\\,dy$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「参数改变绝对值零线位置的积分」关键在于先判断零线位置，再计算积分。",
+    "thinkingAnchor": "先判断零线位置，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1327,7 +1327,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D |x-y|\\,dx\\,dy$，其中 $D=[0,1]\\times[0,1]$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「含绝对值的二重积分」关键在于先用对称性消去绝对值，再计算积分。",
+    "thinkingAnchor": "先用对称性消去绝对值，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1422,7 +1422,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D (x^2+y\\sin x)\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 1\\}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先画区域定交点；「关于x轴对称且对y为奇的积分」关键在于先分析上下反射，再计算积分。",
+    "thinkingAnchor": "先分析上下反射，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1517,7 +1517,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D (x^3\\cos y+2)\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid -1\\le x\\le 1,\\,0\\le y\\le 2\\}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先画区域定交点；「关于y轴对称且对x为奇的积分」关键在于先分析左右反射，再计算积分。",
+    "thinkingAnchor": "先分析左右反射，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1612,7 +1612,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D (x+y+x^2)\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid |x|+|y|\\le 1\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「双轴对称区域中奇偶项拆分」关键在于先分别使用两条对称轴，再计算积分。",
+    "thinkingAnchor": "先分别使用两条对称轴，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1707,7 +1707,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D (x^2+xy+1)\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 1,\\,y\\ge 0\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「半圆或半椭圆的单轴对称简化」关键在于先识别唯一的轴对称，再计算积分。",
+    "thinkingAnchor": "先识别唯一的轴对称，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1802,7 +1802,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D \\dfrac{x^2}{x^2+y^2}\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid 1\\le x^2+y^2\\le 4\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「关于y=x对称的二重积分」关键在于先交换坐标再相加，再计算积分。",
+    "thinkingAnchor": "先交换坐标再相加，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1897,7 +1897,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D e^{-(x^2+y^2)}\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le R^2\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「圆心在原点的整圆盘积分」关键在于先识别径向指数，再计算积分。",
+    "thinkingAnchor": "先识别径向指数，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -1992,7 +1992,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D \\dfrac{1}{x^2+y^2}\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid 1\\le x^2+y^2\\le e^2\\}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先画区域定交点；「同心圆环积分」关键在于先由平方界还原半径，再计算积分。",
+    "thinkingAnchor": "先由平方界还原半径，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2087,7 +2087,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D xy\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 1,\\,x\\ge 0,\\,y\\ge 0\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「圆盘与象限共同限制的积分」关键在于先分离半径与角度，再计算积分。",
+    "thinkingAnchor": "先分离半径与角度，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2182,7 +2182,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D \\ln(1+x^2+y^2)\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 1\\}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「径向被积函数的圆域积分」关键在于先先积极角，再计算积分。",
+    "thinkingAnchor": "先积极角，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2277,7 +2277,7 @@ const SOP_LIBRARY = [
       "设 $0<a<1$，计算 $\\iint\\limits_D \\dfrac{1}{\\sqrt{x^2+y^2}}\\,d\\sigma$，其中 $D=\\{(x,y)\\mid a^2\\le x^2+y^2\\le 1\\}$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「参数改变内外圆相对位置的积分」关键在于先抵消径向因子，再计算积分。",
+    "thinkingAnchor": "先抵消径向因子，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2371,7 +2371,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D xy\\,dx\\,dy$，其中 $D$ 由抛物线 $y=x^2$ 与直线 $y=x$ 围成"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「X型区域列二重积分」关键在于先确认上下边界，再计算积分。",
+    "thinkingAnchor": "先确认上下边界，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2465,7 +2465,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D x\\,dx\\,dy$，其中 $D$ 由抛物线 $y^2=x$ 与直线 $x=y+2$ 围成"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「Y型区域列二重积分」关键在于先确认左右边界，再计算积分。",
+    "thinkingAnchor": "先确认左右边界，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2560,7 +2560,7 @@ const SOP_LIBRARY = [
       "交换累次积分 $\\int_0^1 dx\\int_x^1 f(x,y)\\,dy$ 的积分次序"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先画区域定交点；「三角形区域换序」关键在于先还原三角形，再整理条件。",
+    "thinkingAnchor": "先还原三角形，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2654,7 +2654,7 @@ const SOP_LIBRARY = [
       "计算累次积分 $\\int_0^1 dy\\int_y^1 e^{x^2}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「内层无初等原函数的二重积分」关键在于先先积纵坐标，再计算积分。",
+    "thinkingAnchor": "先积纵坐标，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2748,7 +2748,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D \\max(x,y)\\,dx\\,dy$，其中 $D=[0,1]\\times[0,1]$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「分段被积函数的二重积分」关键在于先沿对角线分块，再计算积分。",
+    "thinkingAnchor": "先沿对角线分块，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2843,7 +2843,7 @@ const SOP_LIBRARY = [
       "交换累次积分 $\\int_0^1 dx\\int_0^{\\sqrt{1-x^2}} f(x,y)\\,dy$ 的积分次序"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先画区域定交点；「圆弧围域换序」关键在于先识别四分之一圆，再整理条件。",
+    "thinkingAnchor": "先识别四分之一圆，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -2938,7 +2938,7 @@ const SOP_LIBRARY = [
       "合并累次积分 $\\int_0^1 dx\\int_0^x f(x,y)\\,dy+\\int_1^2 dx\\int_0^{2-x} f(x,y)\\,dy$ 为一个累次积分"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画区域定交点；「多块累次积分合并与换序」关键在于先合并相邻横截线，再整理条件。",
+    "thinkingAnchor": "先合并相邻横截线，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3033,7 +3033,7 @@ const SOP_LIBRARY = [
       "交换累次积分 $\\int_0^1 dx\\int_{x^2}^{x} f(x,y)\\,dy$ 的积分次序"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「抛物线与直线围域换序」关键在于先反解抛物线，再整理条件。",
+    "thinkingAnchor": "先反解抛物线，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3128,7 +3128,7 @@ const SOP_LIBRARY = [
       "交换累次积分 $\\int_0^1 dx\\int_1^{e^x} f(x,y)\\,dy$ 的积分次序"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画区域定交点；「指数或对数曲线围域换序」关键在于先反解指数边界，再整理条件。",
+    "thinkingAnchor": "先反解指数边界，再整理条件。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3222,7 +3222,7 @@ const SOP_LIBRARY = [
       "计算二重积分 $\\iint\\limits_D x\\sin y\\,dx\\,dy$，其中 $D=[0,2]\\times\\left[0,\\dfrac{\\pi}{2}\\right]$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先画区域定交点；「矩形区域可分离乘积积分」关键在于先利用矩形区域，再计算积分。",
+    "thinkingAnchor": "先利用矩形区域，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3317,7 +3317,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to\\infty}\\dfrac{2x^3-5x+1}{4x^3+x^2-7}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「多项式比值在无穷远的极限」关键在于先比较最高次幂，再代入并化简。",
+    "thinkingAnchor": "先比较最高次幂，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3412,7 +3412,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^2+4x}-\\sqrt{x^2-x}\\right)$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「两个平方根相减的极限」关键在于先构造平方差，再代入并化简。",
+    "thinkingAnchor": "先构造平方差，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3507,7 +3507,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^2+x}+\\sqrt{x^2-x}-2x\\right)$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「三个以上根式组合抵消的极限」关键在于先分配线性项，再代入并化简。",
+    "thinkingAnchor": "先分配线性项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3602,7 +3602,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt[3]{x^3+x^2+x+1}-x\\right)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「高次根差的极限」关键在于先使用立方差，再代入并化简。",
+    "thinkingAnchor": "先使用立方差，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3697,7 +3697,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to+\\infty}\\left(\\sqrt{x^2+x+1}-x\\right)$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「无穷远根式与线性项相减的极限」关键在于先比较一次项，再代入并化简。",
+    "thinkingAnchor": "先比较一次项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3792,7 +3792,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin 3x}{\\tan 5x}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「三角基本极限」关键在于先还原基本极限，再代入并化简。",
+    "thinkingAnchor": "先还原基本极限，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3887,7 +3887,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{e^{2x}-1}{\\ln(1+3x)}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「指数对数基本极限」关键在于先比较一阶项，再代入并化简。",
+    "thinkingAnchor": "先比较一阶项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -3982,7 +3982,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin(x^2)\\cdot\\ln(1+2x)}{x(e^{3x}-1)\\tan x}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「乘除结构的等价无穷小替换」关键在于先逐因子计算阶数，再代入并化简。",
+    "thinkingAnchor": "先逐因子计算阶数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4077,7 +4077,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{e^x-1-x}{x^2}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「一阶项抵消需二阶展开的极限」关键在于先保留二次项，再代入并化简。",
+    "thinkingAnchor": "先保留二次项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4172,7 +4172,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin x-x}{x^3}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「奇函数组合需三阶展开的极限」关键在于先保留三次项，再代入并化简。",
+    "thinkingAnchor": "先保留三次项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4267,7 +4267,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\cos x-1+\\frac{1}{2}x^2}{x^4}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「偶函数组合需四阶展开的极限」关键在于先保留四次项，再代入并化简。",
+    "thinkingAnchor": "先保留四次项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4362,7 +4362,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{e^{\\sin x}-e^x}{x^3}$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「嵌套初等函数抵消的极限」关键在于先提取指数公因子，再代入并化简。",
+    "thinkingAnchor": "先提取指数公因子，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4457,7 +4457,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{x-\\ln(1+x)}{x^2}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「0/0型的洛必达计算」关键在于先检验零比零型，再代入并化简。",
+    "thinkingAnchor": "先检验零比零型，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4552,7 +4552,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to+\\infty}\\dfrac{\\ln x}{x^2}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「无穷比无穷型的洛必达计算」关键在于先检验无穷比无穷型，再代入并化简。",
+    "thinkingAnchor": "先检验无穷比无穷型，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4647,7 +4647,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0^+}x^2\\ln x$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「0乘无穷型极限」关键在于先先改写乘积，再代入并化简。",
+    "thinkingAnchor": "先改写乘积，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4742,7 +4742,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{1}{x}-\\dfrac{1}{\\sin x}\\right)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「无穷减无穷型极限」关键在于先通分后展开，再代入并化简。",
+    "thinkingAnchor": "先通分后展开，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4837,7 +4837,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to\\infty}\\left(1+\\dfrac{3}{x}\\right)^{2x}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「底数线性趋1的幂极限」关键在于先取对数，再代入并化简。",
+    "thinkingAnchor": "先取对数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -4932,7 +4932,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\left(\\dfrac{\\sin x}{x}\\right)^{\\frac{1}{x^2}}$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「底数一阶抵消后趋1的幂极限」关键在于先比较底数与一，再代入并化简。",
+    "thinkingAnchor": "先比较底数与一，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5027,7 +5027,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0^+}(1+2x)^{\\frac{1}{\\ln(1+x)}}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「变指数含对数因子的幂极限」关键在于先比较两个对数，再代入并化简。",
+    "thinkingAnchor": "先比较两个对数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5122,7 +5122,7 @@ const SOP_LIBRARY = [
       "已知 $\\lim\\limits_{x\\to\\infty}\\left(\\dfrac{x+a}{x-a}\\right)^x=e^4$，求常数 $a$ 的值"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「含参数底数的幂极限定参」关键在于先分离参数，再代入并化简。",
+    "thinkingAnchor": "先分离参数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5217,7 +5217,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0^+}x^x$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「0的0次幂与无穷的0次幂型」关键在于先观察幂的对数，再代入并化简。",
+    "thinkingAnchor": "先观察幂的对数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5312,7 +5312,7 @@ const SOP_LIBRARY = [
       "讨论极限 $\\lim\\limits_{x\\to 0}\\dfrac{|x|}{x}$ 是否存在"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「含绝对值的双侧极限」关键在于先分别去绝对值，再代入并化简。",
+    "thinkingAnchor": "先分别去绝对值，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5407,7 +5407,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}x\\sin\\dfrac{1}{x}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「小量乘正弦倒数自变量的极限」关键在于先控制振幅，再代入并化简。",
+    "thinkingAnchor": "先控制振幅，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5502,7 +5502,7 @@ const SOP_LIBRARY = [
       "证明极限 $\\lim\\limits_{x\\to 0}\\sin\\dfrac{1}{x}$ 不存在"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「无衰减振幅振荡函数的极限不存在」关键在于先构造两列相位，再代入并化简。",
+    "thinkingAnchor": "先构造两列相位，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5597,7 +5597,7 @@ const SOP_LIBRARY = [
       "讨论极限 $\\lim\\limits_{x\\to 0}\\dfrac{x}{\\sin(1/x)}$ 是否存在"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「奇异三角分母导致的极限失效」关键在于先避开零分母，再代入并化简。",
+    "thinkingAnchor": "先避开零分母，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5692,7 +5692,7 @@ const SOP_LIBRARY = [
       "求单侧极限 $\\lim\\limits_{x\\to 0^+}e^{-\\frac{1}{x}}\\cos\\dfrac{1}{x}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先定未定式类型；「单侧指数衰减压制振荡的极限」关键在于先看指数的方向，再代入并化简。",
+    "thinkingAnchor": "先看指数的方向，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5787,7 +5787,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 0}\\dfrac{\\int_0^x \\sin(t^2)\\,dt}{x^3}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「含变上限积分的局部极限」关键在于先消去变上限积分，再代入并化简。",
+    "thinkingAnchor": "先消去变上限积分，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5882,7 +5882,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $x_0$ 处可导，求极限 $\\lim\\limits_{h\\to 0}\\dfrac{f(x_0+2h)-f(x_0-h)}{h}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「含抽象可导函数的差商极限」关键在于先插入基点函数值，再代入并化简。",
+    "thinkingAnchor": "先插入基点函数值，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -5977,7 +5977,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $x=0$ 处可导且 $f(0)=0$，$f'(0)=2$，求 $\\lim\\limits_{x\\to 0}\\dfrac{f(\\sin 3x)}{x}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「函数值差与自变量差的复合极限」关键在于先拼出导数定义，再代入并化简。",
+    "thinkingAnchor": "先拼出导数定义，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6072,7 +6072,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to 1}\\dfrac{\\ln x-(x-1)}{(x-1)^2}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「有限点处的泰勒展开极限」关键在于先平移到原点，再代入并化简。",
+    "thinkingAnchor": "先平移到原点，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6167,7 +6167,7 @@ const SOP_LIBRARY = [
       "求极限 $\\lim\\limits_{x\\to+\\infty}x^2\\left(\\arctan\\dfrac{1}{x}-\\sin\\dfrac{1}{x}\\right)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「无穷远极限的倒数换元」关键在于先倒数换元，再代入并化简。",
+    "thinkingAnchor": "先倒数换元，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6262,7 +6262,7 @@ const SOP_LIBRARY = [
       "已知 $\\lim\\limits_{x\\to 1}\\dfrac{x^2+ax+b}{x-1}=3$，求常数 $a,b$ 的值"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「分母一次趋零的有限极限定参」关键在于先先检查分子，再代入并化简。",
+    "thinkingAnchor": "先检查分子，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6357,7 +6357,7 @@ const SOP_LIBRARY = [
       "已知 $\\lim\\limits_{x\\to 0}\\dfrac{e^{ax}+b\\cos x+c}{x^2}=2$，求常数 $a,b,c$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「分母二次趋零的有限极限定参」关键在于先匹配常数和低次系数，再代入并化简。",
+    "thinkingAnchor": "先匹配常数和低次系数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6452,7 +6452,7 @@ const SOP_LIBRARY = [
       "已知 $\\lim\\limits_{x\\to 0}\\dfrac{\\sin 2x+ax+bx^3}{x^3}=0$，求常数 $a,b$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「分母高次趋零的多参数匹配」关键在于先匹配到三阶，再代入并化简。",
+    "thinkingAnchor": "先匹配到三阶，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6547,7 +6547,7 @@ const SOP_LIBRARY = [
       "设 $f(x)=\\begin{cases}\\dfrac{\\sin(ax)}{x},&x<0\\\\ b+x,&x\\ge 0\\end{cases}$ 在 $x=0$ 处极限存在，求 $a,b$ 满足的关系"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「左右表达式不同的含参双侧极限」关键在于先分侧计算，再代入并化简。",
+    "thinkingAnchor": "先分侧计算，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6642,7 +6642,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $x=0$ 处二阶可导且 $\\lim\\limits_{x\\to 0}\\dfrac{f(x)-1-2x}{x^2}=3$，求 $f(0),f'(0),f''(0)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「利用极限条件反求展开系数」关键在于先还原泰勒多项式，再代入并化简。",
+    "thinkingAnchor": "先还原泰勒多项式，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6737,7 +6737,7 @@ const SOP_LIBRARY = [
       "当 $x\\to 0$ 时，确定 $\\tan x-\\sin x$ 是 $x$ 的几阶无穷小，并写出其主部"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「无穷小阶数与等价关系判定」关键在于先先消去一次项，再代入并化简。",
+    "thinkingAnchor": "先消去一次项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6832,7 +6832,7 @@ const SOP_LIBRARY = [
       "当 $x\\to 0$ 时，若 $e^x-(1+ax+bx^2)=o(x^2)$，求常数 $a,b$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「由高阶无穷小条件求多项式参数」关键在于先识别余项阶数，再代入并化简。",
+    "thinkingAnchor": "先识别余项阶数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -6927,7 +6927,7 @@ const SOP_LIBRARY = [
       "设 $\\lim\\limits_{x\\to 0}\\dfrac{f(x)}{x^2}=1$ 且 $f(0)=0$，判断 $x=0$ 是否为 $f(x)$ 的极小值点"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先定未定式类型；「局部保号性与局部不等式」关键在于先使用局部保号，再代入并化简。",
+    "thinkingAnchor": "先使用局部保号，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7022,7 +7022,7 @@ const SOP_LIBRARY = [
       "设 $f(u)=\\begin{cases}0,&u=0\\\\ 1,&u\\neq 0\\end{cases}$，$g(x)=x\\sin\\dfrac{1}{x}$，讨论 $\\lim\\limits_{x\\to 0}f(g(x))$ 是否存在"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先定未定式类型；「复合极限失效条件辨析」关键在于先检查内层零点，再代入并化简。",
+    "thinkingAnchor": "先检查内层零点，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7116,7 +7116,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{1}{k(k+1)}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先判离散或递推结构；「有理分式裂项求和极限」关键在于先寻找相邻差，再代入并化简。",
+    "thinkingAnchor": "先寻找相邻差，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7212,7 +7212,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{1}{\\sqrt{n^2+k}}$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先判离散或递推结构；「非等距分割的积分和极限」关键在于先确定分点，再核对权重。",
+    "thinkingAnchor": "先确定分点，再核对权重。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7306,7 +7306,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{\\sqrt{n}}\\sum\\limits_{k=1}^{n}\\left(\\sqrt{k+1}-\\sqrt{k}\\right)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「根式差望远镜求和极限」关键在于先保留首尾两项，再代入并化简。",
+    "thinkingAnchor": "先保留首尾两项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7400,7 +7400,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\ln\\left(1+\\dfrac{1}{n+k}\\right)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「对数有限和的极限」关键在于先合并对数，再代入并化简。",
+    "thinkingAnchor": "先合并对数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7494,7 +7494,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sum\\limits_{k=1}^{n}\\dfrac{k}{2^k}$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先判离散或递推结构；「错位相减型加权有限和极限」关键在于先错位相减，再代入并化简。",
+    "thinkingAnchor": "先错位相减，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7588,7 +7588,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\prod\\limits_{k=2}^{n}\\left(1-\\dfrac{1}{k^2}\\right)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「有限乘积的极限」关键在于先分解平方差，再代入并化简。",
+    "thinkingAnchor": "先分解平方差，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7682,7 +7682,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n}\\sum\\limits_{k=1}^{n}\\dfrac{1}{1+\\left(\\frac{k}{n}\\right)^2}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先判离散或递推结构；「标准等距右端点黎曼和极限」关键在于先识别右端点，再代入并化简。",
+    "thinkingAnchor": "先识别右端点，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7776,7 +7776,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n}\\sum\\limits_{k=1}^{n}\\sqrt{1-\\left(\\dfrac{2k-1}{2n}\\right)^2}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「左端点或中点采样的和极限」关键在于先识别中点，再代入并化简。",
+    "thinkingAnchor": "先识别中点，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7870,7 +7870,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{2}{n}\\sum\\limits_{k=1}^{n}e^{1+\\frac{2k}{n}}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「平移缩放区间的黎曼和极限」关键在于先还原平移区间，再代入并化简。",
+    "thinkingAnchor": "先还原平移区间，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -7964,7 +7964,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{1}{n^2}\\sum\\limits_{k=1}^{n}k e^{\\frac{k}{n}}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「带多项式权重的黎曼和极限」关键在于先分出权重，再代入并化简。",
+    "thinkingAnchor": "先分出权重，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8058,7 +8058,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\sqrt[n]{1+2^n+3^n}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「含n次根的数列极限」关键在于先按最大底数夹逼，再代入并化简。",
+    "thinkingAnchor": "先按最大底数夹逼，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8152,7 +8152,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{(-1)^n\\sin n}{n}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先判离散或递推结构；「含交错因子的数列极限」关键在于先取绝对值，再代入并化简。",
+    "thinkingAnchor": "先取绝对值，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8246,7 +8246,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\left(\\dfrac{n+2}{n-1}\\right)^n$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先判离散或递推结构；「幂指数数列极限」关键在于先改写底数，再代入并化简。",
+    "thinkingAnchor": "先改写底数，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8340,7 +8340,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{n^3}{2^n}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先判离散或递推结构；「数列中的指数与幂增长比较」关键在于先比较相邻项，再代入并化简。",
+    "thinkingAnchor": "先比较相邻项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8434,7 +8434,7 @@ const SOP_LIBRARY = [
       "求数列极限 $\\lim\\limits_{n\\to\\infty}\\dfrac{3n^2-n+5}{2n^2+7n-1}$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先判离散或递推结构；「有理式数列极限」关键在于先分离最高次项，再代入并化简。",
+    "thinkingAnchor": "先分离最高次项，再代入并化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8530,7 +8530,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0,\\,f(1)=1$，证明存在 $\\xi\\in(0,1)$ 使得 $f'(\\xi)=1$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「由导数恒零证明函数恒等」关键在于先构造差函数，再在任意子区间应用中值定理。",
+    "thinkingAnchor": "先构造差函数，再在任意子区间应用中值定理。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8626,7 +8626,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 上连续、$(0,1)$ 内可导，且 $f(0)=0,\\,f(1)=1$，证明存在 $\\xi\\in(0,1)$ 使得 $f'(\\xi)=2\\xi$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「含参数辅助函数证明等式」关键在于先选定参数，再校验两端。",
+    "thinkingAnchor": "先选定参数，再校验两端。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8719,7 +8719,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 上可导，$f(0)=0,\\,f(1)=1$，且对一切 $x\\in(0,1)$ 有 $f'(x)\\neq 0$，证明 $f'(x)>0$ 恒成立"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「利用反证法证明导数取值」关键在于先选择导数介值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择导数介值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8813,7 +8813,7 @@ const SOP_LIBRARY = [
       "设 $f(x)=x(x-1)(x-2)$，证明 $f'(x)=0$ 在 $(0,2)$ 内至少有两个不同实根"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「罗尔定理直接证明导数为零」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -8907,7 +8907,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[a,b]$ 连续、$(a,b)$ 可导，利用罗尔定理证明存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)=\\dfrac{f(b)-f(a)}{b-a}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「减去割线构造辅助函数」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9001,7 +9001,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[a,b]$ 连续、$(a,b)$ 可导且 $f(a)=f(b)=0$，证明对任意常数 $\\lambda$ 存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)+\\lambda f(\\xi)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「目标为f'+af零点的存在性」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9095,7 +9095,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[a,b]$ 连续、$(a,b)$ 可导，$p(x)$ 连续且 $f(a)=f(b)=0$，证明存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)+p(\\xi)f(\\xi)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「变系数f'+p(x)f的存在性」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9189,7 +9189,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,+\\infty)$ 可导，$f(0)=0$ 且 $f'(x)+f(x)>0$，证明对一切 $x>0$ 有 $f(x)>0$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「指数因子配合导数不等式」关键在于先选择单调性，再推导目标关系。",
+    "thinkingAnchor": "先选择单调性，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9283,7 +9283,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 连续、$(0,1)$ 可导，且 $f(0)=1,\\,f(1)=e^{-1}$，证明存在 $\\xi\\in(0,1)$ 使 $f'(\\xi)+f(\\xi)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「指数因子下端点不等值的证明」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9377,7 +9377,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 连续、$(0,1)$ 可导且 $f(1)=0$，证明存在 $\\xi\\in(0,1)$ 使 $\\xi f'(\\xi)+2f(\\xi)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「幂因子构造辅助函数」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9471,7 +9471,7 @@ const SOP_LIBRARY = [
       "设 $f(x),g(x)$ 在 $[a,b]$ 连续、$(a,b)$ 可导，$g(x)\\neq 0$ 且 $\\dfrac{f(a)}{g(a)}=\\dfrac{f(b)}{g(b)}$，证明存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)g(\\xi)-f(\\xi)g'(\\xi)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「商函数构造辅助函数」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9565,7 +9565,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[a,b]$（$0<a<b$）上连续、$(a,b)$ 内可导，证明存在 $\\xi\\in(a,b)$ 使 $\\dfrac{f(b)-f(a)}{\\ln b-\\ln a}=\\xi f'(\\xi)$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「柯西中值定理证明导数比关系」关键在于先选择柯西中值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择柯西中值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9659,7 +9659,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,2]$ 上二阶可导，且 $f(0)=f(1)=f(2)=0$，证明存在 $\\eta\\in(0,2)$ 使 $f''(\\eta)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「三个函数零点推出二阶导零点」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9753,7 +9753,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$ 且 $f'(0)=0$，证明存在 $\\eta\\in(0,1)$ 使 $f''(\\eta)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「函数零点配合端点导数条件」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9847,7 +9847,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[a,b]$ 上三阶可导，且在 $[a,b]$ 上有 $4$ 个互异零点，证明存在 $\\zeta\\in(a,b)$ 使 $f'''(\\zeta)=0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「四个零点推出三阶导零点」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -9943,7 +9943,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$，证明存在 $\\xi\\in(0,1)$ 使 $f''(\\xi)+2f'(\\xi)=0$（已知 $f'(0)=f'(1)=0$）"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先核闭连续开可导；「目标含f''与低阶项的高阶辅助构造」关键在于先选择罗尔定理，再推导目标关系。",
+    "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10037,7 +10037,7 @@ const SOP_LIBRARY = [
       "设 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=0,\\,f(1)=1,\\,f'(0)=0$，证明存在 $\\eta\\in(0,1)$ 使 $f''(\\eta)>0$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「多点零值与高阶导数」关键在于先选择拉格朗日中值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择拉格朗日中值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10131,7 +10131,7 @@ const SOP_LIBRARY = [
       "证明当 $x>0$ 时，有不等式 $\\dfrac{x}{1+x}<\\ln(1+x)<x$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「导数有上下界的双边增量估计」关键在于先选择拉格朗日中值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择拉格朗日中值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10225,7 +10225,7 @@ const SOP_LIBRARY = [
       "证明对任意实数 $x,y$，恒有 $|\\sin x-\\sin y|\\le |x-y|$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「导数绝对值有界的差值估计」关键在于先选择拉格朗日中值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择拉格朗日中值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10319,7 +10319,7 @@ const SOP_LIBRARY = [
       "设 $f(x)=\\sqrt{x}$，在 $[1,4]$ 上利用拉格朗日中值定理估计 $|\\sqrt{x_1}-\\sqrt{x_2}|$ 的上界"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「导数无界但局部可估的差值」关键在于先选择拉格朗日中值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择拉格朗日中值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10413,7 +10413,7 @@ const SOP_LIBRARY = [
       "设 $0<a<b$，证明 $\\dfrac{b-a}{b}<\\ln\\dfrac{b}{a}<\\dfrac{b-a}{a}$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「利用差商比较证明对数型不等式」关键在于先选择拉格朗日中值定理，再推导目标关系。",
+    "thinkingAnchor": "先选择拉格朗日中值定理，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10507,7 +10507,7 @@ const SOP_LIBRARY = [
       "证明方程 $x^3+3x-1=0$ 在区间 $(0,1)$ 内有且仅有一个实根"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先核闭连续开可导；「由导数界证明唯一根」关键在于先选择零点定理和单调性，再推导目标关系。",
+    "thinkingAnchor": "先选择零点定理和单调性，再推导目标关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10602,7 +10602,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{1+\\sin x+\\cos x}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「sin与cos混合有理式的半角代换」关键在于先正切半角换元，再计算积分。",
+    "thinkingAnchor": "先正切半角换元，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10697,7 +10697,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{\\sin^3 x}{1+\\cos^2 x}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「只对sin呈特定对称的三角有理式」关键在于先余弦换元，再计算积分。",
+    "thinkingAnchor": "先余弦换元，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10792,7 +10792,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{\\cos^3 x}{\\sin^2 x}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「只对cos呈特定对称的三角有理式」关键在于先正弦换元，再计算积分。",
+    "thinkingAnchor": "先正弦换元，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10889,7 +10889,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先辨凑微分与核心型；「三角商满足齐次结构的代换」关键在于先利用齐次结构，再计算积分。",
+    "thinkingAnchor": "先利用齐次结构，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -10984,7 +10984,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\sqrt{a^2-x^2}\\,dx$（$a>0$）"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「平方根a平方减x平方型积分」关键在于先根式三角换元，再计算积分。",
+    "thinkingAnchor": "先根式三角换元，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11079,7 +11079,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{\\sqrt{x^2+a^2}}\\,dx$（$a>0$）"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先辨凑微分与核心型；「平方根x平方加减a平方型积分」关键在于先利用平方和，再计算积分。",
+    "thinkingAnchor": "先利用平方和，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11174,7 +11174,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{1+\\sqrt{x+1}}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「一次式分式根号的有理化」关键在于先根式整体换元，再计算积分。",
+    "thinkingAnchor": "先根式整体换元，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11269,7 +11269,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{\\sqrt{x}+\\sqrt[3]{x}}\\,dx$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先辨凑微分与核心型；「分数幂混合积分」关键在于先统一分数指数，再计算积分。",
+    "thinkingAnchor": "先统一分数指数，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11364,7 +11364,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{x^3}{x^2+1}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「有理假分式积分」关键在于先先做多项式除法，再计算积分。",
+    "thinkingAnchor": "先做多项式除法，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11459,7 +11459,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{x^2-4}\\,dx$"
     ],
     "difficulty": 1,
-    "thinkingAnchor": "先辨凑微分与核心型；「含互异一次因子的有理积分」关键在于先按简单根裂项，再计算积分。",
+    "thinkingAnchor": "先按简单根裂项，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11553,7 +11553,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{2x+3}{x^2+2x+5}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「一次分子配二次分母的积分」关键在于先拆出分母导数，再计算积分。",
+    "thinkingAnchor": "先拆出分母导数，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11647,7 +11647,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{x(x^2+1)}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「一次因子与二次因子混合分解」关键在于先分开一次和二次因子，再计算积分。",
+    "thinkingAnchor": "先分开一次和二次因子，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11741,7 +11741,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{(x^2+1)^2}\\,dx$"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先辨凑微分与核心型；「不可约二次分母的高次幂积分」关键在于先降低分母幂次，再计算积分。",
+    "thinkingAnchor": "先降低分母幂次，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11835,7 +11835,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{1}{x^2+4x+8}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「二次分母配方后的反正切积分」关键在于先完全平方，再计算积分。",
+    "thinkingAnchor": "先完全平方，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -11929,7 +11929,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\ln x\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「单独对数函数的积分」关键在于先对数分部积分，再计算积分。",
+    "thinkingAnchor": "先对数分部积分，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12023,7 +12023,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int \\dfrac{2x+1}{(x-1)^2}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「含重一次因子的有理积分」关键在于先按重根分解，再计算积分。",
+    "thinkingAnchor": "先按重根分解，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12117,7 +12117,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int x e^{x^2}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「多项式乘复合指数且有凑微分的积分」关键在于先配出内层微分，再计算积分。",
+    "thinkingAnchor": "先配出内层微分，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12211,7 +12211,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int x e^x\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「一次多项式乘指数的积分」关键在于先让多项式求导，再计算积分。",
+    "thinkingAnchor": "先让多项式求导，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12313,7 +12313,7 @@ const SOP_LIBRARY = [
       "计算定积分 $\\int_0^1 x e^{-x}\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「多项式指数定积分的端点简化」关键在于先确定分部顺序，再执行变量代换或分部拆解。",
+    "thinkingAnchor": "先确定分部顺序，再执行变量代换或分部拆解。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12407,7 +12407,7 @@ const SOP_LIBRARY = [
       "求不定积分 $\\int x^2 e^x\\,dx$"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先辨凑微分与核心型；「高次多项式乘指数的反复分部」关键在于先连续两次分部，再计算积分。",
+    "thinkingAnchor": "先连续两次分部，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12501,7 +12501,7 @@ const SOP_LIBRARY = [
       "求由 $y=x^2$、$y=1$ 与 $x=0$（$x\\ge 0$）围成的平面图形绕 $x$ 轴旋转一周所得旋转体体积（用水平薄条柱壳法）"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「以水平薄条作柱壳的体积」关键在于先确定壳高与半径，再计算积分。",
+    "thinkingAnchor": "先确定壳高与半径，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12595,7 +12595,7 @@ const SOP_LIBRARY = [
       "求分段光滑曲线 $y=|x-1|$ 在区间 $[0,3]$ 上的弧长"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「分段光滑曲线的弧长」关键在于先在折点处分段，再计算积分。",
+    "thinkingAnchor": "先在折点处分段，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12689,7 +12689,7 @@ const SOP_LIBRARY = [
       "求由曲线 $y=x$、$y=-x$ 与直线 $x=1$ 围成的区域绕 $x$ 轴旋转一周所得旋转体体积"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「区域跨越水平旋转轴的体积」关键在于先判断截面形状，再计算积分。",
+    "thinkingAnchor": "先判断截面形状，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12783,7 +12783,7 @@ const SOP_LIBRARY = [
       "求摆线 $x=a(t-\\sin t),\\,y=a(1-\\cos t)$（$a>0,\\,0\\le t\\le 2\\pi$）一拱的弧长"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「参数曲线弧长」关键在于先简化速度模长，再计算积分。",
+    "thinkingAnchor": "先简化速度模长，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12885,7 +12885,7 @@ const SOP_LIBRARY = [
       "已知曲线 $y=a x^{3/2}$（$a>0$）在 $x\\in[0,1]$ 上的弧长为 $\\dfrac{14}{9}$，求正数 $a$ 的值"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先画草图定微元；「含参曲线弧长条件反求参数」关键在于先确定弧长对参数的依赖，再选取微元法写出核心微元式。",
+    "thinkingAnchor": "先确定弧长对参数的依赖，再选取微元法写出核心微元式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -12979,7 +12979,7 @@ const SOP_LIBRARY = [
       "一立体底面为圆 $x^2+y^2\\le R^2$，垂直于 $x$ 轴的任意截面均为正方形，求该立体的体积"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「已知平行截面面积的体积」关键在于先用圆弦作正方形边长，再计算积分。",
+    "thinkingAnchor": "先用圆弦作正方形边长，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13073,7 +13073,7 @@ const SOP_LIBRARY = [
       "求曲线 $x=\\dfrac{2}{3}y^{3/2}$ 在 $y\\in[0,3]$ 上的一段弧长"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「显式x关于y的曲线弧长」关键在于先按纵坐标积分，再计算积分。",
+    "thinkingAnchor": "先按纵坐标积分，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13167,7 +13167,7 @@ const SOP_LIBRARY = [
       "求曲线 $y=\\ln(\\cos x)$ 在 $x\\in\\left[0,\\dfrac{\\pi}{4}\\right]$ 上的弧长"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「显式y关于x的曲线弧长」关键在于先化简弧长根式，再计算积分。",
+    "thinkingAnchor": "先化简弧长根式，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13261,7 +13261,7 @@ const SOP_LIBRARY = [
       "求由 $y=x^2$ 与 $y=1$ 围成的平面图形绕直线 $y=1$ 旋转一周所得旋转体的体积"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「绕平移水平轴的旋转体积」关键在于先求到旋转轴的距离，再计算积分。",
+    "thinkingAnchor": "先求到旋转轴的距离，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13355,7 +13355,7 @@ const SOP_LIBRARY = [
       "求由 $y=\\sin x$（$0\\le x\\le\\pi$）与 $x$ 轴围成的图形绕 $y$ 轴旋转一周所得旋转体的体积"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先画草图定微元；「绕竖直轴的旋转体积」关键在于先采用竖直柱壳，再计算积分。",
+    "thinkingAnchor": "先采用竖直柱壳，再计算积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13495,7 +13495,7 @@ const SOP_LIBRARY = [
         "reason": "隐函数的高阶导数，需要对这个结果再求一次导"
       }
     ],
-    "thinkingAnchor": "先辨求导规则与断点；「隐函数的一阶导数」关键在于先确认 y 是 x 的函数，再两边同时对 x 求导。",
+    "thinkingAnchor": "先确认 y 是 x 的函数，再两边同时对 x 求导。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13639,7 +13639,7 @@ const SOP_LIBRARY = [
         "reason": "同类题的另一条路径，往往更快"
       }
     ],
-    "thinkingAnchor": "先定未定式类型；「0/0型的洛必达计算」关键在于先先验证是不是未定式，再分子分母分别求导。",
+    "thinkingAnchor": "先验证是不是未定式，再分子分母分别求导。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13789,7 +13789,7 @@ const SOP_LIBRARY = [
         "reason": "同一道题的另一条路径，用来交叉验证"
       }
     ],
-    "thinkingAnchor": "先定未定式类型；「奇函数组合需三阶展开的极限」关键在于先判断能不能展开，再确定展开阶数。",
+    "thinkingAnchor": "先判断能不能展开，再确定展开阶数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -13917,7 +13917,7 @@ const SOP_LIBRARY = [
       "循环积分（如 $\\int e^x\\sin x\\,dx$）时忘记移项求解"
     ],
     "next": [],
-    "thinkingAnchor": "先辨凑微分与核心型；「一次多项式乘指数的积分」关键在于先选 u 和 dv LIATE 顺，再算 du 和 v。",
+    "thinkingAnchor": "先选 u 和 dvLIATE ，再算 du 和 v。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -14053,7 +14053,7 @@ const SOP_LIBRARY = [
       "忘记舍去负根 $-1$，答案写成两个值"
     ],
     "next": [],
-    "thinkingAnchor": "先判离散或递推结构；「递增且有上界的递推数列」关键在于先先猜极限 再回头证，再证有界 归纳法证明 xₙ < 2。",
+    "thinkingAnchor": "先猜极限再回头证，再证有界归纳法证明 xₙ < 。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -14361,7 +14361,7 @@ const SOP_LIBRARY = [
       "忘记 arcsin 内层需满足 [-1,1] 闭区间限制",
       "解不等式时左右两边漏加 1"
     ],
-    "thinkingAnchor": "盯住「反三角函数复合的定义域」，第一步先锁定反三角函数有界定义域，再解双边不等式。",
+    "thinkingAnchor": "先锁定反三角函数有界定义域，再解双边不等式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -14464,7 +14464,7 @@ const SOP_LIBRARY = [
       "把 f 的定义域直接当成 x 的取值范围",
       "去绝对值不等式漏掉负半支 -1≤x-1"
     ],
-    "thinkingAnchor": "盯住「分段内层复合函数的定义域」，第一步先用内层整体替换原定义域约束，再去绝对值解不等式。",
+    "thinkingAnchor": "先用内层整体替换原定义域约束，再去绝对值解不等式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -14773,7 +14773,7 @@ const SOP_LIBRARY = [
       "未先核验定义域关于原点对称",
       "代入 -x 时符号展开错误"
     ],
-    "thinkingAnchor": "盯住「由和差函数关系判断奇偶性」，第一步先先验定义域关于原点对称，再代入 严格按定义化简。",
+    "thinkingAnchor": "先验定义域关于原点对称，再代入 严格按定义化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -14876,7 +14876,7 @@ const SOP_LIBRARY = [
       "未排除 f(x)≡0 或未证明 f(x)>0 就直接由 f²=1 推出 f=1",
       "忘记先求 f(0)=1"
     ],
-    "thinkingAnchor": "盯住「由乘法型函数方程判断奇偶性」，第一步先先代特殊值 定出，再令 结合偶性 建立方程。",
+    "thinkingAnchor": "先代特殊值 定出，再令 结合偶性 建立方程。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -14979,7 +14979,7 @@ const SOP_LIBRARY = [
       "混淆中心对称与轴对称公式",
       "忘记减去纵坐标偏移量 b"
     ],
-    "thinkingAnchor": "盯住「由中心对称关系判断平移后的奇性」，第一步先将中心对称条件改写为 的关系式，再两式相加验证。",
+    "thinkingAnchor": "先将中心对称条件改写为 的关系，再两式相加验证。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -15082,7 +15082,7 @@ const SOP_LIBRARY = [
       "平移方向写反成 f(x-1)",
       "对称轴算错成 x=2 而非 x=1"
     ],
-    "thinkingAnchor": "盯住「由轴对称关系判断平移后的偶性」，第一步先识别对称轴，再代入 验证。",
+    "thinkingAnchor": "先识别对称轴，再代入 验证。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -15288,7 +15288,7 @@ const SOP_LIBRARY = [
       "误把 1 当成周期忽略负号",
       "把常数函数的任意周期误当最小正周期"
     ],
-    "thinkingAnchor": "盯住「由平移或对称关系求周期」，第一步先连续两次套用递推关系消去负号，再拓展双对称轴推周期口诀。",
+    "thinkingAnchor": "先连续两次套用递推关系消去负号，再拓展双对称轴推周期口诀。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -15494,7 +15494,7 @@ const SOP_LIBRARY = [
       "看到分母有 x 就误判在 (0,1) 上无界",
       "未检查两端点单侧极限是否有限"
     ],
-    "thinkingAnchor": "盯住「有限区间开端点附近的有界性」，第一步先连续函数在有限开区间有界的充要判，再下结论并用不等式复核。",
+    "thinkingAnchor": "先连续函数在有限开区间有界的充，再下结论并用不等式复核。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -15597,7 +15597,7 @@ const SOP_LIBRARY = [
       "只看无穷远极限忽略了有限区间内部奇点",
       "找不到显式上界 M"
     ],
-    "thinkingAnchor": "盯住「无界区间函数的有界性」，第一步先先验有限处连续 再查 极限，再用均值不等式给出精确界。",
+    "thinkingAnchor": "先验有限处连续再查 极限，再用均值不等式给出精确界。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -15700,7 +15700,7 @@ const SOP_LIBRARY = [
       "把无界函数直接等同于无穷大量",
       "未构造具体子列就下结论"
     ],
-    "thinkingAnchor": "盯住「振荡函数乘增长因子的有界性」，第一步先取子列 证无界，再取另一子列 证不是无穷大。",
+    "thinkingAnchor": "先取子列 证无界，再取另一子列 证不是无穷大。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -15803,7 +15803,7 @@ const SOP_LIBRARY = [
       "误把函数极限存在当成能推出全局有界",
       "混淆数列收敛的全局有界与函数极限的局部有界"
     ],
-    "thinkingAnchor": "盯住「由极限存在推导局部有界性」，第一步先按极限定义取 推出局部有界，再用反例排除“全局有界”与“含点 。",
+    "thinkingAnchor": "先按极限定义取 推出局部有界，再用反例排除“全局有界”与“含。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16009,7 +16009,7 @@ const SOP_LIBRARY = [
       "分母趋零时未先验 0/0 型条件",
       "极限与函数值未联立相等"
     ],
-    "thinkingAnchor": "盯住「分式型分支连续定参」，第一步先列出分式极限等于函数值条件，再用等价无穷小求左端极限。",
+    "thinkingAnchor": "先列出分式极限等于函数值条件，再用等价无穷小求左端极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16112,7 +16112,7 @@ const SOP_LIBRARY = [
       "漏乘指数系数 2 错算成 e",
       "未分左右极限直接混算"
     ],
-    "thinkingAnchor": "盯住「指数幂型分支连续定参」，第一步先区分 与 两支极限，再计算右极限。",
+    "thinkingAnchor": "先区分 与 两支极限，再计算右极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16215,7 +16215,7 @@ const SOP_LIBRARY = [
       "漏掉其中一个连接点的连续条件",
       "左右极限代入表达式搞错分支"
     ],
-    "thinkingAnchor": "盯住「多个连接点联合连续定参」，第一步先找出全部 个连接点 与，再在两连接点分别列连续方程。",
+    "thinkingAnchor": "先找出全部 个连接点 与，再在两连接点分别列连续方程。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16421,7 +16421,7 @@ const SOP_LIBRARY = [
       "看到 1/x 就直接误判成无穷间断点",
       "忘记分左右极限计算 arctan(±∞)"
     ],
-    "thinkingAnchor": "盯住「跳跃间断点识别」，第一步先识别 为无定义点 且 左右异号，再分别计算左右极限。",
+    "thinkingAnchor": "先识别 为无定义点且 左右异号，再分别计算左右极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16524,7 +16524,7 @@ const SOP_LIBRARY = [
       "因左极限等于 0 而误判为跳跃间断点",
       "忘记 e^{-∞}=0 而错写成无穷"
     ],
-    "thinkingAnchor": "盯住「无穷间断点识别」，第一步先分左右极限计算 与，再按第二类无穷间断点定义定型。",
+    "thinkingAnchor": "先分左右极限计算 与，再按第二类无穷间断点定义定型。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16627,7 +16627,7 @@ const SOP_LIBRARY = [
       "把 sin(1/x) 误判为无穷间断点或可去间断点",
       "未说明函数有界且在 [-1,1] 间振荡"
     ],
-    "thinkingAnchor": "盯住「振荡间断点识别」，第一步先考察 时的行为并取两列趋零点，再排除无穷间断点 锁定振荡间断点。",
+    "thinkingAnchor": "先考察 时的行为并取两列趋零点，再排除无穷间断点锁定振荡间断点。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16730,7 +16730,7 @@ const SOP_LIBRARY = [
       "误以为 |f(x)| 连续就能反推 f(x) 连续",
       "忘记给反例说明逆命题不成立"
     ],
-    "thinkingAnchor": "盯住「绝对值内部连续时的连续性判断」，第一步先用绝对值三角不等式证明连续，再举反例说明逆命题不成立。",
+    "thinkingAnchor": "先用绝对值三角不等式证明连续，再举反例说明逆命题不成立。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16833,7 +16833,7 @@ const SOP_LIBRARY = [
       "误以为任何跳跃函数加绝对值都连续",
       "未分别计算左右极限的绝对值"
     ],
-    "thinkingAnchor": "盯住「绝对值消除跳跃的连续性判断」，第一步先检查 在 两侧取值，再检查 在 两侧取值。",
+    "thinkingAnchor": "先检查 在 两侧取值，再检查 在 两侧取值。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -16936,7 +16936,7 @@ const SOP_LIBRARY = [
       "未展开分段直接误判含 sgn(x) 就一定不连续",
       "忘记核对 x<0 时 |x|=-x"
     ],
-    "thinkingAnchor": "盯住「绝对值与符号函数乘积的连续性」，第一步先写出符号函数 的分段定义，再分三段化简。",
+    "thinkingAnchor": "先写出符号函数 的分段定义，再分三段化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17039,7 +17039,7 @@ const SOP_LIBRARY = [
       "漏判 x=1 为可去间断点",
       "在 x=0 处未分左右去绝对值"
     ],
-    "thinkingAnchor": "盯住「含绝对值分母的连续与间断判定」，第一步先找出全部无定义点 与，再分别计算 的左右极限。",
+    "thinkingAnchor": "先找出全部无定义点 与，再分别计算 的左右极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17142,7 +17142,7 @@ const SOP_LIBRARY = [
       "未分 |x|<1、|x|=1、|x|>1 三支讨论",
       "未核对分界点左右极限就盲判间断"
     ],
-    "thinkingAnchor": "盯住「指数型分段极限决定间断点」，第一步先按底数 与 的大小分三支求极限，再检查分界点 与 的左右极限。",
+    "thinkingAnchor": "先按底数 与 的大小分三支求极，再检查分界点 与 的左右极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17245,7 +17245,7 @@ const SOP_LIBRARY = [
       "误以为复合函数连续必推内外函数都连续",
       "忽略常数函数退化反例"
     ],
-    "thinkingAnchor": "盯住「复合函数连续性的条件辨析」，第一步先正向定理 内外均连续必推复合连续，再反向辨析 外层不连续时举反例。",
+    "thinkingAnchor": "先正向定理内外均连续必推复合连，再反向辨析外层不连续时举反例。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17348,7 +17348,7 @@ const SOP_LIBRARY = [
       "混淆有界与取到最值",
       "漏掉开区间或间断反例"
     ],
-    "thinkingAnchor": "盯住「闭区间连续函数的最值存在性」，第一步先陈述闭区间最值定理的两大硬前提，再分别构造最简反例破坏两大前提。",
+    "thinkingAnchor": "先陈述闭区间最值定理的两大硬前，再分别构造最简反例破坏两大前提。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17451,7 +17451,7 @@ const SOP_LIBRARY = [
       "漏写最值定理先给出 m 和 M",
       "忘记核对系数非负且和为 1"
     ],
-    "thinkingAnchor": "盯住「利用介值定理证明取值」，第一步先由闭区间连续得最值，再对加权平均作双边放缩。",
+    "thinkingAnchor": "先由闭区间连续得最值，再对加权平均作双边放缩。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17554,7 +17554,7 @@ const SOP_LIBRARY = [
       "未声明在闭区间 [1,2] 上连续",
       "端点值算错符号"
     ],
-    "thinkingAnchor": "盯住「利用零点定理证明方程有根」，第一步先将方程移项归零构造连续函数，再计算两端点函数值并验证异号。",
+    "thinkingAnchor": "先将方程移项归零构造连续函数，再计算两端点函数值并验证异号。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17657,7 +17657,7 @@ const SOP_LIBRARY = [
       "忘记单独讨论 g(0)=0 的边界情形",
       "构造辅助函数区间错写成 [0,1] 导致 x+1/2 越界"
     ],
-    "thinkingAnchor": "盯住「函数方程约束下的连续与取值」，第一步先按步长 构造差值辅助函数，再计算两端点并利用 发现互为相反数。",
+    "thinkingAnchor": "先按步长 构造差值辅助函数，再计算两端点并利用 发现互为相。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17765,7 +17765,7 @@ const SOP_LIBRARY = [
       "右端积分下限误取 0 导致积分发散",
       "直接把 1/k 逐项取极限得 0"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「积分夹逼型求和极限」关键在于先识别单调函数离散和 构造积分双边，再累加 到 得显式上下界。",
+    "thinkingAnchor": "先识别单调函数离散和构造积分双，再累加 到 得显式上下界。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17872,7 +17872,7 @@ const SOP_LIBRARY = [
       "忘记单独检验首项 x_1=1 不在区间内而错写对一切 n≥1 成立",
       "未验证迭代函数 g(x) 在区间上的值域仍落回原区间"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「递推数列的区间不变性」关键在于先算前两项并锁定不变区间，再用均值不等式证下界。",
+    "thinkingAnchor": "先算前两项并锁定不变区间，再用均值不等式证下界。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -17979,7 +17979,7 @@ const SOP_LIBRARY = [
       "未证收敛就直接两边取极限",
       "未按保号性说明舍去负根 -2"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「递增且有上界的递推数列」关键在于先先解不动点预判上界 并用归纳法证，再利用 证严格单调递增。",
+    "thinkingAnchor": "先解不动点预判上界 并用归纳法，再利用 证严格单调递增。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18086,7 +18086,7 @@ const SOP_LIBRARY = [
       "未证下界就直接写单调递减收敛",
       "忘记舍去负根 -√2"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「递减且有下界的递推数列」关键在于先用均值不等式证有下界，再作差证单调递减。",
+    "thinkingAnchor": "先用均值不等式证有下界，再作差证单调递减。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18193,7 +18193,7 @@ const SOP_LIBRARY = [
       "未按初值与不动点 √3 的相对大小分类讨论单调方向",
       "误以为单调方向改变会导致极限不同"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「初值决定单调方向的递推数列」关键在于先求正不动点并分析迭代函数单调性，再按 与 大小分三支定单调与有界。",
+    "thinkingAnchor": "先求正不动点并分析迭代函数单调，再按 与 大小分三支定单调与有。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18300,7 +18300,7 @@ const SOP_LIBRARY = [
       "解出两个正不动点 1 和 3 后不知道如何舍去 3",
       "只证了 x_n>0 而未利用单调递减得出 A≤x_1=3/2"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「有多个不动点的递推极限筛选」关键在于先先解不动点方程 发现两个正不动点，再用归纳法锁定精确界。",
+    "thinkingAnchor": "先解不动点方程发现两个正不动点，再用归纳法锁定精确界。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18407,7 +18407,7 @@ const SOP_LIBRARY = [
       "只证 |g'(ξ)|<1 而未给出严格小于 1 的常数压缩比 q",
       "对交错振荡数列强行套用单调有界准则"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「递推数列的压缩估计」关键在于先识别振荡递推 非单调 先求唯一正，再先锁定下界 以防导数逼近。",
+    "thinkingAnchor": "先识别振荡递推非单调先求唯一正，再锁定下界 以防导数逼近。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18514,7 +18514,7 @@ const SOP_LIBRARY = [
       "只证奇偶子列各自收敛却忘记验证两子列极限相等",
       "忘记证明两步复合函数 h(x)=g(g(x)) 单调递增"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「双子列收敛与原数列收敛」关键在于先识别递减迭代 构造两步复合递增函，再证奇数子列 递增有上界 偶数子列。",
+    "thinkingAnchor": "先识别递减迭代构造两步复合递增，再证奇数子列 递增有上界偶数子。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18621,7 +18621,7 @@ const SOP_LIBRARY = [
       "展开阶数不够（只展开到一阶）导致算出 0/0",
       "忘记检查数列递减方向导致漏掉负号"
     ],
-    "thinkingAnchor": "先判离散或递推结构；「递推数列误差的比例极限」关键在于先确认归零趋势与保号性，再将递推式 按 展开到首个非零误差。",
+    "thinkingAnchor": "先确认归零趋势与保号性，再将递推式 按 展开到首个非零。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -18929,7 +18929,7 @@ const SOP_LIBRARY = [
       "对 x≠0 表达式直接求导取极限来判 f'(0)，漏掉 1<p≤2 区间",
       "混淆 p>1 可导与 p>2 导函数连续"
     ],
-    "thinkingAnchor": "按「含振荡项的原点可导性」路径拆解：先先由极限归零定连续范围，再再按导数定义定可导范围。",
+    "thinkingAnchor": "先由极限归零定连续范围，再再按导数定义定可导范围。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19032,7 +19032,7 @@ const SOP_LIBRARY = [
       "忘记先用可导必连续确定 b=0",
       "未用左右导数定义验证"
     ],
-    "thinkingAnchor": "按「常规初等分支连接点的一阶可导定参」路径拆解：先第一步必先用“可导必连续”定出，再第二步用左右导数相等定出。",
+    "thinkingAnchor": "先第一步必先用“可导必连续”定，再第二步用左右导数相等定出。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19135,7 +19135,7 @@ const SOP_LIBRARY = [
       "把 a>1 错写成 a≥1",
       "用导函数极限代替右导数定义"
     ],
-    "thinkingAnchor": "按「振荡分支连接点的可导定参」路径拆解：先先用连续性锁定，再再用右导数存在且等于左导数 定参。",
+    "thinkingAnchor": "先用连续性锁定，再再用右导数存在且等于左导数 。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19238,7 +19238,7 @@ const SOP_LIBRARY = [
       "跳过连续和一阶可导直接令二阶导相等",
       "二阶导对接未用一阶导差商定义"
     ],
-    "thinkingAnchor": "按「分段函数二阶可导定参」路径拆解：先阶梯式推进 连续 一阶可导 二阶，再对一阶导函数在 用定义求左右二阶。",
+    "thinkingAnchor": "先阶梯式推进连续 一阶可导 二，再对一阶导函数在 用定义求左右。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19341,7 +19341,7 @@ const SOP_LIBRARY = [
       "漏列某个连接点的连续方程",
       "混淆左右导数对应的分段"
     ],
-    "thinkingAnchor": "按「多连接点的联合可导定参」路径拆解：先先在 处用连续 + 可导定，再再在 处用连续 + 可导定。",
+    "thinkingAnchor": "先在 处用连续 + 可导定，再再在 处用连续 + 可导定。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19444,7 +19444,7 @@ const SOP_LIBRARY = [
       "只检查了 x=1 漏掉 x=-1",
       "未分左右去绝对值"
     ],
-    "thinkingAnchor": "按「内部函数简单零点处绝对值不可导」路径拆解：先判别口诀 若 且 则 在 必不可，再按左右导数定义严格验证。",
+    "thinkingAnchor": "先判别口诀若 且 则 在 必不，再按左右导数定义严格验证。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19547,7 +19547,7 @@ const SOP_LIBRARY = [
       "见到绝对值零点就盲目判不可导",
       "未验证 g'(0)=0 条件"
     ],
-    "thinkingAnchor": "按「内部可导且导数为零时绝对值可导」路径拆解：先核验“双重条件” 且，再用导数定义严格证明。",
+    "thinkingAnchor": "先核验“双重条件” 且，再用导数定义严格证明。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19650,7 +19650,7 @@ const SOP_LIBRARY = [
       "未区分 x=1 有消零因子而 x=-1 没有",
       "直接对绝对值求导导致逻辑错误"
     ],
-    "thinkingAnchor": "按「绝对值乘消零因子的可导性」路径拆解：先用消零因子定理速判，再用左右导数定义严格验证两点。",
+    "thinkingAnchor": "先用消零因子定理速判，再用左右导数定义严格验证两点。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19753,7 +19753,7 @@ const SOP_LIBRARY = [
       "误以为两项都不可导则其和必不可导",
       "提取 |x-1| 时忘记保留因子 (x+1)"
     ],
-    "thinkingAnchor": "按「两个绝对值项尖点相消的可导性」路径拆解：先分左右去绝对值写出 附近的表达式，再令绝对值前的系数在 处为零。",
+    "thinkingAnchor": "先分左右去绝对值写出 附近的表，再令绝对值前的系数在 处为零。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19856,7 +19856,7 @@ const SOP_LIBRARY = [
       "误以为可导就一定推出导函数连续",
       "忘记 f'(x) 不可能有第一类间断点"
     ],
-    "thinkingAnchor": "按「连续、可导与导函数连续的关系」路径拆解：先写出严格单向蕴含链，再牢记两个经典逆命题反例。",
+    "thinkingAnchor": "先写出严格单向蕴含链，再牢记两个经典逆命题反例。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -19959,7 +19959,7 @@ const SOP_LIBRARY = [
       "漏乘最内层导数 2x",
       "外层求导时误把内层一并求导"
     ],
-    "thinkingAnchor": "按「复合函数的一阶导数」路径拆解：先由外向内拆清三层复合结构，再逐层套用链式法则连乘。",
+    "thinkingAnchor": "先由外向内拆清三层复合结构，再逐层套用链式法则连乘。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20062,7 +20062,7 @@ const SOP_LIBRARY = [
       "误把反函数二阶导写成 1/f''(x)",
       "对 y 求导时忘记再乘 dx/dy=1/f'(x) 导致分母漏成平方"
     ],
-    "thinkingAnchor": "按「反函数的一阶与二阶导数」路径拆解：先一阶反函数导数 互为倒数，再二阶反函数导数 对 求导必须乘链。",
+    "thinkingAnchor": "先一阶反函数导数互为倒数，再二阶反函数导数对 求导必须乘。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20371,7 +20371,7 @@ const SOP_LIBRARY = [
       "分子分母颠倒写成 x'(t)/y'(t)",
       "未检查 x'(t)≠0"
     ],
-    "thinkingAnchor": "按「常规参数点的一阶导数」路径拆解：先分别求 与，再套参数一阶导公式。",
+    "thinkingAnchor": "先分别求 与，再套参数一阶导公式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20474,7 +20474,7 @@ const SOP_LIBRARY = [
       "把参数二阶导错算成 y''(t)/x''(t)",
       "对 t 求导后忘记再除以 x'(t)"
     ],
-    "thinkingAnchor": "按「参数曲线的二阶导数」路径拆解：先先求一阶导，再对 求导后**务必再除以 **。",
+    "thinkingAnchor": "先求一阶导，再对 求导后务必再除以。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20577,7 +20577,7 @@ const SOP_LIBRARY = [
       "遇到 0/0 直接判定无切线",
       "忘记求切点坐标 (0,0)"
     ],
-    "thinkingAnchor": "按「参数速度同时为零处的切线」路径拆解：先识别奇点 且，再计算 时的斜率极限。",
+    "thinkingAnchor": "先识别奇点 且，再计算 时的斜率极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20680,7 +20680,7 @@ const SOP_LIBRARY = [
       "把竖直切线条件与水平切线条件记反",
       "未检查另一分量导数非零"
     ],
-    "thinkingAnchor": "按「参数方程竖直切线判断」路径拆解：先竖直切线判据 且，再水平切线判据 且。",
+    "thinkingAnchor": "先竖直切线判据 且，再水平切线判据 且。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20886,7 +20886,7 @@ const SOP_LIBRARY = [
       "商求导分子减号写成加号或顺序写反",
       "合并多项式同类项时符号出错"
     ],
-    "thinkingAnchor": "按「乘积与商的导数」路径拆解：先先套商的求导法则，再提取公因式 展开合并分子。",
+    "thinkingAnchor": "先套商的求导法则，再提取公因式 展开合并分子。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -20989,7 +20989,7 @@ const SOP_LIBRARY = [
       "未反解内层分界点 x-1=0",
       "未单独核验分界点 x=1 的左右导数"
     ],
-    "thinkingAnchor": "按「分段复合函数的求导」路径拆解：先先按内层 定位新分界点，再分段求导并单独核验分界点 的左右。",
+    "thinkingAnchor": "先按内层 定位新分界点，再分段求导并单独核验分界点 的。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21092,7 +21092,7 @@ const SOP_LIBRARY = [
       "把 g'(5) 误当成 f'(5)",
       "遇到 f(a-x) 时漏乘内层导数 -1"
     ],
-    "thinkingAnchor": "按「平移函数关系的点导数」路径拆解：先由链式法则写出，再代入 精准对齐自变量。",
+    "thinkingAnchor": "先由链式法则写出，再代入 精准对齐自变量。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21195,7 +21195,7 @@ const SOP_LIBRARY = [
       "漏乘缩放系数 2",
       "混淆 f'(2x-1) 与 [f(2x-1)]'"
     ],
-    "thinkingAnchor": "按「缩放函数关系的点导数」路径拆解：先链式法则必乘缩放系数，再代入 对齐已知点。",
+    "thinkingAnchor": "先链式法则必乘缩放系数，再代入 对齐已知点。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21298,7 +21298,7 @@ const SOP_LIBRARY = [
       "把 f'(f(1)) 误算成 f'(1)",
       "嵌套链式法则漏乘内层导数"
     ],
-    "thinkingAnchor": "按「嵌套复合关系的点导数」路径拆解：先套用两层嵌套链式法则，再代入 逐层替换已知值。",
+    "thinkingAnchor": "先套用两层嵌套链式法则，再代入 逐层替换已知值。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21401,7 +21401,7 @@ const SOP_LIBRARY = [
       "对 f(-x) 求导漏乘 -1 写成 +f'(-x)",
       "联立方程消元时漏乘系数 2"
     ],
-    "thinkingAnchor": "按「含导数的代数恒等式求点导数」路径拆解：先先消去 求出显式 或直接求导联立，再求导并代入。",
+    "thinkingAnchor": "先消去 求出显式 或直接求导联，再求导并代入。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21504,7 +21504,7 @@ const SOP_LIBRARY = [
       "误以为奇函数的导数还是奇函数而错加负号",
       "周期变换算错步数"
     ],
-    "thinkingAnchor": "按「周期、奇偶条件下导数的求值」路径拆解：先牢记两大求导保/变性规律，再利用周期与偶性把 化归到。",
+    "thinkingAnchor": "先牢记两大求导保/变性规律，再利用周期与偶性把 化归到。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21710,7 +21710,7 @@ const SOP_LIBRARY = [
       "未裂项直接硬求导找不出规律",
       "公式分母幂次错写成 n 而非 n+1"
     ],
-    "thinkingAnchor": "按「有理函数的n阶导数」路径拆解：先先部分分式裂项成一次分式之和，再逐项套用一次分式 阶导公式。",
+    "thinkingAnchor": "先部分分式裂项成一次分式之和，再逐项套用一次分式 阶导公式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -21916,7 +21916,7 @@ const SOP_LIBRARY = [
       "第二项相位漏减 π/2",
       "漏写组合数系数 n"
     ],
-    "thinkingAnchor": "按「多项式乘三角函数的n阶导数」路径拆解：先令 套莱布尼茨公式，再代入莱布尼茨公式并整理。",
+    "thinkingAnchor": "先令 套莱布尼茨公式，再代入莱布尼茨公式并整理。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22019,7 +22019,7 @@ const SOP_LIBRARY = [
       "忘记把 x^n 的泰勒系数乘以 n!",
       "漏算 x² 乘以 x^8/8! 这一项"
     ],
-    "thinkingAnchor": "按「指数乘多项式的指定点高阶导数」路径拆解：先方法一 麦克劳林级数系数法 秒杀，再乘以 秒出答案。",
+    "thinkingAnchor": "先方法一麦克劳林级数系数法秒杀，再乘以 秒出答案。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22122,7 +22122,7 @@ const SOP_LIBRARY = [
       "忘记乘 6! 直接答 -1/6",
       "硬求 6 阶导导致计算崩溃"
     ],
-    "thinkingAnchor": "按「三角函数复合幂的指定点高阶导数」路径拆解：先用麦克劳林展开直接读 系数，再读出 系数 并乘。",
+    "thinkingAnchor": "先用麦克劳林展开直接读 系数，再读出 系数 并乘。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22225,7 +22225,7 @@ const SOP_LIBRARY = [
       "把 ln(1+u) 展开式分母错写成 2! 或 3!",
       "忘记乘以 4!"
     ],
-    "thinkingAnchor": "按「对数或有理函数的指定点高阶导数」路径拆解：先套用 注意分母无阶乘，再读出 并乘。",
+    "thinkingAnchor": "先套用 注意分母无阶乘，再读出 并乘。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22328,7 +22328,7 @@ const SOP_LIBRARY = [
       "未移位 t=x-1 强行在 0 点展开",
       "符号 (-1)^{n-1} 搞成 (-1)^n"
     ],
-    "thinkingAnchor": "按「非零展开点的高阶导数」路径拆解：先令 移位到原点展开，再读出 系数 并乘。",
+    "thinkingAnchor": "先令 移位到原点展开，再读出 系数 并乘。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22431,7 +22431,7 @@ const SOP_LIBRARY = [
       "求二阶导时漏掉乘积求导产生的一倍 e^y y'",
       "忘记先求 y(0)=1 与 y'(0)=e"
     ],
-    "thinkingAnchor": "按「由隐式关系求点处高阶导数」路径拆解：先先代 得 再求一阶导得，再再求一次导并代入。",
+    "thinkingAnchor": "先代 得 再求一阶导得，再再求一次导并代入。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22534,7 +22534,7 @@ const SOP_LIBRARY = [
       "混淆函数增量 Δy 与微分 dy",
       "误以为 Δy-dy 一定是 0"
     ],
-    "thinkingAnchor": "按「微分与函数增量的比较」路径拆解：先分别按定义计算 与，再求差并验证高阶无穷小关系。",
+    "thinkingAnchor": "先分别按定义计算 与，再求差并验证高阶无穷小关系。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22637,7 +22637,7 @@ const SOP_LIBRARY = [
       "法线斜率漏加负号错写成 1/k",
       "未核验给定点是否为切点"
     ],
-    "thinkingAnchor": "按「切线与法线方程」路径拆解：先先核验点 确在曲线上并求切线斜率，再写出切线方程与法线方程 斜率负倒。",
+    "thinkingAnchor": "先核验点 确在曲线上并求切线斜，再写出切线方程与法线方程斜率负。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -22740,7 +22740,7 @@ const SOP_LIBRARY = [
       "忘记乘导数 f'(x_0)=1/3",
       "误差阶错写成 O(Δx)"
     ],
-    "thinkingAnchor": "按「微分近似与误差阶」路径拆解：先选基点 与增量，再代入计算近似值。",
+    "thinkingAnchor": "先选基点 与增量，再代入计算近似值。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26145,7 +26145,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 [0,1] 上连续，在 (0,1) 内可导，且 f(0)=0，f(1)=1，证明存在 \\xi\\in(0,1) 使 f'(\\xi)=2\\xi"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「零点定理与中值定理联合」关键在于先构造辅助函数，再核验闭连续与开可导。",
+    "thinkingAnchor": "先构造辅助函数，再核验闭连续与开可导。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26250,7 +26250,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 [0,1] 上二阶可导，f(0)=f(1)=0 且 \\min_{x\\in[0,1]} f(x)=-1，证明存在 \\xi\\in(0,1) 使 f''(\\xi)\\ge 8"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先核闭连续开可导；「展开到二阶的局部上界或下界」关键在于先定位最值点与费马条件，再在最值点展开到二阶。",
+    "thinkingAnchor": "先定位最值点与费马条件，再在最值点展开到二阶。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26354,7 +26354,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 [-1,1] 上三阶可导，f(-1)=0, f(1)=2, f'(0)=0，证明存在 \\xi\\in(-1,1) 使 f'''(\\xi)\\ge 3"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先核闭连续开可导；「展开到三阶的奇次余项估计」关键在于先选取对称中心为展开点，再写出三阶泰勒展开式。",
+    "thinkingAnchor": "先选取对称中心为展开点，再写出三阶泰勒展开式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26446,7 +26446,7 @@ const SOP_LIBRARY = [
       "证明：当 x>0 时，x-\\frac{x^2}{2} < \\ln(1+x) < x"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「带拉格朗日余项的区间不等式」关键在于先确定目标函数与展开点，再求一阶与二阶导数。",
+    "thinkingAnchor": "先确定目标函数与展开点，再求一阶与二阶导数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26538,7 +26538,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 [0,1] 上二阶可导且 |f''(x)|\\le M，证明 \\left|f'(x)-f(1)+f(0)\\right|\\le M"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先核闭连续开可导；「参数消去低阶项的泰勒不等式」关键在于先选定任意点 x 为展开中心，再写出两端点的二阶展开。",
+    "thinkingAnchor": "先选定任意点 x 为展开中心，再写出两端点的二阶展开。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26631,7 +26631,7 @@ const SOP_LIBRARY = [
       "用三阶泰勒公式近似计算 \\sin 18^\\circ，并估计其截断误差"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「泰勒公式估计函数值误差」关键在于先角度化为弧度并选展开点，再写出近似多项式与余项。",
+    "thinkingAnchor": "先角度化为弧度并选展开点，再写出近似多项式与余项。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26724,7 +26724,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 (a,b) 内满足 f''(x)>0，证明对任意 x_1,x_2\\in(a,b) 有 f\\left(\\frac{x_1+x_2}{2}\\right) \\le \\frac{f(x_1)+f(x_2)}{2}"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「由二阶导数符号证明弦线不等式」关键在于先令中点为展开中心，再写出两侧的二阶泰勒展开。",
+    "thinkingAnchor": "先令中点为展开中心，再写出两侧的二阶泰勒展开。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26816,7 +26816,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 [0,+\\infty) 上二阶可导，f(0)=0 且 f''(x)>0，证明对任意 0<a<b 有 \\frac{f(a)}{a} < \\frac{f(b)}{b}"
     ],
     "difficulty": 2,
-    "thinkingAnchor": "先核闭连续开可导；「导数单调性推出差商比较」关键在于先构造商函数或转化割线斜率，再求导并应用拉格朗日中值定理。",
+    "thinkingAnchor": "先构造商函数或转化割线斜率，再求导并应用拉格朗日中值定理。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -26908,7 +26908,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 [0,1] 上连续、(0,1) 内可导，f(0)=0, f(1)=1，证明存在不同的 \\xi,\\eta\\in(0,1) 使 \\frac{1}{f'(\\xi)}+\\frac{1}{f'(\\eta)}=2"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先核闭连续开可导；「含两个不同中间点的存在性」关键在于先由介值定理拆分出分点 c，再在两段分别应用拉格朗日中值定理。",
+    "thinkingAnchor": "先由介值定理拆分出分点 c，再在两段分别应用拉格朗日中值定。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27001,7 +27001,7 @@ const SOP_LIBRARY = [
       "设 f(x) 在 (a,b) 内可导，且 \\lim_{x\\to a^+}f(x)=\\lim_{x\\to b^-}f(x)=+\\infty，证明存在 \\xi\\in(a,b) 使 f'(\\xi)=0"
     ],
     "difficulty": 3,
-    "thinkingAnchor": "先核闭连续开可导；「由边界极限构造内部极值」关键在于先取参考点并定量化边界极限，再在闭子区间定位全局最小值。",
+    "thinkingAnchor": "先取参考点并定量化边界极限，再在闭子区间定位全局最小值。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27108,7 +27108,7 @@ const SOP_LIBRARY = [
       "未判断真数正负就随意去掉绝对值",
       "结果漏写任意常数 +C"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「凑微分的对数型积分」关键在于先识别“分子恰好是分母导数”信号，再凑微分直接积分。",
+    "thinkingAnchor": "先识别“分子恰好是分母导数”信，再凑微分直接积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27215,7 +27215,7 @@ const SOP_LIBRARY = [
       "凑微分 d(1+x^2) 时忘记在积分号前乘 1/2",
       "幂次加 1 后系数 2/3 算错"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「凑微分的幂函数型积分」关键在于先观察内层导数并补齐常数系数，再套用幂函数基本积分公式。",
+    "thinkingAnchor": "先观察内层导数并补齐常数系数，再套用幂函数基本积分公式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27317,7 +27317,7 @@ const SOP_LIBRARY = [
       "忘记除以线性系数 3",
       "把 cos 的积分错写成 -sin"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「线性换元的基本积分」关键在于先识别线性内层 提出系数倒数，再套用三角基本积分公式。",
+    "thinkingAnchor": "先识别线性内层 提出系数倒数，再套用三角基本积分公式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27419,7 +27419,7 @@ const SOP_LIBRARY = [
       "记错 1+tan²x=sec²x 的符号写成 1-sec²x",
       "忘记加上任意常数 +C"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「三角恒等变换型积分」关键在于先用恒等式 化为基本积分表项，再逐项套基本公式积分。",
+    "thinkingAnchor": "先用恒等式 化为基本积分表项，再逐项套基本公式积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27521,7 +27521,7 @@ const SOP_LIBRARY = [
       "凑 d(cos x) 时漏掉负号",
       "去括号时忘记把负号乘进第二项"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「正弦余弦奇次幂积分」关键在于先奇次幂核心技巧 拆出一个 凑进，再对 按多项式逐项积分。",
+    "thinkingAnchor": "先奇次幂核心技巧拆出一个 凑进，再对 按多项式逐项积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27623,7 +27623,7 @@ const SOP_LIBRARY = [
       "积分 cos 2x 时漏除以 2 导致系数写成 1/2 而非 1/4",
       "把 cos²x 和 sin²x 的降幂加减号记反"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「正弦余弦偶次幂积分」关键在于先偶次幂核心技巧 用倍角降幂公式化，再线性换元逐项积分。",
+    "thinkingAnchor": "先偶次幂核心技巧用倍角降幂公式，再线性换元逐项积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27725,7 +27725,7 @@ const SOP_LIBRARY = [
       "把 $\\sec^2 x$ 换入 $du$ 后又保留一份，会重复计算。",
       "积分常数可以吸收 $-1/4$，但不能吸收依赖 $x$ 的项。"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「正切正割幂型积分」关键在于先选换元时先看剩下的因子，再按幂函数积分并还原。",
+    "thinkingAnchor": "先选换元时先看剩下的因子，再按幂函数积分并还原。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27832,7 +27832,7 @@ const SOP_LIBRARY = [
       "按习惯把多项式 x² 选作 u 而把 ln x 放进 dv",
       "最后一项系数 1/9 错算成 1/3"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「幂函数乘对数的积分」关键在于先按“反对幂指三”选，再套分部积分公式并化简剩余积分。",
+    "thinkingAnchor": "先按“反对幂指三”选，再套分部积分公式并化简剩余积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -27934,7 +27934,7 @@ const SOP_LIBRARY = [
       "凑 d(1+x²) 时漏掉系数 1/2",
       "忘记把 1·dx 当作 dv 启动分部积分"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「单独反三角函数的积分」关键在于先单独反三角函数技巧 令，再对剩余有理分式凑微分求对数。",
+    "thinkingAnchor": "先单独反三角函数技巧令，再对剩余有理分式凑微分求对数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -28036,7 +28036,7 @@ const SOP_LIBRARY = [
       "把 x 选作 u 而把 arctan x 放进 dv",
       "假分式 x²/(1+x²) 拆项时加减号出错"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「多项式乘反三角函数的积分」关键在于先巧妙选原函数 凑 抵消分母，再直接积出常数。",
+    "thinkingAnchor": "先巧妙选原函数 凑 抵消分母，再直接积出常数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -28143,7 +28143,7 @@ const SOP_LIBRARY = [
       "两次分部改变 u 与 dv 的角色导致退回恒等式 I=I",
       "移项合并 2I 时忘记最后除以 2 或漏加 +C"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「指数乘三角的循环分部积分」关键在于先设 第一次分部 选，再同方向第二次分部 复现原积分。",
+    "thinkingAnchor": "先设 第一次分部选，再同方向第二次分部复现原积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -28245,7 +28245,7 @@ const SOP_LIBRARY = [
       "未检验分段点是否存在跳跃间断点就盲目强拼原函数",
       "两段积分直接共用同一个常数 C 导致原函数在分界点断开"
     ],
-    "thinkingAnchor": "先辨凑微分与核心型；「分段函数的连续原函数拼接」关键在于先核对连接点，再检查导数的介值性。",
+    "thinkingAnchor": "先核对连接点，再检查导数的介值性。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -32920,7 +32920,7 @@ const SOP_LIBRARY = [
       "上下边界减反导致面积为负",
       "偶函数折半到 [0,1] 时忘记乘 2"
     ],
-    "thinkingAnchor": "先画草图定微元；「直角坐标下两曲线围成面积」关键在于先联立曲线求全部交点，再判别上下边界并利用偶函数对称性。",
+    "thinkingAnchor": "先联立曲线求全部交点，再判别上下边界并利用偶函数对称。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33027,7 +33027,7 @@ const SOP_LIBRARY = [
       "硬选 x 积分却忘记拆段",
       "下限 y=-1 代入漏加括号导致符号出错"
     ],
-    "thinkingAnchor": "先画草图定微元；「以y为变量的平面面积」关键在于先联立方程求纵坐标交点，再判别左右边界 右减左 列积分。",
+    "thinkingAnchor": "先联立方程求纵坐标交点，再判别左右边界右减左列积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33129,7 +33129,7 @@ const SOP_LIBRARY = [
       "忘记乘以 dx/dt=x'(t) 而直接对 y(t)dt 积分",
       "参数变化方向与 x 递增方向相反时未加绝对值导致负面积"
     ],
-    "thinkingAnchor": "先画草图定微元；「参数曲线围成面积」关键在于先套参数面积公式，再展开并利用周期性降幂积分。",
+    "thinkingAnchor": "先套参数面积公式，再展开并利用周期性降幂积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33231,7 +33231,7 @@ const SOP_LIBRARY = [
       "极坐标面积公式漏写系数 1/2",
       "把 r² 错写成 r"
     ],
-    "thinkingAnchor": "先画草图定微元；「极坐标曲线围成面积」关键在于先套极坐标扇形面积公式并利用对称性，再降幂逐项计算定积分。",
+    "thinkingAnchor": "先套极坐标扇形面积公式并利用对，再降幂逐项计算定积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33333,7 +33333,7 @@ const SOP_LIBRARY = [
       "把外半径平方减内半径平方错写成 (R-r)²",
       "漏乘系数 π"
     ],
-    "thinkingAnchor": "先画草图定微元；「区域完全在水平旋转轴一侧的圆环体积」关键在于先求交点并确认区域完全在 轴上方，再列圆环切片体积公式 平方差。",
+    "thinkingAnchor": "先求交点并确认区域完全在 轴上，再列圆环切片体积公式平方差。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33435,7 +33435,7 @@ const SOP_LIBRARY = [
       "直接从 0 积到 2π 且漏加绝对值 |cos(θ/2)| 导致算出弧长为 0",
       "把极坐标弧长公式记成 √(1+(r')²)"
     ],
-    "thinkingAnchor": "先画草图定微元；「极坐标曲线弧长」关键在于先套极坐标弧长公式，再利用对称性折半到 确保去根号为正。",
+    "thinkingAnchor": "先套极坐标弧长公式，再利用对称性折半到 确保去根号。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33537,7 +33537,7 @@ const SOP_LIBRARY = [
       "把弧长微元 ds 误写成 dx",
       "漏乘系数 2π 或把 2π 错写成 π"
     ],
-    "thinkingAnchor": "先画草图定微元；「旋转曲面面积」关键在于先套旋转曲面面积公式，再计算定积分得精确侧面积。",
+    "thinkingAnchor": "先套旋转曲面面积公式，再计算定积分得精确侧面积。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33639,7 +33639,7 @@ const SOP_LIBRARY = [
       "忽略力与位移方向关系",
       "漏写物理单位"
     ],
-    "thinkingAnchor": "先画草图定微元；「沿直线变化的拉力做功」关键在于先列出变力做功微元，再在位移区间 上积分求解。",
+    "thinkingAnchor": "先列出变力做功微元，再在位移区间 上积分求解。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33741,7 +33741,7 @@ const SOP_LIBRARY = [
       "把弹簧总长度 0.3m 直接当成伸长量代入积分上限",
       "忘记先换算为国际单位制米和牛顿"
     ],
-    "thinkingAnchor": "先画草图定微元；「弹簧力做功」关键在于先先用胡克定律 求出劲度系数，再确定伸长量积分区间。",
+    "thinkingAnchor": "先用胡克定律 求出劲度系数，再确定伸长量积分区间。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33843,7 +33843,7 @@ const SOP_LIBRARY = [
       "1/r² 的原函数漏写负号算成 -k/a",
       "未按反常积分取极限规范书写"
     ],
-    "thinkingAnchor": "先画草图定微元；「反平方中心力的径向功」关键在于先确认力方向与位移方向一致 列反常，再按无穷限反常积分计算。",
+    "thinkingAnchor": "先确认力方向与位移方向一致列反，再按无穷限反常积分计算。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -33945,7 +33945,7 @@ const SOP_LIBRARY = [
       "第二段积分下限错写成 0",
       "未在分段点 x=2 拆段"
     ],
-    "thinkingAnchor": "先画草图定微元；「分阶段变力的总功」关键在于先按力的分段点 拆成两段微元功，再分别计算两段功并求和。",
+    "thinkingAnchor": "先按力的分段点 拆成两段微元功，再分别计算两段功并求和。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34052,7 +34052,7 @@ const SOP_LIBRARY = [
       "未把坐标原点设在水面导致深度表达式写错",
       "把压力错算成底部最大压强乘总面积"
     ],
-    "thinkingAnchor": "先画草图定微元；「液体静压力」关键在于先建立向下为正的深度坐标，再写出深度 处水平窄条的压力微元。",
+    "thinkingAnchor": "先建立向下为正的深度坐标，再写出深度 处水平窄条的压力微。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34154,7 +34154,7 @@ const SOP_LIBRARY = [
       "误把均匀细杆直接当成集中在质心 a+l/2 处的质点计算引力",
       "积分上下限写错成 [0, l]"
     ],
-    "thinkingAnchor": "先画草图定微元；「细杆等简单物体的引力」关键在于先以质点为原点建坐标 写质量微元，再列引力微元并在 上积分。",
+    "thinkingAnchor": "先以质点为原点建坐标写质量微元，再列引力微元并在 上积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34261,7 +34261,7 @@ const SOP_LIBRARY = [
       "把圆薄片半径错写成 R-x 而非 √(R²-x²)",
       "忘记乘以提升高度 x"
     ],
-    "thinkingAnchor": "先画草图定微元；「抽水或提升物体的功」关键在于先以池口圆心为原点 向下为正建深度，再写薄片抽至池口 提升高度 的微元。",
+    "thinkingAnchor": "先以池口圆心为原点向下为正建深，再写薄片抽至池口提升高度 的微。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34363,7 +34363,7 @@ const SOP_LIBRARY = [
       "误以为两坐标轴极限相等就能推出二元极限存在",
       "路径未经过目标点 (0,0)"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「沿两坐标轴极限不同的反例」关键在于先选第一条路径 沿 轴，再选第二条路径 沿 轴。",
+    "thinkingAnchor": "先选第一条路径沿 轴，再选第二条路径沿 轴。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34465,7 +34465,7 @@ const SOP_LIBRARY = [
       "只算了坐标轴极限都为 0 就误判极限存在",
       "代入 y=kx 后未指出结果随 k 变化"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「坐标轴相同但斜直线不同的反例」关键在于先先验坐标轴均得 升级到直线族，再代入 消去。",
+    "thinkingAnchor": "先验坐标轴均得 升级到直线族，再代入 消去。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34567,7 +34567,7 @@ const SOP_LIBRARY = [
       "验证了所有直线极限为 0 就误判极限存在",
       "不会根据分母 x^4+y^2 构造配平曲线 y=x^2"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「所有直线一致但曲线路径不同的反例」关键在于先先验所有直线 极限全为，再选抛物线路径 破防。",
+    "thinkingAnchor": "先验所有直线 极限全为，再选抛物线路径 破防。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34669,7 +34669,7 @@ const SOP_LIBRARY = [
       "未构造具体点列仅凭直觉说振荡",
       "点列未趋于 (0,0)"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「振荡二元函数的点列反例」关键在于先令 构造两列同心圆点列，再构造第二列点列使函数值恒为。",
+    "thinkingAnchor": "先令 构造两列同心圆点列，再构造第二列点列使函数值恒为。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34771,7 +34771,7 @@ const SOP_LIBRARY = [
       "极坐标估计时上界仍含无界的角度因子",
       "漏加绝对值直接夹逼"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「二元极限的极坐标估计」关键在于先作极坐标变换，再用与 无关的上界夹逼归零 一致趋。",
+    "thinkingAnchor": "先作极坐标变换，再用与 无关的上界夹逼归零一致。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34873,7 +34873,7 @@ const SOP_LIBRARY = [
       "只取直线 y=kx 算得 0 就误当成证明了极限为 0",
       "放缩不等式方向写反"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「二元齐次分式的极限」关键在于先比较分子总次数 与分母总次数 预，再用基本不等式 放缩。",
+    "thinkingAnchor": "先比较分子总次数 与分母总次数，再用基本不等式 放缩。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -34975,7 +34975,7 @@ const SOP_LIBRARY = [
       "未识别 t=x²+y² 整体换元",
       "把连续条件漏写成只需沿坐标轴连续"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「二元分段函数的连续定参」关键在于先列二元连续条件，再计算一元极限定参。",
+    "thinkingAnchor": "先列二元连续条件，再计算一元极限定参。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35077,7 +35077,7 @@ const SOP_LIBRARY = [
       "对分段式直接套公式求偏导再代 (0,0) 算出 0/0",
       "误以为偏导存在就能推出函数连续"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「按定义求原点偏导」关键在于先先代 固定另一变量 绝不可先套公，再同理固定 求。",
+    "thinkingAnchor": "先代 固定另一变量绝不可先套公，再同理固定 求。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35179,7 +35179,7 @@ const SOP_LIBRARY = [
       "看到连续且偏导存在就误判可微",
       "忘记在可微定义分母除以 ρ=√(x²+y²)"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「齐次分式在原点的可微性」关键在于先先按定义求原点两偏导，再按可微定义检验 是否为。",
+    "thinkingAnchor": "先按定义求原点两偏导，再按可微定义检验 是否为。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35281,7 +35281,7 @@ const SOP_LIBRARY = [
       "因偏导在原点不连续就误判不可微",
       "未用定义检验 f(x,y)/ρ → 0"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「分段函数偏导均零时的可微性」关键在于先按定义求原点两偏导均为，再检验可微定义比值极限。",
+    "thinkingAnchor": "先按定义求原点两偏导均为，再检验可微定义比值极限。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35383,7 +35383,7 @@ const SOP_LIBRARY = [
       "把偏导存在误作可微的充分条件",
       "未扣除线性主部就除以距离"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「分段函数偏导非零时的可微性」关键在于先沿两轴求偏导，再扣除线性主部。",
+    "thinkingAnchor": "先沿两轴求偏导，再扣除线性主部。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35485,7 +35485,7 @@ const SOP_LIBRARY = [
       "把底数 (x²+y²)^p 错当成 r^p 导致答案写成 p>1",
       "未验证充分性只算了偏导存在"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「含参数分段函数的可微定参」关键在于先用偏导数存在性确定必要条件，再再验可微定义充分性。",
+    "thinkingAnchor": "先用偏导数存在性确定必要条件，再再验可微定义充分性。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35587,7 +35587,7 @@ const SOP_LIBRARY = [
       "误把一元可导必连续错套成多元偏导存在必连续",
       "误以为偏导存在且连续就一定可微"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「连续、偏导存在与可微的辨析」关键在于先牢记多元微积分核心“菱形”关系图，再背熟四组秒杀反例。",
+    "thinkingAnchor": "先牢记多元微积分核心“菱形”关，再背熟四组秒杀反例。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35689,7 +35689,7 @@ const SOP_LIBRARY = [
       "未说明分母 1+x²+y²≥1 恒不为零",
       "大题硬套可微定义绕远路"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「用偏导连续证明可微」关键在于先计算两个一阶偏导函数，再验证分母恒正从而偏导处处连续。",
+    "thinkingAnchor": "先计算两个一阶偏导函数，再验证分母恒正从而偏导处处连续。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35791,7 +35791,7 @@ const SOP_LIBRARY = [
       "把另一变量忘记当常数处理",
       "混淆 z_{xy} 的求导顺序"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「显式二元函数的高阶偏导」关键在于先先求齐两个一阶偏导，再分别对 和 再求导得二阶偏导。",
+    "thinkingAnchor": "先求齐两个一阶偏导，再分别对 和 再求导得二阶偏导。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35893,7 +35893,7 @@ const SOP_LIBRARY = [
       "未检查混合偏导连续性就默认 f_{xy}=f_{yx}",
       "反例中不按定义直接套公式求混合偏导"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「混合偏导交换的条件」关键在于先陈述施瓦茨 克莱罗 混合偏导交换，再牢记不连续时不相等的经典反例。",
+    "thinkingAnchor": "先陈述施瓦茨克莱罗混合偏导交换，再牢记不连续时不相等的经典反例。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -35995,7 +35995,7 @@ const SOP_LIBRARY = [
       "混用记号 f_x 与 z_x 导致逻辑混乱",
       "漏乘中间变量对自变量的偏导"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「多元复合的一阶偏导」关键在于先标清中间变量槽位 用下标 防歧义，再画路径树套链式法则相加。",
+    "thinkingAnchor": "先标清中间变量槽位 用下标 防，再画路径树套链式法则相加。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36097,7 +36097,7 @@ const SOP_LIBRARY = [
       "忘记 f'_1 和 f'_2 也是 (u,v) 的复合函数",
       "忘记合并 f''_{12} 与 f''_{21}"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「中间变量线性时的纯二阶偏导」关键在于先先求一阶偏导，再把 视为与 同结构的复合函数再对。",
+    "thinkingAnchor": "先求一阶偏导，再把 视为与 同结构的复合函数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36199,7 +36199,7 @@ const SOP_LIBRARY = [
       "求 z_{xx} 时忘记用乘积法则漏掉 2f'_1",
       "对 f'_1 求导忘记再乘内层导数 2x"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「中间变量非线性时的纯二阶偏导」关键在于先先求一阶偏导，再用乘积法则 + 链式法则求。",
+    "thinkingAnchor": "先求一阶偏导，再用乘积法则 + 链式法则求。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36301,7 +36301,7 @@ const SOP_LIBRARY = [
       "漏合并两个 f'(x+y) 写成 1 倍",
       "忘记外层 x 本身也要对 x 求导"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「外层显含自变量的纯二阶偏导」关键在于先一阶偏导先用乘积法则，再再对 求导合并同类项。",
+    "thinkingAnchor": "先一阶偏导先用乘积法则，再再对 求导合并同类项。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36403,7 +36403,7 @@ const SOP_LIBRARY = [
       "在求二阶偏导前就代入了 (1,1)",
       "漏写乘积法则产生的 2f'(0)"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「复合函数在指定点的二阶偏导」关键在于先先写出通式 与，再计算 处对应的中间变量。",
+    "thinkingAnchor": "先写出通式 与，再计算 处对应的中间变量。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36505,7 +36505,7 @@ const SOP_LIBRARY = [
       "对 y·f'_2 关于 y 求导漏掉乘积法则项 +f'_2",
       "忘记合并 f''_{12} 与 f''_{21}"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「多元复合的混合二阶偏导」关键在于先先求一阶偏导，再对 关于 求偏导。",
+    "thinkingAnchor": "先求一阶偏导，再对 关于 求偏导。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36607,7 +36607,7 @@ const SOP_LIBRARY = [
       "把 f'_1 和总偏导 ∂z/∂x 混用同一符号",
       "漏掉其中某一条含 x 的槽位路径"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「中间变量含原自变量的复合求导」关键在于先给三个位置编号 绝不写，再三条路径分别求导相加。",
+    "thinkingAnchor": "先给三个位置编号 绝不写，再三条路径分别求导相加。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36709,7 +36709,7 @@ const SOP_LIBRARY = [
       "忘记把结果里的 x,y 换成 t",
       "链式法则中两项漏加或符号写错"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「多元函数沿单参数曲线求导」关键在于先套用全导数链式公式，再代入并统一化为参数 的表达式。",
+    "thinkingAnchor": "先套用全导数链式公式，再代入并统一化为参数 的表达式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36811,7 +36811,7 @@ const SOP_LIBRARY = [
       "隐函数求导公式 -F_x/F_z 漏写负号",
       "未说明 F_z≠0 即 z≠1 条件"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「单方程隐函数的一阶偏导」关键在于先构造 并算三偏导，再套公式并约去公因子。",
+    "thinkingAnchor": "先构造 并算三偏导，再套公式并约去公因子。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -36913,7 +36913,7 @@ const SOP_LIBRARY = [
       "算出 y'' 后未把 y' 消去",
       "忘记利用原方程 x²+y²=1 化简分子"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「二元隐关系确定一元函数的二阶导」关键在于先先求一阶导，再再对 求导并把 回代化简。",
+    "thinkingAnchor": "先求一阶导，再再对 求导并把 回代化简。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37015,7 +37015,7 @@ const SOP_LIBRARY = [
       "对 e^z 关于 x 求导忘记乘 z_x",
       "结果中残留未消去的 z_x"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「三元隐关系确定z的纯二阶偏导」关键在于先先对 求一阶偏导解出，再再对 求偏导并回代。",
+    "thinkingAnchor": "先对 求一阶偏导解出，再再对 求偏导并回代。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37117,7 +37117,7 @@ const SOP_LIBRARY = [
       "对 (e^z-1)^{-1} 求导漏掉负号",
       "对 z_x 关于 y 求导时忘记乘 z_y"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「三元隐关系确定z的混合偏导」关键在于先先分别求出一阶偏导 与，再将 对 求偏导并回代。",
+    "thinkingAnchor": "先分别求出一阶偏导 与，再将 对 求偏导并回代。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37219,7 +37219,7 @@ const SOP_LIBRARY = [
       "未检验 F_z≠0 就直接套公式",
       "求二阶偏导前就代入了具体数值"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「隐式方程指定点的二阶偏导」关键在于先检验隐函数条件，再先求一阶偏导。",
+    "thinkingAnchor": "先检验隐函数条件，再求一阶偏导。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37321,7 +37321,7 @@ const SOP_LIBRARY = [
       "对 y 求导时忘记 y 是另一自变量（关于 x 偏导为 0）",
       "解线性方程组时正负号出错"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「隐函数组求导」关键在于先对两方程同时关于 求偏导 视 为，再解二元一次线性方程组 克拉默法则。",
+    "thinkingAnchor": "先对两方程同时关于 求偏导视 ，再解二元一次线性方程组克拉默法。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37423,7 +37423,7 @@ const SOP_LIBRARY = [
       "把分子 xdy-ydx 的正负号写反",
       "忘记约去分母里的 x²"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「全微分的计算」关键在于先先求两个一阶偏导并化简，再套全微分公式。",
+    "thinkingAnchor": "先求两个一阶偏导并化简，再套全微分公式。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37525,7 +37525,7 @@ const SOP_LIBRARY = [
       "对 x 偏积分后漏写待定函数 φ(y) 直接写成常数 C",
       "忘记先检验 P_y=Q_x"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「由给定全微分恢复函数」关键在于先先验证全微分充要条件，再偏积分法恢复 先对 积 再对 定。",
+    "thinkingAnchor": "先验证全微分充要条件，再偏积分法恢复 先对 积再对 。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37627,7 +37627,7 @@ const SOP_LIBRARY = [
       "忘记计算混合二阶偏导 B=f_{xy}=1",
       "只求驻点未算出极小值 -9"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「二元函数驻点与非退化极值」关键在于先联立一阶偏导为零求驻点，再算 并用 判定。",
+    "thinkingAnchor": "先联立一阶偏导为零求驻点，再算 并用 判定。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37729,7 +37729,7 @@ const SOP_LIBRARY = [
       "遇到 AC-B²=0 直接误判无极值",
       "未考察原点去心邻域内的保号性"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「二阶判别失效时的极值」关键在于先核验二阶判别失效，再直接按定义判邻域保号性。",
+    "thinkingAnchor": "先核验二阶判别失效，再直接按定义判邻域保号性。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37831,7 +37831,7 @@ const SOP_LIBRARY = [
       "漏查四条边界或四个角点",
       "忘记检查驻点是否落在区域内部"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「矩形闭区域上的最值」关键在于先第一步 求矩形内部驻点，再第二步 逐条考察四条边界及四个角。",
+    "thinkingAnchor": "先第一步求矩形内部驻点，再第二步逐条考察四条边界及四个。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -37933,7 +37933,7 @@ const SOP_LIBRARY = [
       "忘记检查内部驻点 (1/2,0) 导致漏掉全局最小值 -1/4",
       "消元 y²=1-x² 后忘记 x∈[-1,1] 的区间限制"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「圆盘闭区域上的最值」关键在于先第一步 查圆盘内部驻点，再第二步 查圆周边界 消去 最快。",
+    "thinkingAnchor": "先第一步查圆盘内部驻点，再第二步查圆周边界 消去 最快。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38035,7 +38035,7 @@ const SOP_LIBRARY = [
       "漏查两条坐标轴边界上的顶点 (2,0) 和 (0,2)",
       "误把斜边中点 (1,1) 当成内部驻点"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「三角形闭区域上的最值」关键在于先第一步 查内部驻点，再第二步 逐条查三条边与三个顶点。",
+    "thinkingAnchor": "先第一步查内部驻点，再第二步逐条查三条边与三个顶点。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38137,7 +38137,7 @@ const SOP_LIBRARY = [
       "漏查两边界交点 (±1,1)",
       "未分别在两条不同曲线边界上代入"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「分段边界闭区域上的最值」关键在于先第一步 查内部驻点与几何意义，再第二步 分段查两条边界 抛物线弧。",
+    "thinkingAnchor": "先第一步查内部驻点与几何意义，再第二步分段查两条边界抛物线弧。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38239,7 +38239,7 @@ const SOP_LIBRARY = [
       "忘记回代求另一变量 x",
       "消元时忽略变量的隐含定义域"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「条件极值的消元法」关键在于先用线性约束直接消去，再求一元函数的最大值。",
+    "thinkingAnchor": "先用线性约束直接消去，再求一元函数的最大值。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38341,7 +38341,7 @@ const SOP_LIBRARY = [
       "解拉格朗日方程组时随意同除变量 x 导致丢根",
       "忘记把解出的驻点代回目标函数比大小"
     ],
-    "thinkingAnchor": "先定路径或偏导树；「条件极值的拉格朗日乘数法」关键在于先构造拉格朗日函数，再令三个偏导数为零联立求解。",
+    "thinkingAnchor": "先构造拉格朗日函数，再令三个偏导数为零联立求解。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38469,7 +38469,7 @@ const SOP_LIBRARY = [
       "未核对 $(0,1)$ 内 $x^2 < \\sqrt{x}$ 的大小关系，导致面积算成负值",
       "只写出边界方程却漏掉外层限制 $0 \\le x \\le 1$，导致区域未封闭"
     ],
-    "thinkingAnchor": "先画区域定交点；「由累次积分还原区域」关键在于先读出外层与内层不等式，再求边界曲线交点并核对上下位置。",
+    "thinkingAnchor": "先读出外层与内层不等式，再求边界曲线交点并核对上下位置。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38880,7 +38880,7 @@ const SOP_LIBRARY = [
       "忘记代入初值条件定出常数 C",
       "两边积分后两边都加 C 造成冗余"
     ],
-    "thinkingAnchor": "盯住「含初值的隐式分离解」目标结构：先直接两边不定积分得隐式通解，再代入初值条件 定常数。",
+    "thinkingAnchor": "先直接两边不定积分得隐式通解，再代入初值条件 定常数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -38983,7 +38983,7 @@ const SOP_LIBRARY = [
       "把解的最大存在区间错写成两段并集 (-∞,1)∪(1,+∞)",
       "忘记最大存在区间必须包含初值点 x=0"
     ],
-    "thinkingAnchor": "盯住「分离解的有效区间」目标结构：先分离变量并代初值求解，再找间断点 锁定包含初值点 的连通。",
+    "thinkingAnchor": "先分离变量并代初值求解，再找间断点 锁定包含初值点 的。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -39086,7 +39086,7 @@ const SOP_LIBRARY = [
       "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
       "求出关于 u 的解后忘记回代 u=y/x"
     ],
-    "thinkingAnchor": "盯住「一阶齐次型方程」目标结构：先识别齐次特征 作标准换元，再代入消去 并分离变量积分。",
+    "thinkingAnchor": "先识别齐次特征 作标准换元，再代入消去 并分离变量积分。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -39189,7 +39189,7 @@ const SOP_LIBRARY = [
       "读 P(x) 漏掉负号",
       "把任意常数 C 写在括号外面"
     ],
-    "thinkingAnchor": "盯住「一阶线性方程的一般解」目标结构：先识别标准型 中的，再套一阶线性通解公式 必须在括号内。",
+    "thinkingAnchor": "先识别标准型 中的，再套一阶线性通解公式 必须在括。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -39292,7 +39292,7 @@ const SOP_LIBRARY = [
       "未把 y' 系数化为 1 就直接套公式",
       "常数 C 忘记除以 x²"
     ],
-    "thinkingAnchor": "盯住「一阶线性方程初值问题」目标结构：先第一步先除以 化为标准型 或直接，再积分求通解并代入 定常数。",
+    "thinkingAnchor": "先第一步先除以 化为标准型或直，再积分求通解并代入 定常数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -39395,7 +39395,7 @@ const SOP_LIBRARY = [
       "死磕把 y 当因变量导致无法求解",
       "换算 dx/dy 时移项符号出错"
     ],
-    "thinkingAnchor": "盯住「将自变量与因变量互换的方程」目标结构：先发现关于 非线性 立刻把 看作 ，再套一阶线性通解公式求。",
+    "thinkingAnchor": "先发现关于 非线性立刻把 看作，再套一阶线性通解公式求。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40116,7 +40116,7 @@ const SOP_LIBRARY = [
       "自由项缺常数项时特解漏设常数项 b",
       "忘记把齐次通解加回最终答案"
     ],
-    "thinkingAnchor": "盯住「多项式自由项的非齐次方程」目标结构：先先求齐次通解 确认 非特征根，再设一次多项式特解 代入定系数。",
+    "thinkingAnchor": "先求齐次通解确认 非特征根，再设一次多项式特解 代入定系数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40219,7 +40219,7 @@ const SOP_LIBRARY = [
       "未比对特征根就盲目多乘 x",
       "系数代入 P(λ) 算错"
     ],
-    "thinkingAnchor": "盯住「指数对应非特征根的特解」目标结构：先核对特征根 确认 不是特征根，再设 代入特征多项式秒算。",
+    "thinkingAnchor": "先核对特征根确认 不是特征根，再设 代入特征多项式秒算。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40322,7 +40322,7 @@ const SOP_LIBRARY = [
       "漏判 λ=1 是单特征根而误设 y*=Ae^x",
       "把 (xe^x)'' 算错漏掉 2e^x"
     ],
-    "thinkingAnchor": "盯住「指数对应单特征根的特解」目标结构：先核对特征根 恰为单特征根，再设 求导代入定。",
+    "thinkingAnchor": "先核对特征根 恰为单特征根，再设 求导代入定。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40425,7 +40425,7 @@ const SOP_LIBRARY = [
       "撞上二重根只乘了 x 而未乘 x²",
       "求 (x²e^x)'' 时漏项出错"
     ],
-    "thinkingAnchor": "盯住「指数对应二重特征根的特解」目标结构：先核对特征根 恰为**二重特征根*，再设 代入定。",
+    "thinkingAnchor": "先核对特征根 恰为二重特征根，再设 代入定。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40528,7 +40528,7 @@ const SOP_LIBRARY = [
       "见自由项只有 x² 就偷懒设 y*=ax² 导致无解",
       "常数项方程 2a+c=0 解错符号"
     ],
-    "thinkingAnchor": "盯住「多项式系数缺项时的特解设置」目标结构：先自由项 虽缺一次项与常数项 特解，再代入 对比各次幂系数。",
+    "thinkingAnchor": "先自由项 虽缺一次项与常数项特，再代入 对比各次幂系数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40631,7 +40631,7 @@ const SOP_LIBRARY = [
       "自由项只有 sin 2x 就只设 Asin 2x 漏设 cos 2x",
       "未发现 ±2i 是特征根而漏乘 x"
     ],
-    "thinkingAnchor": "盯住「正弦余弦自由项」目标结构：先先查共轭特征根 恰与自由项频率 ，再求导代入 共振项自动抵消。",
+    "thinkingAnchor": "先查共轭特征根 恰与自由项频率，再求导代入 共振项自动抵消。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40734,7 +40734,7 @@ const SOP_LIBRARY = [
       "两类不同自由项未拆分叠加导致系数混淆",
       "忘记把两个特解相加或漏加齐次通解"
     ],
-    "thinkingAnchor": "盯住「多项自由项的叠加求解」目标结构：先用线性叠加原理把右端拆成两个独立，再分别求两段特解并相加。",
+    "thinkingAnchor": "先用线性叠加原理把右端拆成两个，再分别求两段特解并相加。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40837,7 +40837,7 @@ const SOP_LIBRARY = [
       "把三个非齐次特解直接线性组合 C₁y₁+C₂y₂+C₃y₃",
       "未验证两个差解线性无关"
     ],
-    "thinkingAnchor": "盯住「由若干解的差恢复齐次解」目标结构：先利用核心结构定理 非齐次解之差必，再验证 线性无关。",
+    "thinkingAnchor": "先利用核心结构定理非齐次解之差，再验证 线性无关。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -40940,7 +40940,7 @@ const SOP_LIBRARY = [
       "把特征根 r=-2 的因式错写成 (r-2)²",
       "忘记二重根对应平方"
     ],
-    "thinkingAnchor": "盯住「由已知通解反求常系数方程」目标结构：先由通解形式逆推全部特征根及重数，再由特征根重构特征方程并还原微分方。",
+    "thinkingAnchor": "先由通解形式逆推全部特征根及重，再由特征根重构特征方程并还原微。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41043,7 +41043,7 @@ const SOP_LIBRARY = [
       "忘记代入初值 f(0)=3 定常数",
       "积分因子指数漏写负号"
     ],
-    "thinkingAnchor": "盯住「由函数与导数关系反求函数」目标结构：先识别一阶齐次线性方程 或直接凑，再代入初值 定常数。",
+    "thinkingAnchor": "先识别一阶齐次线性方程或直接凑，再代入初值 定常数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41249,7 +41249,7 @@ const SOP_LIBRARY = [
       "未先把 x 提到积分号外就直接求导",
       "漏掉第二个隐藏初值 f'(0)=1"
     ],
-    "thinkingAnchor": "盯住「积分中含自变量权重的反求方程」目标结构：先先把 提到积分号外 或换元 顺手，再连续求导两次消净积分号 同时拿第。",
+    "thinkingAnchor": "先把 提到积分号外或换元顺手拿，再连续求导两次消净积分号同时拿。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41352,7 +41352,7 @@ const SOP_LIBRARY = [
       "忘记在一阶导处提取第二个初值 f'(0)=0",
       "求导时漏剥一层积分号"
     ],
-    "thinkingAnchor": "盯住「二重嵌套一元积分的反求方程」目标结构：先先代 拿第一个初值，再逐层求导两次 同时拿第二个初值。",
+    "thinkingAnchor": "先代 拿第一个初值，再逐层求导两次同时拿第二个初值。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41558,7 +41558,7 @@ const SOP_LIBRARY = [
       "把法线斜率误写成 1/y' 漏负号",
       "忘记代入已知点定出常数 C"
     ],
-    "thinkingAnchor": "盯住「由切线或法线性质求曲线」目标结构：先把几何语言翻译成微分方程与初值条，再积分求通解并代入点 定常数。",
+    "thinkingAnchor": "先把几何语言翻译成微分方程与初，再积分求通解并代入点 定常数。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41661,7 +41661,7 @@ const SOP_LIBRARY = [
       "旋转体体积建模漏写系数 π 或漏平方",
       "忘记利用已知过定点确定常数"
     ],
-    "thinkingAnchor": "盯住「由面积、体积变化关系求函数」目标结构：先把几何面积条件写成积分方程并核对，再两边对 求导化为一阶微分方程。",
+    "thinkingAnchor": "先把几何面积条件写成积分方程并，再两边对 求导化为一阶微分方程。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41764,7 +41764,7 @@ const SOP_LIBRARY = [
       "衰减模型比例系数漏写负号",
       "未用半衰期条件消去比例常数 k"
     ],
-    "thinkingAnchor": "盯住「增长与衰减模型」目标结构：先建立一阶衰减微分方程 衰变取负号，再求解通解并由半衰期 定出衰减系数。",
+    "thinkingAnchor": "先建立一阶衰减微分方程衰变取负，再求解通解并由半衰期 定出衰减。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41867,7 +41867,7 @@ const SOP_LIBRARY = [
       "阻力方向符号写反成 +kv",
       "漏代静止初值 v(0)=0"
     ],
-    "thinkingAnchor": "盯住「运动与阻力模型」目标结构：先由牛顿第二定律列一阶线性微分方程，再求解一阶线性初值问题得。",
+    "thinkingAnchor": "先由牛顿第二定律列一阶线性微分，再求解一阶线性初值问题得。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",
@@ -41970,7 +41970,7 @@ const SOP_LIBRARY = [
       "未求通解直接盲猜极限",
       "忽略特征根实部正负对 x→+∞ 衰减性的决定作用"
     ],
-    "thinkingAnchor": "盯住「微分方程解的渐近行为」目标结构：先先求通解 齐次特征根全负 + 常，再令 取极限观察暂态项衰减。",
+    "thinkingAnchor": "先求通解齐次特征根全负 + 常，再令 取极限观察暂态项衰减。",
     "methodSources": [
       "张宇·三向解题法",
       "武忠祥·题型归类与条件核验",

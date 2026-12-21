@@ -84,7 +84,7 @@
     "求不定积分 $\\int x e^x\\,dx$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先辨凑微分与核心型；「一次多项式乘指数的积分」关键在于先让多项式求导，再计算积分。",
+  "thinkingAnchor": "先让多项式求导，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

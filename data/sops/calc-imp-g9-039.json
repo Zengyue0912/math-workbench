@@ -84,7 +84,7 @@
     "求摆线 $x=a(t-\\sin t),\\,y=a(1-\\cos t)$（$a>0,\\,0\\le t\\le 2\\pi$）一拱的弧长"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先画草图定微元；「参数曲线弧长」关键在于先简化速度模长，再计算积分。",
+  "thinkingAnchor": "先简化速度模长，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

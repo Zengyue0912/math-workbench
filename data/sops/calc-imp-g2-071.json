@@ -85,7 +85,7 @@
     "求单侧极限 $\\lim\\limits_{x\\to 0^+}e^{-\\frac{1}{x}}\\cos\\dfrac{1}{x}$"
   ],
   "difficulty": 1,
-  "thinkingAnchor": "先定未定式类型；「单侧指数衰减压制振荡的极限」关键在于先看指数的方向，再代入并化简。",
+  "thinkingAnchor": "先看指数的方向，再代入并化简。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

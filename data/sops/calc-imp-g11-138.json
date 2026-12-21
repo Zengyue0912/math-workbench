@@ -84,7 +84,7 @@
     "计算二重积分 $\\iint\\limits_D x\\sin y\\,dx\\,dy$，其中 $D=[0,2]\\times\\left[0,\\dfrac{\\pi}{2}\\right]$"
   ],
   "difficulty": 1,
-  "thinkingAnchor": "先画区域定交点；「矩形区域可分离乘积积分」关键在于先利用矩形区域，再计算积分。",
+  "thinkingAnchor": "先利用矩形区域，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

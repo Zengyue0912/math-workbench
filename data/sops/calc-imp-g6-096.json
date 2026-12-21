@@ -84,7 +84,7 @@
     "设 $f(x),g(x)$ 在 $[a,b]$ 连续、$(a,b)$ 可导，$g(x)\\neq 0$ 且 $\\dfrac{f(a)}{g(a)}=\\dfrac{f(b)}{g(b)}$，证明存在 $\\xi\\in(a,b)$ 使 $f'(\\xi)g(\\xi)-f(\\xi)g'(\\xi)=0$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先核闭连续开可导；「商函数构造辅助函数」关键在于先选择罗尔定理，再推导目标关系。",
+  "thinkingAnchor": "先选择罗尔定理，再推导目标关系。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

@@ -85,7 +85,7 @@
     "计算二重积分 $\\iint\\limits_D xy\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 1,\\,x\\ge 0,\\,y\\ge 0\\}$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先画区域定交点；「圆盘与象限共同限制的积分」关键在于先分离半径与角度，再计算积分。",
+  "thinkingAnchor": "先分离半径与角度，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

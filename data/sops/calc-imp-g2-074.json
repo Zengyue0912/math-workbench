@@ -85,7 +85,7 @@
     "设 $f(x)$ 在 $x=0$ 处可导且 $f(0)=0$，$f'(0)=2$，求 $\\lim\\limits_{x\\to 0}\\dfrac{f(\\sin 3x)}{x}$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先定未定式类型；「函数值差与自变量差的复合极限」关键在于先拼出导数定义，再代入并化简。",
+  "thinkingAnchor": "先拼出导数定义，再代入并化简。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

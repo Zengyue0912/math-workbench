@@ -85,7 +85,7 @@
     "设 $0<a<1$，计算 $\\iint\\limits_D \\dfrac{1}{\\sqrt{x^2+y^2}}\\,d\\sigma$，其中 $D=\\{(x,y)\\mid a^2\\le x^2+y^2\\le 1\\}$"
   ],
   "difficulty": 3,
-  "thinkingAnchor": "先画区域定交点；「参数改变内外圆相对位置的积分」关键在于先抵消径向因子，再计算积分。",
+  "thinkingAnchor": "先抵消径向因子，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

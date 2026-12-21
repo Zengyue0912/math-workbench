@@ -85,7 +85,7 @@
     "计算二重积分 $\\iint\\limits_D (x^2+xy+1)\\,dx\\,dy$，其中 $D=\\{(x,y)\\mid x^2+y^2\\le 1,\\,y\\ge 0\\}$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先画区域定交点；「半圆或半椭圆的单轴对称简化」关键在于先识别唯一的轴对称，再计算积分。",
+  "thinkingAnchor": "先识别唯一的轴对称，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

@@ -85,7 +85,7 @@
     "计算二重积分 $\\iint\\limits_D |x-y|\\,dx\\,dy$，其中 $D=[0,1]\\times[0,1]$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先画区域定交点；「含绝对值的二重积分」关键在于先用对称性消去绝对值，再计算积分。",
+  "thinkingAnchor": "先用对称性消去绝对值，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",

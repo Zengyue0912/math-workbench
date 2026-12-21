@@ -84,7 +84,7 @@
     "计算二重积分 $\\iint\\limits_D \\max(x,y)\\,dx\\,dy$，其中 $D=[0,1]\\times[0,1]$"
   ],
   "difficulty": 2,
-  "thinkingAnchor": "先画区域定交点；「分段被积函数的二重积分」关键在于先沿对角线分块，再计算积分。",
+  "thinkingAnchor": "先沿对角线分块，再计算积分。",
   "methodSources": [
     "张宇·三向解题法",
     "武忠祥·题型归类与条件核验",
