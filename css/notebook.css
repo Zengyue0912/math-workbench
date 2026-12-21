@@ -2442,20 +2442,28 @@ body #view-subject .sub-clean-body {
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 body #view-subject .sub-clean-q {
   width: 100% !important;
+  max-width: 100% !important;
   margin: 0 auto !important;
   text-align: center !important;
   font-size: 15.5px !important;
   line-height: 1.7 !important;
-  overflow: visible !important;
-  overflow-x: visible !important;
-  overflow-y: visible !important;
+  overflow: hidden !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
   height: auto !important;
   max-height: none !important;
   overflow-wrap: break-word !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92,107,120,0.28) transparent;
+}
+body #view-subject .sub-clean-q::-webkit-scrollbar { height: 4px; }
+body #view-subject .sub-clean-q::-webkit-scrollbar-thumb {
+  background: rgba(92,107,120,0.28);
+  border-radius: 999px;
 }
 body #view-subject .sub-clean-q .katex {
   text-align: center !important;
