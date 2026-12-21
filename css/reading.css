@@ -706,10 +706,11 @@ body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
   }
 }
 
-/* ── 图解学习双栏对齐（方案 B：合二为一，摊开的精装双栏讲义） ── */
+/* ── 对照页双栏统一（方案 B + 方案 1：图解学习与解法对照共用一体化精装双栏讲义，四线齐平） ── */
 @media (min-width: 901px) {
-  body #view-compare #cmpBodyInner.figure-mode .cmp-grid {
+  body #view-compare #cmpBodyInner .cmp-grid {
     gap: 0 !important;
+    grid-template-rows: auto !important;
     align-items: stretch !important;
     background: var(--ed-paper) !important;
     border: 1px solid var(--ed-line) !important;
@@ -718,9 +719,11 @@ body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
     box-shadow: 0 3px 16px rgba(32, 36, 43, 0.05) !important;
     overflow: clip !important;
   }
-  body #view-compare #cmpBodyInner.figure-mode .figure-pane {
+  body #view-compare #cmpBodyInner .figure-pane,
+  body #view-compare #cmpBodyInner .cmp-col.bare {
     position: relative !important;
     top: auto !important;
+    grid-row: auto !important;
     align-self: stretch !important;
     display: flex !important;
     flex-direction: column !important;
@@ -731,7 +734,23 @@ body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
     box-shadow: none !important;
     background-color: #FCFBF5 !important;
   }
-  body #view-compare #cmpBodyInner.figure-mode .figure-pane > h2 {
+  body #view-compare #cmpBodyInner.has-figure:not(.figure-mode) .figure-pane {
+    display: none !important;
+  }
+  body #view-compare #cmpBodyInner.figure-mode .cmp-col.bare {
+    display: none !important;
+  }
+  body #view-compare #cmpBodyInner .cmp-col.sop {
+    grid-row: auto !important;
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+  body #view-compare #cmpBodyInner .figure-pane > h2 {
     margin: 0 !important;
     padding: 14px 22px !important;
     min-height: 55px !important;
@@ -747,7 +766,7 @@ body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
     border-bottom: 1px solid var(--ed-line-soft) !important;
     flex-shrink: 0 !important;
   }
-  body #view-compare #cmpBodyInner.figure-mode .figure-pane > h2::before {
+  body #view-compare #cmpBodyInner .figure-pane > h2::before {
     content: "";
     width: 8px;
     height: 8px;
@@ -755,16 +774,21 @@ body #view-subject #subDetailPanel .sub-clean-btn.is-outline:hover {
     background: var(--study-green);
     flex-shrink: 0;
   }
-  body #view-compare #cmpBodyInner.figure-mode .cmp-col.sop {
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: transparent !important;
-  }
-  body #view-compare #cmpBodyInner.figure-mode .cmp-col.sop .cmp-col-head {
+  body #view-compare #cmpBodyInner .cmp-col.bare .cmp-col-head,
+  body #view-compare #cmpBodyInner .cmp-col.sop .cmp-col-head {
     min-height: 55px !important;
     background: #F6F4EC !important;
     border-bottom: 1px solid var(--ed-line-soft) !important;
+    flex-shrink: 0 !important;
+  }
+  body #view-compare #cmpBodyInner .cmp-col.bare .bare-body,
+  body #view-compare #cmpBodyInner .cmp-col.sop .sop-guide {
+    flex: 1 1 auto !important;
+  }
+  body #view-compare #cmpBodyInner .cmp-col.bare .quick-result,
+  body #view-compare #cmpBodyInner .cmp-col.sop .quick-result {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
   }
   body #view-compare #cmpBodyInner.figure-mode .figure-pane .sop-diagram-card {
     position: sticky !important;
