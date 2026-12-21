@@ -7146,7 +7146,6 @@ function renderSubjectCards() {
     const probCount = probList.length;
     const hotHtml = probList.length ? `
       <div class="lab-subj-hot">
-        <div class="lab-subj-hot-label">热门母题直达</div>
         ${probList.slice(0, 2).map(p => `
           <button type="button" onclick="openProblem('${p.id}')">
             <span>${escapeHtml(p.subcategory)}</span>
