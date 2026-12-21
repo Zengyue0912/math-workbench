@@ -1,6 +1,6 @@
 {
   "id": "calc-t377",
-  "version": 2,
+  "version": 3,
   "subject": "高数",
   "category": "常微分方程与综合反求",
   "subcategory": "一阶齐次型方程",
@@ -53,6 +53,12 @@
         "date": "2026-12-19",
         "author": "教研组",
         "note": "按405题型总表补齐 T377 标准精讲与对照"
+      },
+      {
+        "v": 3,
+        "date": "2026-12-21",
+        "author": "教研组",
+        "note": "接入第十二组SOP归属标记与名师思维标签、破题锚点"
       }
     ]
   },
@@ -60,17 +66,17 @@
     {
       "title": "识别齐次特征 $y'=\\varphi(\\frac{y}{x})$，作标准换元 $u=\\frac{y}{x}$",
       "body": "令 $y = xu$，则 $y' = u + x\\frac{du}{dx}$。",
-      "why": "凡右端只含 $\\frac{y}{x}$ 的方程，一律令 $u=\\frac{y}{x}$ 瞬间化为可分离变量方程！"
+      "why": "【执果索因】 凡右端只含 $\\frac{y}{x}$ 的方程，一律令 $u=\\frac{y}{x}$ 瞬间化为可分离变量方程！"
     },
     {
       "title": "代入消去 $u$ 并分离变量积分",
       "body": "$$u + x\\frac{du}{dx} = u + \\tan u \\implies \\cot u\\,du = \\frac{dx}{x}$$\n两边积分：$\\ln|\\sin u| = \\ln x + C_1 \\implies \\sin u = C x$。",
-      "why": "注意 $\\int\\cot u\\,du = \\int\\frac{d(\\sin u)}{\\sin u} = \\ln|\\sin u| + C$。"
+      "why": "【分步稳算】 注意 $\\int\\cot u\\,du = \\int\\frac{d(\\sin u)}{\\sin u} = \\ln|\\sin u| + C$。"
     },
     {
       "title": "回代 $u=\\frac{y}{x}$ 并验算",
       "body": "由 $\\sin(y/x)=Cx$ 求导可还原原式。应限制 $|Cx|<1$，以避开正切无定义处。分离时除去的 $\\sin u=0$ 对应 $y=k\\pi x$，在 $C=0$ 中补回。",
-      "why": "易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！"
+      "why": "【验算收口】 易错提醒：换元后最后一步千万别忘记把 $u$ 回代成 $\\frac{y}{x}$！"
     }
   ],
   "answer": {
@@ -85,5 +91,12 @@
   "pitfalls": [
     "令 y=xu 求导漏写 u 错写成 y'=x du/dx",
     "求出关于 u 的解后忘记回代 u=y/x"
-  ]
+  ],
+  "thinkingAnchor": "盯住「一阶齐次型方程」目标结构：先识别齐次特征 作标准换元，再代入消去 并分离变量积分。",
+  "methodSources": [
+    "张宇·三向解题法",
+    "武忠祥·题型归类与条件核验",
+    "汤家凤·基本功与双向验算"
+  ],
+  "sourceGroup": "第十二组SOP"
 }
