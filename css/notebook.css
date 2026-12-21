@@ -2586,7 +2586,7 @@ body #view-compare .sop-guide summary {font-size:13px;font-weight:700;color:#245
 body #view-compare .sop-guide summary:hover {text-decoration:underline}
 body #view-compare .sop-guide details>div,body #view-compare .quick-idea {overflow-x:auto}
 body #view-compare .sop-guide details.why-panel[open] {margin-top:9px;padding:5px 13px 11px;background:#f0f5f8;border-left:3px solid #386587;border-radius:4px}
-body #view-compare .sop-tools {border-top:1px solid #dcdcd6;padding-top:8px;display:flex;gap:0 18px;flex-wrap:wrap}
+body #view-compare .sop-tools {border-top:1px solid #dcdcd6;padding-top:8px;display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center}
 body #view-compare .sop-tools details {min-width:0;max-width:100%}
 body #view-compare .sop-tools details[open] {flex-basis:100%}
 body #view-compare .sop-tools details .pitfall-title {display:none}
@@ -2662,7 +2662,8 @@ body #view-compare .why-tag--prop { background:#f0ecfb; color:#5a3ca6; }
 body #view-compare .why-tag--pit  { background:#fbeee9; color:#a83820; }
 body #view-compare .why-tag--calc { background:#f1f3f5; color:#495057; }
 body #view-compare .sop-why-toggle {
-  margin-left:auto; background:transparent; border:none; cursor:pointer;
-  font-size:12.5px; font-weight:600; color:#5c6b78; padding:5px 2px;
+  margin-left:auto; flex-shrink:0; white-space:nowrap;
+  background:transparent; border:none; cursor:pointer;
+  font-size:12.5px; font-weight:600; color:#5c6b78; padding:5px 4px;
 }
 body #view-compare .sop-why-toggle:hover { color:#245981; text-decoration:underline; }
