@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221p">
+<link rel="stylesheet" href="css/notebook.css?v=20261221q">
 </head>
 <body>
 
@@ -6958,8 +6958,8 @@
 <script src="js/teachers.js"></script>
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
-<script src="js/teacher-ui.js?v=20261221a"></script>
-<script src="js/sop-library.js?v=20261221j"></script>
+<script src="js/teacher-ui.js?v=20261221b"></script>
+<script src="js/sop-library.js?v=20261221k"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
@@ -7123,7 +7123,7 @@ function renderNavTeacherPill() {
     };
     return;
   }
-  pill.title = `当前已订阅：${teacher.name} · 去解题`;
+  pill.title = `当前老师：${teacher.name} · 去解题`;
   pill.setAttribute('aria-label', pill.title);
   pill.innerHTML = `
     <span class="nav-pill-avatars" aria-hidden="true">
@@ -7375,8 +7375,8 @@ function openSubject(key, opts) {
 
     <div class="teacher-sec">
       <div class="teacher-sec-head">
-        <span class="teacher-sec-title">订阅一位本学科 AI 老师</span>
-        <span class="teacher-sec-sub">点另一位即可切换订阅，再点当前老师可取消订阅。</span>
+        <span class="teacher-sec-title">选择讲解老师</span>
+        <span class="teacher-sec-sub">点击切换讲解风格，进入分步讲解时自动应用。</span>
       </div>
       <div class="teacher-row" id="teacherRow"></div>
     </div>`;

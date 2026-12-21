@@ -26242,8 +26242,8 @@ const SOP_LIBRARY = [
       }
     ],
     "answer": {
-      "latex": "\\text{令 }g(x)=f(x)-x^2\\text{，由罗尔定理得证}",
-      "note": "由教研 SOP 严密推导并经费马/罗尔/泰勒边界核验。"
+      "latex": "f'(\\xi)=2\\xi,\\ \\xi\\in(0,1)",
+      "note": "令 g(x)=f(x)-x²，由罗尔定理得证。"
     },
     "verification": {
       "method": "sanity",

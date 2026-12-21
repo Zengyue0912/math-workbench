@@ -2941,10 +2941,16 @@ body #view-subject .subj-body {
 }
 body #view-compare .cmp-head-inner,
 body #view-compare .cmp-body-inner,
+body #view-compare .cmp-body,
 body #view-compare .cmp-wrap {
-  max-width: 1400px !important;
-  width: min(1400px, calc(100% - 48px)) !important;
+  max-width: 1280px !important;
+  width: min(1280px, calc(100% - 64px)) !important;
   margin-inline: auto !important;
+}
+body #view-compare .cmp-head-inner,
+body #view-compare .cmp-body-inner {
+  width: 100% !important;
+  max-width: none !important;
 }
 body #view-solver .solver-wrap,
 body #view-solver .wrap {

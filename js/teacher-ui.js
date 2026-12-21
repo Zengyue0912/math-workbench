@@ -939,7 +939,7 @@
               style="--tc-accent:${t.accent};--tc-soft:${t.accentSoft}"
               data-teacher-id="${t.id}" onclick="toggleSubscribeTeacher('${t.id}')"
               role="checkbox" aria-checked="${on}">
-        <span class="teacher-badge"><span aria-hidden="true">${on ? '☑' : '☐'}</span> ${on ? '已订阅 ✓' : '点击订阅'}</span>
+        <span class="teacher-badge"><span aria-hidden="true">${on ? '☑' : '☐'}</span> ${on ? '当前选择' : '选择'}</span>
         <div class="teacher-card-top">
           <div class="teacher-avatar">${renderAvatarContent(t, true)}</div>
           <div>
@@ -948,12 +948,6 @@
           </div>
         </div>
         <div class="teacher-tagline">${escapeHtml(t.desc)}</div>
-        <div class="teacher-tags">
-          ${t.tags.map(x => `<span class="teacher-tag">${escapeHtml(x)}</span>`).join('')}
-        </div>
-        <div class="teacher-sig">
-          口头禅：<b>${escapeHtml(t.signature[0])}</b> · <b>${escapeHtml(t.signature[1])}</b>
-        </div>
       </button>`;
     }).join('');
     restoreTeacherFocus(host, focusedId);
@@ -967,7 +961,7 @@
         <button type="button" class="btn-solid teacher-go-solver" onclick="openTeacherSolver()">去解题 →</button>`;
       host.after(actions);
     }
-    actions.querySelector('[role="status"]').textContent = `当前已订阅：${current?.name ?? '未订阅'}`;
+    actions.querySelector('[role="status"]').textContent = `当前选择：${current?.name ?? '尚未选择'}`;
   }
 
   function openTeacherSolver() {
