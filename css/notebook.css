@@ -2638,6 +2638,48 @@ body #view-compare .sop-diagram-cap {
   margin-top:5px; font-size:12px; color:#5c6b78; text-align:center; line-height:1.45;
 }
 
+/* 对照页：长公式轻微收紧并美化滚动条，避免粗灰条碍眼 */
+body #view-compare .sop-guide .step-body .katex-display {
+  font-size:0.94em; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:thin; scrollbar-color:rgba(92,107,120,0.28) transparent;
+}
+body #view-compare .sop-guide .step-body .katex-display::-webkit-scrollbar { height:4px; }
+body #view-compare .sop-guide .step-body .katex-display::-webkit-scrollbar-thumb {
+  background:rgba(92,107,120,0.28); border-radius:999px;
+}
+
+/* 对照页：底部极简横向“无 SOP vs 有 SOP”能力对照条 */
+body #view-compare .cmp-diff-strip {
+  margin-top:16px; padding:14px 18px;
+  background:#fcfbf7; border:1px solid #dfd9cb; border-radius:12px;
+  display:flex; flex-direction:column; gap:10px;
+}
+body #view-compare .cmp-diff-head {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  font-size:13px; font-weight:700; color:#17191e;
+}
+body #view-compare .cmp-diff-head span {
+  font-size:12px; font-weight:500; color:#5c6b78;
+}
+body #view-compare .cmp-diff-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(128px, 1fr)); gap:8px;
+}
+body #view-compare .cmp-diff-cell {
+  padding:8px 10px; border-radius:8px;
+  background:#f4f2eb; border:1px solid #e6e2d6;
+  display:flex; flex-direction:column; gap:4px;
+}
+body #view-compare .cmp-diff-k {
+  font-size:12px; color:#52606d; font-weight:600;
+}
+body #view-compare .cmp-diff-v {
+  display:flex; align-items:center; gap:6px; font-size:12px;
+}
+body #view-compare .cmp-diff-no { color:#94a3b8; }
+body #view-compare .cmp-diff-vs { color:#cbd5e1; font-size:10px; }
+body #view-compare .cmp-diff-yes { color:#1c7046; font-weight:700; }
+body #view-compare .cmp-diff-yes.is-na { color:#94a3b8; font-weight:500; }
+
 /* 全局保护 KaTeX 公式不被 overflow-wrap: anywhere 或 word-break 压扁竖排 */
 .katex, .katex * {
   overflow-wrap: normal !important;

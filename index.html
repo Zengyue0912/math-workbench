@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221g">
+<link rel="stylesheet" href="css/notebook.css?v=20261221h">
 </head>
 <body>
 
@@ -7845,8 +7845,29 @@ function openProblem(problemId) {
       <div class="bare-body" style="color:#86868B">这条小类的 SOP 尚未编写。</div>
     </div>`;
 
+  const diffStripHtml = sop ? (() => {
+    const pitN = (sop.pitfalls || []).length;
+    const hasVerif = !!(sop.verification && sop.verification.body && sop.verification.body.trim());
+    const hasDiag = !!(window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[sop.id]);
+    const hasAnchor = !!(sop.thinkingAnchor && sop.thinkingAnchor.trim());
+    const tagN = (sop.steps || []).filter(st => /^【[^】]+】/.test((st.why || '').trim())).length;
+    const items = [
+      { k: '破题锚点', yes: hasAnchor ? '✓ 已配' : '—', ok: hasAnchor },
+      { k: '思维标签', yes: tagN ? `✓ ${tagN} 处` : '—', ok: tagN > 0 },
+      { k: '易错避坑', yes: pitN ? `✓ ${pitN} 条` : '—', ok: pitN > 0 },
+      { k: '验算复核', yes: hasVerif ? '✓ 独立验算' : '—', ok: hasVerif },
+      { k: '矢量图解', yes: hasDiag ? '✓ 高清图' : '本题免图', ok: hasDiag },
+    ];
+    return `<div class="cmp-diff-strip">
+      <div class="cmp-diff-head">本题对照一览<span>左：无 SOP 常规解法 ｜ 右：SOP 分步精讲</span></div>
+      <div class="cmp-diff-grid">${items.map(it =>
+        `<div class="cmp-diff-cell"><span class="cmp-diff-k">${it.k}</span><span class="cmp-diff-v"><span class="cmp-diff-no">无</span><span class="cmp-diff-vs">→</span><span class="cmp-diff-yes ${it.ok ? '' : 'is-na'}">${it.yes}</span></span></div>`
+      ).join('')}</div>
+    </div>`;
+  })() : '';
+
   document.getElementById('cmpBodyInner').innerHTML =
-    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>';
+    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml;
 
   go('compare');
   const comparison = document.getElementById('cmpBodyInner');
