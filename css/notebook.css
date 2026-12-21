@@ -2901,6 +2901,750 @@ body #view-compare .cmp-mobile-tabs {
   overflow-wrap: normal !important;
   word-break: normal !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   2026-12-21 教材级前端视觉升级系统（严格落实 01–24 项设计规范）
+   原则：首页像教材封面，学科页像教材目录，例题卡像教材例题，对照页像老师批注讲义
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ed-ink: #20242B;
+  --ed-blue: #24547A;
+  --ed-red: #C84136;
+  --ed-yellow: #F7E58B;
+  --ed-yellow-soft: #FFF8DF;
+  --ed-green: #17674F;
+  --ed-green-soft: #F1F7F4;
+  --ed-muted: #696D73;
+  --ed-paper: #FFFDF9;
+  --ed-bg: #F7F5EF;
+  --ed-line: #DEDAD1;
+  --ed-line-soft: #E8E4DB;
+}
+
+/* ── 01 放宽桌面内容区 + 19 顶部导航对齐与弱化阴影 ── */
+body nav .nav-inner {
+  max-width: 1360px !important;
+  height: 60px !important;
+  margin-inline: auto !important;
+  padding-inline: 24px !important;
+}
+body .lab-wrap {
+  max-width: 1280px !important;
+}
+body #view-subject .subj-wrap,
+body #view-subject .wrap,
+body #view-subject .subj-body {
+  max-width: 1360px !important;
+  width: min(1360px, calc(100% - 48px)) !important;
+  margin-inline: auto !important;
+}
+body #view-compare .cmp-head-inner,
+body #view-compare .cmp-body-inner,
+body #view-compare .cmp-wrap {
+  max-width: 1400px !important;
+  width: min(1400px, calc(100% - 48px)) !important;
+  margin-inline: auto !important;
+}
+body #view-solver .solver-wrap,
+body #view-solver .wrap {
+  max-width: 1440px !important;
+}
+body .nav-login-btn,
+body nav .btn-login {
+  box-shadow: 0 1px 2px rgba(32, 36, 43, 0.14) !important;
+  border-radius: 7px !important;
+}
+@media (max-width: 768px) {
+  body #view-subject .subj-wrap,
+  body #view-subject .wrap,
+  body #view-subject .subj-body,
+  body #view-compare .cmp-head-inner,
+  body #view-compare .cmp-body-inner,
+  body #view-compare .cmp-wrap {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+/* ── 02 降低学科页与对照页演算纸网格对比度（正文为主，背景退后） ── */
+body #view-subject,
+body #view-compare,
+body #view-solver {
+  background-color: var(--ed-bg) !important;
+  background-image:
+    linear-gradient(rgba(74, 102, 140, 0.068) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 102, 140, 0.068) 1px, transparent 1px),
+    linear-gradient(rgba(74, 102, 140, 0.036) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 102, 140, 0.036) 1px, transparent 1px) !important;
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px !important;
+}
+
+/* ── 05 十二大类教材目录（去满格红进度线，淡黄底+左3px红线） ── */
+body #view-subject .subj-split {
+  display: grid !important;
+  grid-template-columns: 292px minmax(0, 1fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+  width: 100% !important;
+}
+body #view-subject .subj-sidebar {
+  width: auto !important;
+  position: sticky !important;
+  top: 76px !important;
+  max-height: calc(100vh - 96px) !important;
+  overflow-y: auto !important;
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 10px !important;
+  padding: 10px 0 !important;
+  box-shadow: none !important;
+}
+body #view-subject .subj-side-head {
+  padding: 6px 18px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ed-muted) !important;
+  border-bottom: 1px solid var(--ed-line-soft) !important;
+  margin-bottom: 4px !important;
+}
+body #view-subject .subj-cat-btn {
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 10px 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #F2EFE8 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  transition: background 160ms ease !important;
+}
+body #view-subject .subj-cat-btn:last-child { border-bottom: 0 !important; }
+body #view-subject .subj-cat-btn:hover {
+  background: #F4F6F8 !important;
+}
+body #view-subject .subj-cat-btn.active {
+  background: var(--ed-yellow-soft) !important;
+  box-shadow: inset 3px 0 0 var(--ed-red) !important;
+}
+body #view-subject .subj-cat-btn:focus-visible {
+  outline: 2px solid var(--ed-blue) !important;
+  outline-offset: -2px !important;
+}
+body #view-subject .subj-cat-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ed-muted) !important;
+}
+body #view-subject .subj-cat-btn.active .subj-cat-num {
+  color: var(--ed-red) !important;
+  font-weight: 700 !important;
+}
+body #view-subject .subj-cat-name {
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: var(--ed-ink) !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+body #view-subject .subj-cat-btn.active .subj-cat-name {
+  font-weight: 700 !important;
+}
+body #view-subject .subj-cat-cnt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: var(--ed-muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+body #view-subject .subj-cat-bar { display: none !important; }
+
+/* ── 08 搜索框减掉多余嵌套，统一 50px 单框 ── */
+body #view-subject .subj-toolbar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 18px !important;
+}
+body #view-subject .subj-search-box {
+  height: 50px !important;
+  padding: 0 16px !important;
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease !important;
+}
+body #view-subject .subj-search-box:focus-within {
+  border-color: var(--ed-blue) !important;
+  box-shadow: 0 0 0 3px rgba(36, 84, 122, 0.12) !important;
+}
+body #view-subject .subj-search-inp {
+  font-size: 15px !important;
+  color: var(--ed-ink) !important;
+}
+
+/* ── 07 章节标题按教材排版 + 06 小类索引卡（无硬阴影） ── */
+body #view-subject .subj-main-card {
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  padding: 24px 28px 26px !important;
+  box-shadow: 0 2px 10px rgba(32, 36, 43, 0.03) !important;
+}
+body #view-subject .subj-main-head.is-chapter {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid var(--ed-line) !important;
+}
+body #view-subject .subj-chapter-row {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+body #view-subject .subj-chapter-no {
+  font-family: var(--font-serif-cn), "Noto Serif SC", Georgia, serif !important;
+  font-size: 30px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  color: var(--ed-red) !important;
+  flex-shrink: 0 !important;
+}
+body #view-subject .subj-main-title {
+  font-family: var(--font-serif-cn), "Noto Serif SC", Georgia, serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--ed-ink) !important;
+  margin: 0 !important;
+}
+body #view-subject .subj-main-stat {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--ed-muted) !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+body #view-subject .sub-card-grid {
+  gap: 10px !important;
+}
+body #view-subject .sub-tile {
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 62px !important;
+  padding: 12px 14px !important;
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line-soft) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background 150ms ease, border-color 150ms ease !important;
+}
+body #view-subject .sub-tile:hover {
+  background: #F3F6F8 !important;
+  border-color: #CBD6E0 !important;
+}
+body #view-subject .sub-tile:hover .sub-tile-arrow {
+  transform: translateX(2px) !important;
+}
+body #view-subject .sub-tile.is-selected {
+  background: var(--ed-yellow-soft) !important;
+  border-color: #C9AE53 !important;
+  box-shadow: inset 3px 0 0 var(--ed-red) !important;
+}
+body #view-subject .sub-tile:focus-visible {
+  outline: 2px solid var(--ed-blue) !important;
+  outline-offset: 2px !important;
+}
+body #view-subject .sub-tile-no {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ed-muted) !important;
+}
+body #view-subject .sub-tile.is-selected .sub-tile-no {
+  color: var(--ed-red) !important;
+}
+body #view-subject .sub-tile-name {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: var(--ed-ink) !important;
+}
+body #view-subject .sub-tile-arrow {
+  color: var(--ed-muted) !important;
+  transition: transform 150ms ease !important;
+}
+
+/* ── 09 经典题预览改成教材例题卡 + 22 轻柔切换动画 ── */
+@keyframes edCardEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body #view-subject .sub-detail-panel {
+  margin-top: 18px !important;
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  padding: 24px 28px !important;
+  box-shadow: 0 2px 10px rgba(32, 36, 43, 0.03) !important;
+}
+body #view-subject .sub-detail-panel.is-enter {
+  animation: edCardEnter 180ms ease-out both;
+}
+body #view-subject .sub-detail-head {
+  border-bottom: 1px solid var(--ed-line-soft) !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 18px !important;
+}
+body #view-subject .sub-detail-title {
+  font-family: var(--font-serif-cn), "Noto Serif SC", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: var(--ed-ink) !important;
+}
+body #view-subject .sub-detail-sop-btn {
+  background: transparent !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 7px !important;
+  color: var(--ed-blue) !important;
+  font-weight: 600 !important;
+  padding: 6px 12px !important;
+}
+body #view-subject .sub-detail-sop-btn:hover {
+  background: #F2F6FA !important;
+  border-color: #B4C8DA !important;
+}
+body #view-subject .sub-clean-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  background: #FCFBF7 !important;
+  border: 1px solid var(--ed-line-soft) !important;
+  border-radius: 10px !important;
+  padding: 22px 24px !important;
+  gap: 18px !important;
+}
+body #view-subject .sub-clean-row:has(.sub-clean-idx) {
+  grid-template-columns: 52px minmax(0, 1fr) auto !important;
+}
+body #view-subject .sub-clean-acts {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+body #view-subject .sub-clean-row.is-short .sub-clean-q {
+  text-align: center !important;
+}
+body #view-subject .sub-clean-q {
+  font-size: 16.5px !important;
+  line-height: 1.85 !important;
+  color: var(--ed-ink) !important;
+  padding: 6px 0 !important;
+}
+body #view-subject .sub-clean-q .katex {
+  font-size: 1.12em !important;
+}
+body #view-subject .sub-clean-src {
+  margin-top: 8px !important;
+  font-size: 12.5px !important;
+  color: var(--ed-muted) !important;
+}
+body #view-subject .sub-clean-row.is-short .sub-clean-src {
+  text-align: center !important;
+}
+body #view-subject .sub-clean-btn.is-primary {
+  background: var(--ed-ink) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--ed-ink) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+}
+body #view-subject .sub-clean-btn.is-outline {
+  background: var(--ed-paper) !important;
+  color: var(--ed-ink) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+}
+body #view-subject .sub-clean-btn.is-outline:hover {
+  background: #F3F6F8 !important;
+  border-color: #B9C6D2 !important;
+}
+@media (max-width: 980px) {
+  body #view-subject .subj-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body #view-subject .subj-sidebar {
+    position: static !important;
+    max-height: none !important;
+  }
+  body #view-subject .subj-main-card,
+  body #view-subject .sub-detail-panel {
+    padding: 18px 16px !important;
+  }
+}
+
+/* ── 10–15 SOP 对照页：双栏自然向上排列、统一基线、教师批注、蓝线旁注、结论框 ── */
+body #view-compare .cmp-topbar-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+body #view-compare .cmp-focus-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #F4F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 7px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+body #view-compare .cmp-focus-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+body #view-compare .cmp-grid {
+  gap: 0 24px !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) !important;
+}
+body #view-compare .cmp-col {
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(32, 36, 43, 0.04) !important;
+  overflow: hidden !important;
+}
+body #view-compare .cmp-col.bare {
+  background: var(--ed-paper) !important;
+}
+body #view-compare .cmp-col.sop {
+  background: var(--ed-paper) !important;
+  border-top: 3px solid var(--ed-red) !important;
+}
+body #view-compare .cmp-col.bare .cmp-col-head {
+  background: #F3F1EA !important;
+  border-bottom: 1px solid var(--ed-line-soft) !important;
+}
+body #view-compare .cmp-col.sop .cmp-col-head {
+  background: #FAF6EC !important;
+  border-bottom: 1px solid var(--ed-line-soft) !important;
+}
+body #view-compare .cmp-col .cmp-col-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--ed-ink) !important;
+}
+body #view-compare .cmp-col .cmp-col-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 13px !important;
+  color: var(--ed-muted) !important;
+}
+body #view-compare .bare-body {
+  justify-content: flex-start !important;
+  gap: 20px !important;
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+  color: var(--ed-ink) !important;
+  padding: 24px 28px !important;
+}
+body #view-compare .quick-list {
+  justify-content: flex-start !important;
+  gap: 22px !important;
+}
+body #view-compare .quick-list li {
+  color: var(--ed-ink) !important;
+  line-height: 1.85 !important;
+}
+body #view-compare .quick-list li::before {
+  background: #E8EEF3 !important;
+  color: #365772 !important;
+}
+body #view-compare .sop-guide {
+  padding: 18px 28px 20px !important;
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+}
+body #view-compare .cmp-col.sop .step-title {
+  font-size: 17px !important;
+  font-weight: 650 !important;
+  color: var(--ed-ink) !important;
+}
+body #view-compare .cmp-col.sop .step-body {
+  font-size: 15.8px !important;
+  line-height: 1.82 !important;
+  color: var(--ed-ink) !important;
+}
+body #view-compare .cmp-col.sop .step-num {
+  background: var(--ed-ink) !important;
+  color: #FFFFFF !important;
+}
+/* 12 教师式红色细批注（替换刺眼红胶囊） */
+body #view-compare .cmp-col.sop .step-key-badge,
+body #view-compare .step-key-badge {
+  background: transparent !important;
+  color: var(--ed-red) !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid var(--ed-red) !important;
+  border-radius: 0 !important;
+  padding: 0 2px 1px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+/* 13 旁注：浅蓝灰底 + 左侧 3px 钢笔蓝线 */
+body #view-compare .sop-guide details.why-panel[open] {
+  margin-top: 10px !important;
+  padding: 12px 16px !important;
+  background: #F2F6FA !important;
+  border: 0 !important;
+  border-left: 3px solid var(--ed-blue) !important;
+  border-radius: 0 6px 6px 0 !important;
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  color: #263747 !important;
+}
+/* 15 结论/答案框：极浅绿底 + 深绿标题与短侧线 */
+body #view-compare .quick-result {
+  background: var(--ed-green-soft) !important;
+  border-top: 1px solid #CFE3D8 !important;
+  box-shadow: inset 3px 0 0 var(--ed-green) !important;
+  padding: 16px 26px 20px !important;
+  font-size: 16.5px !important;
+}
+body #view-compare .cmp-col.bare .quick-result {
+  background: #F4F5F3 !important;
+  border-top: 1px solid var(--ed-line) !important;
+  box-shadow: none !important;
+}
+body #view-compare .cmp-col.bare .quick-result b {
+  color: var(--ed-muted) !important;
+}
+body #view-compare .cmp-col.sop .quick-result b {
+  color: var(--ed-green) !important;
+}
+
+/* ── 16–18 本题对照一览：干净讲义对比表（去重边框彩色胶囊）+ 可点击跳转 ── */
+body #view-compare .cmp-summary {
+  margin-top: 24px !important;
+  background: var(--ed-paper) !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  padding: 24px 28px !important;
+  box-shadow: 0 2px 10px rgba(32, 36, 43, 0.03) !important;
+}
+body #view-compare .cmp-summary-badge {
+  background: var(--ed-green-soft) !important;
+  color: var(--ed-green) !important;
+  border: 1px solid #C5DFD2 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+}
+body #view-compare .cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+body #view-compare .cmp-table thead th {
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ed-muted);
+  background: #F5F2EB;
+  border-top: 1px solid var(--ed-line);
+  border-bottom: 1px solid var(--ed-line);
+}
+body #view-compare .cmp-table thead th.is-sop {
+  color: var(--ed-green);
+  background: #EFF6F2;
+}
+body #view-compare .cmp-table tbody td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--ed-line-soft);
+  vertical-align: middle;
+}
+body #view-compare .cmp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+body #view-compare .cmp-td-k {
+  width: 118px;
+  font-weight: 700;
+  color: var(--ed-ink);
+}
+body #view-compare .cmp-td-no {
+  width: 42%;
+  color: var(--ed-muted);
+}
+body #view-compare .cmp-td-yes {
+  background: #F6FAF8;
+  color: var(--ed-ink);
+}
+body #view-compare .cmp-td-yes.is-na {
+  background: transparent;
+  color: #828890;
+}
+body #view-compare .cmp-jump-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #154A3A;
+  cursor: pointer;
+  text-align: left;
+  transition: background 150ms ease;
+}
+body #view-compare .cmp-jump-btn:hover {
+  background: #E2F0E8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body #view-compare .cmp-jump-btn:focus-visible {
+  outline: 2px solid var(--ed-blue);
+  outline-offset: 2px;
+}
+body #view-compare .cmp-ok-mark {
+  color: var(--ed-green);
+  font-weight: 800;
+}
+@keyframes edFlashHl {
+  0% { background-color: #FFF4B8; }
+  100% { background-color: transparent; }
+}
+body #view-compare .cmp-flash-hl {
+  animation: edFlashHl 1100ms ease-out;
+  border-radius: 6px;
+}
+@media (max-width: 720px) {
+  body #view-compare .cmp-summary {
+    padding: 18px 14px !important;
+  }
+  body #view-compare .cmp-table thead { display: none; }
+  body #view-compare .cmp-table,
+  body #view-compare .cmp-table tbody,
+  body #view-compare .cmp-table tr,
+  body #view-compare .cmp-table td {
+    display: block;
+    width: 100%;
+  }
+  body #view-compare .cmp-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ed-line-soft);
+  }
+  body #view-compare .cmp-table tbody td {
+    border-bottom: 0;
+    padding: 4px 6px;
+  }
+  body #view-compare .cmp-td-no::before,
+  body #view-compare .cmp-td-yes::before {
+    content: attr(data-label) "：";
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ed-muted);
+    margin-right: 4px;
+  }
+  body #view-compare .cmp-td-yes { background: transparent !important; }
+}
+
+/* ── 23 复杂独立公式轻量复制按钮 ── */
+body #view-compare .katex-display {
+  position: relative;
+}
+body #view-compare .cmp-tex-copy {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  appearance: none;
+  border: 1px solid var(--ed-line);
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--ed-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+body #view-compare .katex-display:hover .cmp-tex-copy,
+body #view-compare .cmp-tex-copy:focus-visible,
+body #view-compare .cmp-tex-copy.is-copied {
+  opacity: 1;
+}
+body #view-compare .cmp-tex-copy.is-copied {
+  color: var(--ed-green);
+  border-color: #9DCDB2;
+}
+
+/* ── 24 专注阅读模式（支持 Esc 退出） ── */
+body.is-cmp-focus nav,
+body.is-cmp-focus .tutor-fab,
+body.is-cmp-focus footer,
+body.is-cmp-focus .cmp-crumb,
+body.is-cmp-focus .cmp-back-btn {
+  display: none !important;
+}
+body.is-cmp-focus #view-compare {
+  background-image: none !important;
+  background-color: #FAF8F3 !important;
+}
+body.is-cmp-focus #view-compare .cmp-body-inner {
+  max-width: 1480px !important;
+}
+body.is-cmp-focus #view-compare .cmp-focus-btn {
+  background: var(--ed-yellow) !important;
+  color: var(--ed-ink) !important;
+  border-color: #C9AE53 !important;
+}
+
+/* ── 无障碍：遵循减弱动效偏好 ── */
+@media (prefers-reduced-motion: reduce) {
+  body #view-subject .sub-detail-panel.is-enter,
+  body #view-compare .cmp-flash-hl {
+    animation: none !important;
+  }
+  body #view-subject .sub-tile,
+  body #view-subject .sub-tile-arrow,
+  body #view-subject .subj-cat-btn {
+    transition: none !important;
+  }
+}
 .katex .base {
   white-space: nowrap !important;
 }

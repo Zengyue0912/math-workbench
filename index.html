@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221n">
+<link rel="stylesheet" href="css/notebook.css?v=20261221p">
 </head>
 <body>
 
@@ -7414,19 +7414,14 @@ function renderSubjectExplorer() {
   const readySubCount = s.categories.reduce((n, c) => n + c.subs.filter(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0).length, 0);
   const q = String(st.query || '').trim().toLowerCase();
 
-  // 左栏 12 大类目录
+  // 左栏 12 大类目录（教材目录风格：去掉重复满格红线进度条，突出选中态与清晰数量）
   const sidebarHtml = s.categories.map((c, i) => {
-    const hitCount = c.subs.filter(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0).length;
-    const pct = c.subs.length ? Math.round((hitCount / c.subs.length) * 100) : 0;
     const isAct = !q && i === st.activeCatIdx;
     return `
       <button type="button" class="subj-cat-btn ${isAct ? 'active' : ''}" onclick="selectSubjectCat(${i})">
-        <div class="subj-cat-top">
-          <span class="subj-cat-num">${String(i + 1).padStart(2, '0')}</span>
-          <span class="subj-cat-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
-          <span class="subj-cat-cnt ${hitCount > 0 ? 'has-hit' : ''}">${hitCount}/${c.subs.length}</span>
-        </div>
-        <div class="subj-cat-bar"><div class="subj-cat-fill" style="width:${pct}%"></div></div>
+        <span class="subj-cat-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="subj-cat-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
+        <span class="subj-cat-cnt">${c.subs.length}</span>
       </button>`;
   }).join('');
 
@@ -7489,7 +7484,7 @@ function renderSubjectExplorer() {
 
   const subTilesHtml = displaySubs.length ? `
     <div class="sub-card-grid">
-      ${displaySubs.map(d => {
+      ${displaySubs.map((d, di) => {
         const isSel = selectedEntry && d.sub === selectedEntry.sub;
         const badgeHtml = d.ready
           ? `<span class="sub-tile-arrow" aria-hidden="true">›</span>`
@@ -7498,6 +7493,7 @@ function renderSubjectExplorer() {
           <button type="button" class="sub-tile ${d.ready ? '' : 'is-off'} ${isSel ? 'is-selected' : ''}"
                   data-sub="${escapeHtml(d.sub)}"
                   ${d.ready ? 'onclick="selectSubjectSub(this.dataset.sub)"' : 'disabled'}>
+            <span class="sub-tile-no">${String(di + 1).padStart(2, '0')}</span>
             <span class="sub-tile-main">
               <span class="sub-tile-name">${escapeHtml(d.sub)}</span>
               ${q ? `<span class="sub-tile-cat">${String(d.catIdx + 1).padStart(2, '0')} · ${escapeHtml(d.catName)}</span>` : ''}
@@ -7525,27 +7521,32 @@ function renderSubjectExplorer() {
     const sopId = (firstProb && firstProb.sopId) || (sops[0] && sops[0].id) || '';
 
     detailHtml = `
-      <section class="sub-detail-panel" id="subDetailPanel">
+      <section class="sub-detail-panel is-enter" id="subDetailPanel">
         <div class="sub-detail-head">
           <div>
-            <h3 class="sub-detail-title">${escapeHtml(selectedEntry.sub)} · ${probs.length ? `精调经典题（${probs.length} 道）` : '母题 SOP 方案'}</h3>
+            <h3 class="sub-detail-title">${probs.length ? `例题 ${String(probs.length > 1 ? 1 : 1).padStart(2, '0')}　${escapeHtml(selectedEntry.sub)}` : `${escapeHtml(selectedEntry.sub)} · 方法档案`}</h3>
             ${creditParts.length ? `<div class="sub-detail-credit">${creditParts.map(x => `<span>${x}</span>`).join('<span>·</span>')}</div>` : ''}
           </div>
-          ${sopId ? `<button type="button" class="sub-detail-sop-btn" onclick="openSop('${escapeHtml(sopId)}')">查看完整 SOP 档案 →</button>` : ''}
+          ${sopId ? `<button type="button" class="sub-detail-sop-btn" onclick="openSop('${escapeHtml(sopId)}')">查看方法档案</button>` : ''}
         </div>
         ${probs.length ? `
           <div class="sub-clean-list">
-            ${probs.map((p, idx) => `
-              <div class="sub-clean-row" onclick="openProblem('${escapeHtml(p.id)}')">
-                <span class="sub-clean-idx">${String(idx + 1).padStart(2, '0')}</span>
+            ${probs.map((p, idx) => {
+              const qPlain = String(p.question || '').replace(/\$+/g, '').replace(/\\[a-zA-Z]+/g, 'x');
+              const isShort = qPlain.length <= 42;
+              return `
+              <div class="sub-clean-row ${isShort ? 'is-short' : ''}" onclick="openProblem('${escapeHtml(p.id)}')">
+                ${probs.length > 1 ? `<span class="sub-clean-idx">例 ${String(idx + 1).padStart(2, '0')}</span>` : ''}
                 <div class="sub-clean-body">
                   <div class="sub-clean-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
+                  ${p.source ? `<div class="sub-clean-src">${escapeHtml(p.source)}</div>` : ''}
                 </div>
                 <div class="sub-clean-acts">
-                  <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">听讲解</button>
-                  <button type="button" class="sub-clean-btn" onclick="event.stopPropagation(); openProblem('${escapeHtml(p.id)}')">精调对照 →</button>
+                  <button type="button" class="sub-clean-btn is-primary" onclick="event.stopPropagation(); solveFromProblem('${escapeHtml(p.id)}')">分步讲解</button>
+                  <button type="button" class="sub-clean-btn is-outline" onclick="event.stopPropagation(); openProblem('${escapeHtml(p.id)}')">对比解法</button>
                 </div>
-              </div>`).join('')}
+              </div>`;
+            }).join('')}
           </div>` : (sops.length ? `
           <div class="sub-clean-list">
             ${sops.map((sp, idx) => `
@@ -7555,8 +7556,8 @@ function renderSubjectExplorer() {
                   <div class="sub-clean-q">${escapeHtml(sp.subcategory)} · ${sp.steps.length} 步推导</div>
                 </div>
                 <div class="sub-clean-acts">
-                  <button type="button" class="sub-clean-btn is-orange" onclick="event.stopPropagation(); solveFromSop('${escapeHtml(sp.id)}')">去工作台练 →</button>
-                  <button type="button" class="sub-clean-btn" onclick="event.stopPropagation(); openSop('${escapeHtml(sp.id)}')">看 SOP →</button>
+                  <button type="button" class="sub-clean-btn is-primary" onclick="event.stopPropagation(); solveFromSop('${escapeHtml(sp.id)}')">分步讲解</button>
+                  <button type="button" class="sub-clean-btn is-outline" onclick="event.stopPropagation(); openSop('${escapeHtml(sp.id)}')">查看方法档案</button>
                 </div>
               </div>`).join('')}
           </div>` : '')}
@@ -7566,10 +7567,10 @@ function renderSubjectExplorer() {
   host.innerHTML = `
     <div class="subj-toolbar">
       <div class="subj-search-box">
-        <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#696D73" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" class="subj-search-inp" id="subjSearchInp"
                value="${escapeHtml(st.query)}"
-               placeholder="快速检索小类编号、考点名或题干（如：T261、变上限、泰勒、罗尔）…"
+               placeholder="搜索题型、知识点或题目公式"
                oninput="setSubjectSearch(this.value)" />
         ${st.query ? `<button type="button" class="subj-search-clear" aria-label="清空搜索" onclick="setSubjectSearch('')">×</button>` : ''}
       </div>
@@ -7583,19 +7584,18 @@ function renderSubjectExplorer() {
     <div class="subj-split">
       <aside class="subj-sidebar" aria-label="学科知识大类目录">
         <div class="subj-side-head">
-          <span>知识大类目录（${s.categories.length}）</span>
-          <span>已精调</span>
+          <span>${escapeHtml(s.name)} · ${s.categories.length} 大类 · ${totalSubCount} 小类</span>
         </div>
         ${sidebarHtml}
       </aside>
       <div class="subj-main">
         <section class="subj-main-card">
-          <div class="subj-main-head">
-            <div>
-              <div class="subj-main-kicker">${escapeHtml(mainKicker)}</div>
+          <div class="subj-main-head is-chapter">
+            <div class="subj-chapter-row">
+              ${!q ? `<span class="subj-chapter-no">${String(st.activeCatIdx + 1).padStart(2, '0')}</span>` : ''}
               <h2 class="subj-main-title">${escapeHtml(mainTitle)}</h2>
             </div>
-            <span class="subj-main-stat">${escapeHtml(mainStat)}</span>
+            <span class="subj-main-stat">${q ? escapeHtml(mainStat) : `${displaySubs.length} 个题型`}</span>
           </div>
           ${subTilesHtml}
         </section>
@@ -7836,7 +7836,10 @@ function openProblem(problemId) {
           <b>${escapeHtml(p.subcategory)}</b>
         </div>
       </div>
-      <button class="cmp-solve-cta" onclick="solveFromProblem('${p.id}')">听 AI 老师讲这题 →</button>
+      <div class="cmp-topbar-acts">
+        <button type="button" class="cmp-focus-btn" id="cmpFocusBtn" onclick="toggleCompareFocus()" aria-pressed="false">专注阅读</button>
+        <button class="cmp-solve-cta" onclick="solveFromProblem('${p.id}')">分步讲解 →</button>
+      </div>
     </div>
     <div class="cmp-kicker">经典题对照 · 常规解法与 SOP 精讲</div>
     <div class="cmp-q">${(p.question.includes('$') || !/[\\^_]/.test(p.question)) ? md(p.question) : md('$' + p.question + '$')}</div>
@@ -7848,23 +7851,25 @@ function openProblem(problemId) {
     </div></details>
     ${sibHtml}${triBtnsHtml}`;
 
+  const isProof = /证明|证存在|证\s/.test(p.question || '');
+  const resultLabel = isProof ? '结论' : '答案';
   const direct = window.DIRECT_SOLUTIONS?.[p.id];
-  const source = direct ? '' : '待补充';
-  const label = '常规解法 · 无 SOP';
+  const label = '常规解法';
   // 同一行放两边的结论。正文仍可独立换行和展开。
   const rows = direct?.slice(1,-1) || [];
+  const bareStepCount = direct ? rows.length : 0;
   const bareBlock = `
     <div class="cmp-col bare">
       <div class="cmp-col-head">
         <span class="cmp-col-title">${label}</span>
-        ${source ? `<span class="cmp-col-sub">${source}</span>` : ''}
+        <span class="cmp-col-sub">${bareStepCount ? `${bareStepCount} 步` : '待补充'}</span>
       </div>
       <div class="bare-body">
         ${direct ? `<div class="quick-idea"><b>解题思路</b>${md(direct[0])}</div>
         <ol class="quick-list">${rows.map(row => '<li><div>'+directStep(row)+'</div></li>').join('')}</ol>`
         : '<p>本题常规解法待补充。</p>'}
       </div>
-      <div class="quick-result"><b>答案</b><div>${direct ? compareAnswer(direct.at(-1)) : ''}</div></div>
+      <div class="quick-result"><b>${resultLabel}</b><div>${direct ? compareAnswer(direct.at(-1)) : ''}</div></div>
     </div>`;
   const guide = sop && comparisonGuide(sop);
   const sopBlock = sop ? `
@@ -7873,7 +7878,7 @@ function openProblem(problemId) {
         <span class="cmp-col-title"><span class="cmp-sop-dot"></span>SOP 分步精讲</span>
         <span class="cmp-col-sub">${guide.steps.length} 步</span>
       </div>
-      ${renderSopDetail(guide, {compare:true})}
+      ${renderSopDetail(guide, {compare:true, resultLabel})}
     </div>` : `
     <div class="cmp-col sop">
       <div class="cmp-col-head"><span class="cmp-col-title"><span class="cmp-sop-dot"></span>SOP 分步精讲</span></div>
@@ -7895,57 +7900,73 @@ function openProblem(problemId) {
 
     const items = [
       {
-        k: '破题锚点',
-        no: directHasApproach ? '含解题思路简述，未拆成独立锚点' : '直接开始推导，未单列思路',
-        yes: hasAnchor ? '明确解题切入点' : '本题未单列锚点',
+        k: '破题思路',
+        no: directHasApproach ? '简要说明解题方向' : '直接开始推导',
+        yes: hasAnchor ? '明确解题切入点' : '未单列切入点',
         ok: hasAnchor,
-        softNo: directHasApproach,
+        jump: hasAnchor ? 'anchor' : '',
       },
       {
-        k: '思维标签',
-        no: directHasCond ? '条件与方法散见正文推导中' : '按步骤平铺演算，无意图标签',
-        yes: tagN ? `标出 ${tagN} 个关键判断` : '未单独标注标签',
+        k: '关键判断',
+        no: directHasCond ? '随推导给出' : '按步骤平铺演算',
+        yes: tagN ? `标出 ${tagN} 个关键判断` : '未单独标注',
         ok: tagN > 0,
-        softNo: directHasCond,
+        jump: tagN > 0 ? 'why' : '',
       },
       {
-        k: '易错避坑',
-        no: directHasPit ? '注意点随推导零散提及' : '未单列高频易错提醒',
-        yes: pitN ? `集中列出 ${pitN} 条易错提醒` : '未单列避坑提醒',
+        k: '易错提醒',
+        no: directHasPit ? '随推导零散提及' : '未单列',
+        yes: pitN ? `说明 ${pitN} 个常见错误` : '未单列',
         ok: pitN > 0,
-        softNo: directHasPit,
+        jump: pitN > 0 ? 'pitfall' : '',
       },
       {
         k: '验算复核',
-        no: directHasVerif ? '正文包含简要代入或检查' : '止步于结论，未单列验算',
+        no: directHasVerif ? '正文简要检查' : '未单列验算',
         yes: hasVerif ? '提供独立验算' : '未单列验算',
         ok: hasVerif,
-        softNo: directHasVerif,
+        jump: hasVerif ? 'verify' : '',
       },
       {
-        k: '矢量图解',
-        no: '纯文字与公式，无几何图示',
+        k: '几何图解',
+        no: '未配置',
         yes: hasDiag ? '提供几何图解' : '未配置图解',
         ok: hasDiag,
-        softNo: false,
+        jump: hasDiag ? 'diagram' : '',
       },
     ];
-    const hitCount = items.filter(it => it.ok).length;
+    const summaryParts = [];
+    if (tagN > 0) summaryParts.push(`${tagN} 个关键判断`);
+    if (pitN > 0) summaryParts.push(`${pitN} 条易错提醒`);
+    if (hasVerif) summaryParts.push('独立验算');
+    if (hasDiag) summaryParts.push('几何图解');
+    const summaryText = summaryParts.length ? summaryParts.join(' · ') : '已配备解题步骤';
+
     return `<section class="cmp-summary" aria-label="本题对照一览">
       <div class="cmp-summary-head">
         <div class="cmp-summary-title">本题对照一览</div>
-        <span class="cmp-summary-badge">已配备 <b>${hitCount}</b> / ${items.length} 项</span>
+        <span class="cmp-summary-badge">${escapeHtml(summaryText)}</span>
       </div>
-      <div class="cmp-stat-head">
-        <span>对比维度</span>
-        <span class="cmp-stat-head-bad">常规解法 · 无 SOP</span>
-        <span class="cmp-stat-head-good"><span class="cmp-sop-dot"></span>SOP 分步精讲</span>
-      </div>
-      ${items.map(it => `<div class="cmp-stat">
-        <div class="cmp-stat-k">${it.k}</div>
-        <div class="cmp-stat-bad ${it.softNo ? 'is-soft' : ''}" data-label="无 SOP">${it.no}</div>
-        <div class="cmp-stat-good ${it.ok ? '' : 'is-na'}" data-label="SOP 精讲">${it.yes}</div>
-      </div>`).join('')}
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>对照维度</th>
+            <th>常规解法</th>
+            <th class="is-sop">SOP 分步精讲</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${items.map(it => `<tr>
+            <td class="cmp-td-k">${it.k}</td>
+            <td class="cmp-td-no" data-label="常规解法">${it.no}</td>
+            <td class="cmp-td-yes ${it.ok ? '' : 'is-na'}" data-label="SOP 分步精讲">
+              ${it.jump
+                ? `<button type="button" class="cmp-jump-btn" onclick="jumpCompareTarget('${it.jump}')"><span class="cmp-ok-mark" aria-hidden="true">✓</span><span>${it.yes}</span></button>`
+                : `<span class="cmp-na-txt">${it.yes}</span>`}
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
     </section>`;
   })() : '';
 
@@ -7992,6 +8013,7 @@ function openProblem(problemId) {
     panel.ontoggle = () => { if (panel.open) fitFormulasSoon(panel); };
   });
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
+  setTimeout(attachCompareCopyButtons, 120);
 }
 
 function setCompareMobileTab(btn, tab) {
@@ -8001,6 +8023,79 @@ function setCompareMobileTab(btn, tab) {
   host.querySelectorAll('.cmp-mtab').forEach(b => b.classList.toggle('is-on', b === btn));
 }
 window.setCompareMobileTab = setCompareMobileTab;
+
+function jumpCompareTarget(kind) {
+  const root = document.getElementById('cmpBodyInner');
+  if (!root) return;
+  if (window.innerWidth <= 900 && root.dataset.mtab !== 'sop') {
+    const sopTab = root.querySelector('.cmp-mtab[data-tab="sop"]');
+    if (sopTab) setCompareMobileTab(sopTab, 'sop');
+  }
+  let el = null;
+  if (kind === 'anchor') el = root.querySelector('.sop-anchor');
+  else if (kind === 'why') el = root.querySelector('.sop-guide details.why-panel');
+  else if (kind === 'pitfall') el = root.querySelector('.sop-tools details:has(.pitfalls)');
+  else if (kind === 'verify') el = [...root.querySelectorAll('.sop-tools details')].find(d => (d.querySelector('summary')?.textContent || '').includes('验算过程'));
+  else if (kind === 'diagram') el = root.querySelector('.sop-diagram-card');
+  if (!el) return;
+  if (el.tagName === 'DETAILS') el.open = true;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const focusTarget = el.tagName === 'DETAILS' ? (el.querySelector('summary') || el) : el;
+  focusTarget.setAttribute('tabindex', '-1');
+  try { focusTarget.focus({ preventScroll: true }); } catch (_) {}
+  el.classList.remove('cmp-flash-hl');
+  void el.offsetWidth;
+  el.classList.add('cmp-flash-hl');
+  setTimeout(() => el.classList.remove('cmp-flash-hl'), 1150);
+}
+window.jumpCompareTarget = jumpCompareTarget;
+
+function toggleCompareFocus(force) {
+  const on = typeof force === 'boolean' ? force : !document.body.classList.contains('is-cmp-focus');
+  document.body.classList.toggle('is-cmp-focus', on);
+  const btn = document.getElementById('cmpFocusBtn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '退出专注' : '专注阅读';
+  }
+}
+window.toggleCompareFocus = toggleCompareFocus;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('is-cmp-focus')) {
+    toggleCompareFocus(false);
+    document.getElementById('cmpFocusBtn')?.focus();
+  }
+});
+
+function attachCompareCopyButtons() {
+  const root = document.getElementById('cmpBodyInner');
+  if (!root) return;
+  root.querySelectorAll('.katex-display').forEach(kd => {
+    if (kd.querySelector('.cmp-tex-copy')) return;
+    const ann = kd.querySelector('annotation[encoding="application/x-tex"]');
+    const tex = ann ? ann.textContent.trim() : '';
+    if (!tex || tex.length < 6) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cmp-tex-copy';
+    btn.textContent = '复制 TeX';
+    btn.setAttribute('aria-label', '复制该公式的 LaTeX 代码');
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const done = () => {
+        btn.textContent = '已复制';
+        btn.classList.add('is-copied');
+        setTimeout(() => { btn.textContent = '复制 TeX'; btn.classList.remove('is-copied'); }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tex).then(done).catch(done);
+      } else {
+        done();
+      }
+    };
+    kd.appendChild(btn);
+  });
+}
 
 function comparisonGuide(s) {
   // 只在对照页合并重复的结论、验算和提醒，原始讲稿与元数据不变。
@@ -8153,7 +8248,7 @@ function renderSopDetail(s, opts) {
         ${toggleBtnHtml}
       </div>
     </div>
-    <div class="quick-result"><b>答案</b><div>${compareAnswer('$'+s.answer.latex+'$')}</div></div>`;
+    <div class="quick-result"><b>${escapeHtml(opts.resultLabel || '答案')}</b><div>${compareAnswer('$'+s.answer.latex+'$')}</div></div>`;
   }
 
   const nextHtml = s.next && s.next.length ? s.next.map(n => {
