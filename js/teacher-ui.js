@@ -888,7 +888,7 @@
 
     setActiveTeacher(id);
     requestAnimationFrame(() => {
-      const el = document.querySelector(`.teacher-card[data-teacher-id="${id}"] .mascot-wrap`);
+      const el = document.querySelector(`:is(.teacher-card,.calc-choose)[data-teacher-id="${id}"] .mascot-wrap`);
       if (el) triggerMascotPop(el, t);
     });
     return [t];
@@ -946,6 +946,11 @@
     const list = teachersOfSubject(subjectName);
     const current = getActiveTeacher();
     const focusedId = focusedTeacherId(host);
+    if (host.classList.contains('calc-teachers')) {
+      host.innerHTML = list.map(t => CalculusPage.teacher(t, current?.id, renderMascotSvg(t))).join('');
+      restoreTeacherFocus(host, focusedId);
+      return;
+    }
 
     host.innerHTML = list.map(t => {
       const on = t.id === current?.id;
