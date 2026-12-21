@@ -1127,10 +1127,11 @@
         <div class="wb-trust-banner">
           <span class="wb-trust-pill">
             <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            <span>教研 SOP 约束 · SymPy 符号验算</span>
+            <span>解题依据 · 符号辅助验算</span>
           </span>
-          <span class="wb-trust-meta">v${escapeHtml(s.version || '1.0')} · 已审校</span>
+          <span class="wb-trust-meta">已审校</span>
         </div>
+        ${window.__lastSolved && window.__lastSolved.isVariant ? `<div class="wb-variant-note" style="margin:0 0 12px;padding:9px 12px;border-radius:8px;background:#eef5fc;border:1px solid #c5dcf3;color:#1e4369;font-size:12.5px;line-height:1.55;"><b>同类母题示范：</b>下方板书按标准母题演示解题方法，你的题目系数或形式不同，最终答案请按原题重新计算。</div>` : ''}
 
         <div class="wb-board-head">
           <div>
@@ -1521,8 +1522,8 @@
       <div class="te-head">
         <div class="te-avatar">${renderAvatarContent(t, true)}</div>
         <div>
-          <div class="te-name">${t ? escapeHtml(t.name) : '未订阅老师'}</div>
-          <div class="te-meta">${t ? escapeHtml(t.tagline) : '选择后自动订阅'}</div>
+          <div class="te-name">${t ? escapeHtml(t.name) : '尚未选择老师'}</div>
+          <div class="te-meta">${t ? escapeHtml(t.tagline) : '选择讲解老师'}</div>
         </div>
         <div class="te-switch" role="group" aria-label="换一位老师讲">
           ${renderTeacherSwitch(t?.id, 'switchExplainTeacher')}

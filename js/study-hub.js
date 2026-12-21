@@ -170,13 +170,13 @@
     if (!host || !variants.length) return;
 
     host.innerHTML = `
-      <section class="vd-card" id="vdSection" aria-label="同源母题变式检测">
+      <section class="vd-card" id="vdSection" aria-label="同类变式练习">
         <div class="vd-head">
           <div>
-            <div class="vd-kicker">讲完即测 · 检验真学会</div>
-            <div class="vd-title">同源母题变式小测（${variants.length} 题）</div>
+            <div class="vd-kicker">随堂练习</div>
+            <div class="vd-title">同类变式练习（${variants.length} 题）</div>
           </div>
-          <span class="vd-sub">做错自动标出踩坑点并可一键入错题本</span>
+          <span class="vd-sub">答错后可查看解析并收录错题</span>
         </div>
         <div class="vd-list">
           ${variants.map((v, idx) => `

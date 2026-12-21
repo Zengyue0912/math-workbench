@@ -6958,15 +6958,15 @@
 <script src="js/teachers.js"></script>
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
-<script src="js/teacher-ui.js?v=20261220edge2"></script>
-<script src="js/sop-library.js?v=20261221i"></script>
+<script src="js/teacher-ui.js?v=20261221a"></script>
+<script src="js/sop-library.js?v=20261221j"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
-<script src="js/study-hub.js"></script>
+<script src="js/study-hub.js?v=20261221a"></script>
 <script src="js/exam-hub.js"></script>
 <script src="js/ai-tutor-chat.js"></script>
 <script src="js/sop-semantic.js?v=20261221a"></script>
@@ -8249,8 +8249,8 @@ function judgeBadge() {
 }
 
 const TIER_UI = {
-  'rule-strong': { label: '已确认母题', cls: 'tag-ok', note: '已确认是这道题的母题。' },
-  'ai-confirmed': { label: '已确认母题', cls: 'tag-info', note: '已确认是这道题的母题。' },
+  'rule-strong': { label: '已匹配题型', cls: 'tag-ok', note: '已匹配对应题型' },
+  'ai-confirmed': { label: '已匹配题型', cls: 'tag-info', note: '已匹配对应题型' },
   'ai-rejected': { label: '暂未收录', cls: 'tag-miss', note: '这道题暂不在已收录母题范围内。' },
   'none': { label: '暂未收录', cls: 'tag-miss', note: '这道题暂不在已收录母题范围内。' },
 };
@@ -8332,23 +8332,29 @@ async function solve(opts) {
 
   if (res.sop) {
     const s = res.sop;
+    const isVariant = !!(res.exactMatch === false || (!res.exactMatch && !forcedSopId));
+    const tagLabel = isVariant ? '同类母题示范' : ui.label;
+    const tagCls = isVariant ? 'tag-info' : ui.cls;
+    const tagNote = isVariant
+      ? '以下用相似经典母题演示相同的解题方法；两题参数可能不同，答案请按你的原题计算。'
+      : ui.note;
 
     shell.innerHTML = `
       <div class="solution-head">
         <div class="res-question-label">这道题</div>
         <div class="res-question-body">${md(raw)}</div>
         <div class="solution-meta">
-          <span class="tag ${ui.cls}">${ui.label}</span>
-          <span>${escapeHtml(s.subject)} · ${escapeHtml(s.subcategory)} · v${s.version}</span>
+          <span class="tag ${tagCls}">${tagLabel}</span>
+          <span>${escapeHtml(s.subject)} · ${escapeHtml(s.subcategory)}</span>
           <span class="sm-dot">·</span>
-          <span>${ui.note}</span>
+          <span>${tagNote}</span>
         </div>
         ${renderTrace(res.trace)}
       </div>
       <div id="solutionBody"></div>`;
 
     // 记下这次的结果，教师讲解区和"换老师"都靠它
-    window.__lastSolved = { sop: s, question: raw, res, mountId: 'solutionBody' };
+    window.__lastSolved = { sop: s, question: raw, res, isVariant, mountId: 'solutionBody' };
     renderTeacherExplain(window.__lastSolved, 'solutionBody');
   } else {
     // 未命中审校母题库 → 启动「轨 2：长尾题双轨兜底（SymPy 符号计算 + 最相近母题框架 + AI 实时推演版）」
@@ -9341,7 +9347,7 @@ function renderHeroTryCard() {
     ${_heroTryLiveResult ? '' : `<div class="lab-try-formula" id="heroTryFormula"></div>`}
     <div aria-live="polite">${sopPreviewHtml}</div>
     <div class="lab-try-actions">
-      <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">查看分步讲解 →</button>
+      <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">${liveVariant ? '查看同类母题讲解 →' : '查看分步讲解 →'}</button>
       <button type="button" class="lab-btn-line" ${liveMissed ? 'disabled title="当前输入未命中母题，暂无对应对照"' : `onclick="openHeroTryCompare('${cur.problemId}')"`}>${liveMissed ? '暂无对应对照' : (liveVariant ? '看同类母题对照' : '对比两种解法')}</button>
     </div>`;
 
