@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221c">
+<link rel="stylesheet" href="css/notebook.css?v=20261221d">
 </head>
 <body>
 
@@ -7994,11 +7994,20 @@ function renderSopDetail(s, opts) {
 
   if (opts.compare) {
     const check = hasSeparateVerification(s);
+    const CAT_TRAIT_PILOT = {
+      '定积分、变上限积分与反常积分': {
+        tag: '性质降维 · 瑕点扫描',
+        rule: '对称区间先查奇偶与反射，换元必换限，反常积分先扫全区间瑕点'
+      }
+    };
+    const ct = CAT_TRAIT_PILOT[s.category];
+    const traitHtml = ct ? `<div class="sop-cat-trait"><span class="sop-cat-trait-tag">${escapeHtml(ct.tag)}</span><span class="sop-cat-trait-sep">·</span><span class="sop-cat-trait-rule">${escapeHtml(ct.rule)}</span></div>` : '';
     const anchorHtml = s.thinkingAnchor ? `<div class="sop-anchor"><b>破题锚点</b>${md(s.thinkingAnchor)}</div>` : '';
     const whyCount = s.steps.filter(st => st.why).length;
     const allOpenInit = whyCount > 0 && s.steps.filter(st => st.why).length === s.steps.filter((st, i) => st.why && (i === focus || s.steps.length === 2)).length;
     const toggleBtnHtml = whyCount > 1 ? `<button type="button" class="sop-why-toggle" onclick="toggleAllWhyPanels(this)">${allOpenInit ? '全部收起' : '全部展开'}</button>` : '';
     return `<div class="sop-guide">
+      ${traitHtml}
       ${anchorHtml}
       <div class="chain">${stepsHtml}</div>
       <button type="button" class="reveal-step" hidden></button><div class="sop-tools">

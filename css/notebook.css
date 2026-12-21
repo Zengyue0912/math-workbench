@@ -2636,6 +2636,21 @@ body #view-compare .sop-guide .step-title > span:first-child {text-wrap:pretty}
 }
 body #view-compare .quick-list li>div .katex-display {margin:10px 0;overflow:auto hidden}
 
+/* 大类专属特征条（试点：当前仅在第 08 大类展示） */
+body #view-compare .sop-cat-trait {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px;
+  margin:4px 0 8px; font-size:12.5px; line-height:1.45; color:#52606d;
+}
+body #view-compare .sop-cat-trait-tag {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 8px; border-radius:999px;
+  background:#eef3f8; border:1px solid #d5e0eb;
+  color:#1f4e79; font-weight:700; font-size:11.5px;
+  white-space:nowrap;
+}
+body #view-compare .sop-cat-trait-sep { color:#a0aec0; }
+body #view-compare .sop-cat-trait-rule { color:#486581; }
+
 /* 方案 A：收起态外露名师思维标签 + 破题锚点 + 全部展开切换 */
 body #view-compare .sop-anchor {
   margin:6px 0 12px; padding:7px 12px; border-radius:8px;
