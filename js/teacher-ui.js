@@ -34,6 +34,7 @@
   let explainPausedByUser = false;
   let lastSyncedStepKey = null;
   const explainTextCache = {};
+  const pendingSeekRatio = {};
 
   /* ── LaTeX 公式 → 自然中文口语转译（绝不念出反斜杠和花括号） ── */
   function mathTextToSpeech(raw) {
@@ -244,13 +245,21 @@
   function scrubExplainAudio(barId, valStr) {
     const ratio = Math.min(1, Math.max(0, Number(valStr) / 1000));
     const sop = window.__lastSolved && window.__lastSolved.sop;
-    if (explainAudioEl && Number.isFinite(explainAudioEl.duration) && explainAudioEl.duration > 0) {
+    if (explainAudioEl && explainSpeechBarId === barId && Number.isFinite(explainAudioEl.duration) && explainAudioEl.duration > 0) {
       const targetSec = ratio * explainAudioEl.duration;
       explainAudioEl.currentTime = targetSec;
+      delete pendingSeekRatio[barId];
       syncBoardToTime(barId, targetSec, explainAudioEl.duration);
       const dur = ` / ${fmtSec(explainAudioEl.duration)}`;
       updateVoiceBarUI(barId, !explainAudioEl.paused, `${explainAudioEl.paused ? '已定位' : '正在语音讲解'} · ${fmtSec(targetSec)}${dur}`);
       return;
+    }
+    // 音频尚未加载（或正在播放另一位老师）时，记住拖动位置，点播放后立即从此处开始
+    pendingSeekRatio[barId] = ratio;
+    const bar = document.getElementById(barId);
+    if (bar) {
+      const st = bar.querySelector('.te-voice-status');
+      if (st) st.textContent = `已定位至 ${Math.round(ratio * 100)}%，点播放即从此处开始`;
     }
     // 音频未启动时拖动进度条，也同步高亮对应步骤
     if (barId === 'singleVoiceBar' && sop) {
@@ -360,11 +369,17 @@
       };
       a.onloadedmetadata = () => {
         if (mySession !== explainSpeechSession) return;
-        if (typeof startAtStepIdx === 'number' && sop && Number.isFinite(a.duration) && a.duration > 0) {
-          const { steps } = computeStepRanges(sop, a.duration);
-          if (steps[startAtStepIdx]) {
-            a.currentTime = Math.max(0, steps[startAtStepIdx].start + 0.05);
+        if (Number.isFinite(a.duration) && a.duration > 0) {
+          if (typeof pendingSeekRatio[barId] === 'number' && pendingSeekRatio[barId] > 0) {
+            a.currentTime = Math.min(a.duration - 0.1, pendingSeekRatio[barId] * a.duration);
+            delete pendingSeekRatio[barId];
             syncBoardToTime(barId, a.currentTime, a.duration);
+          } else if (typeof startAtStepIdx === 'number' && sop) {
+            const { steps } = computeStepRanges(sop, a.duration);
+            if (steps[startAtStepIdx]) {
+              a.currentTime = Math.max(0, steps[startAtStepIdx].start + 0.05);
+              syncBoardToTime(barId, a.currentTime, a.duration);
+            }
           }
         }
       };
@@ -451,7 +466,7 @@
           <div class="te-voice-track">
             <input type="range" class="te-voice-seek" min="0" max="1000" value="0" aria-label="语音播放进度"
                    oninput="scrubExplainAudio('${barId}', this.value)" />
-            <span class="te-voice-step-pill" id="teVoiceStepPill">同步板书 · 点击右侧步骤可跳转</span>
+            ${barId === 'singleVoiceBar' ? `<span class="te-voice-step-pill" id="teVoiceStepPill">同步板书 · 点击右侧步骤可跳转</span>` : ''}
           </div>` : ''}
       </div>`;
   }
@@ -1067,7 +1082,7 @@
                   <div class="te-meta">${escapeHtml(t.tagline)}</div>
                 </div>
               </div>
-              ${renderVoiceBar('dualVoice-' + t.id, t)}
+              ${renderVoiceBar('dualVoice-' + t.id, t, true)}
               <div class="te-body" id="dualBody-${t.id}">
                 <div class="te-loading"><span class="te-dot"></span><span class="te-dot"></span><span class="te-dot"></span> <span class="te-loading-msg">正在读题…</span></div>
               </div>
@@ -1559,10 +1574,53 @@
       if (st) st.textContent = msg;
     };
 
+    const buildStyledFallback = (teacher, sop) => {
+      if (!sop || !Array.isArray(sop.steps) || !sop.steps.length) return '';
+      const isMilo = teacher && teacher.id === 'songhao';
+      const lines = [];
+      if (isMilo) {
+        // AI Milo：慢慢讲 · 理顺思路 + 完整依据 + 验算收口
+        lines.push(`这道题我们不急着动笔，先把条件理顺，一步一步来。`);
+        if (sop.thinkingAnchor && sop.thinkingAnchor.trim()) {
+          lines.push(`**破题切入**：${sop.thinkingAnchor.trim()}`);
+        }
+        sop.steps.forEach((st, idx) => {
+          const parts = [`**第 ${idx + 1} 步｜${st.title}**`, st.body];
+          if (st.why && st.why.trim()) parts.push(`**为什么要这样做？** ${st.why.trim()}`);
+          lines.push(parts.join('\n\n'));
+        });
+        if (Array.isArray(sop.pitfalls) && sop.pitfalls.length) {
+          lines.push(`**容易踩坑的地方**\n\n` + sop.pitfalls.map(p => `• ${p}`).join('\n\n'));
+        }
+        if (sop.verification && sop.verification.body && sop.verification.body.trim()) {
+          lines.push(`**再验算一遍**\n\n${sop.verification.body.trim()}`);
+        }
+        if (sop.answer && sop.answer.latex) {
+          lines.push(`**最终答案**：$${sop.answer.latex}$`);
+        }
+      } else {
+        // AI Clara：直奔解法 · 认准题型 + 核心步骤 + 一句避坑
+        lines.push(`认准题型 **${sop.subcategory || ''}**，直接按主线拆到最简。`);
+        sop.steps.forEach((st, idx) => {
+          lines.push(`**${idx + 1}. ${st.title}**\n\n${st.body}`);
+        });
+        if (Array.isArray(sop.pitfalls) && sop.pitfalls.length) {
+          lines.push(`**避坑一句话**：${sop.pitfalls[0]}`);
+        }
+        if (sop.answer && sop.answer.latex) {
+          lines.push(`**最终答案**：$${sop.answer.latex}$`);
+        }
+      }
+      return lines.join('\n\n');
+    };
+
     const finalizeExplain = text => {
       if (!stillMine()) return;
       body.classList.remove('te-streaming');
-      body.innerHTML = md(text);
+      let rendered = md(text);
+      // 避免 KaTeX 行内公式后的中文标点（如句号、逗号）孤零零掉到下一行
+      rendered = rendered.replace(/(<\/span>)([。，、；：！？])/g, '<span style="white-space:nowrap">$1$2</span>');
+      body.innerHTML = rendered;
       if (voiceBarId) {
         explainTextCache[voiceBarId] = text;
         const bar = document.getElementById(voiceBarId);
@@ -1580,28 +1638,39 @@
     };
 
     // 静态托管（如 GitHub Pages）无法响应 POST /api/explain/stream，自动回退读取预生成的精讲 JSON
-        const tryStaticFallback = async () => {
+    const tryStaticFallback = async () => {
       try {
         const staticUrl = `data/explanations/${encodeURIComponent(t.id)}__${encodeURIComponent(ctx.sop.id)}.json?v=20261219h`;
         const sr = await fetch(staticUrl, { signal });
         if (sr.ok) {
           const sj = await sr.json();
           if (sj && typeof sj.text === 'string' && sj.text.trim()) {
+            // 双师对照模式下，若检测到两位老师预生成稿一模一样（212 对旧同稿），自动切换为真实风格差异讲法
+            if (dualCompareMode && ctx.sop && Array.isArray(ctx.sop.steps) && ctx.sop.steps.length) {
+              const otherId = t.id === 'songhao' ? 'kira' : 'songhao';
+              try {
+                const or = await fetch(`data/explanations/${encodeURIComponent(otherId)}__${encodeURIComponent(ctx.sop.id)}.json?v=20261219h`, { signal });
+                if (or.ok) {
+                  const oj = await or.json();
+                  if (oj && typeof oj.text === 'string' && oj.text.trim() === sj.text.trim()) {
+                    const styled = buildStyledFallback(t, ctx.sop);
+                    if (styled) {
+                      finalizeExplain(styled);
+                      return true;
+                    }
+                  }
+                }
+              } catch (_) {}
+            }
             finalizeExplain(sj.text);
             return true;
           }
         }
       } catch (_) {}
-      // 兜底：新导入的 SOP 尚未预生成静态讲稿时，直接用精简步骤即时生成老师讲台内容
-      if (ctx.sop && Array.isArray(ctx.sop.steps) && ctx.sop.steps.length) {
-        const lines = [`我们一起把这道题按步骤拆开来看：\n`];
-        ctx.sop.steps.forEach((st, idx) => {
-          lines.push(`**第 ${idx + 1} 步：${st.title}**\n\n${st.body}\n\n为什么这样做？${st.why}`);
-        });
-        if (ctx.sop.answer && ctx.sop.answer.latex) {
-          lines.push(`**最终结论**：$${ctx.sop.answer.latex}$`);
-        }
-        finalizeExplain(lines.join('\n\n'));
+      // 兜底：新导入的 SOP 尚未预生成静态讲稿时，直接用精简步骤按老师风格生成讲台内容
+      const styled = buildStyledFallback(t, ctx.sop);
+      if (styled) {
+        finalizeExplain(styled);
         return true;
       }
       return false;

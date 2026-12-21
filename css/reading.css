@@ -383,3 +383,16 @@ body #view-exam #examRoot .nb-chip.on, body #view-notebook #notebookRoot .nb-chi
     margin-top: auto;
   }
 }
+
+/* 双师对照左右卡片等高底边对齐 */
+.dual-explain-grid {
+  align-items: stretch !important;
+}
+.dual-explain-grid .dual-col-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+.dual-explain-grid .dual-col-card .te-body {
+  flex: 1 1 auto !important;
+}
