@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221j">
+<link rel="stylesheet" href="css/notebook.css?v=20261221k">
 </head>
 <body>
 
@@ -7787,6 +7787,14 @@ function openProblem(problemId) {
                 onclick="openProblem('${s.id}')">${s.id === p.id ? '当前：' : ''}第 ${siblings.indexOf(s) + 1} 题</button>`).join('')}
     </div>` : '';
 
+  const catProbs = CLASSIC_PROBLEMS.filter(x => x.subject === p.subject && x.category === p.category);
+  const curIdx = catProbs.findIndex(x => x.id === p.id);
+  const prevP = curIdx > 0 ? catProbs[curIdx - 1] : null;
+  const nextP = (curIdx >= 0 && curIdx < catProbs.length - 1) ? catProbs[curIdx + 1] : null;
+  const triBtnsHtml = catProbs.length > 1 ? `
+    <button type="button" class="cmp-tri-btn is-prev" aria-label="上一题" ${prevP ? `title="${escapeHtml(prevP.subcategory)}" onclick="openProblem('${escapeHtml(prevP.id)}')"` : 'disabled'}>◀</button>
+    <button type="button" class="cmp-tri-btn is-next" aria-label="下一题" ${nextP ? `title="${escapeHtml(nextP.subcategory)}" onclick="openProblem('${escapeHtml(nextP.id)}')"` : 'disabled'}>▶</button>` : '';
+
   document.getElementById('cmpHeadInner').innerHTML = `
     <div class="cmp-topbar">
       <div class="cmp-topbar-left">
@@ -7811,7 +7819,7 @@ function openProblem(problemId) {
       <div class="cmp-meta-item"><b>精调 ${p.rounds} 轮</b>定稿 ${escapeHtml(p.taught)}</div>
       <div class="cmp-meta-item"><b>参考答案 ${md('$' + p.answer + '$')}</b>${escapeHtml(p.source)}</div>
     </div></details>
-    ${sibHtml}`;
+    ${sibHtml}${triBtnsHtml}`;
 
   const direct = window.DIRECT_SOLUTIONS?.[p.id];
   const source = direct ? '' : '待补充';
@@ -7866,23 +7874,8 @@ function openProblem(problemId) {
     </div>`;
   })() : '';
 
-  const catProbs = CLASSIC_PROBLEMS.filter(x => x.subject === p.subject && x.category === p.category);
-  const curIdx = catProbs.findIndex(x => x.id === p.id);
-  const prevP = curIdx > 0 ? catProbs[curIdx - 1] : null;
-  const nextP = (curIdx >= 0 && curIdx < catProbs.length - 1) ? catProbs[curIdx + 1] : null;
-  const pagerHtml = catProbs.length > 1 ? `
-    <div class="cmp-pager">
-      <button type="button" class="cmp-pager-btn is-prev" ${prevP ? `onclick="openProblem('${escapeHtml(prevP.id)}');window.scrollTo({top:0,behavior:'smooth'})"` : 'disabled'}>
-        <span>←</span><span class="cmp-pager-lbl">${prevP ? `上一题：${escapeHtml(prevP.subcategory)}` : '已是本大类第一题'}</span>
-      </button>
-      <span class="cmp-pager-pos">${curIdx + 1} / ${catProbs.length}</span>
-      <button type="button" class="cmp-pager-btn is-next" ${nextP ? `onclick="openProblem('${escapeHtml(nextP.id)}');window.scrollTo({top:0,behavior:'smooth'})"` : 'disabled'}>
-        <span class="cmp-pager-lbl">${nextP ? `下一题：${escapeHtml(nextP.subcategory)}` : '已是本大类最后一题'}</span><span>→</span>
-      </button>
-    </div>` : '';
-
   document.getElementById('cmpBodyInner').innerHTML =
-    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml + pagerHtml;
+    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml;
 
   go('compare');
   const comparison = document.getElementById('cmpBodyInner');
