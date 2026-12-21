@@ -3,7 +3,7 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "三角商满足齐次结构的代换",
-  "version": 1,
+  "version": 2,
   "trigger": {
     "keywords": [
       {
@@ -31,18 +31,18 @@
     {
       "title": "利用齐次结构",
       "body": "同时除以余弦平方后，正好出现正切的微分。",
-      "why": "将原函数求导时，复合函数要乘内层导数，常数项的导数为零。"
+      "why": "【盯住目标】 将原函数求导时，复合函数要乘内层导数，常数项的导数为零。"
     },
     {
       "title": "计算积分",
       "body": "分子分母同除以 $\\cos^2 x$，利用 $\\dfrac{dx}{\\cos^2 x}=d(\\tan x)$ 化为 $\\int\\dfrac{d(\\tan x)}{\\tan^2 x+2}=\\dfrac{1}{\\sqrt{2}}\\arctan\\dfrac{\\tan x}{\\sqrt{2}}+C$。",
-      "why": "关于 $\\sin x,\\cos x$ 为偶次齐次式时，同除 $\\cos^2 x$ 凑 $d(\\tan x)$ 是最快路径。",
+      "why": "【性质优先】 关于 $\\sin x,\\cos x$ 为偶次齐次式时，同除 $\\cos^2 x$ 凑 $d(\\tan x)$ 是最快路径。",
       "key": true
     },
     {
       "title": "核对结果",
       "body": "$\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C$。",
-      "why": "整理后应回到原变量。"
+      "why": "【验算收口】 整理后应回到原变量。"
     }
   ],
   "answer": {
@@ -73,6 +73,12 @@
         "date": "2026-12-17",
         "author": "教研",
         "note": "从高数小类 SOP 1.0 体系导入并完成规范化审校"
+      },
+      {
+        "v": 2,
+        "date": "2026-12-21",
+        "author": "教研组",
+        "note": "全量接入名师思维标签、破题锚点与大类专属特征"
       }
     ],
     "updated": "2026-12-17"
@@ -80,5 +86,11 @@
   "examples": [
     "求不定积分 $\\int \\dfrac{1}{\\sin^2 x+2\\cos^2 x}\\,dx$"
   ],
-  "difficulty": 3
+  "difficulty": 3,
+  "thinkingAnchor": "先辨凑微分与核心型；「三角商满足齐次结构的代换」关键在于先利用齐次结构，再计算积分。",
+  "methodSources": [
+    "张宇·三向解题法",
+    "武忠祥·题型归类与条件核验",
+    "汤家凤·基本功与双向验算"
+  ]
 }

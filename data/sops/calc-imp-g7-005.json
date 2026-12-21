@@ -3,7 +3,7 @@
   "subject": "高数",
   "category": "不定积分",
   "subcategory": "平方根a平方减x平方型积分",
-  "version": 1,
+  "version": 2,
   "trigger": {
     "keywords": [
       {
@@ -31,18 +31,18 @@
     {
       "title": "根式三角换元",
       "body": "用正弦表示自变量，限制角度使余弦非负。",
-      "why": "将原函数求导时，复合函数要乘内层导数，常数项的导数为零。"
+      "why": "【盯住目标】 将原函数求导时，复合函数要乘内层导数，常数项的导数为零。"
     },
     {
       "title": "计算积分",
       "body": "令 $x=a\\sin t$（$t\\in[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$），则 $\\sqrt{a^2-x^2}=a\\cos t$，原式化为 $a^2\\int\\cos^2 t\\,dt=\\dfrac{a^2}{2}(t+\\sin t\\cos t)+C$，再画直角三角形回代。",
-      "why": "三角代换必须限定 $t\\in[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 以保证 $\\cos t\\ge 0$，回代时勿漏 $\\cos t=\\sqrt{a^2-x^2}/a$。",
+      "why": "【反例避坑】 三角代换必须限定 $t\\in[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 以保证 $\\cos t\\ge 0$，回代时勿漏 $\\cos t=\\sqrt{a^2-x^2}/a$。",
       "key": true
     },
     {
       "title": "核对结果",
       "body": "$\\dfrac{x}{2}\\sqrt{a^2-x^2}+\\dfrac{a^2}{2}\\arcsin\\dfrac{x}{a}+C$。",
-      "why": "整理后应回到原变量。"
+      "why": "【验算收口】 整理后应回到原变量。"
     }
   ],
   "answer": {
@@ -71,6 +71,12 @@
         "date": "2026-12-17",
         "author": "教研",
         "note": "从高数小类 SOP 1.0 体系导入并完成规范化审校"
+      },
+      {
+        "v": 2,
+        "date": "2026-12-21",
+        "author": "教研组",
+        "note": "全量接入名师思维标签、破题锚点与大类专属特征"
       }
     ],
     "updated": "2026-12-17"
@@ -78,5 +84,11 @@
   "examples": [
     "求不定积分 $\\int \\sqrt{a^2-x^2}\\,dx$（$a>0$）"
   ],
-  "difficulty": 2
+  "difficulty": 2,
+  "thinkingAnchor": "先辨凑微分与核心型；「平方根a平方减x平方型积分」关键在于先根式三角换元，再计算积分。",
+  "methodSources": [
+    "张宇·三向解题法",
+    "武忠祥·题型归类与条件核验",
+    "汤家凤·基本功与双向验算"
+  ]
 }

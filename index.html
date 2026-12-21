@@ -6963,7 +6963,7 @@
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261220edge2"></script>
-<script src="js/sop-library.js?v=20261221b"></script>
+<script src="js/sop-library.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
 <script src="data/bare-answers.js"></script>
@@ -7994,13 +7994,57 @@ function renderSopDetail(s, opts) {
 
   if (opts.compare) {
     const check = hasSeparateVerification(s);
-    const CAT_TRAIT_PILOT = {
+    const CAT_TRAITS = {
+      '函数、连续与间断': {
+        tag: '定义域守门',
+        rule: '动笔先锁定义域，分段连接点查“左极限 = 右极限 = 函数值”'
+      },
+      '函数极限与局部展开': {
+        tag: '未定式定型 · 同阶展开',
+        rule: '先定未定式类型，加减优先泰勒展开到首个不抵消阶'
+      },
+      '数列极限': {
+        tag: '离散转连续 · 存在先行',
+        rule: '递推先证单调有界再设极限，和式优先夹逼或转黎曼和'
+      },
+      '一元导数、微分与高阶求导': {
+        tag: '结构拆解 · 断点定义',
+        rule: '分段、绝对值与振荡点必回左右导数定义，高阶导找周期或莱布尼茨'
+      },
+      '导数应用与含参讨论': {
+        tag: '分类讨论 · 数形结合',
+        rule: '先判有无参数并锁定义域，极值拐点必验变号，能分离就画图扫线'
+      },
+      '中值定理与微分证明': {
+        tag: '执果索因构造',
+        rule: '用前必核“闭连续、开可导”，把目标等式当微分方程逆推辅助函数'
+      },
+      '不定积分': {
+        tag: '形式识别 · 求导反验',
+        rule: '先看凑微分再选换元或分部，收口必求导反验并补常数 C'
+      },
       '定积分、变上限积分与反常积分': {
         tag: '性质降维 · 瑕点扫描',
         rule: '对称区间先查奇偶与反射，换元必换限，反常积分先扫全区间瑕点'
+      },
+      '定积分几何与物理应用': {
+        tag: '微元建模 · 坐标选型',
+        rule: '画草图定微元，旋转体先判轴与区域位置，物理量核对单位与符号'
+      },
+      '多元函数极限、微分与极值': {
+        tag: '路径反例 · 链式树状图',
+        rule: '证极限不存在找两条不同路径，偏导存在不推可微需查归一化余项'
+      },
+      '二重积分': {
+        tag: '区域先行 · 对称换序',
+        rule: '先画区域定边界交点，优先对称奇偶消项，内层难积立刻换序或极坐标'
+      },
+      '常微分方程与综合反求': {
+        tag: '识别型态 · 初值定常',
+        rule: '先定阶数与方程型再套通解，分离防漏平衡解，积分方程先代基点拿初值'
       }
     };
-    const ct = CAT_TRAIT_PILOT[s.category];
+    const ct = CAT_TRAITS[s.category];
     const traitHtml = ct ? `<div class="sop-cat-trait"><span class="sop-cat-trait-tag">${escapeHtml(ct.tag)}</span><span class="sop-cat-trait-sep">·</span><span class="sop-cat-trait-rule">${escapeHtml(ct.rule)}</span></div>` : '';
     const anchorHtml = s.thinkingAnchor ? `<div class="sop-anchor"><b>破题锚点</b>${md(s.thinkingAnchor)}</div>` : '';
     const whyCount = s.steps.filter(st => st.why).length;
