@@ -2626,6 +2626,18 @@ body #view-compare .recalling .cmp-grid {display:block;max-width:760px;margin:au
 body #view-compare .recalling .cmp-col.sop {display:block}
 body #view-compare .sop-guide .step-title > span:first-child {text-wrap:pretty}
 
+/* SOP 内联矢量 SVG 几何示意图卡片 */
+body #view-compare .sop-diagram-card {
+  margin:10px 0 8px; padding:10px 12px 8px;
+  background:#fcfbf7; border:1px solid #e4e1d8; border-radius:10px;
+}
+body #view-compare .sop-diagram-card svg {
+  display:block; width:100%; max-width:360px; height:auto; margin:0 auto;
+}
+body #view-compare .sop-diagram-cap {
+  margin-top:5px; font-size:12px; color:#5c6b78; text-align:center; line-height:1.45;
+}
+
 /* 全局保护 KaTeX 公式不被 overflow-wrap: anywhere 或 word-break 压扁竖排 */
 .katex, .katex * {
   overflow-wrap: normal !important;

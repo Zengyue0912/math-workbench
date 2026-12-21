@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221f">
+<link rel="stylesheet" href="css/notebook.css?v=20261221g">
 </head>
 <body>
 
@@ -6964,6 +6964,7 @@
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261220edge2"></script>
 <script src="js/sop-library.js?v=20261221g"></script>
+<script src="js/sop-diagrams.js?v=20261221a"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
 <script src="data/bare-answers.js"></script>
@@ -7983,6 +7984,7 @@ function renderSopDetail(s, opts) {
       <div class="step-content">
         <div class="step-title"><span>${md(st.title)}</span>${renderStepKeyBadge(st)}</div>
         <div class="step-body">${md(st.body)}</div>
+        ${opts.compare && i === 0 && window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[s.id] ? `<div class="sop-diagram-card">${window.SOP_DIAGRAMS[s.id].svg}<div class="sop-diagram-cap">${escapeHtml(window.SOP_DIAGRAMS[s.id].caption)}</div></div>` : ''}
         ${opts.compare && st.why ? `<details class="why-panel" ${i===focus || s.steps.length===2 ? 'open' : ''}>
           <summary>${i===focus ? '关键判断' : '为什么这样做'}${tagBadge}</summary>
           <div>${md(whyBody)}</div></details>` : st.why ? `<div class="step-why"><span class="step-why-label">为什么要有这一步</span>${tagBadge}${md(whyBody)}</div>` : ''}
