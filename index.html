@@ -6960,7 +6960,7 @@
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261221b"></script>
-<script src="js/sop-library.js?v=20261221l"></script>
+<script src="js/sop-library.js?v=20261221m"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
@@ -8369,8 +8369,8 @@ function judgeBadge() {
 }
 
 const TIER_UI = {
-  'rule-strong': { label: '已匹配题型', cls: 'tag-ok', note: '已匹配对应题型' },
-  'ai-confirmed': { label: '已匹配题型', cls: 'tag-info', note: '已匹配对应题型' },
+  'rule-strong': { label: '已匹配题型', cls: 'tag-ok', note: '已调取对应分步讲解' },
+  'ai-confirmed': { label: '已匹配题型', cls: 'tag-info', note: '已调取对应分步讲解' },
   'ai-rejected': { label: '暂未收录', cls: 'tag-miss', note: '这道题暂不在已收录母题范围内。' },
   'none': { label: '暂未收录', cls: 'tag-miss', note: '这道题暂不在已收录母题范围内。' },
 };
@@ -8401,7 +8401,7 @@ function renderTrace(trace) {
         ${trace.map(t => `
           <div class="trace-row">
             <span class="trace-stage">${escapeHtml(sanitizeStage(t.stage))}</span>
-            <span class="trace-detail">${escapeHtml(sanitizeDetail(t.detail))}</span>
+            <span class="trace-detail">${md(sanitizeDetail(t.detail))}</span>
           </div>`).join('')}
       </div>
     </details>`;
@@ -8428,11 +8428,31 @@ async function solve(opts) {
   try {
     const forcedSop = forcedSopId ? SOP_LIBRARY.find(x => x.id === forcedSopId) : null;
     if (forcedSop) {
+      const kws = ((forcedSop.trigger && forcedSop.trigger.keywords) || [])
+        .filter(k => k && !k.generic && k.t)
+        .map(k => k.t)
+        .slice(0, 3);
+      const kwHint = kws.length ? `（核心信号：${kws.join(' / ')}）` : '';
+      const stepN = (forcedSop.steps || []).length;
+      const pitN = (forcedSop.pitfalls || []).length;
+      const svN = (forcedSop.subVariants || []).length;
+      const assets = [`${stepN} 个分步讲解`];
+      if (pitN) assets.push(`${pitN} 条易错提醒`);
+      if (forcedSop.verification && forcedSop.verification.body) assets.push('含验算复核');
+      if (svN) assets.push(`${svN} 个细分变体`);
+      if (window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[forcedSop.id]) assets.push('配几何图解');
+      const traceRows = [
+        { stage: '题型归类', detail: `${forcedSop.subject || '高数'} · ${forcedSop.category || ''} · 「${forcedSop.subcategory}」${kwHint}`, status: 'hit' },
+      ];
+      if (forcedSop.thinkingAnchor && forcedSop.thinkingAnchor.trim()) {
+        traceRows.push({ stage: '破题切入', detail: forcedSop.thinkingAnchor.trim(), status: 'hit' });
+      }
+      traceRows.push({ stage: '配套讲法', detail: assets.join(' · '), status: 'hit' });
       res = {
         sop: forcedSop,
         tier: 'rule-strong',
         score: 1,
-        trace: [{ stage: '直达母题', detail: `已按教研档案直接锁定「${forcedSop.subcategory}」`, status: 'hit' }],
+        trace: traceRows,
       };
     } else {
       res = await SOPResolve.resolve(raw, SOP_LIBRARY, { judge: AI_JUDGE });
