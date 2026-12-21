@@ -6961,7 +6961,7 @@
 <script src="data/sympy-snapshots.js"></script>
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261220edge2"></script>
-<script src="js/sop-library.js?v=20261221h"></script>
+<script src="js/sop-library.js?v=20261221i"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
@@ -7897,35 +7897,35 @@ function openProblem(problemId) {
       {
         k: '破题锚点',
         no: directHasApproach ? '含解题思路简述，未拆成独立锚点' : '直接开始推导，未单列思路',
-        yes: hasAnchor ? '顶部单列破题切入锚点' : '本题未单列锚点',
+        yes: hasAnchor ? '明确解题切入点' : '本题未单列锚点',
         ok: hasAnchor,
         softNo: directHasApproach,
       },
       {
         k: '思维标签',
         no: directHasCond ? '条件与方法散见正文推导中' : '按步骤平铺演算，无意图标签',
-        yes: tagN ? `标注 ${tagN} 处关键思维标签` : '未单独标注标签',
+        yes: tagN ? `标出 ${tagN} 个关键判断` : '未单独标注标签',
         ok: tagN > 0,
         softNo: directHasCond,
       },
       {
         k: '易错避坑',
         no: directHasPit ? '注意点随推导零散提及' : '未单列高频易错提醒',
-        yes: pitN ? `集中列出 ${pitN} 条易错避坑提醒` : '未单列避坑提醒',
+        yes: pitN ? `集中列出 ${pitN} 条易错提醒` : '未单列避坑提醒',
         ok: pitN > 0,
         softNo: directHasPit,
       },
       {
         k: '验算复核',
         no: directHasVerif ? '正文包含简要代入或检查' : '止步于结论，未单列验算',
-        yes: hasVerif ? '独立验算复核面板（与步骤去重）' : '随步骤收口（未单列独立验算）',
+        yes: hasVerif ? '提供独立验算' : '未单列验算',
         ok: hasVerif,
         softNo: directHasVerif,
       },
       {
         k: '矢量图解',
         no: '纯文字与公式，无几何图示',
-        yes: hasDiag ? '配高清矢量示意图' : '未配置图解',
+        yes: hasDiag ? '提供几何图解' : '未配置图解',
         ok: hasDiag,
         softNo: false,
       },
@@ -9301,9 +9301,10 @@ function renderHeroTryCard() {
   if (_heroTryLiveResult && _heroTryLiveResult.res) {
     const r = _heroTryLiveResult.res;
     if (r.sop) {
+      const isVariant = !r.exactMatch;
       sopPreviewHtml = stepsHtml(
-        `命中 SOP · ${escapeHtml(r.sop.subject)} · ${escapeHtml(r.sop.subcategory)}`,
-        `置信 ${Math.round((r.score || 0) * 100)}%`,
+        `${isVariant ? '同类母题示范' : '命中母题'} · ${escapeHtml(r.sop.subject)} · ${escapeHtml(r.sop.subcategory)}`,
+        isVariant ? '按相似母题拆解' : `置信 ${Math.round((r.score || 0) * 100)}%`,
         r.sop.steps);
     } else {
       sopPreviewHtml = `
@@ -9319,6 +9320,7 @@ function renderHeroTryCard() {
   }
 
   const liveMissed = !!(_heroTryLiveResult && (!_heroTryLiveResult.res || !_heroTryLiveResult.res.sop));
+  const liveVariant = !!(_heroTryLiveResult && _heroTryLiveResult.res && _heroTryLiveResult.res.sop && !_heroTryLiveResult.res.exactMatch);
   host.innerHTML = `
     <div class="lab-try-head">
       <span class="lab-try-title"><b>高数核心题型 · 即时拆解</b></span>
@@ -9340,7 +9342,7 @@ function renderHeroTryCard() {
     <div aria-live="polite">${sopPreviewHtml}</div>
     <div class="lab-try-actions">
       <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">进入工作台听 AI 讲解 →</button>
-      <button type="button" class="lab-btn-line" ${liveMissed ? 'disabled title="当前输入未命中母题，暂无对应对照"' : `onclick="openHeroTryCompare('${cur.problemId}')"`}>${liveMissed ? '暂无对应对照' : '看精调对照'}</button>
+      <button type="button" class="lab-btn-line" ${liveMissed ? 'disabled title="当前输入未命中母题，暂无对应对照"' : `onclick="openHeroTryCompare('${cur.problemId}')"`}>${liveMissed ? '暂无对应对照' : (liveVariant ? '看同类母题对照' : '看精调对照')}</button>
     </div>`;
 
   if (!_heroTryLiveResult) {
