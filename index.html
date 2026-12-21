@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221l">
+<link rel="stylesheet" href="css/notebook.css?v=20261221m">
 </head>
 <body>
 
@@ -6548,8 +6548,6 @@
     <canvas class="lab-hero-plot" id="labHeroPlot" aria-hidden="true"></canvas>
     <div class="lab-hero-coord" id="labHeroCoord" aria-hidden="true"></div>
     <div class="lab-holes" aria-hidden="true"><i></i><i></i><i></i></div>
-    <img class="lab-deco lab-deco-coffee" src="assets/notebook/coffee-ring.webp" alt="" aria-hidden="true" width="440" height="387" decoding="async">
-    <img class="lab-deco lab-deco-pencil" src="assets/notebook/pencil.webp" alt="" aria-hidden="true" width="760" height="440" decoding="async">
     <div class="lab-wrap">
       <div class="lab-hero-grid">
         <div class="lab-hero-copy">
@@ -6562,7 +6560,7 @@
           <ul class="lab-checklist" aria-label="平台能力">
             <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span id="heroMetricSopCount">416 套精调解题 SOP</span></li>
             <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>双师白板分步精讲</span></li>
-            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>SymPy 自动验算答案</span></li>
+            <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>SymPy 符号辅助验算</span></li>
             <li><span class="lab-check" aria-hidden="true"><svg viewBox="0 0 26 24"><path pathLength="1" d="M4 13 L10 19 L23 3"/></svg></span><span>历年真题限时模考</span></li>
           </ul>
           <div class="lab-cta-row">
@@ -7330,9 +7328,15 @@ window.syncSolverTeacherHint = function (activeId) {
 
 let currentSubjectKey = null;
 
-function openSubject(key) {
+function openSubject(key, opts) {
   const s = SUBJECTS.find(x => x.key === key);
   if (!s) return;
+  const prev = (opts && opts.restore && window.__subjUiState && window.__subjUiState.key === s.key)
+    ? window.__subjUiState
+    : null;
+  const focusCatIdx = (opts && opts.category)
+    ? s.categories.findIndex(c => c.name === opts.category)
+    : -1;
   currentSubjectKey = key;
 
   const subTotal = s.categories.reduce((n, c) => n + c.subs.length, 0);
@@ -7379,18 +7383,19 @@ function openSubject(key) {
 
   renderTeacherRow('teacherRow', s.name);
 
-  // 初始化双栏目录状态：默认选中第一个包含已精调小类的大类及其首个精调小类
+  // 初始化双栏目录状态：从对照页返回时优先恢复刚才的大类与小类
   const firstHitCatIdx = Math.max(0, s.categories.findIndex(c => c.subs.some(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0)));
+  const targetCatIdx = focusCatIdx >= 0 ? focusCatIdx : (prev ? prev.activeCatIdx : firstHitCatIdx);
   window.__subjUiState = {
     key: s.key,
-    activeCatIdx: firstHitCatIdx,
-    activeSubName: null,
-    onlyReady: false,
-    query: '',
+    activeCatIdx: targetCatIdx,
+    activeSubName: (opts && opts.subcategory) || (prev ? prev.activeSubName : null),
+    onlyReady: prev ? !!prev.onlyReady : false,
+    query: (opts && opts.keepQuery && prev) ? prev.query : '',
   };
-  const firstCat = s.categories[firstHitCatIdx];
-  if (firstCat) {
-    const firstReadySub = firstCat.subs.find(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0);
+  const targetCat = s.categories[targetCatIdx];
+  if (targetCat && !window.__subjUiState.activeSubName) {
+    const firstReadySub = targetCat.subs.find(sub => problemsOfSub(sub).length > 0 || sopsOfSub(sub).length > 0);
     window.__subjUiState.activeSubName = firstReadySub || null;
   }
 
@@ -7820,11 +7825,11 @@ function openProblem(problemId) {
   document.getElementById('cmpHeadInner').innerHTML = `
     <div class="cmp-topbar">
       <div class="cmp-topbar-left">
-        <button class="cmp-back-btn" onclick="openSubject('${subjKey}')">← 返回${escapeHtml(p.subject)}</button>
+        <button class="cmp-back-btn" onclick="openSubject('${subjKey}', { restore: true, category: this.dataset.cat, subcategory: this.dataset.sub })" data-cat="${escapeHtml(p.category)}" data-sub="${escapeHtml(p.subcategory)}">← 返回${escapeHtml(p.subject)}</button>
         <div class="cmp-crumb">
           <button onclick="go('home')">首页</button>
           <span>›</span>
-          <button onclick="openSubject('${subjKey}')">${escapeHtml(p.subject)}</button>
+          <button onclick="openSubject('${subjKey}', { restore: true, category: this.dataset.cat, subcategory: this.dataset.sub })" data-cat="${escapeHtml(p.category)}" data-sub="${escapeHtml(p.subcategory)}">${escapeHtml(p.subject)}</button>
           <span>›</span>
           <b>${escapeHtml(p.category)}</b>
           <span>›</span>
@@ -7944,8 +7949,15 @@ function openProblem(problemId) {
     </section>`;
   })() : '';
 
+  const mobileTabsHtml = `<div class="cmp-mobile-tabs" role="tablist" aria-label="移动端视图切换">
+    <button type="button" class="cmp-mtab is-on" data-tab="sop" onclick="setCompareMobileTab(this,'sop')">SOP 精讲</button>
+    <button type="button" class="cmp-mtab" data-tab="bare" onclick="setCompareMobileTab(this,'bare')">常规解法</button>
+    <button type="button" class="cmp-mtab" data-tab="diff" onclick="setCompareMobileTab(this,'diff')">对照一览</button>
+  </div>`;
+
   document.getElementById('cmpBodyInner').innerHTML =
-    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml;
+    mobileTabsHtml + '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml;
+  document.getElementById('cmpBodyInner').dataset.mtab = 'sop';
 
   go('compare');
   try { history.replaceState(null, '', '#compare/' + encodeURIComponent(p.id)); } catch (_) {}
@@ -7981,6 +7993,14 @@ function openProblem(problemId) {
   });
   fitFormulasSoon(document.getElementById('cmpBodyInner'));
 }
+
+function setCompareMobileTab(btn, tab) {
+  const host = document.getElementById('cmpBodyInner');
+  if (!host) return;
+  host.dataset.mtab = tab;
+  host.querySelectorAll('.cmp-mtab').forEach(b => b.classList.toggle('is-on', b === btn));
+}
+window.setCompareMobileTab = setCompareMobileTab;
 
 function comparisonGuide(s) {
   // 只在对照页合并重复的结论、验算和提醒，原始讲稿与元数据不变。

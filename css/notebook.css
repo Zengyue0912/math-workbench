@@ -2856,6 +2856,44 @@ body #view-compare .cmp-tri-btn:disabled {
   cursor: default;
 }
 
+/* 移动端对照页：默认先看 SOP 精讲，一键切常规解法/对照一览 */
+body #view-compare .cmp-mobile-tabs {
+  display: none;
+}
+@media (max-width: 900px) {
+  body #view-compare .cmp-mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 4px;
+    background: #F1EDE2;
+    border: 1px solid #DFD9CB;
+    border-radius: 10px;
+  }
+  body #view-compare .cmp-mtab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #52606D;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  body #view-compare .cmp-mtab.is-on {
+    background: #FFFDF8;
+    color: #17191E;
+    box-shadow: 0 1px 4px rgba(23, 25, 30, 0.1);
+  }
+  body #view-compare #cmpBodyInner[data-mtab="sop"] .cmp-col.bare,
+  body #view-compare #cmpBodyInner[data-mtab="sop"] .cmp-summary { display: none !important; }
+  body #view-compare #cmpBodyInner[data-mtab="bare"] .cmp-col.sop,
+  body #view-compare #cmpBodyInner[data-mtab="bare"] .cmp-summary { display: none !important; }
+  body #view-compare #cmpBodyInner[data-mtab="diff"] .cmp-grid { display: none !important; }
+}
+
 /* 全局保护 KaTeX 公式不被 overflow-wrap: anywhere 或 word-break 压扁竖排 */
 .katex, .katex * {
   overflow-wrap: normal !important;
