@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221i">
+<link rel="stylesheet" href="css/notebook.css?v=20261221j">
 </head>
 <body>
 
@@ -7866,8 +7866,23 @@ function openProblem(problemId) {
     </div>`;
   })() : '';
 
+  const catProbs = CLASSIC_PROBLEMS.filter(x => x.subject === p.subject && x.category === p.category);
+  const curIdx = catProbs.findIndex(x => x.id === p.id);
+  const prevP = curIdx > 0 ? catProbs[curIdx - 1] : null;
+  const nextP = (curIdx >= 0 && curIdx < catProbs.length - 1) ? catProbs[curIdx + 1] : null;
+  const pagerHtml = catProbs.length > 1 ? `
+    <div class="cmp-pager">
+      <button type="button" class="cmp-pager-btn is-prev" ${prevP ? `onclick="openProblem('${escapeHtml(prevP.id)}');window.scrollTo({top:0,behavior:'smooth'})"` : 'disabled'}>
+        <span>←</span><span class="cmp-pager-lbl">${prevP ? `上一题：${escapeHtml(prevP.subcategory)}` : '已是本大类第一题'}</span>
+      </button>
+      <span class="cmp-pager-pos">${curIdx + 1} / ${catProbs.length}</span>
+      <button type="button" class="cmp-pager-btn is-next" ${nextP ? `onclick="openProblem('${escapeHtml(nextP.id)}');window.scrollTo({top:0,behavior:'smooth'})"` : 'disabled'}>
+        <span class="cmp-pager-lbl">${nextP ? `下一题：${escapeHtml(nextP.subcategory)}` : '已是本大类最后一题'}</span><span>→</span>
+      </button>
+    </div>` : '';
+
   document.getElementById('cmpBodyInner').innerHTML =
-    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml;
+    '<div class="cmp-grid">' + bareBlock + sopBlock + '</div>' + diffStripHtml + pagerHtml;
 
   go('compare');
   const comparison = document.getElementById('cmpBodyInner');
