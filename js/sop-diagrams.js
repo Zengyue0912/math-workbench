@@ -96,15 +96,15 @@ window.SOP_DIAGRAMS = {
 </svg>`
   },
   'calc-imp-g11-108': {
-    caption: '图解：偏心圆域 r ≤ 2cosθ，极角范围 θ ∈ [-π/2, π/2]，圆心在 (1, 0)。',
-    svg: `<svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="偏心圆 (x-1)²+y²<=1">
-  <circle cx="159.0" cy="90.0" r="60" fill="rgba(36,89,129,0.14)" stroke="#245981" stroke-width="2"/>
+    caption: '图解：偏心圆域 r ≤ 2cosθ，极角范围 θ ∈ [-π/2, π/2]，圆心在 (1, 0) 且过原点 (0, 0)。',
+    svg: `<svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="偏心圆 (x-1)²+y²<=1，圆心 (1,0)，半径 1，过原点">
+  <circle cx="155.0" cy="90.0" r="60" fill="rgba(36,89,129,0.14)" stroke="#245981" stroke-width="2"/>
   <line x1="58.0" y1="90.0" x2="300.0" y2="90.0" stroke="#8c96a0" stroke-width="1"/><line x1="95.0" y1="166.0" x2="95.0" y2="14.0" stroke="#8c96a0" stroke-width="1"/><text x="304.0" y="94.0" font-size="11" fill="#5c6b78" font-style="italic">x</text><text x="100.0" y="18.0" font-size="11" fill="#5c6b78" font-style="italic">y</text>
-  <line x1="95.0" y1="90.0" x2="191.0" y2="38.0" stroke="#b88a32" stroke-width="1.8" stroke-dasharray="3,2"/>
-  <circle cx="159.0" cy="90.0" r="3" fill="#17191e"/>
-  <circle cx="223.0" cy="90.0" r="3" fill="#b84a32"/>
-  <text x="151.0" y="104.0" font-size="10" fill="#17191e">(1,0)</text>
-  <text x="228.0" y="103.0" font-size="10" fill="#17191e">2</text>
+  <line x1="95.0" y1="90.0" x2="185.0" y2="38.0" stroke="#b88a32" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="155.0" cy="90.0" r="3" fill="#17191e"/>
+  <circle cx="215.0" cy="90.0" r="3" fill="#b84a32"/>
+  <text x="143.0" y="104.0" font-size="10" fill="#17191e">(1,0)</text>
+  <text x="220.0" y="103.0" font-size="10" fill="#17191e">2</text>
   <text x="228" y="34" font-size="10.5" fill="#245981" font-weight="600">r = 2 cos θ</text>
   <text x="228" y="50" font-size="10" fill="#8f6517">θ ∈ [-π/2, π/2]</text>
 </svg>`
@@ -288,16 +288,20 @@ window.SOP_DIAGRAMS = {
 </svg>`
   },
   'calc-imp-g11-109': {
-    caption: '图解：极坐标区域 0 ≤ r ≤ 2cosθ（-π/2 ≤ θ ≤ π/2）为圆心 (1, 0)、半径 1 的圆盘。',
-    svg: `<svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="极坐标圆盘 r<=2cos θ">
-  <circle cx="168.0" cy="90.0" r="60" fill="rgba(36,89,129,0.16)" stroke="#245981" stroke-width="2"/>
+    caption: '图解：极坐标区域 0 ≤ r ≤ 2cosθ，极角裁在 θ ∈ [-π/4, π/4]（虚线为完整偏心圆 r = 2cosθ）。',
+    svg: `<svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="偏心圆 r=2cosθ 在极角 -π/4 到 π/4 之间的阴影区域">
+  <circle cx="168.0" cy="90.0" r="60" fill="none" stroke="#b0bac5" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 108.0 90.0 L 168.0 30.0 A 60 60 0 0 1 168.0 150.0 Z" fill="rgba(36,89,129,0.20)" stroke="#245981" stroke-width="2"/>
   <line x1="66.0" y1="90.0" x2="290.0" y2="90.0" stroke="#8c96a0" stroke-width="1"/><line x1="108.0" y1="166.0" x2="108.0" y2="14.0" stroke="#8c96a0" stroke-width="1"/><text x="294.0" y="94.0" font-size="11" fill="#5c6b78" font-style="italic">x</text><text x="113.0" y="18.0" font-size="11" fill="#5c6b78" font-style="italic">y</text>
-  <line x1="108.0" y1="90.0" x2="198.0" y2="38.0" stroke="#b88a32" stroke-width="2"/>
+  <line x1="108.0" y1="90.0" x2="180.0" y2="18.0" stroke="#b88a32" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="108.0" y1="90.0" x2="180.0" y2="162.0" stroke="#b88a32" stroke-width="1.4" stroke-dasharray="3,2"/>
   <circle cx="168.0" cy="90.0" r="3" fill="#17191e"/>
-  <text x="160.0" y="104.0" font-size="10" fill="#17191e">(1,0)</text>
+  <text x="155.0" y="104.0" font-size="10" fill="#17191e">(1,0)</text>
   <text x="233.0" y="103.0" font-size="10" fill="#17191e">2</text>
   <text x="234" y="34" font-size="10.2" fill="#245981" font-weight="600">r = 2cosθ</text>
-  <text x="234" y="50" font-size="9.8" fill="#8f6517">θ ∈ [-π/2, π/2]</text>
+  <text x="234" y="50" font-size="9.8" fill="#8f6517">θ ∈ [-π/4, π/4]</text>
+  <text x="184" y="24" font-size="9.5" fill="#8f6517">θ = π/4</text>
+  <text x="184" y="160" font-size="9.5" fill="#8f6517">θ = -π/4</text>
 </svg>`
   },
   'calc-imp-g11-111': {
@@ -325,14 +329,14 @@ window.SOP_DIAGRAMS = {
 </svg>`
   },
   'calc-imp-g11-113': {
-    caption: '图解：在区域 D 内恒有 0 < x + y < 1，因此 (x + y) > (x + y)²，由保序性得 I₁ > I₂。',
-    svg: `<svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二重积分估值区域 0<x+y<1">
+    caption: '图解：在闭区域 D 上有 0 ≤ x + y ≤ 1（内部严格满足 0 < x + y < 1），因此 (x + y) ≥ (x + y)²，由保序性得 I₁ > I₂。',
+    svg: `<svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二重积分估值闭区域 0<=x+y<=1">
   <polygon points="105.0,148.0 165.0,148.0 165.0,91.0 105.0,91.0" fill="rgba(36,89,129,0.16)" stroke="#245981" stroke-width="2"/>
   <line x1="74.0" y1="148.0" x2="286.0" y2="148.0" stroke="#8c96a0" stroke-width="1"/><line x1="105.0" y1="160.0" x2="105.0" y2="14.0" stroke="#8c96a0" stroke-width="1"/><text x="290.0" y="152.0" font-size="11" fill="#5c6b78" font-style="italic">x</text><text x="110.0" y="18.0" font-size="11" fill="#5c6b78" font-style="italic">y</text>
   <line x1="105.0" y1="34.0" x2="225.0" y2="148.0" stroke="#b84a32" stroke-width="1.4" stroke-dasharray="4,3"/>
   <text x="135.0" y="123.5" text-anchor="middle" font-size="11.5" fill="#245981" font-weight="700">D</text>
   <text x="179.4" y="96.7" font-size="10.2" fill="#b84a32" font-weight="600">x + y = 1</text>
-  <text x="195" y="42" font-size="10.2" fill="#8f6517" font-weight="600">域内 0 &lt; x+y &lt; 1</text>
+  <text x="188" y="42" font-size="9.8" fill="#8f6517" font-weight="600">闭域 0≤x+y≤1，内部严格</text>
 </svg>`
   },
   'calc-imp-g11-114': {

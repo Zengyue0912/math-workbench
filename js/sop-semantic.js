@@ -298,6 +298,53 @@ const THRESHOLD = {
  *   trace 是「依据链」，逐步记录每个阶段做了什么判断。
  *   这是和黑盒搜题工具的根本区别：用户能看到为什么选了这一条。
  */
+function normalizeExactQuestionKey(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/\$\$/g, '')
+    .replace(/\$/g, '')
+    .replace(/\\(?:left|right|limits|displaystyle|textstyle|quad|qquad|allowbreak|big|Big|bigg|Bigg)\b/g, '')
+    .replace(/\\[,;:!]/g, '')
+    .replace(/[−–—]/g, '-')
+    .replace(/≤/g, '\\le')
+    .replace(/≥/g, '\\ge')
+    .replace(/≠/g, '\\ne')
+    .replace(/∞/g, '\\infty')
+    .replace(/→/g, '\\to')
+    .replace(/[\s\u00a0\u3000，。；：、,.?;:!！（）()]/g, '');
+}
+
+function findExactLibraryMatch(input, sopList) {
+  const key = normalizeExactQuestionKey(input);
+  if (!key || key.length < 4) return null;
+  const byId = new Map((sopList || []).map(s => [s.id, s]));
+
+  // 1) 优先匹配 CLASSIC_PROBLEMS 原题，确保 410 道经典题 100% 精确回查到绑定 SOP
+  const probs = (typeof window !== 'undefined' && Array.isArray(window.CLASSIC_PROBLEMS))
+    ? window.CLASSIC_PROBLEMS
+    : [];
+  for (const p of probs) {
+    if (!p || !p.question || !p.sopId) continue;
+    if (normalizeExactQuestionKey(p.question) === key) {
+      const sop = byId.get(p.sopId);
+      if (sop) return { sop, source: 'classic', problemId: p.id };
+    }
+  }
+
+  // 2) 其次匹配 SOP 自带的 examples / sample
+  for (const s of (sopList || [])) {
+    const cands = [];
+    if (Array.isArray(s.examples)) cands.push(...s.examples);
+    if (s.sample) cands.push(s.sample);
+    for (const ex of cands) {
+      if (normalizeExactQuestionKey(ex) === key) {
+        return { sop: s, source: 'example', problemId: null };
+      }
+    }
+  }
+  return null;
+}
+
 async function resolve(input, sopList, opts) {
   opts = opts || {};
   const topN = opts.topN || 3;
@@ -305,6 +352,30 @@ async function resolve(input, sopList, opts) {
   const ruleMatch = opts.matchSop || (typeof matchSop === 'function' ? matchSop : window.matchSop);
 
   const trace = [];
+  const exact = findExactLibraryMatch(input, sopList);
+  if (exact) {
+    trace.push({
+      stage: '规则打分',
+      detail: `精确命中题库原题（${exact.sop.subcategory}）`,
+      score: 1,
+    });
+    trace.push({
+      stage: '路由',
+      detail: '已按规范化原题索引确认，讲法一致',
+    });
+    return {
+      tier: TIER.RULE_STRONG,
+      sop: exact.sop,
+      score: 1,
+      exactMatch: true,
+      exactSource: exact.source,
+      problemId: exact.problemId,
+      ai: null,
+      candidates: [digestSop(exact.sop)],
+      trace,
+    };
+  }
+
   const rule = ruleMatch(input, sopList);
   const best = rule.best;
   const score = best ? best.score : 0;

@@ -2773,15 +2773,25 @@ body #view-compare .cmp-stat-good::before {
   font-weight: 800 !important;
   flex-shrink: 0 !important;
 }
+body #view-compare .cmp-stat-bad.is-soft {
+  background: #F8F6F1 !important;
+  border-color: #E2DDD2 !important;
+  color: #4A5560 !important;
+}
+body #view-compare .cmp-stat-bad.is-soft::before {
+  content: '◦' !important;
+  color: #8A94A0 !important;
+  font-size: 13px !important;
+}
 body #view-compare .cmp-stat-good.is-na {
-  color: #64748B !important;
+  color: #52606D !important;
   font-weight: 500 !important;
   background: #F5F6F8 !important;
   border-color: #DCE2E8 !important;
 }
 body #view-compare .cmp-stat-good.is-na::before {
   content: '—' !important;
-  color: #94A3B8 !important;
+  color: #64748B !important;
 }
 @media (max-width: 720px) {
   body #view-compare .cmp-summary {
@@ -2809,7 +2819,7 @@ body #view-compare .cmp-stat-good.is-na::before {
     color: #196144;
   }
   body #view-compare .cmp-stat-good.is-na::after {
-    color: #94A3B8;
+    color: #52606D;
   }
 }
 

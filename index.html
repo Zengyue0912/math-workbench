@@ -6506,7 +6506,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261221k">
+<link rel="stylesheet" href="css/notebook.css?v=20261221l">
 </head>
 <body>
 
@@ -6964,7 +6964,7 @@
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261220edge2"></script>
 <script src="js/sop-library.js?v=20261221g"></script>
-<script src="js/sop-diagrams.js?v=20261221d"></script>
+<script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
 <script src="data/bare-answers.js"></script>
@@ -6973,7 +6973,7 @@
 <script src="js/study-hub.js"></script>
 <script src="js/exam-hub.js"></script>
 <script src="js/ai-tutor-chat.js"></script>
-<script src="js/sop-semantic.js?v=20261220b"></script>
+<script src="js/sop-semantic.js?v=20261221a"></script>
 <!-- 可选：存在且填了 key 就走真 LLM，否则自动降级到本地判定器 -->
 <script src="config/llm.config.js" onerror="window.__NO_LLM_CONFIG=true"></script>
 <script>
@@ -7481,10 +7481,10 @@ function renderSubjectExplorer() {
         const badgeHtml = d.ready
           ? `<span class="sub-tile-arrow" aria-hidden="true">›</span>`
           : `<span class="sub-tile-badge is-off">待收录</span>`;
-        const safeSub = encodeURIComponent(d.sub);
         return `
           <button type="button" class="sub-tile ${d.ready ? '' : 'is-off'} ${isSel ? 'is-selected' : ''}"
-                  ${d.ready ? `onclick="selectSubjectSub(decodeURIComponent('${safeSub}'))"` : 'disabled'}>
+                  data-sub="${escapeHtml(d.sub)}"
+                  ${d.ready ? 'onclick="selectSubjectSub(this.dataset.sub)"' : 'disabled'}>
             <span class="sub-tile-main">
               <span class="sub-tile-name">${escapeHtml(d.sub)}</span>
               ${q ? `<span class="sub-tile-cat">${String(d.catIdx + 1).padStart(2, '0')} · ${escapeHtml(d.catName)}</span>` : ''}
@@ -7754,10 +7754,11 @@ function solveFromProblem(problemId) {
   const p = CLASSIC_PROBLEMS.find(x => x.id === problemId);
   if (!p) return;
   const sop = SOP_LIBRARY.find(x => x.id === p.sopId);
-  let queryText = (sop && sop.examples && sop.examples[0])
+  let queryText = p.question
+    || (sop && sop.examples && sop.examples[0])
     || (sop && sop.sample)
-    || p.question;
-  if (queryText && !queryText.includes('$') && /\\begin\{|\\frac|\\lim|\\int/.test(queryText)) {
+    || '';
+  if (queryText && !queryText.includes('$') && /\\begin\{|\\frac|\\lim|\\int|\\iint/.test(queryText)) {
     queryText = '$' + queryText + '$';
   }
   const input = document.getElementById('problemInput');
@@ -7853,42 +7854,54 @@ function openProblem(problemId) {
       <div class="bare-body" style="color:#86868B">这条小类的 SOP 尚未编写。</div>
     </div>`;
 
-  const diffStripHtml = sop ? (() => {
-    const pitN = (sop.pitfalls || []).length;
-    const hasVerif = !!(sop.verification && sop.verification.body && sop.verification.body.trim());
-    const hasDiag = !!(window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[sop.id]);
-    const hasAnchor = !!(sop.thinkingAnchor && sop.thinkingAnchor.trim());
-    const tagN = (sop.steps || []).filter(st => /^【[^】]+】/.test((st.why || '').trim())).length;
+  const diffStripHtml = guide ? (() => {
+    const directText = (direct || []).join(' ');
+    const directHasApproach = !!(direct && direct[0] && String(direct[0]).trim());
+    const directHasCond = /定义域|分母|根号|条件|区间|端点|收敛|连续|可导|前提|取等|非负|正|范围|符号/.test(directText);
+    const directHasPit = /注意|易错|切勿|不能|不可|丢解|漏解|排除|舍去|无定义|需|必须/.test(directText);
+    const directHasVerif = /验算|验证|代入|代回|复核|核对|求导|检查|回代|反验/.test(directText);
+
+    const pitN = (guide.pitfalls || []).length;
+    const hasVerif = !!hasSeparateVerification(guide);
+    const hasDiag = !!(window.SOP_DIAGRAMS && window.SOP_DIAGRAMS[guide.id]);
+    const hasAnchor = !!(guide.thinkingAnchor && guide.thinkingAnchor.trim());
+    const tagN = (guide.steps || []).filter(st => /^【[^】]+】/.test((st.why || '').trim())).length;
+
     const items = [
       {
         k: '破题锚点',
-        no: '直接开始推导，无切入提示',
-        yes: hasAnchor ? '已配破题切入锚点' : '本题未单列锚点',
+        no: directHasApproach ? '含解题思路简述，未拆成独立锚点' : '直接开始推导，未单列思路',
+        yes: hasAnchor ? '顶部单列破题切入锚点' : '本题未单列锚点',
         ok: hasAnchor,
+        softNo: directHasApproach,
       },
       {
         k: '思维标签',
-        no: '无步骤意图与方法标注',
-        yes: tagN ? `已标注 ${tagN} 处关键思维标签` : '未单独标注标签',
+        no: directHasCond ? '条件与方法散见正文推导中' : '按步骤平铺演算，无意图标签',
+        yes: tagN ? `标注 ${tagN} 处关键思维标签` : '未单独标注标签',
         ok: tagN > 0,
+        softNo: directHasCond,
       },
       {
         k: '易错避坑',
-        no: '无高频易错点与避坑提示',
-        yes: pitN ? `附 ${pitN} 条易错避坑提醒` : '未附避坑提醒',
+        no: directHasPit ? '注意点随推导零散提及' : '未单列高频易错提醒',
+        yes: pitN ? `集中列出 ${pitN} 条易错避坑提醒` : '未单列避坑提醒',
         ok: pitN > 0,
+        softNo: directHasPit,
       },
       {
         k: '验算复核',
-        no: '止步于答案，缺少独立验算',
-        yes: hasVerif ? '附独立验算复核步骤' : '未单列验算步骤',
+        no: directHasVerif ? '正文包含简要代入或检查' : '止步于结论，未单列验算',
+        yes: hasVerif ? '独立验算复核面板（与步骤去重）' : '随步骤收口（未单列独立验算）',
         ok: hasVerif,
+        softNo: directHasVerif,
       },
       {
         k: '矢量图解',
         no: '纯文字与公式，无几何图示',
-        yes: hasDiag ? '配高清矢量示意图' : '本题无需配图',
+        yes: hasDiag ? '配高清矢量示意图' : '未配置图解',
         ok: hasDiag,
+        softNo: false,
       },
     ];
     const hitCount = items.filter(it => it.ok).length;
@@ -7904,7 +7917,7 @@ function openProblem(problemId) {
       </div>
       ${items.map(it => `<div class="cmp-stat">
         <div class="cmp-stat-k">${it.k}</div>
-        <div class="cmp-stat-bad" data-label="无 SOP">${it.no}</div>
+        <div class="cmp-stat-bad ${it.softNo ? 'is-soft' : ''}" data-label="无 SOP">${it.no}</div>
         <div class="cmp-stat-good ${it.ok ? '' : 'is-na'}" data-label="SOP 精讲">${it.yes}</div>
       </div>`).join('')}
     </section>`;
@@ -9083,7 +9096,7 @@ function initDynamicMathBg() {
       tab: '一阶线性逼近',
       label: '第一步 · 切线近似（一阶展开）',
       tex: '\\displaystyle f(x) = f(x_0) + f\'(x_0)(x - x_0) + o(x - x_0)',
-      note: '等价无穷小替换的本质就是只展开到一阶 —— 分子相消时必须往高阶展开',
+      note: '等价无穷小替换的本质是保留首个非零主项 —— 遇到加减抵消时必须继续往高阶展开',
     },
     {
       tab: 'sin x 展开',
@@ -9155,7 +9168,7 @@ const HERO_TRY_SAMPLES = [
     problemId: 'p-t191',
     subject: '高数 · 中值定理',
     source: '同济《高等数学》第八版 上册 第3章',
-    tex: 'f(0)=f(1) \\implies f\'(\\xi)=0',
+    tex: 'f(0)=0,\\ f(1)=1 \\implies f\'(\\xi)=2\\xi',
     miloHint: '先构造辅助函数，再逐条核验条件',
     claraHint: '移项凑原函数，三步锁定中间点'
   },
@@ -9164,7 +9177,7 @@ const HERO_TRY_SAMPLES = [
     problemId: 'p-imp-g11-108',
     subject: '高数 · 二重积分',
     source: '同济《高等数学》第八版 下册 第10章',
-    tex: '\\iint\\limits_{x^2+y^2\\le 4}\\sqrt{x^2+y^2}\\,d\\sigma',
+    tex: '\\iint\\limits_{(x-1)^2+y^2\\le 1}\\sqrt{x^2+y^2}\\,d\\sigma',
     miloHint: '画圆域定上下限，补齐面积元 r',
     claraHint: '极坐标降维，直接拆成两步定积分'
   },
@@ -9238,7 +9251,7 @@ function renderHeroTryCard() {
     <div class="lab-try-steps">
       <div class="lab-try-steps-head"><span>${head}</span><b>${right}</b></div>
       <ol>
-        ${steps.map((st, idx) => `<li><span class="lab-try-num">${idx + 1}</span><span>${escapeHtml(st.title)}</span></li>`).join('')}
+        ${steps.map((st, idx) => `<li><span class="lab-try-num">${idx + 1}</span><span>${typeof md === 'function' ? md(st.title) : escapeHtml(st.title)}</span></li>`).join('')}
       </ol>
     </div>`;
 
@@ -9263,6 +9276,7 @@ function renderHeroTryCard() {
     sopPreviewHtml = stepsHtml(`SOP 思维链 · 共 ${defaultSop.steps.length} 步`, `已审校 v${defaultSop.version}`, defaultSop.steps);
   }
 
+  const liveMissed = !!(_heroTryLiveResult && (!_heroTryLiveResult.res || !_heroTryLiveResult.res.sop));
   host.innerHTML = `
     <div class="lab-try-head">
       <span class="lab-try-title"><b>高数核心题型 · 即时拆解</b></span>
@@ -9284,7 +9298,7 @@ function renderHeroTryCard() {
     <div aria-live="polite">${sopPreviewHtml}</div>
     <div class="lab-try-actions">
       <button type="button" class="lab-btn-ink" onclick="solveFromHeroTry()">进入工作台听 AI 讲解 →</button>
-      <button type="button" class="lab-btn-line" onclick="openHeroTryCompare('${cur.problemId}')">看精调对照</button>
+      <button type="button" class="lab-btn-line" ${liveMissed ? 'disabled title="当前输入未命中母题，暂无对应对照"' : `onclick="openHeroTryCompare('${cur.problemId}')"`}>${liveMissed ? '暂无对应对照' : '看精调对照'}</button>
     </div>`;
 
   if (!_heroTryLiveResult) {
