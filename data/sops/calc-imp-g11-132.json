@@ -53,7 +53,8 @@
     "body": "$\\dfrac{e-1}{2}$。"
   },
   "pitfalls": [
-    "见到 $\\int e^{x^2}dx$、$\\int\\frac{\\sin x}{x}dx$、$\\int\\sin(y^2)dy$ 等不可积内层，第一反应就是交换积分次序。"
+    "见到 $\\int e^{x^2}dx$、$\\int\\frac{\\sin x}{x}dx$、$\\int\\sin(y^2)dy$ 等不可积内层，第一反应就是交换积分次序。",
+    "转极坐标计算时漏乘雅可比因子 r，或角度范围未覆盖完整区域"
   ],
   "provenance": {
     "source": "同济《高等数学》第八版 下册 · 第10章 重积分",

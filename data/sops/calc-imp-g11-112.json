@@ -54,7 +54,8 @@
     "body": "$\\dfrac{3}{4}$。"
   },
   "pitfalls": [
-    "雅可比行列式 $|J|=\\left|\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\right|=\\dfrac{1}{|\\partial(u,v)/\\partial(x,y)|}$，切勿把分子分母倒反。"
+    "雅可比行列式 $|J|=\\left|\\dfrac{\\partial(x,y)}{\\partial(u,v)}\\right|=\\dfrac{1}{|\\partial(u,v)/\\partial(x,y)|}$，切勿把分子分母倒反。",
+    "交换积分次序时未先画出区域草图，导致上下限边界写反"
   ],
   "provenance": {
     "source": "同济《高等数学》第八版 下册 · 第10章 重积分",

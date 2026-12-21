@@ -54,7 +54,8 @@
     "body": "$\\dfrac{1}{2}$。"
   },
   "pitfalls": [
-    "若 $x\\to -\\infty$，则 $\\sqrt{x^2+x+1}-x$ 不是 $\\infty-\\infty$ 型而是 $+\\infty$，切勿盲目有理化。"
+    "若 $x\\to -\\infty$，则 $\\sqrt{x^2+x+1}-x$ 不是 $\\infty-\\infty$ 型而是 $+\\infty$，切勿盲目有理化。",
+    "加减运算中盲目套用等价无穷小替换，导致低阶项相消后阶数算错"
   ],
   "provenance": {
     "source": "同济《高等数学》第八版 上册 · 第1章 函数与极限",

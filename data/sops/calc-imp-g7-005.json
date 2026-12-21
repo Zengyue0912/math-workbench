@@ -54,7 +54,8 @@
     "body": "$\\dfrac{x}{2}\\sqrt{a^2-x^2}+\\dfrac{a^2}{2}\\arcsin\\dfrac{x}{a}+C$。"
   },
   "pitfalls": [
-    "三角代换必须限定 $t\\in[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 以保证 $\\cos t\\ge 0$，回代时勿漏 $\\cos t=\\sqrt{a^2-x^2}/a$。"
+    "三角代换必须限定 $t\\in[-\\frac{\\pi}{2},\\frac{\\pi}{2}]$ 以保证 $\\cos t\\ge 0$，回代时勿漏 $\\cos t=\\sqrt{a^2-x^2}/a$。",
+    "收口漏加任意常数 C，或未通过求导反验结果是否正确"
   ],
   "provenance": {
     "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",

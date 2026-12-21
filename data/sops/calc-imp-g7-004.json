@@ -56,7 +56,8 @@
     "body": "$\\dfrac{1}{\\sqrt{2}}\\arctan\\left(\\dfrac{\\tan x}{\\sqrt{2}}\\right)+C$。"
   },
   "pitfalls": [
-    "关于 $\\sin x,\\cos x$ 为偶次齐次式时，同除 $\\cos^2 x$ 凑 $d(\\tan x)$ 是最快路径。"
+    "关于 $\\sin x,\\cos x$ 为偶次齐次式时，同除 $\\cos^2 x$ 凑 $d(\\tan x)$ 是最快路径。",
+    "收口漏加任意常数 C，或未通过求导反验结果是否正确"
   ],
   "provenance": {
     "source": "同济《高等数学》第八版 上册 · 第4章 不定积分",
