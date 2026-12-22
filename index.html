@@ -6507,7 +6507,7 @@
   }
   .tutor-send:hover { filter: brightness(1.05); }
 </style>
-<link rel="stylesheet" href="css/notebook.css?v=20261222a">
+<link rel="stylesheet" href="css/notebook.css?v=20261222b">
 <link rel="stylesheet" href="css/reading.css?v=20261221j">
 <link rel="stylesheet" href="css/calculus.css?v=20261221b">
 <link rel="stylesheet" href="css/study-desk.css?v=20261221b">
@@ -6969,7 +6969,7 @@
     <div class="qs-list" id="quickSearchList"></div>
     <div class="qs-foot">
       <span>↑ ↓ 选择 · ↵ 回车直达精讲</span>
-      <span>支持 11 类母题 SOP · 9 道经典题 · 个人错题本</span>
+      <span>支持 405 类母题 SOP · 410 道经典题 · 个人错题本</span>
     </div>
   </div>
 </div>
@@ -6988,14 +6988,14 @@
 <script src="js/math-visual.js"></script>
 <script src="js/teacher-ui.js?v=20261221s"></script>
 <script src="js/calculus.js?v=20261221a"></script>
-<script src="js/sop-library.js?v=20261221m"></script>
+<script src="js/sop-library.js?v=20261222a"></script>
 <script src="js/sop-diagrams.js?v=20261221e"></script>
 <script src="data/classic-problems.js?v=20261220b"></script>
 <script src="data/direct-solutions.js?v=20261220b"></script>
 <script src="data/bare-answers.js"></script>
 <script src="data/variants.js"></script>
 <script src="data/real-exams.js"></script>
-<script src="js/study-hub.js?v=20261221s"></script>
+<script src="js/study-hub.js?v=20261222a"></script>
 <script src="js/exam-hub.js?v=20261221t"></script>
 <script src="js/ai-tutor-chat.js"></script>
 <script src="js/sop-semantic.js?v=20261221a"></script>
@@ -7644,10 +7644,13 @@ function solveFromSop(sopId) {
   const s = SOP_LIBRARY.find(x => x.id === sopId);
   if (!s) return;
   const prob = (window.CLASSIC_PROBLEMS || []).find(p => p.sopId === sopId);
-  const queryText = (s.examples && s.examples[0])
+  let queryText = (prob && prob.question)
+    || (s.examples && s.examples[0])
     || s.sample
-    || (prob && prob.question)
     || s.subcategory;
+  if (typeof queryText === 'string' && /\\(?:lim|frac|dfrac|sin|cos|tan|ln|int|sum|sqrt|to)/.test(queryText) && !queryText.includes('$')) {
+    queryText = '$' + queryText.trim() + '$';
+  }
   SolverDesk.setQuestion(queryText, s.id);
   go('solver');
   setTimeout(() => { solve({ forcedSopId: s.id }); }, 60);
@@ -9525,7 +9528,7 @@ window.addEventListener('load', function () {
 </script>
 <script defer src="js/solver-desk.js?v=20261221a"></script>
 <script src="js/reading.js?v=20261221b"></script>
-<script src="js/notebook-lab.js?v=20261210"></script>
+<script src="js/notebook-lab.js?v=20261222a"></script>
 
 </body>
 </html>

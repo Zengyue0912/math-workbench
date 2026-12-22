@@ -3689,3 +3689,10 @@ body #view-compare .sop-why-toggle {
   font-size:12.5px; font-weight:600; color:#5c6b78; padding:5px 4px;
 }
 body #view-compare .sop-why-toggle:hover { color:#245981; text-decoration:underline; }
+
+/* ── 修复答疑用户气泡黑底黑字 & 语音/双师/追问按钮悬停蓝底蓝字 ── */
+body .tmsg.is-user .tmsg-bubble { color: #FFFDF8 !important; }
+body .te-voice-btn:hover:not(:disabled),
+body .te-dual-btn:hover,
+body .te-stuck-btn:hover,
+body .te-stuck-btn.active { color: #FFFDF8 !important; }

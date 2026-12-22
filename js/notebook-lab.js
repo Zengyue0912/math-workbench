@@ -251,28 +251,41 @@
     {
       key: 'taylor', prob: 'p-taylor-sinx', tab: '\\frac{\\sin x-x}{x^3}',
       tex: '\\lim_{x\\to 0}\\frac{\\sin x-x}{x^{3}}=-\\frac{1}{6}', ltex: '-\\tfrac{1}{6}',
-      a: 0, L: -1 / 6, f: function (x) { return (Math.sin(x) - x) / (x * x * x); },
+      a: 0, L: -1 / 6, f: function (x) {
+        if (Math.abs(x) < 1e-3) { var x2 = x * x; return -1 / 6 + x2 / 120 - (x2 * x2) / 5040; }
+        return (Math.sin(x) - x) / (x * x * x);
+      },
       xr: [-6.4, 6.4], yr: [-0.215, 0.06], hmax: 3.2, dec: 4.6,
       note: '分母是 x³，分子就得展开到三阶：sin x − x ≈ −x³/6。'
     },
     {
       key: 'tansin', prob: 'p-tan-sin', tab: '\\frac{\\tan x-\\sin x}{\\sin^3 x}',
       tex: '\\lim_{x\\to 0}\\frac{\\tan x-\\sin x}{\\sin^{3}x}=\\frac{1}{2}', ltex: '\\tfrac{1}{2}',
-      a: 0, L: 0.5, f: function (x) { var s = Math.sin(x); return (Math.tan(x) - s) / (s * s * s); },
+      a: 0, L: 0.5, f: function (x) {
+        var c = Math.cos(x);
+        return 1 / (c * (1 + c));
+      },
       xr: [-1.32, 1.32], yr: [0, 3.6], hmax: 1.1, dec: 4.6,
       note: '先提 tan x 再用 1 − cos x ~ x²/2，别对着差直接做等价替换。'
     },
     {
       key: 'oneinf', prob: 'p-1inf-power', tab: '(1+2x)^{1/x}',
       tex: '\\lim_{x\\to 0}(1+2x)^{\\frac{1}{x}}=e^{2}', ltex: 'e^{2}',
-      a: 0, L: Math.exp(2), f: function (x) { return Math.exp(Math.log1p(2 * x) / x); },
+      a: 0, L: Math.exp(2), f: function (x) {
+        if (Math.abs(x) < 1e-6) return Math.exp(2 - 2 * x + (8 * x * x) / 3);
+        return Math.exp(Math.log1p(2 * x) / x);
+      },
       xr: [-0.22, 1.25], yr: [0, 14.5], hmax: 0.2, dec: 7.2,
       note: '1^∞ 型统一写成 e^{lim u·v}，最容易漏乘的是指数上的 2。'
     },
     {
       key: 'lnx', prob: 'p-lhopital-lnx', tab: '\\frac{\\ln x}{x-1}',
       tex: '\\lim_{x\\to 1}\\frac{\\ln x}{x-1}=1', ltex: '1',
-      a: 1, L: 1, f: function (x) { var d = x - 1; return Math.log1p(d) / d; },
+      a: 1, L: 1, f: function (x) {
+        var d = x - 1;
+        if (Math.abs(d) < 1e-6) return 1 - d / 2 + (d * d) / 3;
+        return Math.log1p(d) / d;
+      },
       xr: [0.12, 3.2], yr: [0, 2.5], hmax: 0.85, dec: 6.6,
       note: '0/0 型，先验证洛必达的前提，再对分子分母分别求导。'
     },

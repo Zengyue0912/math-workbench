@@ -794,7 +794,14 @@
     const q = String(query || '').trim().toLowerCase();
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
     qsMatches = tokens.length
-      ? corpus.filter(item => tokens.every(tk => item.blob.includes(tk))).slice(0, 12)
+      ? corpus
+          .filter(item => tokens.every(tk => item.blob.includes(tk)))
+          .sort((a, b) => {
+            const aTitle = tokens.every(tk => (a.title || '').toLowerCase().includes(tk)) ? 2 : (tokens.some(tk => (a.title || '').toLowerCase().includes(tk)) ? 1 : 0);
+            const bTitle = tokens.every(tk => (b.title || '').toLowerCase().includes(tk)) ? 2 : (tokens.some(tk => (b.title || '').toLowerCase().includes(tk)) ? 1 : 0);
+            return bTitle - aTitle;
+          })
+          .slice(0, 12)
       : corpus.slice(0, 8);
     qsIndex = Math.min(qsIndex, Math.max(0, qsMatches.length - 1));
 
